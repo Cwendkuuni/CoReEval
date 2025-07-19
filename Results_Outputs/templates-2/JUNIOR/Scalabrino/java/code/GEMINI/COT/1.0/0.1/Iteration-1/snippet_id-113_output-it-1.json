@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; array initialization followed by sequential, direct population of each byte. Not tangled.\n2. Nesting: Flat; no nested control structures (if/for/while), making it very easy to follow block by block.\n3. Understandable Goal: Clear; Javadoc (\"Interpret a long as its binary form\") and method name `fromLong` explicitly state the purpose. Input/output types (`long`, `byte[]`) reinforce this.\n4. Code Length: Concise for its explicit, unrolled approach. While a loop could be shorter, this isn't unnecessarily long for 8 fixed elements, and the repetition is simple.\n5. Inline Actions: One primary action (assignment to an array element) per line. The bitwise operations on the right form a single expression for calculating the byte's value.\n6. Reading Flow: Natural; execution flows top-to-bottom. The pattern for extracting each byte is consistent and easy to trace sequentially.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

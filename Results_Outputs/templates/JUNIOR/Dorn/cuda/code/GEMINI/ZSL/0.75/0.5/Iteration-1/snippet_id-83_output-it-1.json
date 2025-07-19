@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "The code relies entirely on a preprocessor macro (`MD5_CUDA_KERNEL_CREATE_LONG`) to generate numerous kernels. This completely obscures the actual kernel implementation, including thread/block indexing, memory access patterns, and synchronization. Without the macro definition, the code is unintelligible. The lack of comments further exacerbates the unreadability, making it impossible to understand the purpose of the generated kernels or the meaning of the integer arguments.",
+  "groundtruth_score": 2.4043715,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Absence of CUDA kernels means core CUDA-specific factors (kernel naming/org, GPU memory access, thread indexing, sync) are not assessable. Host code like `iDivUp` and matrix setup is moderately clear with fair formatting. However, overall readability *as CUDA code* is very low due to missing GPU kernel components, despite CUDA header usage.",
+  "groundtruth_score": 1.8972972631,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

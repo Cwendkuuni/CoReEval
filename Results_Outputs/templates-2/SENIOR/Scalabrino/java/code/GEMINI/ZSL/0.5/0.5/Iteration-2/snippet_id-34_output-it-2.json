@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Understandable Goal (clear Javadoc/name) and logical Code Structure (guard clause, loop). Nesting is shallow (2 block levels). However, Inline Actions are a major issue: complex ternary operators for `next`, `entitySuffix`, `collectionSuffix` and conditional arguments in `selectFragment` call pack multiple decisions per line. This makes Code Length effectively dense despite moderate line count, and severely disrupts Reading Flow, requiring careful parsing.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

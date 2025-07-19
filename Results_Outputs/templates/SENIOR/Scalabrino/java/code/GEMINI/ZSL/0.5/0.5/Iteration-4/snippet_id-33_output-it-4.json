@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has excellent Javadoc and a clear method name. Variables are mostly descriptive (`selection`, `session`) or common abbreviations (`st`, `rs`). Structure and indentation are standard and correct. Readability is primarily impacted by a long chained call (`session.getTransactionCoordinator()...extract(st)`), which violates the Law of Demeter, obscuring dependencies. The `if` condition logic is slightly dense. The `autodiscovertypes` parameter name is a bit verbose/unconventional.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

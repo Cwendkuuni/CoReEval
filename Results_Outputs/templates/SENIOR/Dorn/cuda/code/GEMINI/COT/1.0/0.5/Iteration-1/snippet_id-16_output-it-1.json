@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming clarity is poor for key data variables (e.g., p0-p47, b0-b15, a, b, c, d), obscuring their purpose. Some other names are descriptive. Step 2: The structure relies on macros for code generation, which is a valid technique. However, the function `checkDuplicatedHashMultiLong` is called with an excessive number of arguments (>50), indicating poor data organization and high coupling. Step 3: Indentation and formatting appear consistent and follow common practices for multi-line macro definitions and argument lists. Step 4: Comments are entirely absent, which is a major drawback given the cryptic variable names and complex operations. Step 5: The macro body itself isn't excessively long, but the extreme number of parameters in function calls signifies high complexity and makes the code very difficult to follow and maintain. Token pasting in macro names (e.g., `incrementCounters##length##Multi`) also adds cognitive load.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

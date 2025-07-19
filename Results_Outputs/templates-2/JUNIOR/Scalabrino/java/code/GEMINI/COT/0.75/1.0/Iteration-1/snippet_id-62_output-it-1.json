@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Code Structure: Logical. Uses a standard try-finally block for lock management. Operations within are sequential.\n2. Nesting: Flat. Only one level of nesting for the try block; for-loops are sequential, not nested within each other.\n3. Understandable Goal: Clear. Javadoc and method/parameter names effectively communicate the purpose of updating database query statistics.\n4. Code Length: Concise. The method is short and to the point, without unnecessary lines or verbosity.\n5. Inline Actions: Challenging. The `for` loops used for `executionMinTime` and `executionMaxTime` are very dense. They pack initialization, a complex conditional check (comparison and `compareAndSet`), and a re-read for the next iteration into the loop header, with an empty body. This is multiple conceptual actions on one line.\n6. Reading Flow: Disrupted. The `for` loops break a natural top-down reading flow. Understanding them requires recognizing the specific CAS (Compare-And-Set) spin-lock pattern, which is not intuitive and can be hard to parse for those not familiar with this advanced concurrency idiom.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

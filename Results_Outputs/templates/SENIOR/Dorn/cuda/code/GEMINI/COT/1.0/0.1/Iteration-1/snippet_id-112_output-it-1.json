@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming clarity is mixed; some names are clear (e.g., `outfile`, `n_bin`), but many are terse (e.g., `po`, `x`, `sp1`, `if1`) or cryptic (e.g., `h_o` in a comment). Step 2: Structure is compromised by static variables introducing hidden state, making function calls non-idempotent and harder to reason about. Dense expressions (e.g., `n_bin=n_bin/2/po.nchan`) and complex array indexing (e.g., `x[n+2*n_bin*m]`) reduce clarity. The code is also incomplete. Step 3: Indentation and formatting are inconsistent; some loops have bodies on the same line, brace styles vary, and spacing is not uniform. Step 4: Useful comments are sparse. The existing high-level comment is good, but complex logic, unclear variable roles, and magic numbers lack explanation. Numerous commented-out lines of code add clutter. Step 5: Function length is moderate for the visible part, but overall complexity is high due to statefulness, nested loops, and intricate data access patterns.",
+  "groundtruth_score": 3.4120602608,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

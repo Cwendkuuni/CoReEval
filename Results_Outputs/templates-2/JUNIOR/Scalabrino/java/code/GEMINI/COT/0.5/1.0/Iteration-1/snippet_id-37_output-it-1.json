@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical (`try-catch` for logic/errors, sequential).\n2. Nesting: Flat (max 2 levels, `try`->`if`), good.\n3. Goal: Clear (method name `getSqlTypeCode`, validation logic).\n4. Length: Concise (short, focused).\n5. Inline Actions: Multiple actions/line (e.g., `type.sqlTypes(mapping)[getTypeIndex()]`, `getValue().getType()`). `getSqlTypeCode()` called twice in `if`.\n6. Flow: Mostly natural. Repeated `getSqlTypeCode()` in `if` & `catch` string concat slightly disrupt.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Initial null/self checks are clear. Naming is mostly adequate (e.g., `name`, `schema`, `isQuoted`). However, the core logic in the main return statement is extremely dense and excessively long, relying on deeply nested and chained ternary operators for schema and catalog comparisons. This severely impacts readability, making the logic very difficult to parse, debug, and maintain. The lack of comments for this highly complex section further reduces clarity. The code would significantly benefit from refactoring these complex conditionals into helper methods or more clearly structured intermediate boolean variables.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

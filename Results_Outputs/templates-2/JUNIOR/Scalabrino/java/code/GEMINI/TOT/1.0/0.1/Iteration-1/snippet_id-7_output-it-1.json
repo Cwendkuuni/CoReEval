@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Consensus: The code's purpose (loading a bundle) is very clear (Criterion 3) thanks to Javadoc and naming. The overall code structure (1) is logical: cache check, then default load, followed by iterating classloaders. Code length (4) is concise for its functionality, and inline actions (5) are good (one per line). The main readability issue is deep nesting (2) within the classloader iteration loop (inner try-catch), which makes the reading flow (6) less natural and more complex in that specific section. While the fallback logic is understandable, the nesting detracts from overall ease of reading.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

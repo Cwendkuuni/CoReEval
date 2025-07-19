@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code follows most of the readability criteria:  1. Kernel Structure: The code is broken down logically into separate kernel functions, although it could be further modularized. 2. Nesting: While there is some nesting, it is reasonably shallow and manageable. However, the if-else statements inside the kernel could be extracted into helper functions. 3. Understandable Goal: The purpose of the kernel is clear, as it binning the arrays based on some scaling factors and accumulating joint histogram. 4. Code Length: The code is fairly concise given the purpose. 5. Inline Actions: The code keeps each GPU action per line. 6. Reading Flow: The thread/block indexing is somewhat linear and organized, but the bounds checking and clamping operations may be difficult to follow at a glance.",
+  "groundtruth_score": 3.5907335281,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

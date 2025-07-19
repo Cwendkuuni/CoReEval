@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Primary readability issues stem from the highly unconventional `while(label >= 1)` / `switch(label)` construct with a single `case 1:`, which obfuscates control flow. The variable `label` is poorly named. An empty `catch (Exception e)` block dangerously swallows exceptions, hindering debugging. The timeout loop is verbose. Lack of comments for the unusual structure and the incomplete nature of the provided snippet further impair comprehension.",
+  "groundtruth_score": 3.5418326855,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

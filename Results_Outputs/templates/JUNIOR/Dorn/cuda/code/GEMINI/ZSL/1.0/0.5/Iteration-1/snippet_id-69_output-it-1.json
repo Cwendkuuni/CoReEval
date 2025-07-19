@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Heavy macro use (MD4HH, token pasting like ##pass_len) obscures kernel logic. `MAKE_MFN_NTLM_KERNEL...` implies kernel generation, a CUDA pattern, but names like MFN are cryptic. No comments. `checkHash128LENTLM` has too many (19) parameters. `shared...` and `deviceGlobal...` indicate CUDA memory spaces. High complexity, difficult to assess memory access details or threading from snippet.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

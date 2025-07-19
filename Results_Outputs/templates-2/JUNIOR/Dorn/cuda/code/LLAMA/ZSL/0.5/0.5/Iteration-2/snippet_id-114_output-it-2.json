@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The provided CUDA code has a low readability score due to several factors. The kernel structure is tangled with multiple operations performed within a single loop, making it difficult to understand the logical organization. The nesting is flat, but the loop body is deeply nested with multiple function calls. The goal of the kernel is clear, but the code length is unnecessarily verbose. There are multiple actions performed per line, which disrupts the reading flow. The use of macros (e.g., CUDA_SSHA_KERNEL_CREATE) and inline functions (e.g., clearB0toB15) makes the code harder to read. However, the code does follow a natural GPU logic flow, and the use of descriptive variable names helps to improve readability.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

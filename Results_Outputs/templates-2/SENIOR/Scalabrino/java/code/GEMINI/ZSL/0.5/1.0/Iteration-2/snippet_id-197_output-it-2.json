@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; recursive processing of bidirectional references first, then other fetch types. Not tangled. 2. Nesting: Good; maximum 3 levels of nesting (for->if->if), which is relatively flat and manageable. 3. Goal: Clear from method name (`resolveEntityKey`) and parameters; involves recursive entity graph resolution. 4. Length: Concise; appropriate for the recursive logic and handling of different fetch types. 5. Inline Actions: Mostly one distinct action per line; method calls as arguments are acceptable. 6. Flow: Natural for recursive processing; sequential loops and consistent patterns (resolve, then hydrate). Recursion adds some cognitive load but is well-applied.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

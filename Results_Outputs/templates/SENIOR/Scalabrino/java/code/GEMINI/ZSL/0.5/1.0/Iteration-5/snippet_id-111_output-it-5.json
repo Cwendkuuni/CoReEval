@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code is mostly readable: descriptive names (e.g., `isUnequivocallyNonDirty`), logical early-return structure, good indentation. A comment aids one complex part. Readability is impacted by: 1. Heavy use of chained, Hibernate-specific calls requiring framework knowledge. 2. The `$$_hibernate_hasDirtyAttributes` method, whose `$$_` prefix signals internal use but whose name `hasDirtyAttributes` might intuitively conflict if it returns `true` for 'non-dirty'. More comments/Javadoc would help.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

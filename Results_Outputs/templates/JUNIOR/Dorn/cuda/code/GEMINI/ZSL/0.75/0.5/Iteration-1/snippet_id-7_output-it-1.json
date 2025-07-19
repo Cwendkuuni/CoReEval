@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code is severely hampered by non-standard macros (`KERNEL`, `cudafloat`) and confusing access-pattern macros (`SH`, `SVW`) with commented-out alternatives, obscuring intent. Naming is cryptic (`UpdateW_MD`, `n`, `m`, `r`). The complete lack of comments makes the complex, optimized logic (e.g., `tx` variable, double sums) and memory access patterns nearly impossible to decipher for a new reader, making the code difficult to maintain or debug.",
+  "groundtruth_score": 2.2575106621,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

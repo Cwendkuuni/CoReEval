@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code is well-structured with clear Javadoc, good naming (though with common abbreviations like 'st', 'rs'), and standard indentation. The primary readability concern is the long method chain (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract()`), which violates the Law of Demeter and obscures the `extract` operation's context. The `if` condition's logic is slightly dense. Five parameters are acceptable for a protected framework method. Overall, good readability for experienced developers.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

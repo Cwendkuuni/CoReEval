@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical (lock-update-unlock). Nesting: Flat (single try-finally). Goal: Clear (Javadoc, name). Length: Concise. These aspects are good. However, Inline Actions: Poor; the `for` loop headers for min/max updates pack multiple complex actions (get, compare, CAS, re-get) into a single line. Reading Flow: Unnatural; using `for` loops for CAS operations is unconventional and harder to parse than a standard `do-while` loop, hindering immediate comprehension.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

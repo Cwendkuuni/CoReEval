@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor readability. Dominated by complex, hardcoded XPath locators (e.g., `//div/.../li[4]/a`) and magic numbers (`90`, `30000`). Repetitive polling loops with empty `catch(Exception e){}` blocks are a major flaw, obscuring errors and increasing cognitive load. Lack of comments and UI abstractions (like Page Objects) hinders understanding of test flow and intent. `RuntimeVariables.replace()` adds unexplained indirection. Indentation within blocks is mostly adequate.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

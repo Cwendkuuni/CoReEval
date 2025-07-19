@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical and nesting is flat (single 'if'). The method's goal is clear from naming (applying select fragments). Readability suffers due to very long lines with multiple chained method calls (e.g., `getCollectionReferenceAliases().getCollectionColumnAliases().getSuffix()`). This violates 'concise' code length for lines and the 'one action per line' spirit for sub-expressions, making parsing individual lines difficult and impacting the reading flow despite a good high-level structure.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

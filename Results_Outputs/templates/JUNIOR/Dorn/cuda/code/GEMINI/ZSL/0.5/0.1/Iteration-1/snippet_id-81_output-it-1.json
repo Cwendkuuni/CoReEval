@@ -1,0 +1,7 @@
+{
+  "score": "11/20",
+  "reasoning": "Variable names are mostly clear. Comments explain domain logic but could detail GPU aspects like texture layout or memory choice. The main `if` condition is long; `val==val` for NaN checks is less clear than `!isnan()`. Formatting of complex conditions could be improved. Texture fetches (`tex1Dfetch`) are suitable. Overall: Fair readability, hindered by verbose conditions and lack of deeper GPU-specific comments.",
+  "groundtruth_score": 3.0114941597,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

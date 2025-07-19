@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The code heavily relies on wildcard imports (`import *`), a major anti-pattern that pollutes the namespace and makes it impossible to trace the origin of functions or variables. This severely damages readability and maintainability. Additionally, the `wxScheduler` module is imported twice, indicating a lack of care. While module names are somewhat descriptive, the import strategy makes the code's foundation exceptionally unclear.",
+  "groundtruth_score": 3.5606694221,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

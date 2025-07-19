@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is tangled: actions (e.g., `propertyAccessMap.put` when `AccessType.FIELD` is found) seem to contradict map names and explicit types, making logic hard to follow. Nesting is good (flat). Goal is ambiguous: method name/comments are clear, but implementation is counter-intuitive and confusing. Length is unnecessarily long due to near-identical logic in two loops. Inline actions are good (one per line). Reading flow is disorganized by the confusing conditional actions.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

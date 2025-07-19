@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical; `ANY_EVENT` is handled distinctly from specific event types. The pattern of `instanceof` checks and casts is repetitive but not tangled. Nesting: Reaches 3 levels in the `else` branch (e.g., `else -> if type_range -> if instanceof`), which is moderately nested but acceptable. Understandable Goal: Clear; the method dispatches events to appropriately typed listeners. Code Length: Somewhat lengthy due to the repeated conditional logic for each event/listener combination. Inline Actions: Good; generally one logical action per line, with casts appropriately inline with arguments. Reading Flow: Natural and predictable, progressing from `ANY_EVENT` to specific event categories, though the repetition of checks can make it slightly laborious.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

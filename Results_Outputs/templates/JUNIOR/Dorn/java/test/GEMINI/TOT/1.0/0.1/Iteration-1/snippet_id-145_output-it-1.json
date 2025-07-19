@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low due to severe code duplication in wait logic, empty catch blocks swallowing errors, and use of `Thread.sleep()`. Magic strings for locators (e.g., `link=...`) and a complex, uncommented XPath further obscure intent. The custom polling mechanism is an anti-pattern. While class/method naming and indentation are adequate, these structural flaws and bad practices dominate, making the code hard to understand and maintain.",
+  "groundtruth_score": 1.9914163351,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

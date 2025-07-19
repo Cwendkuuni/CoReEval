@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical, sequential steps for exception creation. Not tangled.\n2. Nesting: Flat (max depth 1 inside if-blocks). Easy to follow.\n3. Goal: Clear from method name (`createTimeoutException`) and internal logic.\n4. Length: Concise for its functionality; not unnecessarily long.\n5. Inline Actions: Several lines combine operations (e.g., `new Exception(String.format(...))`), not strictly one action per line.\n6. Flow: Natural top-down. `if/else` for `stuckThread` is clear. `thread.interrupt()` is a relevant side-effect.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

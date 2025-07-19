@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "1. Code Structure: Logical `if/else` tangled by `invokeLater`, `eName == \"...\"` bug (string identity comparison instead of `.equals()`), and repetition in `trCollection` handling. 2. Nesting: Deep (4-5 levels) due to `Runnable` and nested `if`s, not flat. 3. Understandable Goal: Ambiguous due to the critical `eName == \"...\"` bug (highlighted by TODO), making the true purpose unclear despite comments. 4. Code Length: Not concise due to repetition in `trCollection` access. 5. Inline Actions: Mostly good (one action per line). 6. Reading Flow: Disorganized and broken by the `eName == \"...\"` bug; `invokeLater` adds indirection, hindering natural flow.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

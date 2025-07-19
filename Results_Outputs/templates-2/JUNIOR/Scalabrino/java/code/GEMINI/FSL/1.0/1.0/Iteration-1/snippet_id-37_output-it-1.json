@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure is logical (try-catch). Nesting is flat (max 2 levels). Goal (get SQL type code) is mostly clear from method name, but `if (getSqlTypeCode()...!= sqlTypeCode)` introduces ambiguity if `getSqlTypeCode()` is a getter with same name as current method. Length is moderate. Inline actions are problematic: `type.sqlTypes(mapping)[getTypeIndex()]` is dense. Reading flow is hindered by this dense line and the potentially confusing `if`.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Highly readable: excellent naming (`PRIME`, `result`, `name`, `num`), perfect indentation, and low complexity. The `hashCode` logic is sequential and clear: initializes to 1, adds `name.hashCode()` if not null, multiplies by `PRIME`, then adds `num.hashCode()` if not null. This specific calculation sequence, while perfectly valid and understandable, differs slightly from the most common `result = PRIME * result + fieldHash` idiom. Absence of comments is acceptable for this clear, short method.",
+  "groundtruth_score": 4.3333333333,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

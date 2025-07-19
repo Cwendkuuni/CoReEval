@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical, but `thread.interrupt()` side effect tangles 'create' focus. 2. Nesting: Flat (max 1 level `if`/`if-else`), good. 3. Goal: Name `createTimeoutException` clear, but `thread.interrupt()` side effect makes true goal less predictable. 4. Length: Concise. 5. Inline Actions: Mostly one per line; ternary acceptable. 6. Flow: Sequential, clear; `thread.interrupt()` side effect is subtle.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

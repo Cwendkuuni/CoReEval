@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The goal to poll for an element is somewhat clear, but the code structure is tangled due to the empty catch block. This anti-pattern swallows all exceptions, making the logic's behavior ambiguous under error conditions. This severely disrupts the reading flow, as a developer must guess why errors are ignored. While actions are kept to one per line, the nesting is moderately deep for this task and the overall structure is not logical.",
+  "groundtruth_score": 3.1020407677,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

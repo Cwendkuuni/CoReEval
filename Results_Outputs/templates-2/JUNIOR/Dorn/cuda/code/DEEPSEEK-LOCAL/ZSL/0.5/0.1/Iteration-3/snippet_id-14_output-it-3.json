@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code has a clear kernel/device purpose, with the function d_tt_backproject_ray performing back-projection of a ray in a 3D volume. However, the code is not entirely free of tangled logic, as the nested if statements and the use of multiple variables (image_width_pixels, image_height_pixels, volume_size, source_position) can make the code difficult to follow. The code is also not excessively verbose, but it could benefit from more concise syntax. The inline actions are not overly complex, but there are multiple actions per line. The natural flow of the GPU logic is somewhat disorganized due to the nested if statements and the use of multiple variables. Overall, the code has a score of 18 out of 20 for CUDA-specific readability criteria.",
+  "groundtruth_score": 3.469827652,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1 (Naming): `mHEX_DIGIT` is acceptable for ANTLR-style code, `_createToken` is clear. However, `_ttype` is overly terse, and `_saveIndex` is an unused variable (2.5/4). Step 2 (Structure): The switch statement for character ranges is logical for a lexer rule. An unnecessary empty block `{...}` surrounds the switch, adding clutter (3/4). Step 3 (Formatting): Indentation is mostly consistent. However, declaring multiple variables on a single line (`int _ttype; Token _token=null;...`) harms readability, and the unnecessary block's formatting is slightly unconventional (2/4). Step 4 (Comments): There are no comments, which makes understanding the context or any non-obvious logic difficult without external knowledge (1/4). Step 5 (Length/Complexity): The method is short and its cyclomatic complexity is low, which is good (4/4). Overall, the code is functional but has several minor issues affecting readability.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

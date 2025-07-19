@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low. Naming (`label`) is obscure, and UI locators are hardcoded. The structure implies a complex state machine using `label`, `case`, and `continue`, making control flow difficult to trace. The polling loop is poorly implemented with `Thread.sleep` and an empty, generic `catch` block (anti-patterns). Complete absence of comments for this non-trivial logic, magic numbers (`3`, `90`), and locator strings severely hinders comprehension.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

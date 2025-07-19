@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code is moderately readable. Kernel names are descriptive, but the naming of global functions could be improved for better clarity (e.g., KernelComputeStatusVisibleUnitsRBM could be renamed to KernelComputeHiddenVisibleUnitsRBM). The organization of GPU kernels is clear, and formatting is consistent. However, memory access patterns are not optimized for large connections, leading to an inefficient kernel call when connections exceed MAX_THREADS_PER_BLOCK. Additionally, the code contains some repetition in the usage of #ifdef for the bias deltas initialization, which could be refactored. Lastly, the code lacks comments explaining the purpose of variables and functions, making it harder to understand the overall flow.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

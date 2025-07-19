@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; methods like `setAttributes` orchestrate, while helpers such as `_isValidAttribute` and `_isEventAttribute` perform specific, well-defined checks, leading to a clear separation of concerns.\n2. Nesting: Flat; the deepest nesting is two levels (a `for` loop containing an `if` statement in `_proccessAttributes`), which is minimal and maintains readability.\n3. Understandable Goal: Clear; class (`ComponentTag`) and method names (`setAttributes`, `_isEventAttribute`, `_isValidAttribute`) effectively communicate the purpose of processing and managing component attributes.\n4. Code Length: Concise; methods are short, focused on single responsibilities, and avoid unnecessary verbosity.\n5. Inline Actions: Mostly one action per line; where multiple operations exist (e.g., boolean expressions, `Arrays.asList(getExcludeAttributes().split(...))`), they are common, readable idioms.\n6. Reading Flow: Natural; the logic within each method progresses sequentially and is easy to follow, aided by descriptive naming and helper methods.",
+  "groundtruth_score": 2.7650272846,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

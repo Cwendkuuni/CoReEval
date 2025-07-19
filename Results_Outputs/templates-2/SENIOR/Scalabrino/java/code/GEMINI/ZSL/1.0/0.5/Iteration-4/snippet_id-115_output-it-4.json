@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Code structure is made less logical by an unnecessary outer block and a `do-while(true)/break` instead of a simpler `while`. Nesting is good (shallow). Goal (looping through statements) is somewhat clear if familiar with parser-generated code (e.g., `_tokenSet_6`, `LA(1)`), but names are obscure otherwise. Length is slightly verbose due to the extra block and loop style. Inline actions are fine. Reading flow is unnatural due to the block and loop construct.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

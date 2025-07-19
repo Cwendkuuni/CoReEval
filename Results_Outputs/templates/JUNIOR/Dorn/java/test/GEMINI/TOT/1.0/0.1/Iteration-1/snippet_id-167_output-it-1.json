@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor readability. Cryptic XPath locators (e.g., `//td[2]/a`) and unclear element IDs (`_125_keywords`) hinder understanding. Code is verbose due to repeated `waitForPageToLoad` and `loadRequiredJavaScriptModules` calls. A custom polling loop with an empty `catch` block dangerously hides errors and is a poor substitute for standard explicit waits. Lack of comments and confusing `RuntimeVariables.replace()` usage further reduce clarity.",
+  "groundtruth_score": 3.3825137615,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

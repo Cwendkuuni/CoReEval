@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; `try-catch-finally` and `if-else` blocks are well-organized.\n2. Nesting: Flat (max 2 levels), promoting easy scanning.\n3. Understandable Goal: Fetch/sort/cache goal is clear. However, an opaque boolean flag in `QueryUtil.list` and the missing `session.close()` in `finally` (assuming manual session management) slightly obscure full operational clarity.\n4. Code Length: Concise for the depicted actions.\n5. Inline Actions: Good; generally one distinct action per line, aiding comprehension.\n6. Reading Flow: Natural for data retrieval and caching logic. The `finally` block's incompleteness regarding session closure slightly disrupts the expected resource management flow.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

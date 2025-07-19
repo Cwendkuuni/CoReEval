@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Excellent Javadoc and clear naming (e.g., `loadBundle`). Structure is mostly good with an early exit for cached bundles. However, the nested `try-catch` within the `while` loop (itself in a `catch` block) for class loader iteration adds logical depth and makes the fallback error handling path dense. A minor indentation flaw exists in a multi-line `LOG.debug`. Overall, readable, but the detailed error recovery logic reduces immediate clarity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

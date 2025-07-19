@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Kernel name is good, but readability is hampered by a non-standard 'KERNEL' macro and a very long parameter list. A significant CUDA-specific issue is the inefficient and potentially racy shared memory initialization (all threads write). Crucially, the snippet is too incomplete, lacking thread indexing, core computational logic, and synchronization, preventing a full assessment of key CUDA readability aspects. No comments are present.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Step 1: Naming is largely clear (e.g., `preCollectionRecreateListener`, `EventListenerRegistry`). `sf` for `SessionFactory` is a bit terse but understandable in context. Step 2: Code structure is logical; listeners are initialized first, then registered. Grouping `setListeners` calls by event type (recreate, remove, update) aids organization. Step 3: Indentation is consistent, and blank lines effectively separate logical blocks. Step 4: No comments are present. While names are descriptive, a brief comment on the class's role or the listener setup could be beneficial. Step 5: The constructor's length is moderate and manageable. Complexity is low, mainly consisting of initializations and straightforward method calls, though there's some repetition in `registry.setListeners`.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

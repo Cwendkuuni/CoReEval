@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from poor readability due to hardcoded locators (XPath, link text) and magic numbers (90, 1000, 30000). Repetitive polling loops with Thread.sleep are used instead of explicit waits. The empty catch block hides potential errors. Naming like '_126_keywords' is unclear. Lack of comments and abstraction (e.g., for waits or page interactions) hinders understanding and maintainability. Confusing RuntimeVariables.replace('') usage.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

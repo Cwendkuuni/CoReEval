@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is well-structured with clear variable and function names, such as `d_Data`, `d_Kernel`, and `crop_image`. The use of comments to explain the purpose of some operations is also commendable. However, the code could be improved by reducing function length and overall complexity, particularly in the `padKernel` and `padDataClampToBorder` functions, which are called multiple times within the main loop. The use of `cutilSafeCall` and `cufftSafeCall` for error handling is good practice, but the comments related to these functions could be more descriptive. The indentation is consistent, but the lack of braces around single-line functions makes it less readable. The code could benefit from better formatting and organization, such as separating the comments from the actual code and grouping related lines together.",
+  "groundtruth_score": 3.6844263077,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

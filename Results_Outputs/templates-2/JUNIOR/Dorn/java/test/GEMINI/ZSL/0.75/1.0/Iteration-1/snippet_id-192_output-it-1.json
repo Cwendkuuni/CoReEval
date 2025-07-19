@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Test Structure: No Arrange-Act-Assert is visible; it's a raw polling loop. Assertions: The core check `isVisible` is not an explicit assertion and is hidden in a try-catch block that swallows exceptions, making failures opaque. The `fail()` is a crude timeout mechanism. Test Purpose Clarity: The purpose of waiting for an element is obscured by the complex, fragile, and non-standard implementation. This code is hard to read and debug.",
+  "groundtruth_score": 3.7096774578,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

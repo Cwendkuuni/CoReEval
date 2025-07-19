@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Clear goal (Javadoc, names) & logical structure (try-finally). Nesting is flat & code concise. Main readability issue: `for` loops for CAS pack multiple operations (get, compare, CAS, re-get) into their control structure, violating 'one action per line' and making inline actions dense. This specialized atomic update pattern, while efficient, makes the reading flow within those loops less immediately natural for unfamiliar readers.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "The code has poor kernel structure with unclear organization. Excessive parameter passing (16+ parameters per function) creates readability issues. The macro CUDA_SSHA_KERNEL_CREATE hides actual kernel logic. Long lines with multiple GPU actions per line (LoadPasswordAtPosition, SHA_TRANSFORM) make tracing difficult. The backslash-continued lines create unnatural reading flow. The purpose is somewhat clear (SHA password checking).",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

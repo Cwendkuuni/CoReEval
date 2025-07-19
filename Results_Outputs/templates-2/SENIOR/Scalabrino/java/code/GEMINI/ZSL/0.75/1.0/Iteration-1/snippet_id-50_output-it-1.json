@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code structure is somewhat logical but tangled by boolean flags (`updatingSelection`, `updatingSelectionViaTreeSelection`), complicating state tracking. Nesting is deep (4 levels: if -> for -> if -> for -> if), impacting clarity. The overall goal (updating UI selection based on added targets) is discernible, but obscured by the flags and complex object retrieval. Code length is moderate. The line assigning `rowItem` crams multiple method calls and casts (`((DefaultMutableTreeNode) getPathForRow(j).getLastPathComponent()).getUserObject()`), severely violating 'one action per line' and significantly disrupting the reading flow.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

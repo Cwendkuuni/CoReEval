@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical flow: get listeners, iterate backwards, check type, lazy-create event, notify. Not tangled.\n2. Nesting: 3 levels (for->if->if). Manageable, but not perfectly flat.\n3. Understandable Goal: Very clear from Javadoc (\"Notify all listeners\") and descriptive method name `fireTreeStructureChanged`.\n4. Code Length: Concise for its purpose, no unnecessary lines.\n5. Inline Actions: Mostly one action/line. The notification line `((TreeModelListener)listeners[i+1]).treeStructureChanged(e)` combines array access, casting, and a method call, making it dense.\n6. Reading Flow: Generally natural. The reverse loop `(i-=2)` is an `EventListenerList` idiom (commented, `@see` Javadoc); lazy event creation is clear.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

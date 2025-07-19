@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: The code follows the Arrange-Act-Assert pattern with separate executors for different query methods (CriteriaExecutor, HqlExecutor) and a ResultChecker for assertions. (2/5)    2. Test Names: The test name 'testEntityWithLazyAssnList' is descriptive, indicating that it tests an entity with a lazy association list. (2/2)    3. Assertions: Assertions are clear and readable, with proper positioning within the ResultChecker class. Assertions cover both expected results and lazy association states. (4/4)    4. Test Code Size: The test is not overly verbose, but could be compacted by moving the common assertions for null and uninitialized objects into separate methods. (3/5)    5. Test Purpose Clarity: The test expresses a distinct intent: to check the correct retrieval of student entities with different states of lazy associations. (2/2)    6. Fixture Simplicity: The setup code is lightweight and understandable, with the use of separate executors for different query methods. However, the inline assertions for null and uninitialized objects could be refactored to improve readability. (3/5)    Total: 18/20",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Highly readable due to logical kernel organization, clear device purpose, and concise code length. The `Random` class clearly wraps CUDA random number generation functionality. Methods like `RandomGenerator()` and `CleanUp()` naturally flow and have a single purpose. The `Fill` function has a single, focused action. However, the code is sparse in kernels, and GPU-specific actions are primarily managed in existing libraries (curand), thus preventing evaluation on some criteria like kernel structure, nesting, and inline actions.",
+  "groundtruth_score": 2.0615384579,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

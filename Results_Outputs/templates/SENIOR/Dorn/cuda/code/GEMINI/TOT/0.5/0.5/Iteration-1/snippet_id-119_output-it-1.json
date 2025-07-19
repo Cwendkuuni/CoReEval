@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Code has good basic structure, indentation, and function-level comments. However, readability is poor due to terse variable names (e.g., 'h_o', 'h_h', 'ppc'). Critically, the 'trim_spectrum' function contains a subtle indexing error in `h_h[m*ppc/2 + i]` (given loop `i <= ppc/2`) that leads to data overwrites between channels. This correctness issue, hidden by apparent simplicity, makes the function unreliable and hard to understand fully.",
+  "groundtruth_score": 2.3854749203,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

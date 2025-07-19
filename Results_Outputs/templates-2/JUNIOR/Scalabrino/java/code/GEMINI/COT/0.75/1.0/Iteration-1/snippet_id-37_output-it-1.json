@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical; `try-catch` effectively encapsulates main logic and error handling. (Good)\n2. Nesting: Flat; maximum 2 levels (`try` -> `if`), promoting easy comprehension. (Excellent)\n3. Understandable Goal: Clear; method name `getSqlTypeCode` and its core actions (fetch, validate type code) are understandable. (Good)\n4. Code Length: Concise; the method is short and focused on its task. (Excellent)\n5. Inline Actions: Fair; several lines perform multiple actions (e.g., `getValue().getType()`, `type.sqlTypes()[idx]`, `if` condition with two `getSqlTypeCode()` calls), which can reduce clarity compared to one action per line. (Fair)\n6. Reading Flow: Mostly natural; `try-catch` is standard. However, dense lines with multiple actions and the repeated `getSqlTypeCode()` call in the `if` condition slightly disrupt smooth reading. Exception string building is verbose. (Good)",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

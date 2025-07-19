@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical. The code defensively checks if a key exists in the context map before attempting to use its value. 2. Nesting: Control flow nesting is flat (one 'if'). However, the method calls are deeply nested (`set(get(cast(get())))`), which hurts readability. 3. Understandable Goal: Clear. Descriptive names like `workflowContext` and `setClassPK` make the intent of updating a token obvious. 4. Code Length: The logic is concise, but the formatting is overly vertical, spreading one logical statement across 5 lines. 5. Inline Actions: Multiple actions (get, cast, convert, set) are chained in a single statement, which is less clear than assigning to intermediate variables. 6. Reading Flow: Unnatural. The nested expression forces an 'inside-out' reading flow, which is less intuitive than a simple top-to-bottom sequence.",
+  "groundtruth_score": 3.7056603432,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

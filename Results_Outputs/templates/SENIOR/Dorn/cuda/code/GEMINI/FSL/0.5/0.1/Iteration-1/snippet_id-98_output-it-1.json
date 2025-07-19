@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Extremely long argument lists for `SHA_TRANSFORM_SMALL` (21 params) and `checkHashMultiSHA1` (35 params) severely hinder readability and make data flow nearly untraceable. Generic variable names (e.g., b0-b15, p0-p15, a-e) lack descriptive power. Absence of comments and potentially fragmented first line exacerbate difficulty. While formatting is consistent, the sheer volume of undifferentiated parameters makes the code highly complex and unreadable.",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

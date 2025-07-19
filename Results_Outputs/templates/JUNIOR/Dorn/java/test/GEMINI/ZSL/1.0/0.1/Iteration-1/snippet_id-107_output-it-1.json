@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The code suffers from poor readability. Hardcoded XPath locators obscure element identification (e.g., `//input[@name='_125_allRowIds'])[2]`). The structure is confusing, likely part of a complex switch/loop with goto-like behavior (`label`, `continue`). An explicit wait loop using `Thread.sleep` and an empty catch block are bad practices. Indentation appears inconsistent. Lack of comments further hinders understanding. Overall clarity is very low due to complex control flow and unclear element references.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

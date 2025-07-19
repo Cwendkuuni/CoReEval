@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Kernel name `RobustLearning` is clear, but signature is very long. Formatting is adequate. Critically incomplete: thread/block indexing, core logic, and most memory patterns are absent. Shared memory initialization (e.g., `rms = *rmsF`) is problematic, suggesting redundant global reads by all threads or missing synchronization/guard if done by one thread. Lacks comments.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

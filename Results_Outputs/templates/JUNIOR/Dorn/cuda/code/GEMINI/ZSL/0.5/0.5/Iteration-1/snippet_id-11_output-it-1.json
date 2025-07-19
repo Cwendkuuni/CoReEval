@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Highly confusing. `KERNEL` macro is non-standard. Shared memory declarations like `__shared__ cudafloat SH(32,32)` are syntactically unclear for arrays and mismatch with access macros `SH(_R,_C)` that reference lowercase `sh[...]`. These access macros themselves (one swapping indices, one not) have commented-out, contradictory alternatives, obscuring memory access strategy. Absence of comments exacerbates these issues. Core logic (indexing, sync) is missing.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

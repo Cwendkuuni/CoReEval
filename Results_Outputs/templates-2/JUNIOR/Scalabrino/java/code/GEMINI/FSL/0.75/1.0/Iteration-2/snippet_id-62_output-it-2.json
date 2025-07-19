@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Clear goal (Javadoc, names), logical structure (try-finally), flat nesting, concise. Helpful comments. However, `for` loops for CAS are dense, packing multiple actions (get, complex condition with CAS, re-get) into headers with empty bodies. This hurts 'Inline Actions' and makes 'Reading Flow' less natural at these key points, despite being an optimization.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

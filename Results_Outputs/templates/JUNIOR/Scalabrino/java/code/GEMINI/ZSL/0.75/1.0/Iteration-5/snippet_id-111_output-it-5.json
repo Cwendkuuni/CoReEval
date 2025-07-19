@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Method and variable names are mostly descriptive (e.g., `isUnequivocallyNonDirty`), and indentation is good. However, readability is significantly impaired by very long method chains (e.g., `persistenceContext.getSession().getFactory()...`), which violate the Law of Demeter, increase coupling, and make the conditions hard to parse. The lack of comments explaining the different dirtiness-checking strategies further obscures the logic.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

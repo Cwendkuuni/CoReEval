@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code benefits from clear Javadoc, good indentation, and mostly understandable naming. However, readability is significantly hampered by a very long method chain (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`), which violates the Law of Demeter and obscures logic. A complex conditional statement (`if (!limitHandler... || !LimitHelper...)`) also adds cognitive load. Overall, moderately readable but needs refactoring for clarity.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

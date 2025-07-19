@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code demonstrates a moderately readable structure.  1. Kernel Structure: The code organizes GPU kernels logically, with each kernel having a clear purpose. However, there is a repetition of binding textures to the same texture unit (0), which could be improved by using a function or a variable to store the texture unit.  2. Nesting: The code has a moderate level of nesting, with the for loop being the deepest nested block. This is acceptable as it is not excessively deep.  3. Understandable Goal: Each kernel has a clear purpose, such as binding textures, resampling the source image, and unbinding textures.  4. Code Length: The code is concise, with no unnecessarily verbose kernels.  5. Inline Actions: The code has a good balance of single GPU actions per line and multiple actions per line, making it easy to follow the flow of the code.  6. Reading Flow: The thread/block indexing is straightforward, with the use of comments to explain certain parts of the code. However, the code could benefit from more consistent indentation and spacing to improve readability.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

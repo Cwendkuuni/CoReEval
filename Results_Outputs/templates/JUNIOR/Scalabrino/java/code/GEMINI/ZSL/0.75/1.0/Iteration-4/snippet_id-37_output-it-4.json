@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "The primary readability issue is the ambiguous call to `getSqlTypeCode()` within a method of the same name (`getSqlTypeCode(Mapping mapping)`). This makes the `if` condition's logic (`getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`) very difficult to understand: is it recursion or a poorly named field getter? This critical ambiguity, unclarified by comments, severely impacts overall clarity and makes the code seem more complex. The repeated call in the `if` is also a minor concern. Indentation and basic structure are fine.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

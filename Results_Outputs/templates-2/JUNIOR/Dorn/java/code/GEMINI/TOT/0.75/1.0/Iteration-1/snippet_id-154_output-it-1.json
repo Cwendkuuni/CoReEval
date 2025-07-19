@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code's purpose is understandable (i18n lookup) and the reading flow is logical. However, the `get` method suffers from deep nesting (3 levels), which negatively impacts its code structure and makes it unnecessarily long. This nesting could be flattened by using a guard clause for the initial null check, which would eliminate the main `if` block. The `UnsupportedOperationException` stubs are clear and standard practice.",
+  "groundtruth_score": 3.3958332539,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

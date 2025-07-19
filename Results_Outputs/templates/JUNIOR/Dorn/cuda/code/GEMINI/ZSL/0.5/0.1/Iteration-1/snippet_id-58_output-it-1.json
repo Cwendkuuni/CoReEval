@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Uses non-standard `KERNEL` macro (not `__global__`) and `cudafloat` type (not `float`/`double`), significantly impacting readability for standard CUDA. Kernel name is descriptive and thread indexing is standard. However, the code is critically incomplete, preventing full evaluation of memory access, internal comments, complexity, and synchronization. No bounds checks for indices are visible. The signature is long.",
+  "groundtruth_score": 3.4603173733,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is tangled by repeated `instanceof` checks and handler calls for the same listener types under different event conditions (e.g., `ArgoModuleEventListener` logic). Nesting reaches 4 levels, reducing clarity. The goal (event dispatch) is clear, and inline actions are well-managed (one action per line). However, code length is inflated by this redundancy. Reading flow is disorganized by the series of 'if's in the 'else' block and the duplicated logic, making it less natural to follow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

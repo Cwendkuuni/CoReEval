@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good device array naming (`DEVICE_Hashes_32`) and formatting. GPU-relevant comments help understand the performance-motivated `goto` and endian logic. However, the `goto` itself still impacts straightforward control flow, and the endian manipulation is dense. Memory access awareness is evident. Absence of explicit thread/block indexing or synchronization details in this snippet prevents a complete CUDA-specific readability evaluation for those aspects.",
+  "groundtruth_score": 3.0655736923,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

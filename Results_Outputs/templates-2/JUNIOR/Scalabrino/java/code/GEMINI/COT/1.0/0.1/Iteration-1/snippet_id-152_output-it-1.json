@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical (guards, while-switch). However, loop logic is flawed for typical XML text extraction as it doesn't handle END_ELEMENT correctly. (3/4)\n2. Nesting: Flat (max 2 levels: while->switch), promoting easy reading of block structure. (3/3)\n3. Goal: Ambiguous. `getElementText` implies fetching element text, but code errors on END_ELEMENT or nested START_ELEMENT, failing for most XML. (1/3)\n4. Length: Concise for the implemented (though limited) event handling. (3/3)\n5. Inline Actions: Clear, with one primary action per line, aiding comprehension. (3/3)\n6. Flow: Internally sequential, but overall logic is disorganized for the named goal as critical events like END_ELEMENT are treated as errors. (2/4)",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

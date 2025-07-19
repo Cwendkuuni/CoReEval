@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal is clear (Javadoc, naming) & structure is logical with flat nesting. Code is concise. Readability is impacted by the `for` loops for CAS updates on min/max times. These loops pack multiple actions (get, compare, conditional set, re-get) into their control structure, reducing clarity for 'Inline Actions'. This specialized CAS pattern, while efficient, also disrupts 'Reading Flow' for those unfamiliar, making the logic less immediately transparent than alternative loop structures.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

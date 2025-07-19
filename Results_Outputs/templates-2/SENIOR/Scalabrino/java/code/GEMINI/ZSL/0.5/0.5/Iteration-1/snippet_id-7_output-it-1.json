@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical (cache check, default load, fallback, store). Nesting: Up to 3 levels (loop in catch with own try-catch); could be flatter by extracting the loop. Goal: Very clear from Javadoc/name: \"load bundle if not loaded\". Length: Concise for its functionality including caching and multiple load attempts. Inline Actions: Mostly one main action/line; string concatenations are typical for logging. Reading Flow: Generally natural, though nested error handling and the inner loop's 'break' add some complexity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

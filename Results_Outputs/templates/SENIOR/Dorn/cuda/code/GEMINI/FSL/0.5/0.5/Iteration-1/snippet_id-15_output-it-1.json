@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Extremely low readability. 'EuclidianDistance' kernel snippet is critically incomplete: lacks signature, boundary checks, and vital definitions/initializations for 'idnx', 'idny', 'sum'. This makes thread mapping and memory access patterns entirely opaque. 'FindMinKernel' is a stub using a non-standard 'KERNEL' macro. No comments. While host launcher is clear, the core GPU kernels are fragmented and uninterpretable as presented.",
+  "groundtruth_score": 3.0324075222,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

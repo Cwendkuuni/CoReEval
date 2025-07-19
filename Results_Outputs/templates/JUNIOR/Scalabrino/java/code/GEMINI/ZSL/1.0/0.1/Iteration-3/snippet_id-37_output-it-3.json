@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Naming is mostly clear and indentation is correct. However, readability is significantly hampered by an `if` condition that calls `getSqlTypeCode()` twice; this is inefficient, confusing, and potentially error-prone. The chained method call `getValue().getType().sqlTypes(mapping)[getTypeIndex()]` also increases cognitive load. The complete absence of comments for this non-trivial logic further obscures its intent and assumptions. Exception messages are clear.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

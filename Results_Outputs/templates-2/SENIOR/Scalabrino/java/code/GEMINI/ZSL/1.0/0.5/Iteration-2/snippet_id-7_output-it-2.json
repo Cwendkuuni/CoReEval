@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical (cache check, default load, fallback loop). Goal is clear from name/javadoc. Inline actions are good (mostly one per line). However, nesting is moderately deep (3 levels in the error handling: `catch > while > try-catch`), which is not flat. This impacts reading flow, making it less natural. Code length is acceptable for its functionality but feels longer due to this nested error recovery logic.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; init, then reverse loop (EventListenerList pattern) with conditional event creation/dispatch. 2. Nesting: Moderate (3 levels: for->if->if for lazy init), not excessive. 3. Goal: Clear from Javadoc & method name (notify listeners, lazy event). 4. Length: Concise for its functionality. 5. Inline Actions: Mostly 1/line; constructor well-formatted. Listener call `((Cast)obj).method()` is dense but idiomatic. 6. Flow: Natural; setup, iteration, conditional action. Comments aid understanding of reverse loop.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

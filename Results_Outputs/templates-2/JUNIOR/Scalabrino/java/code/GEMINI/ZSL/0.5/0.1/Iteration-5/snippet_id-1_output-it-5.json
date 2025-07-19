@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical for asynchronous test execution with cleanup in a `finally` block. The goal is clear: run a test in a new thread and signal completion. Inline actions are good (one per line). Nesting reaches 4 levels due to the anonymous `Thread` class, which also makes the code longer than a lambda equivalent would be. Reading flow is natural for this threading pattern, though the anonymous class adds boilerplate. The commented code and 'VA/Java' note are minor distractions.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

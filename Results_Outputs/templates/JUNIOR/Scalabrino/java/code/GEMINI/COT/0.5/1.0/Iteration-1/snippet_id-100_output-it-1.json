@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `afterSessionFactoryBuilt`, `session`, `connection`). `st` is acceptable for `Statement` in a small scope. Step 2: Structure is poor due to extremely long, repetitive chained method calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`), violating the Law of Demeter and making logic hard to trace. Step 3: Indentation is consistent. However, the long chained calls result in very long lines, harming readability. Step 4: No comments are present to explain the DDL operations, the ignored exception, or the complex chained calls. Step 5: Method line count is moderate, but conceptual complexity is high due to the deep navigation through objects and direct DDL execution within an anonymous class.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

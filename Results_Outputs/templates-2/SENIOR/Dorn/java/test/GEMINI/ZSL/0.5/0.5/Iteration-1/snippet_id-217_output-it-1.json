@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Test Structure: Fails Arrange-Act-Assert; complex `if/case/continue` logic and a manual wait loop replace a clear structure. Test Purpose Clarity: Extremely low; the state-machine style and nested logic obscure the test's intent. Test Code Size: Verbose and brittle; the `for` loop with `Thread.sleep` is an anti-pattern. Assertions: The `fail()` call is buried in the wait loop, not asserting a clear business outcome.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; filter name, condition (with fallbacks), and aliases are processed sequentially. 2. Nesting: Flat; `if` statements are sequential, not deeply nested, and the `while` loop is only one level deep. 3. Goal: Clear; the method name `parseFilter` and its internal steps clearly indicate the goal of parsing filter configuration. 4. Length: Concise; appropriate for the number of distinct parsing and configuration steps involved. 5. Inline Actions: Mostly one action per line. The ternary for `autoAliasInjection` and nested calls in `aliasTables.put` are a bit dense but common idioms. 6. Flow: Logical flow top-to-bottom, but the large TODO comment significantly interrupts the visual scanning of executable code.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

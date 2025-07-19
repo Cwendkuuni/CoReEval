@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical (async test with `finally` for cleanup). Nesting is moderate at 4 levels (method > anonymous Thread > run > try), not flat. Goal is clear (async test execution, then `runFinished`). Length is concise for the actions performed. Inline actions are respected (one per line). Reading flow is natural for async logic, though the anonymous class is verbose.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical: creates a thread for test execution with a finally block for cleanup. Nesting is moderate (4 levels) due to the anonymous Thread class and try-finally, not perfectly flat. Goal is clear: `runTest` asynchronously. Length is concise for the task. Inline actions are well-separated (thread creation, start, test run, cleanup). Reading flow is natural for this common Java pattern, though the anonymous class adds some indentation.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

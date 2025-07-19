@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical, nesting is flat, understandable goal is clear, code length is concise, inline actions are one per line, reading flow is natural.\nObject removeName(String name) throws HsqlException {\n    Object owner = nameList.remove(name);\n\n    if (owner == null) {\n\n        // should contain name\n        throw Trace.error(Trace.GENERAL_ERROR);\n    }\n\n    return owner;",
+  "groundtruth_score": 4.0495867769,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

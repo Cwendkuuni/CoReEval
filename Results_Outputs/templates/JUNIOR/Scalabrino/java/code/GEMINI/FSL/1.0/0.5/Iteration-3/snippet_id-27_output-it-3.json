@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming, indentation, and comments referencing JPA spec. However, readability is notably reduced by: 1. Significant code duplication across two loops. 2. Counter-intuitive logic for map updates (e.g., `propertyAccessMap.put` for `AccessType.FIELD` on a field candidate from `fieldAccessMap`), obscuring the intended behavior. 3. Mismatched log messages. These issues make the code hard to follow despite good surface elements.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

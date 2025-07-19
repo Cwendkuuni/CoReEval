@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure uses try-catch, but the `if`'s recursive `getSqlTypeCode()` call tangles logic (also present in the exception message). Nesting is good (2 levels). Goal is unclear due to this ambiguous recursion. Length is concise. Multiple inline actions (e.g., `type.sqlTypes(mapping)[getTypeIndex()]` and the double `getSqlTypeCode()` call in the `if`) reduce clarity. Reading flow is very poor; the recursive call without parameter change is confusing, disorganized, and likely a bug, severely impacting understandability.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

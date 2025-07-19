@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure: Logical. Nesting: Flat. Goal: Understandable if `getSqlTypeCode()` in `if` is a field getter; ambiguous if recursive, impacting clarity. Length: Concise. Inline Actions: `getValue().getType()`, `type.sqlTypes(mapping)[getTypeIndex()]`, and the `if` condition (calling `getSqlTypeCode()` twice) have multiple actions per line. Reading Flow: Mostly natural, but these multi-action lines and the potential ambiguity in the `if` condition slightly hinder it.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

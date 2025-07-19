@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Kernel Structure: The code is organized into multiple kernels (MAKE_MFN_NTLM_KERNEL1_8LENGTH) for different password lengths, which helps in maintaining modularity. However, the main kernel (MD4HH) is not well-structured as it has complex nested if-statements based on pass_len. \nNesting: The main kernel has deeply nested if-statements, which makes it hard to follow the logic. \nUnderstandable Goal: The purpose of the main kernel (MD4HH) is not immediately clear, as it involves multiple variables (b, c, d, a, b12, etc.) without proper comments. \nCode Length: The code is not overly verbose, but the main kernel could be refactored to improve readability. \nInline Actions: There are multiple actions per line in the main kernel, which makes it harder to understand. \nReading Flow: The indexing and use of variables in the main kernel do not follow a natural logic flow, making it difficult to follow the sequence of operations.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

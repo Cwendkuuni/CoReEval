@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; uses a clear `try-catch` block with sequential operations inside `try` and appropriate error handling in `catch`.\n2. Nesting: Flat; maximum nesting is 2 levels (method -> try -> if), which is shallow and easy to follow.\n3. Understandable Goal: Clear; the Javadoc comment, descriptive method name (`getResultSet`), and parameters make the purpose evident.\n4. Code Length: Concise; the method body has around 10 active lines of code, which is appropriate for its functionality.\n5. Inline Actions: Mostly one statement per line. The line `ResultSet rs = session...extract(st);` is a single assignment action, though the right-hand side expression involves a dense chain of method calls.\n6. Reading Flow: Natural; logic proceeds sequentially with simple conditional branches. The dense chained call requires more focus for that specific step, slightly impacting parsing smoothness but not disorganizing the overall flow.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

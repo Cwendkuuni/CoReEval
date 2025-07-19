@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical; clear sequence: base fragment, conditional fragment, super call. This is straightforward.\n2. Nesting: Flat; one `if` block level. Argument chains exist but primary block nesting is shallow, aiding readability.\n3. Understandable Goal: Clear; method name `applyRootReturnSelectFragments` and use of `SelectStatementBuilder` clearly indicate purpose of SQL SELECT clause construction.\n4. Code Length: Concise; the method is short and focused on its specific task without verbosity.\n5. Inline Actions: Multiple actions per line; argument construction for `appendSelectClauseFragment` uses many chained calls (e.g., `obj.getA().getB().getC()`), increasing line density and cognitive load compared to breaking them down.\n6. Reading Flow: Natural; logic proceeds sequentially: initial operation, conditional handling, then parent delegation, making it easy to follow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

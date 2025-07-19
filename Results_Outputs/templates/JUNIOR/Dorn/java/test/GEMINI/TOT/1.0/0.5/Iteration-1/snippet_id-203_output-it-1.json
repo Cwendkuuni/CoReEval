@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The score is low due to several anti-patterns. The use of a 'for(;;)' loop with a manual counter for a timeout is unconventional and unclear. The empty catch block is a major flaw, as it dangerously swallows exceptions, hiding potential test failures and making debugging difficult. The code also uses a magic number (90) for the timeout and a fixed Thread.sleep, making it brittle and inefficient. Naming and indentation are acceptable.",
+  "groundtruth_score": 3.4795918465,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

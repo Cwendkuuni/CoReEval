@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The primary readability issue is the `while/switch` structure controlled by a 'label' variable, which is unconventional for modern Java and makes the control flow difficult to follow, resembling an obfuscated GOTO. The variable 'label' itself is poorly named. An explicit timeout loop is used instead of clearer Selenium waits, and its empty `catch (Exception e) {}` block dangerously swallows all exceptions. While class/method names are adequate and indentation is consistent, the lack of comments explaining this complex and error-prone structure severely impacts understanding. The snippet is also incomplete.",
+  "groundtruth_score": 3.5418326855,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

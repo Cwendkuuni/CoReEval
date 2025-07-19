@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Initial `lists.contains(cls)` is confusing if `lists` is a Hashtable (likely `containsKey` intended), tangling the logic as `contains` checks for values, not keys. Nesting: 3 levels (if/while->for->if), not ideally flat. Goal: Javadoc clear, but `contains` usage makes initial lookup's implementation ambiguous. Length: Concise. Inline Actions: Good, mostly singular. Flow: Disrupted by `contains` method choice; search logic is otherwise natural. Good Javadoc helps.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

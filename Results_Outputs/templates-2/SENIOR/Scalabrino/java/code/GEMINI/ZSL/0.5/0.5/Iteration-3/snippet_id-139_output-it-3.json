@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Structure: Logical (listeners instantiated, then registry obtained, then listeners registered in groups). Nesting: Flat (no nested blocks, very readable). Goal: Clear (constructor initializes and registers collection event listeners). Length: Mostly concise, but the 7 listener instantiations and registrations introduce repetition. Inline Actions: Mostly one action per line; registry retrieval `( (SessionFactoryImplementor) sf ).getServiceRegistry().getService(...)` chains multiple calls. Flow: Natural and sequential. The repetition and the single chained call line are minor deductions from a perfect score.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical. Follows a standard database access pattern (SQL setup, session, try-query, catch-exception, finally-cache/cleanup). Not tangled. (4/4)\n2. Nesting: Flat. Maximum nesting depth is 2 (e.g., try > if). Easy to follow. (4/4)\n3. Understandable Goal: Clear. Aims to fetch a list of SCProductVersion entities, with optional ordering and result caching, evident from variable names and method calls. (4/4)\n4. Code Length: Concise. Appropriate for the operations (DB query, conditional sorting, caching). No unnecessary verbosity. (3/3)\n5. Inline Actions: Adheres to one main action per line. Method calls with multiple arguments are standard. (2/2)\n6. Reading Flow: Natural overall. The sequence (setup, execute, handle, cleanup) is logical. Conditional sorting (separate `Collections.sort` call) is explicit, though slightly less streamlined than if a single utility handled all sorting variations. (2/3)",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

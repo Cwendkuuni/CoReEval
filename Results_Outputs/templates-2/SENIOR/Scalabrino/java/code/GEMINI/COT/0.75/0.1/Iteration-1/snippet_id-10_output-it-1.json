@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical `if-else if`. Duplicated row logic (fetching selection index, checking if <0, getting element) is a minor tangle. 2. Nesting: Flat (max depth 2), which is good for readability. 3. Goal: Clear (handles double-click on tables, gets selected item/diagram, sets it as a target). 4. Length: Mostly concise; duplication of row handling logic adds unnecessary length but could be refactored. 5. Inline Actions: Good, generally one main action per line. Chained method calls to get selection index are standard and acceptable. 6. Flow: Natural top-down. Early returns for invalid rows improve clarity. Duplication slightly hinders the otherwise smooth flow.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

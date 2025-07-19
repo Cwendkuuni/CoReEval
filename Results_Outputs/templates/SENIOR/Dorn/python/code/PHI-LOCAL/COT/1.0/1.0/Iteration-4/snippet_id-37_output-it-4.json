@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The AttachmentViewerTest class has clearly named methods for setup, teardown, and several tests, improving readability. The use of inline comments enhances understanding for certain tests. Code structure and organization are good with setup and teardown hooks. However, indentation is inconsistent and formatting deviates from the PEP 8 style guide. The comments are not exhaustive but relevant, and function lengths are moderate. There are minor issues such as the lack of docstrings for the class and methods. The code does not use 'self.' without reason, so explicit references to 'config', 'settings', and 'fileAttachment' are misplaced variables in a class method. Indentation error identified twice, and the line: 'self.frame' should be 'self.viewer'. Cleanup code in tearDown is unclear due to variable inconsistencies. Function names succinctly convey purpose. Complexity is manageable, but the presence of 'lambda: True' in 'fileDoesNotExist' test is unnecessary complication.",
+  "groundtruth_score": 3.0129311085,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

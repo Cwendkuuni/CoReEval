@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Logical high-level structure (session open/work/close), but `doWork` is tangled by deep Hibernate internal access. Deeply nested method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`) and an anonymous class reduce flatness. Goal (re-initialize 'Point' table) is clear. Lines are unnecessarily long due to extensive, repeated method chaining. Multiple 'get' operations are chained on single lines. Reading flow is disorganized by repetitive, complex navigation through Hibernate internals, making it hard to follow.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

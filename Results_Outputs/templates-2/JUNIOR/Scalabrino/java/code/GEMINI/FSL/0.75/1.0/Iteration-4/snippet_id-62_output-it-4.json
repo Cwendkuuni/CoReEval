@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Logical structure (try-finally) and flat nesting. Goal is clear from Javadoc/name. Code is concise. However, the 'for' loops used for atomic updates are extremely dense. They pack multiple complex actions (initialization, compound conditions with CAS, and updates) into their headers with empty bodies. This severely violates 'one action per line' and significantly disrupts the 'reading flow' for these critical lines.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

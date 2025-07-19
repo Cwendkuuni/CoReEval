@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Overall good: clear naming (e.g., `getResultSet`, `selection`), proper indentation, and a descriptive Javadoc. Structure is standard with try-catch. However, the deeply chained call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` severely impacts readability and maintainability by violating Law of Demeter and hiding dependencies. This is the main detractor. Minor: `autodiscovertypes` casing and the dense conditional for `advance`.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

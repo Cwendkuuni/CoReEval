@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is very low. Primary issues: 1) Deeply nested 'if' statements (up to 5 levels) create complex control flow. 2) Short, non-descriptive variable names (e.g., 'nod', 'comp', 'o') obscure their purpose. 3) Heavy reliance on external static 'Model.getFacade()' calls makes logic hard to follow locally. 4) The 'else if (encloser == null)' after 'if (encloser != null)' is confusing. Comments are sparse and one is oddly placed.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

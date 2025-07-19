@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Nesting is flat and code length concise, which are positive. However, readability is severely impacted by recursive calls to `getSqlTypeCode()` within its own body. This makes the code structure tangled, the goal of the conditional validation ambiguous, and the reading flow highly disorganized and likely to crash. The line `type.sqlTypes(mapping)[getTypeIndex()]` also performs multiple inline actions, reducing its clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

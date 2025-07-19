@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Good indentation and structure. Naming is mostly adequate, but the call to `getSqlTypeCode()` within its own method body is highly confusing (is it recursion or a poorly named field getter?) and inefficient due to repetition. Complete lack of comments for Hibernate-specific logic and the ambiguous conditional check severely impacts understanding. Exception message formatting is verbose.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

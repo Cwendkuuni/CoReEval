@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code's goal (running a test asynchronously) is clear due to good naming. The structure is logical, using a new thread with a try-finally for robustness, ensuring `runFinished` is always called. Reading flow is natural. Code length is acceptable for the task, given thread creation and error handling. Inline actions are mostly one per line. However, nesting reaches 4 levels (method -> anonymous class -> run method -> try block), which slightly impacts readability.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

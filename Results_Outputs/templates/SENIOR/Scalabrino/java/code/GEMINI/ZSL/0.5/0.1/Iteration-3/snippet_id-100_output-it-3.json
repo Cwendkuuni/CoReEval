@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Extremely verbose and repetitive method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`) severely hinder readability and maintainability. Casting to `SessionImplementor` and deep navigation into internal APIs are code smells. The `Work` implementation is dense, lacks comments (especially for the ignored exception), and proper resource management (statement not closed in `finally`). Indentation is good, but overall cognitive load is very high.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

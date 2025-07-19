@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Readability is very low. Naming is poor: macros `SH`/`SVW` are terse and their role in declarations is obscure; the `_AD` function suffix is unclear. The structure is highly confusing due to the unconventional macro usage for shared memory declaration (e.g., `__shared__ cudafloat SH(32,32);` implicitly declares an array `sh`). This hides actual variable names and complicates understanding memory layout (transposed access via macro). Critical comments explaining this system are absent. Indentation is fine, but the overall complexity introduced by the macros severely hampers comprehension.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear kernel name & structure. Good use of shared memory, halo handling, & #pragma unroll. Comments explain kernel sections. Standard thread/block indexing for global memory. Macros aid configurability. However, shared memory indexing is dense, halo logic is compact, and `c_Kernel` indexing `((2*kernelRadius+1) + kernelRadius - j)` is particularly obscure, hindering overall readability despite good structure.",
+  "groundtruth_score": 3.3333332539,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

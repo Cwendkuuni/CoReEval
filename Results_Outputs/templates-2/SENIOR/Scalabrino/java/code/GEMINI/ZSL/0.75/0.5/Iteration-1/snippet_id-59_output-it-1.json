@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Score is low due to deep functional nesting (`doTest(buildBasicKey(create(...)))`) and multiple inline actions per line. This forces an unnatural, inside-out reading flow. The code structure is a wall of repetitive, long lines, making it hard to spot differences between test cases. While the goal is hinted at by the method name, the specific purpose of the various boolean arrays is ambiguous. The code is not concise and could be refactored.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

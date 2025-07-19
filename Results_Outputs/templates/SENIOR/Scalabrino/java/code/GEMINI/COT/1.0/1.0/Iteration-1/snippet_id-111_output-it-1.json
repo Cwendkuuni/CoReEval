@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Step 1: Naming is precise and context-appropriate (e.g., `isUnequivocallyNonDirty`, internal `$$_hibernate_...`). (4/4)\nStep 2: Structure uses clear guard clauses. However, long call chains (e.g., `persistenceContext.getSession().getFactory()...`) and repeated calls (`getPersister()`) reduce clarity and testability. (2/4)\nStep 3: Indentation is consistent. Brace usage for `if` statements is inconsistent (some with, some without for single-line bodies), impacting stylistic coherence. Some lines are long. (2/4)\nStep 4: Critically lacks explanatory comments for nuanced, framework-specific logic paths; only a `@SuppressWarnings` annotation is present. (1/4)\nStep 5: Method is short with simple cyclomatic complexity. Cognitive load is elevated by framework-specific knowledge requirements and deep call chains required to understand each condition's impact. (3/4)",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

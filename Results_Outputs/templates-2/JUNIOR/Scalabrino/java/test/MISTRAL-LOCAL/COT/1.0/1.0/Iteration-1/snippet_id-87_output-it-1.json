@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Test Structure: The Arrange-Act-Assert pattern is followed (Arrange: setting up the AST, Act: calling the verifier function, Assert: using assertTrue), but the Act step could be clearer with a more descriptive variable name, e.g., `verifyASTContainNotExists`.\n2. Test Names: Although the names are not very descriptive, they are still somewhat readable since they indicate the primary operation tested - inversion of AND and OR.\n3. Assertions: The assertions are clear and easy to follow as they use assertTrue to check the expected result.\n4. Test Code Size: The code is compact but could be more concise with better variable naming in the Act step.\n5. Test Purpose Clarity: Each test has a clear purpose: verifying whether the tree contains a NOT->EXISTS subtree for two different boolean expressions (INVERSION_OF_AND, INVERSION_OF_OR).\n6. Fixture Simplicity: The fixture is simple as it only requires parsing the HQL query and creating a verifier to check the AST.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

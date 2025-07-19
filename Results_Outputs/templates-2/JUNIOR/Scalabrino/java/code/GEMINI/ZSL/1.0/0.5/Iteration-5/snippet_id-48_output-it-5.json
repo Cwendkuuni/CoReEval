@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal (file parsing) is clear & length concise. Structure is logical for section parsing but tangled by the `inSection` flag and its state management within nested conditions. Nesting is very deep (up to 5 levels), significantly harming readability. Some lines have multiple actions (e.g., `String line = \"\"; String content = \"\";` and `mAry.put(sectionId, content); content = \"\";`). Reading flow is disorganized by deep nests & stateful logic, making transitions hard to trace.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

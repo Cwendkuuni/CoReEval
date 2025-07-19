@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Method name is clear, but the first `if` block's logic using `customTracker.$$_hibernate_hasDirtyAttributes()` is ambiguous; its direct return seems counter-intuitive for `isUnequivocallyNonDirty` if `$$_hibernate_hasDirtyAttributes()` means 'has dirty attributes'. Long method chains, typical in frameworks, increase density. Direct use of `$$_` prefixed members (suggesting internal API) and lack of comments for framework-specifics or the `@SuppressWarnings` detract. Structure and indentation are good.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

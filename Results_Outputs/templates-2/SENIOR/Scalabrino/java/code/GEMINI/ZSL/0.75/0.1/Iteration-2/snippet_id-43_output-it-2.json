@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code's goal (event dispatch) is clear. Inline actions are well-managed (one per line). However, readability suffers from: 1. Structure: Logical top-level branching, but internal repetition of `instanceof` checks and similar conditional logic creates tangling. 2. Nesting: Reaches 3 levels, impacting flatness. 3. Length: Unnecessarily long due to the repetitive conditional blocks. 4. Flow: Becomes cumbersome due to these similar-looking repeated logic blocks.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Goal is clear (equals method). Structure: Tangled; `_bytes` check has complex early exits, rest is a monolithic `return`. Nesting: `_bytes` part hits 4 levels. Code Length: Excessive due to the long, verbose `return` statement with repetitive patterns. Inline Actions: `if(...) return;` used multiple times. Reading Flow: Disorganized; abrupt single-line returns in `_bytes` check, and the massive `return` statement is a wall of text, hard to follow. Commented code adds noise.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

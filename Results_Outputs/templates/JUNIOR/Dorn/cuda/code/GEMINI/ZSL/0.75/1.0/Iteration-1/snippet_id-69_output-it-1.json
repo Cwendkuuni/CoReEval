@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Heavy use of macros (MD4HH, MAKE_MFN_NTLM_KERNEL1_8LENGTH) and token pasting (##pass_len) obscures direct logic flow. Naming is inconsistent: some device memory variables are clear, while core operation macros (MD4HH) and constants (MD4S3x) are cryptic. Complete absence of comments makes understanding the complex hashing algorithm and parameter choices difficult. The checkHash128LENTLM function's extremely long argument list hinders readability.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

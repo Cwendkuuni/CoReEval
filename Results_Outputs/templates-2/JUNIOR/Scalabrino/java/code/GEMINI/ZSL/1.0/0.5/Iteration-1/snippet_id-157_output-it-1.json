@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Logical outer `if`; inner `if-else` for `kind` is tangled by `else { if ... }` style, not flat `else if`. Nesting: Deep (4 levels) due to this, harming readability. Goal: Clear - sets state by aggregation. Length: Concise lines, but verbose via repeated `Model.getAggregationKind()` calls. Inline Actions: Good (one per line). Reading Flow: Disorganized by deep nesting & the cascading `if-else`.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Clear naming (`fromLong`, `longValue`), good structure, and correct indentation. Javadoc is present but its description ('binary form', 'The binary') for a byte array is slightly imprecise. The bitwise logic, while correct and explicit for byte extraction (big-endian), involves a less common shift pattern `(val << X) >> 56` and repetition, adding minor complexity compared to alternatives. Overall, the code is readable with some domain knowledge of bitwise operations.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code Structure: Tangled by recursive `getSqlTypeCode()` calls within its `if` statement. Nesting: Flat, which is good. Understandable Goal: Highly ambiguous; the purpose of the recursive self-check against a newly derived `sqlTypeCode` is very unclear. Code Length: Concise. Inline Actions: Some density (e.g., `type.sqlTypes(...)[...]`) and inefficient repeated `getSqlTypeCode()` calls in the `if`. Reading Flow: Severely disorganized by the ambiguous recursive logic, making it hard to follow.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

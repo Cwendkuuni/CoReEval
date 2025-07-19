@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical (init, loop, conditional notify). Standard event dispatch. \n2. Nesting: Moderate (3 levels: for > if > if), acceptable for logic. \n3. Goal: Clear from Javadoc/method name: notify listeners of tree change. \n4. Length: Concise & focused. Multi-line `new TreeModelEvent` good. \n5. Inline Actions: Mostly 1/line. `((Cast)L[i+1]).method()` dense but common. \n6. Flow: Natural for event dispatch. Reverse loop (`i-=2`) `EventListenerList` idiom; lazy init clear.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

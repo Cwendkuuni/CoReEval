@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is tangled in the first block due to intertwined logic for setting the encloser and updating component instances. Nesting is extremely deep (up to 5 levels in the first `if` block), severely hindering readability. The goal of `setEnclosingFig` is ambiguous due to significant side effects (component updates, layer reordering) beyond its name. Code length is moderate, but deep nesting and verbose `Model.getFacade()` calls make it feel complex. Inline actions are mostly good (one action per line). Reading flow is very poor in the first half due to the deep nesting and complex conditional branches; the second half is clearer.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Readability is low due to custom polling loops with swallowed exceptions instead of proper Selenium waits. Code suffers from magic strings/numbers for locators and timeouts, unclear `RuntimeVariables.replace(\"\")` calls, and repetitive blocks like `waitForPageToLoad`. Lack of comments further obscures intent. While selenium actions are sequential, overall structure and maintainability are poor.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

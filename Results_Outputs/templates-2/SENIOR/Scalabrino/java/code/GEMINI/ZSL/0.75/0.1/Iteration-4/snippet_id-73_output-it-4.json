@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical: method creates a thread for test execution with `finally` for cleanup. Nesting is moderate (3 levels) via anonymous inner class & try-finally, common for this pattern. Goal (async test run, ensure cleanup) is clear. Length is concise for an anonymous class. Inline actions are good (one per line). Flow is natural for Java devs; anonymous class adds some verbosity but is standard. Comment explains a design choice.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

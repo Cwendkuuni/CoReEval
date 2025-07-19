@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical (clear try-catch). Nesting is flat (max 1 level). Goal is very clear (Javadoc, method name). Length is concise for its functionality. Reading flow is natural and sequential. However, the 'Inline Actions' criterion is impacted: lines with long method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`) pack multiple object traversals, making these lines dense and reducing immediate clarity compared to using intermediate variables.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical. Initializes data (stackTrace, stuckThread), creates a base exception (currThreadException), then conditionally enhances it or returns a combined exception. Steps are sequential and well-organized.\n2. Nesting: Flat. Maximum nesting depth is 1 (inside `if` statements). This avoids cognitive load from deeply nested blocks, making logic easy to trace.\n3. Understandable Goal: Clear. The method name `createTimeoutException` and its implementation clearly indicate the purpose: to create a detailed exception object when a test times out, potentially including information about a stuck thread.\n4. Code Length: Concise. The method is appropriately sized for its functionality, performing several related actions without excessive boilerplate or overly dense lines.\n5. Inline Actions: One action per line. Each line generally performs a distinct operation (assignment, method call, return). The ternary operator is a compact and standard way for conditional assignment.\n6. Reading Flow: Natural. The code reads top-to-bottom. Variables are declared before use, and conditional logic for handling a stuck thread is clearly delineated by `if/else`, making the logic easy to follow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

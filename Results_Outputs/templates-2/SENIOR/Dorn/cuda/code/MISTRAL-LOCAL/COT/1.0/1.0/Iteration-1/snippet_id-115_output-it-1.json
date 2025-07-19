@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided code has a clear structure with separate sections for texture binding, data copy and memory allocation. However, it has a moderately nested pattern due to the multiple assignments within the if-else statement and the use of nested if-else for the grid block matching calculation. The kernel's purpose is understandable, but the code could be more concise as certain variables are assigned and then immediately used (e.g., `xyz_mat`). The use of separate lines for individual steps helps maintain readable flow, but the repeated use of `CUDA_SAFE_CALL` for error handling could potentially be consolidated, improving readability.",
+  "groundtruth_score": 2.0051021576,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

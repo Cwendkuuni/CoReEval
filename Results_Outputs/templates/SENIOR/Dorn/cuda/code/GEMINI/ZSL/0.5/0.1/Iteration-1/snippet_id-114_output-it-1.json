@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Code is nearly unreadable due to extreme macro usage (`CUDA_SSHA_KERNEL_CREATE`) which completely hides the kernel's structure, thread indexing, and logic. The use of numerous individual variables (`b0`-`b15`) instead of arrays is a major anti-pattern. Functions with excessively long argument lists and a severe lack of explanatory comments further degrade clarity. This is write-only code, optimized at the cost of all readability.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

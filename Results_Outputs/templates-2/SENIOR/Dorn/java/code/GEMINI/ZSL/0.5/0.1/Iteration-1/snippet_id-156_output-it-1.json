@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Nesting is flat, lines are concise with singular inline actions, which are positive. However, the core conditional logic severely hampers readability. The code structure appears tangled: it unregisters a 'defaultObjectName' if the key isn't in cache, but if the key *is* found, it only removes the entry from cache without unregistering the MBean itself. This makes the goal highly ambiguous and the reading flow disorganized. Snippet incompleteness adds to uncertainty.",
+  "groundtruth_score": 3.531496048,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

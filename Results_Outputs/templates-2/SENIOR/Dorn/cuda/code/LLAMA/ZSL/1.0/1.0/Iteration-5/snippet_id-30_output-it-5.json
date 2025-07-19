@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has clear kernel structure with different kernel names for different operations (ComputeStatusHiddenUnitsRBM, ComputeStatusVisibleUnitsRBM, ComputeStatusHiddenUnitsSmallRBM, ComputeStatusVisibleUnitsSmallRBM). However, some functions like RBM::RandomizeWeights have deeply nested blocks, reducing readability (score -2). Kernel/device purposes are clear from their names, improving understanding (score +4). Code is mostly concise, except for some long lines in RBM::RandomizeWeights, slight penalty (score -1). Single GPU actions are used per line in general, good readability (score +4). However, threading:block indexing in launch parameters like <<blocks, blockSize>>>(args) may be disorganized for non-experts (score -1). Readability could improve with additional documentation or whitespace.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

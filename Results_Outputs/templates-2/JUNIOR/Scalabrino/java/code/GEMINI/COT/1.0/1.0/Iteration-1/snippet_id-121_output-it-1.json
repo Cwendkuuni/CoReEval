@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Code Structure: Logical top-level intent, but the two near-identical `for` loops create tangled logic where a helper method would offer a cleaner structure. 2. Nesting: Flat. `for` loops contain `if` statements, resulting in a shallow nesting depth (max 2), which is good for readability. 3. Understandable Goal: Clear. Javadoc and method name (`paintClarifiers`) effectively communicate the purpose of rendering ToDoItem visuals. 4. Code Length: Unnecessarily long. The significant code duplication in the two loops makes it less concise than it could be with refactoring. 5. Inline Actions: Mostly one action per line. Assignments and method calls are generally distinct and easy to follow. 6. Reading Flow: Disorganized. The near-identical repeated blocks, differing only subtly (`getOwner()` vs. `this`), disrupts natural flow and forces careful, comparative reading.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

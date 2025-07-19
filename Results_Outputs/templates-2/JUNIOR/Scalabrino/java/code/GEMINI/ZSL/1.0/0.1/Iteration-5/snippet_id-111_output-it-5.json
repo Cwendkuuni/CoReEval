@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure is logical with sequential checks. Nesting is excellent (flat). Understandable Goal is mostly clear from method name, but the first `if`'s return `((SelfDirtinessTracker)entity).$$_hibernate_hasDirtyAttributes()` is ambiguous; if `$$_hibernate_hasDirtyAttributes` means 'is dirty', it contradicts the method's purpose for that branch, reducing clarity. Code Length is acceptable; some lines are long due to chained calls. Inline Actions are generally one per line. Reading Flow is natural due to early exits, slightly impacted by long lines and the first `if`'s ambiguity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

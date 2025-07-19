@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Code Structure: Starts logically with a guard clause (`if (!updatingSelection)`), but the nested loops for matching targets to rows create a somewhat tangled data flow. 2. Nesting: Reaches 4 levels deep (if -> for -> if/for -> if), which is not flat and significantly hinders readability. 3. Understandable Goal: The goal of updating a UI selection based on added targets is reasonably clear from method name and operations. 4. Code Length: Concise for the operations performed (iteration, type check, UI update). 5. Inline Actions: Mostly one action per line; the complex `rowItem` retrieval is a single assignment but involves multiple chained calls, formatted over lines. 6. Reading Flow: Disorganized by the deep nesting and the complex `rowItem` retrieval logic within the inner loop, making it less natural to follow.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Extremely low readability. Key issues: 1) Massive argument lists for `CUDA_MD4` (20 params) and `checkHashMulti` (~32 params) make these calls exceptionally hard to decipher, verify, or modify safely. 2) Highly generic variable names (e.g., `b0-b15`, `p0-p15`, `a,b,c,d`) offer no semantic clues. 3) Complete absence of comments to explain logic or parameters. 4) Use of preprocessor token pasting (`##length##`) adds a layer of indirection and obscurity. The code is dense and requires significant external context.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

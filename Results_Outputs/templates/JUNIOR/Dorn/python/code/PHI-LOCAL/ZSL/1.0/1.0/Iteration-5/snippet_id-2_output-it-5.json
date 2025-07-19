@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The provided code is a Python script with a main execution flow and exception handling. While the code has good structure with clear separation of concerns and use of classes and methods, its readability score is not high due to several reasons. Firstly, 'dlg.exec_()' runs without context, which makes the single-line function a candidate for clarity improvement. Naming conventions such as 'dlg' and 'show_current_error' use full words which helps, but the function 'on_error' has no clear explanation, so developers won't understand its purpose without diving deep into the source code. Comments are good as they describe the purpose of 'install' and 'uninstall' functions, but there are no comments for 'ExceptHookDialog' class or methods, which would be helpful for readers unfamiliar with the usage of 'cgitb' or Qt. Finally, error handling could be more explicit, and global variables should be minimized. Variables 'install' and 'uninstall' as functions should be better integrated through a class or a decorator to avoid using 'sys._excepthook' which is not considered best practice.",
+  "groundtruth_score": 3.5084745884,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

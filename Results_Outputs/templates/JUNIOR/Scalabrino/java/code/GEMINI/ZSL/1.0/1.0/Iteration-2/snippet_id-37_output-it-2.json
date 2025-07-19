@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Overall structure and indentation are good. Naming of parameters like `mapping` and `type` is clear. However, the expression `getSqlTypeCode() != null` implies the no-arg `getSqlTypeCode()` (likely a getter for a field) returns an `Integer`. This creates potential confusion when the current method `getSqlTypeCode(Mapping mapping)` has a similar name but returns a primitive `int`. No comments are present to explain this check's purpose or the Hibernate-specific call `type.sqlTypes(mapping)[getTypeIndex()]`. Exception message creation is a bit verbose.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

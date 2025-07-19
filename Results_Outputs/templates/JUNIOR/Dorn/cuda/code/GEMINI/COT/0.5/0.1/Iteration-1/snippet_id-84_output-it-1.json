@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Naming is mixed: descriptive constants (e.g., `SHA1_Candidate_Device_Chain_Length`) but terse core variables (`a`-`e`, `b0`-`b15`) common in crypto, reducing general readability. Structure uses macros for kernel generation; the macro body is a long, dense block of logic. Indentation is good and consistent. Critically, comments are entirely absent, severely hindering understanding of the complex SHA1 operations, custom iteration, and charset logic. High overall complexity.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

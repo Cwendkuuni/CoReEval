@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `extractConstraintName`, `sqlState`). Abbreviations `sqle`, `nfe` are acceptable. `extractUsingTemplate` is okay, but its usage with magic strings is a concern. Step 2: Structure is good; a `try-catch` block and a `switch` statement provide logical organization for handling SQL states. Step 3: Indentation is consistent and formatting is clean. Step 4: Comments are excellent, clearly explaining the magic numbers (SQL state codes) and their meanings. A `TODO` comment is also present. Step 5: Method length is short. Complexity is low, but readability is impacted by magic numbers (SQL states, though well-commented) and significantly by magic string literals passed to `extractUsingTemplate`, which obscure the details of the extraction logic.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Naming (fromLong, longValue) and structure are clear. Indentation is mostly good, with minor Javadoc formatting. Javadoc exists but \"binary form\" is misleading (returns a byte array, not a binary string). The core logic uses a repetitive bit-shifting pattern `(val << K) >> 56`. This is less intuitive than direct shifts (e.g., `val >>> N`), slightly hindering immediate understanding of byte extraction. No comments explain this specific choice.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

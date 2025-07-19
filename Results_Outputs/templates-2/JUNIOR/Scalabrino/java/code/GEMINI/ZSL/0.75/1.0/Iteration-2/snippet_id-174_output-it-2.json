@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: Logical (super call, then builder config). Anonymous class is a common pattern but makes the method bulky. Nesting: Moderate (up to 4 levels) due to the anonymous class and calls within its methods. Goal: Clear; registers a custom EventListener (CustomLoadListener). Length: The outer method is somewhat long due to the inline anonymous class; its internal methods are concise. Inline Actions: Some lines have multiple actions (e.g., method chaining in prependListeners, anonymous class instantiation). Flow: Natural; setup followed by integration logic. The anonymous class is self-contained.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Code structure is logical at the top (looping args) but tangles with nested `if-else` for option parsing, particularly for `--filter`. Nesting is very deep (up to 5 levels within the loop/try), significantly harming readability. The goal of parsing options is clear from the method name and context. Code length is moderate, but its density due to nested logic makes it feel complex. One line (`filter = filter.intersect(...)`) combines multiple complex actions. Reading flow is disorganized by deep nesting and intricate conditional branches, making it hard to trace execution paths.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

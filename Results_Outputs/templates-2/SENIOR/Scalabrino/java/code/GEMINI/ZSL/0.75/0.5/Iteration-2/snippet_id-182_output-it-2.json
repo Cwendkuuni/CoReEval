@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical and nesting is flat (one 'if' statement). The goal of applying select fragments is clear from the method name and operations. Code length is concise. However, inline actions are dense: multiple method calls are chained to form arguments (e.g., `getQueryableCollection().selectFragment(...)` with its own nested calls), which is not strictly 'one action per line'. This density slightly hinders reading flow, though the overall sequence is natural.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

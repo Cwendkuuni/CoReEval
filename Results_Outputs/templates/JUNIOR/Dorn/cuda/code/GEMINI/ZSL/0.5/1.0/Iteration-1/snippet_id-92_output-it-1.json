@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Heavy reliance on macros (CUDA_MD4, token-pasting incrementCounters##length##Multi) obscures underlying logic. Complete absence of comments and numerous cryptic variable names (p0-p15, b0-b7) severely hinder comprehension. The checkHashMulti function's extensive parameter list adds to cognitive load. While some device/shared memory naming is clear and formatting is consistent, critical CUDA aspects like thread indexing and synchronization are not visible, contributing to low immediate readability.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

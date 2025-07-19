@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code Structure: The logic for `schemaLoadInfo.tableTypes` (initialization via constructor argument, immediate reset to empty, then conditional appends) is tangled, making the constructor's argument purpose unclear (2/4). Nesting: Excellent; the conditional statements are sequential and not deeply nested, maintaining flatness (4/4). Understandable Goal: The overall goal of configuring `SchemaLoadInfo` objects is fairly clear, though the specific `tableTypes` initialization logic is ambiguous (3/4). Code Length: Could be more concise; the `if/else` for boolean assignment (`loadProcedures`) and repetitive conditional checks contribute to verbosity (2/3). Inline Actions: Good; actions are generally kept to one per line, with standard constructs like method calls in arguments (3/3). Reading Flow: Disorganized by the `tableTypes` handling, which forces a reader to backtrack and reconcile the initial constructor argument with its subsequent reset and re-population (1/2).",
+  "groundtruth_score": 2.7909605503,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

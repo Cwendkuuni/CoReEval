@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure is logical (loop with conditionals). Nesting is good (2 levels). Goal is clear from Javadoc/name, but specific logic in conditions is dense and hard to parse quickly. Code length is acceptable, but conditions are long; extracting them to boolean variables would improve clarity. Inline actions are mostly singular within blocks, but arguments to config methods involve nested calls. Reading flow is sequential but significantly hampered by complex conditions and repeated member access (`newActions[i].`).",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Good naming (executionMinTime, etc.), structure (try/finally), indentation. Javadoc explains purpose & params. Inline comments clarify lock rationale. Uses AtomicLong for thread-safe updates. The compare-and-set (CAS) loops for min/max updates, while efficient for concurrency, are less intuitive than simple assignments, slightly increasing complexity and reducing immediate clarity for those unfamiliar with this atomic update pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

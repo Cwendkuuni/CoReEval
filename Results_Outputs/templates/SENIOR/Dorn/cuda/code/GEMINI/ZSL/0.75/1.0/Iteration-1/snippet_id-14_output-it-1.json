@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Kernel `d_tt_backproject_ray` has decent parameter naming (`tt` in kernel name obscure) and standard thread indexing. Formatting is consistent. Initial parameter copying is good. However, `maxSteps` definition is confusing: uses an undefined `MAX_STEPS` macro alongside a commented-out formula with an incorrect operator (`^` for power). This comment is misleading. Memory/sync aspects are hard to judge from the incomplete snippet. Initial lines are out of context.",
+  "groundtruth_score": 3.469827652,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Logical structure (try-catch) and flat nesting (2 levels). Method name is clear, but the `if` condition's use of `getSqlTypeCode()` is ambiguous (potentially a poorly named field getter or confusing recursion), obscuring the validation goal and disorganizing reading flow. Code is concise. Some lines, like `type.sqlTypes(...)[getTypeIndex()]` and the `if` condition, have multiple inline actions.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "This JUnit 3 style suite lacks modern test structure; there is no Arrange-Act-Assert and no visible assertions. While compact, the explicit ordering of test classes (`Add...`, `View...`, `TearDown...`) implies a complex, shared fixture and strong test dependencies. This procedural approach obscures individual test purpose and violates the principle of independent tests, making the suite brittle and hard to reason about. Fixture simplicity is very low.",
+  "groundtruth_score": 2.4468085766,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

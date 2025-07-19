@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; sequentially populates `passwordPolicyCacheModel`. The date handling logic (`createDate`, `modifiedDate`) is repeated, indicating a structural duplication, but the overall code is not tangled.\n2. Nesting: Flat; uses only single-level `if-else` and `if` blocks. This shallow nesting significantly enhances readability.\n3. Understandable Goal: Clear; the code's purpose is to set fields of a cache model object, converting dates to `long` (with `Long.MIN_VALUE` for nulls) and ensuring `name` is `null` if initially empty.\n4. Code Length: Slightly verbose. The `if-else` blocks for date assignments (5 lines each) are unnecessarily long and could be single lines using ternary operators. The `name` handling is also a bit wordy.\n5. Inline Actions: Good; generally one distinct action per line (e.g., assignment, method call). Compound conditions in `if` statements are standard and clear.\n6. Reading Flow: Natural; the code executes top-down, setting properties sequentially. Conditional logic is straightforward and easy to follow.",
+  "groundtruth_score": 3.5319149494,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code readability suffers from magic strings/numbers (\"link=Sign Out\", 90, 30000), inefficient `Thread.sleep` calls within polling loops, and empty catch blocks hiding potential errors. The infinite loop structure (`for (;;)` with internal timeout) is less clear than alternatives. Logic for waiting/polling is duplicated. Variable names are basic (`selenium`, `second`). Lack of comments makes understanding the intent difficult.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

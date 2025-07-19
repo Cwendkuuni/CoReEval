@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Readability is hampered by a critical lack of comments, making the dense SHA1-specific logic and its cryptic variables (a,b,c,d,e, b0-b15) hard to parse. Thread/block indexing is obscured via `chain_index`. While memory access (likely SoA) appears efficient and formatting is consistent, overall clarity suffers from high operational density and reliance on opaque external macros/functions. Kernel naming is partially clear but internal variable names are not.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "1",
+  "reasoning": "Test Structure is non-existent; a `switch` statement with `case` fall-through is used instead of Arrange-Act-Assert. This makes the Test Purpose Clarity zero, as the flow is unreadable and combines multiple unrelated actions. Assertions are obscured by a verbose, custom-built wait loop (`for` loop with `Thread.sleep`). Test Code Size is bloated by this loop and mixing setup code (`loadRequiredJavaScriptModules`) directly within the test logic.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.2,
+  "likert_category": "unreadable"
+}

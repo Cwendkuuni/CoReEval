@@ -1,0 +1,12 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+13,"	 * @param expected expected value
+	 * @param actual actual value
+	 */
+	static public void assertEquals(String message, Object expected, Object actual) {
+		if (expected == null && actual == null)
+			return;
+		if (expected != null && isEquals(expected, actual))
+			return;
+		else if (expected instanceof String && actual instanceof String) {
+			String cleanMessage= message == null ? """" : message;
+",1.0,5.0,3.041322314049587,java,7,1,Test,Buse

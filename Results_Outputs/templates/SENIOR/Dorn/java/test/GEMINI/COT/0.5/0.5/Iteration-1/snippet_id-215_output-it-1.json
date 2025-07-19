@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Naming is poor due to numerous magic strings (XPaths, 'Actions', 'Delete', '90', '30000') and unclear `RuntimeVariables` usage. Structure is significantly flawed by a busy-wait loop with `Thread.sleep` and a harmful empty catch block, which swallows exceptions. XPath locators are duplicated, reducing maintainability and increasing brittleness. No comments are present to clarify complex locators or custom logic. Indentation is the main positive, appearing consistent. Overall readability is low.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

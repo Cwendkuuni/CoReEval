@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Logical `if/else if` but `invokeLater` & repeated logic add tangle. Nesting: Moderately deep (4 levels in `Runnable`), not flat. Goal: Comment clarifies, but `eName == \"string\"` is ambiguous/wrong; TODOs signal confusion. Length: Moderate; can be more concise by refactoring `tr` assignment. Inline Actions: Some lines pack multiple actions (casting, chained calls). Flow: Disrupted by `invokeLater`, incorrect string comparison, dense lines.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: No Arrange-Act-Assert. The flow is obscured by a confusing `while/switch` state machine pattern. 2. Test Names: Poor. `testTearDown...` describes a suite utility action, not a verifiable behavior. 3. Assertions: Unclear. The only assertion is `fail(\"timeout\")` buried inside a loop. 4. Test Code Size: Verbose. A manual wait loop with `Thread.sleep` is used instead of a concise utility. 5. Test Purpose Clarity: Low. The name and code are disconnected. 6. Fixture Simplicity: Very poor. The setup is extremely complex and unconventional.",
+  "groundtruth_score": 3.5418326855,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

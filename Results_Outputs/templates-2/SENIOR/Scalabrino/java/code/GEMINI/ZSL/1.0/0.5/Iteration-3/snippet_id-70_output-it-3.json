@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure is logical for an `equals` method, nesting is flat, the goal is clear, and code length is concise. However, several lines combine conditions with returns (e.g., `if (...) return ...;`), violating 'one action per line'. The ternary operators for field null-safe comparisons are dense, packing complex logic into single expressions. This significantly impacts 'inline actions' and hinders 'reading flow' compared to alternatives like `Objects.equals`.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

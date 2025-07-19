@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Naming is mixed; variables like 'second' are clear, but XPath locators are excessively complex and unreadable. Structure is poor: custom busy-wait loops with `Thread.sleep()` instead of explicit waits, an empty `catch (Exception e)` block hiding errors, and apparent duplication of timeout logic. No comments are present to explain complex locators or magic numbers (e.g., 90s timeout). Indentation is consistent. Overall complexity is high due to brittle locators and suboptimal polling.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

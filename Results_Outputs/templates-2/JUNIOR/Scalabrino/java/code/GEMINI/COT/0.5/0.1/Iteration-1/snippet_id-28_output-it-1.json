@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical; variables are initialized, then annotations (`DiscriminatorColumn`, `Formula`, `Value`, `Options`) are processed sequentially. Conditional logic is applied based on state. (3/3)\n2. Nesting: Flat; `if` blocks are not nested within each other (max depth 1). Ternary operators are used for assignments, maintaining a flat structure. (3/3)\n3. Understandable Goal: Clear; the method name `processDiscriminatorProperties` and parameters like `XClass`, `Mappings`, `EntityBinder` clearly indicate its purpose of configuring entity discriminator settings from annotations, especially within an ORM context. (4/4)\n4. Code Length: Reasonably concise; the method handles several related annotations. While not extremely short, it's not unnecessarily long for its focused scope. (2/3)\n5. Inline Actions: Mostly one action per line. The line assigning `discrimValue` is dense, combining `isAnnotationPresent`, `getAnnotation`, and `value()` with a ternary operator, including a somewhat redundant check. (2/3)\n6. Reading Flow: Natural; logic proceeds top-down. Annotations are fetched, types determined, and properties set. The `discrimValue` assignment's redundancy slightly impedes the most direct flow. (3/4)",
+  "groundtruth_score": 2.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The `checkHashMultiSHA1` call with 27 individual (e.g., b0-b15, p0-p15) parameters drastically reduces readability and increases error potential. Using numerous separate variables instead of arrays/structs for these parameters exacerbates this. Lack of comments for such complex calls is a major issue. Token pasting in `incrementCounters##length##Multi` adds minor obscurity. Some function names are descriptive, and `DEVICE_` prefixes are good, but these are overshadowed by parameter complexity.",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

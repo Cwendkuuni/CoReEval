@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "While class and method names are clear, readability is severely impacted by major structural issues. A complex wait logic block is duplicated, violating the DRY principle. This logic uses a confusing infinite `for` loop and an empty `catch` block that dangerously hides errors. The code is further obscured by magic numbers (e.g., 90, 5000) and static `Thread.sleep()` calls, which indicate a brittle and outdated testing approach.",
+  "groundtruth_score": 1.9914163351,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

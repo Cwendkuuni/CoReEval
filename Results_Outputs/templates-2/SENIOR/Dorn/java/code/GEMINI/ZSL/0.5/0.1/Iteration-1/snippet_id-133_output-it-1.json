@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical: an `if` guards a property-setting operation. Nesting is shallow for blocks (1 level `if`), but argument calls (`get`, `cast`, `getLong`, `setClassPK`) are moderately nested; formatting aids clarity. Goal is understandable: update token's `classPK` from context. Length is concise. Inline actions are a weakness: `GetterUtil.getLong` line combines map access, casting, and conversion. Reading flow is mostly natural, but nested calls require inside-out parsing.",
+  "groundtruth_score": 3.7056603432,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

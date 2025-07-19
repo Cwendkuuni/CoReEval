@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical (check key, then get/set). 2. Nesting: Flat (single `if`). Chained calls `get->cast->getLong` are standard, not deep control flow. 3. Goal: Clear (sets `classPK` from context map if key exists). 4. Length: Concise. Vertical formatting of `setClassPK` argument for clarity of chained calls is fine. 5. Inline Actions: `(String)workflowContext.get(` combines get & cast. Argument to `setClassPK` chains `get`, `cast`, `getLong` ops; not one action per line. 6. Flow: Natural top-down conditional.",
+  "groundtruth_score": 3.7056603432,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

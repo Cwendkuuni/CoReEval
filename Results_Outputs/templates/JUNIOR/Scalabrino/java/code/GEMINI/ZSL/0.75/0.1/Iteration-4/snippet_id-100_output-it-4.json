@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Indentation is correct and the primary method name is descriptive. However, readability is critically low due to excessively long and repeated method chains (e.g., `session.getTransactionCoordinator()...`) which obscure the operations and violate the Law of Demeter. Casting to `SessionImplementor` and a silent, un-commented ignored exception further degrade clarity and maintainability. SQL is embedded. Significant refactoring is essential.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

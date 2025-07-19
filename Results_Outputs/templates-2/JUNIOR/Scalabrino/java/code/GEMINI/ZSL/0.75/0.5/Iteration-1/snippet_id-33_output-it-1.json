@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical with a clear try-catch block for resource management. Nesting is flat (max 2 levels within the try block). The goal is very understandable, aided by a clear Javadoc and method name. Code length is concise for its functionality. Reading flow is natural and sequential. However, readability is slightly reduced by multiple chained method calls on single lines (e.g., `session.getTransactionCoordinator()...extract()`), which deviates from 'one action per line' and makes those specific lines dense, impacting ease of parsing for those unfamiliar with the API.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

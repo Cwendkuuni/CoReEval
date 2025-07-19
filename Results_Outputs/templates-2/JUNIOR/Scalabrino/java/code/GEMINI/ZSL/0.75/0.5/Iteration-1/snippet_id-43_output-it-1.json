@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code structure is tangled by repetitive `instanceof` checks and handler calls (e.g., for Module/Notation listeners) appearing in both main `if/else` branches. Nesting reaches 3 levels, reducing clarity. The overall goal (event dispatching) is discernible, but the specific logic distinguishing `ANY_EVENT` from ranged event types is complex and makes the purpose less immediately clear. Code length is increased by this repetition. Reading flow is disorganized by the nested and repeated conditional logic. Inline actions are generally good.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

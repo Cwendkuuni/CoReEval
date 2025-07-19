@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Readability is impacted by the `getSqlTypeCode()` call within the `if` condition. Given the method returns `int`, this call likely refers to a different method/getter returning `Integer` (due to `!= null` check), creating naming ambiguity. This method/getter is also called twice. The expression `type.sqlTypes(mapping)[getTypeIndex()]` is dense. Lack of comments for these aspects reduces clarity. Indentation and try-catch structure are good. Exception messages are informative.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

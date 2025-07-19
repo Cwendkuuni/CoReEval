@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Code Structure: Logical top-level `if-else` branching, but inner conditions and nesting create some entanglement. 2. Nesting: Reaches 3 levels deep (if->if->if), which impacts immediate clarity of the most nested blocks. 3. Understandable Goal: Clear; method and parameter names effectively convey the purpose of redefining a column name, with an optional naming strategy. 4. Code Length: Moderate and generally concise for its logic, though some lines are dense due to chained method calls. 5. Inline Actions: Frequent chained method calls (e.g., `mappings.get...().normalize...()`) result in multiple conceptual actions per line. 6. Reading Flow: The main `if-else` on `applyNamingStrategy` provides a clear initial split, but the subsequent deep nesting and chained calls within branches disrupt a perfectly smooth, natural reading flow.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

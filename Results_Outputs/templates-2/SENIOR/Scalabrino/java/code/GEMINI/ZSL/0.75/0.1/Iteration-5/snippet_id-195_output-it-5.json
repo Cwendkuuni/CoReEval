@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Code Structure: Logical; initializes, checks existing values, early exits if conditions met, then applies defaults before returning a new instance. Nesting: Flat; all `if` conditions are sequential and not nested within each other, enhancing clarity. Understandable Goal: Clear; the method name `overrideSchemaCatalogByDefault` and the logic clearly indicate the goal of providing default schema/catalog values if they are not already present. Code Length: Very concise; a minor opportunity exists for more direct boolean flag initialization (e.g., `boolean x = cond;` instead of `boolean x=false; if(cond) x=true;`) to save a few lines without impacting clarity. Inline Actions: Excellent; generally one main action per line, with complex method calls like `AnnotationValue.createStringValue` and `MockHelper.create` appropriately formatted across multiple lines for readability. Reading Flow: Natural; the code reads top-down in a logical sequence, and the early return `if (schemaDefined && catalogDefined)` improves flow by handling a common case upfront.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

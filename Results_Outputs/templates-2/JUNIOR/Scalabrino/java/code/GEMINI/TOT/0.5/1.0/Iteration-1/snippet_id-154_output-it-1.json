@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Consensus reasoning: The code's structure is logical in its high-level branching for 'eName', but becomes tangled due to repetitive logic for `tr` fetching and the use of an anonymous `Runnable`. Nesting is considered deep (4-5 levels within the `run` method), negatively impacting readability. The goal's understandability is severely compromised by a critical bug (string comparison with `==` instead of `.equals()`) and a `TODO` comment, making the code's purpose ambiguous. Code length is unnecessarily increased by the aforementioned repetition. Inline actions are mostly good, with one action per line. However, the reading flow is poor, primarily disorganized by the critical bug and the `TODO`, which overshadow other aspects.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

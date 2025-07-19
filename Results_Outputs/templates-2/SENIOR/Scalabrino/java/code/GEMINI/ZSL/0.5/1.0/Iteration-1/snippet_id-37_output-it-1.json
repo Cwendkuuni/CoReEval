@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Structure is logical with a clear try-catch, nesting is flat (max 2 levels), and code length is concise. However, readability is significantly hampered. The `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` makes recursive calls to the method. This makes the 'Understandable Goal' of this check highly ambiguous and its 'Reading Flow' confusing, strongly suggesting a bug (potential StackOverflowError). The line `type.sqlTypes(mapping)[getTypeIndex()]` is also dense with 'Inline Actions'.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

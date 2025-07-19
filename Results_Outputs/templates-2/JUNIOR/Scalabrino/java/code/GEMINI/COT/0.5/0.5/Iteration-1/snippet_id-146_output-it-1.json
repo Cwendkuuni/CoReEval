@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical setters. Tangled `if`s for `customPersisterClassName`: 1st (`isNotEmpty`) overwritten by 2nd (`!=null`) if string non-empty. Obscures logic.\n2. Nesting: Excellent (flat, 1 level).\n3. Understandable Goal: Clear (populates `binding` from `source`).\n4. Code Length: Seems concise. Confusing `if`s could be simpler, making effective length shorter.\n5. Inline Actions: Good (1 action/line mostly).\n6. Reading Flow: Natural setters. `if`s disrupt badly, creating ambiguity.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

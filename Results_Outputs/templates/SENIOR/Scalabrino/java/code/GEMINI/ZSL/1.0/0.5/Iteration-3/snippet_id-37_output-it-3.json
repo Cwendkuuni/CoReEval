@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "The score is low due to a critical issue in the `if` condition: `getSqlTypeCode()` appears to call the method itself, leading to unintended recursion and a likely bug. This severely impacts logical clarity and correctness. Naming of `getValue()` and `getTypeIndex()` lacks immediate context. The absence of comments for Hibernate-specific logic or the confusing `if` condition further hinders readability. Indentation is correct. Exception message construction is verbose.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

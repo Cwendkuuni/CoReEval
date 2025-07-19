@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Structure: Logical, `runTest` method correctly encapsulates thread creation for the test. Nesting: Moderate (4 levels: method > anonymous class > run > try), not ideally flat. Goal: Clear, to run a test asynchronously and ensure `runFinished` is called. Length: Concise for the anonymous inner class pattern, but this pattern is inherently more verbose than modern alternatives (e.g., lambdas). Inline Actions: Good, one distinct action per line. Flow: Natural for Java threading with a `try-finally` block for cleanup.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

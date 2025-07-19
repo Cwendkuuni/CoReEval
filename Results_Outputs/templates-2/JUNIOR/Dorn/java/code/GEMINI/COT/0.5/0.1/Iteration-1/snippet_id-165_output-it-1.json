@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical; methods `addBar_Rollback` and `addBar_Success` are distinct and follow a similar, clear pattern of proxy invocation and exception handling. No tangled logic observed.\n2. Nesting: Flat; maximum nesting is 2 levels within the `catch` blocks (for `if` statements), which is shallow and easy to follow.\n3. Understandable Goal: Clear; method names and the use of `MethodHandler` and `_classLoaderProxy.invoke` clearly suggest the purpose of delegating an operation and handling specific exceptions.\n4. Code Length: Concise; each method is relatively short. The exception handling logic, while taking up several lines, is standard for this type of error re-throwing.\n5. Inline Actions: Mostly one action per line; lines involving object instantiation with arguments (e.g., `new MethodHandler(...)`) are standard and readable. No overly complex single lines.\n6. Reading Flow: Natural; logic proceeds top-down with a standard `try-catch` structure. The main minor drawback is the exception handling: it's verbose due to fully qualified names (FQNs), duplicated entirely in both methods, and its `if-if-else` structure for type checking is slightly less direct than a chained `if-else if-else` (though functionally sound due to `throw`). This part could be refactored for better maintainability.",
+  "groundtruth_score": 2.7474226952,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

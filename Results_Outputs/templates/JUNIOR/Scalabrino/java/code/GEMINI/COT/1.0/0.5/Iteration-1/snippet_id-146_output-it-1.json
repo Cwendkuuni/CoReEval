@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Naming is clear (variables, methods). Structure is flawed: two `if` statements for `customPersisterClassName` have overlapping conditions. The first (`isNotEmpty`, using `currentBindingContext`) is likely always overwritten by the second (`!=null`, using `metadata`) if the class name is non-empty. This is confusing and potentially buggy. Indentation and formatting are consistent and good. Comments are absent, critically for the problematic `if` logic. Method length is moderate; the `if` issue significantly increases cognitive load, obscuring otherwise simple logic.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

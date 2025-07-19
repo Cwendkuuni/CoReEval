@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code Structure: Logical, using a clear if-else if cascade for distinct property checks. Nesting: Excellent, very flat with a maximum depth of two, aiding comprehension. Understandable Goal: Clear; the method converts property names to SQL column representations, using descriptive constants like `CollectionPropertyNames.COLLECTION_ELEMENTS`. Code Length: Concise; each conditional branch is short. Inline Actions: Mostly one action per line; inline throws for guard clauses (e.g., `if (!memberPersister.hasIndex()) throw...`) are acceptable and common. Reading Flow: Natural and sequential, easy to follow the conditions from top to bottom. Minor verbosity due to repeated `propertyName.equals()` calls; a switch statement could offer a slight improvement for a large number of cases.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

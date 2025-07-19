@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; uses an `if-else if` chain, which is a clear and standard pattern for dispatching behavior based on object type. Not tangled.\n2. Nesting: Flat; primarily one level of conditional logic. The `TestSuite` case introduces a `for` loop, resulting in a maximum depth of two levels, which is shallow and easy to follow.\n3. Understandable Goal: Clear; the method name `makeDescription` and the `instanceof` checks unambiguously indicate the purpose: to create a `Description` object tailored to the specific subtype of `Test`.\n4. Code Length: Concise; the method effectively handles five different scenarios (four explicit types and a default) without unnecessary lines or complexity. Each branch is short and focused.\n5. Inline Actions: Mostly one primary action per line. Method calls with multiple arguments (e.g., `Description.createTestDescription(...)`) are considered a single conceptual action. The ternary operator is compact and clear.\n6. Reading Flow: Natural; the logic proceeds top-down through the `if-else if` structure. Recursive calls within the `TestSuite` and `TestDecorator` cases are contextually appropriate and understandable for building hierarchical descriptions.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

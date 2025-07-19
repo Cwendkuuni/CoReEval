@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: Logical (try-catch for operations, error handling). Nesting: Flat (max 2 levels), very good. Goal: Method name `getSqlTypeCode` is clear, but the `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` creates major ambiguity (recursive call or field getter?), obscuring the check's purpose. Length: Concise for its functionality. Inline Actions: Mostly one main action per line; the `if` could improve by assigning `getSqlTypeCode()` to a var. Flow: Natural until the ambiguous `if`, which disrupts understanding.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

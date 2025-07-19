@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical (calculate, compare, return/throw). Nesting: Flat. Length: Concise. Inline Actions: Clear. Goal: Understandable (validate new type vs. existing), but obscured by ambiguous naming. Flow: Mostly natural, but significantly disrupted by the call to `getSqlTypeCode()` within `getSqlTypeCode(Mapping)`, presumably a different getter (due to null check on its return). This identical naming for distinct entities causes confusion.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

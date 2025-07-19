@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability. Key issues: inconsistent field naming (`_var` vs `var`); an extremely long, dense return statement hampering maintenance & debugging. Verbose `(a==b)||a.equals(b)` pattern used for objects instead of `Objects.equals()`, risking errors. Multiple potential NPEs (e.g., `_foo.getKey()`, `key.equals()`, `custom[]`). Commented-out code and minor indentation issues further degrade clarity.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

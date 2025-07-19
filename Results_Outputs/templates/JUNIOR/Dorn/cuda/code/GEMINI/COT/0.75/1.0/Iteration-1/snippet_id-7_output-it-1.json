@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code suffers from very poor naming (e.g., `SH`, `n`, `m`, `r`) and a near total lack of explanatory comments, making the complex CUDA tiling logic and shared memory usage extremely difficult to decipher. Cryptic macros (e.g., `SH(_R,_C) sh[(_C)][(_R)]` which transposes indices) and obscure indexing further reduce readability. The kernel `UpdateW_MD` computes sums but doesn't write to `W` in the snippet (and `sumH` is unused), obscuring its ultimate purpose. High intrinsic complexity is not mitigated by clear code.",
+  "groundtruth_score": 2.2575106621,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

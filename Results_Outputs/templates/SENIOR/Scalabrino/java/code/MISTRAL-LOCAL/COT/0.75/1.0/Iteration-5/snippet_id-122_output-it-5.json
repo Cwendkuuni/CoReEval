@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Variable and method names are mostly descriptive (mouseMoved, me, me, currentFig, tip, c, getJComponent, _selectionManager, _modeManager). However, the absence of comments for the commented lines makes it unclear why RedrawManager.lock(), _redrawer.repairDamage(), and the uncommented RedrawManager.unlock() are used. The structure and organization of the code is clear, but the lack of consistent indentation in the if-else statement (lines 11-20) and the inconsistent use of braces (lines 2-3) detract from readability. The method length is acceptable, but the overall complexity could be reduced by extracting the tooltip-related logic into a separate method. Lastly, while the presence of comments for some lines is good, the absence of comments for other important parts of the code (e.g., the commented lines) is a drawback.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

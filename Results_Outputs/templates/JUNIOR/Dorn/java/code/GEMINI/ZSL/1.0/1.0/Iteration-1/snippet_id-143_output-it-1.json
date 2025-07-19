@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code features an empty `catch (Exception e)` block, a severe anti-pattern that swallows all errors silently, making debugging and understanding failure behavior extremely difficult. This drastically reduces overall clarity. While naming and indentation are adequate for the snippet, the critical lack of comments for the empty catch and `Thread.sleep` exacerbates the problem. The true intent and safety are obscured by this error handling.",
+  "groundtruth_score": 3.383620739,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

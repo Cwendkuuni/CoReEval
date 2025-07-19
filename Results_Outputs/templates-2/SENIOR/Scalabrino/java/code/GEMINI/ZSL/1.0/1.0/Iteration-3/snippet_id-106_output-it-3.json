@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: it first determines locking, then fetches state if needed, then selects appropriate SQL, and finally executes deletion. Nesting is flat with a maximum depth of two, enhancing clarity. The goal is clear from the method name 'delete' and its Javadoc. Code length is concise for its specific task of deletion with optimistic locking logic. Inline actions are generally one per line, with a well-named boolean for a compound condition. Reading flow is natural, progressing step-by-step, aided by descriptive variable names (e.g., 'isImpliedOptimisticLocking') and helpful comments that clarify ORM-specific behavior.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

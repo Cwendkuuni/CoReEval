@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The provided code is well-structured with clear goals (single responsibility principle applied), and it is concise. Although the code is not deeply nested, it could be slightly more readable by avoiding the double-check of `actionList.size() == 1` and `menu.getSubItems().length == 0` conditions, and instead using `if (actionList.isEmpty() || actionList.get(0).getSubItems().isEmpty()) return null;`. Additionally, the reading flow could be improved by adding a comment or renaming variables to make their purpose more evident.",
+  "groundtruth_score": 3.7438016529,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

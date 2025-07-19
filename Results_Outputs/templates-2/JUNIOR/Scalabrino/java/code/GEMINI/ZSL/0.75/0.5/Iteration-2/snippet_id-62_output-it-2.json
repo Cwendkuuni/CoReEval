@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code Structure: Logical (lock, stats updates) but the `for` loops for CAS are tangled. Nesting: Good, flat with one `try` block level. Understandable Goal: Clear via Javadoc and naming. Code Length: Concise. Inline Actions: The `for` loops are dense, performing multiple actions (init, complex condition with CAS, update) within their single-line declaration. Reading Flow: The unconventional `for`-loop-based CAS is not natural, hindering flow compared to a standard `while` loop.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

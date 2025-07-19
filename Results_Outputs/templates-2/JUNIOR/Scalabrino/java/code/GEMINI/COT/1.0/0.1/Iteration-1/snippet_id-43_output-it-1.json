@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Structure: Tangled; the `else` block contains multiple independent `if` statements, and crucial logic for module/notation event handling is repeated from the `ANY_EVENT` block, indicating a less than optimal logical structure.\n2. Nesting: Moderate (3 levels deep, e.g., `else -> if -> if`); not flat, but manageable. Flatter structures would improve readability.\n3. Goal: Clear; the method `handleFireEvent` clearly aims to dispatch events to specific typed listeners based on event type and `instanceof` checks.\n4. Length: Unnecessarily long (26 lines) due to the repetition of conditional blocks and handler calls for similar event/listener pairs (e.g., module and notation events).\n5. Inline Actions: Good; generally one main logical action (condition check, method call) per line or per formatted multi-line call.\n6. Flow: Disorganized; the `else` block's series of independent `if`s and the repeated logic across branches disrupt a natural, sequential reading flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

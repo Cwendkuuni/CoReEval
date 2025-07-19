@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is logically structured, with a clear goal (extracting the expected exception from a test method). However, it could be more readable by using a more concise method name, reducing the need for a comment, and avoiding the nested if-else statement. A more concise version could look like this: `return method.getAnnotation(Test.class).expected() == None.class? null : method.getAnnotation(Test.class).expected();`",
+  "groundtruth_score": 2.7768595041,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

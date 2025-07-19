@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Sequential, but the empty `catch(Exception e){}` introduces a severe logical flaw in error handling. Nesting: Flat, which is good. Goal: `sleep`/`clickAt` clear; empty catch makes error handling goal dangerously obscure, as it silently discards all exceptions. Length: Concise. Inline Actions: One per line. Reading Flow: Severely disrupted by the empty catch, which hides failures and makes understanding program robustness difficult.",
+  "groundtruth_score": 2.5851063728,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code structure is logical (try-catch) and nesting flat; length is concise. However, the `if` condition's `getSqlTypeCode()` call creates severe ambiguity (recursion vs. poorly named field getter?), rendering the check's purpose unclear and disrupting reading flow significantly. One line also combines multiple actions (`type.sqlTypes(...)[...]`), slightly impacting clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

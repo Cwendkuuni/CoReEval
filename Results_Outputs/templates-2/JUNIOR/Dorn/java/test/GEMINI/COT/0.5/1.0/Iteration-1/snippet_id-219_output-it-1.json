@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "1. Test Structure: Poor. Lacks a clear Assert block. The assertion is a `fail(\"timeout\")` call buried inside a polling loop, not a distinct step. \n2. Test Names: Poor. `testAssertNodeTwo` is highly ambiguous and does not describe the test's behavior (waiting for a login field to be visible).\n3. Assertions: Poor. The success condition is an implicit loop break, not an explicit assertion. The failure assertion is hard to find.\n4. Test Code Size: Fair. The code is short, but the polling loop is verbose.\n5. Test Purpose Clarity: Very poor. The purpose is completely unclear from the code. The name gives no hint as to why it's checking for a login field.\n6. Fixture Simplicity: Good. The setup code within the test is simple and clear.",
+  "groundtruth_score": 3.3535354137,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

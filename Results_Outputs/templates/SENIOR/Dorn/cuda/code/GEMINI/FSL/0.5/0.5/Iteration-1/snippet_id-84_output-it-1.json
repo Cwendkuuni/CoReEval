@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Host launcher `LaunchSHA1CandidateHashKernel` is clear. Kernel generation via `CREATE_SHA1_CH_KERNEL` is standard. The kernel body uses some descriptive names (`OutputArray32`) and structured memory access. However, an extreme lack of comments for complex SHA1 logic, numerous opaque variables (b0-b15), undefined helper macros/functions within the snippet, and unclear `chain_index` origin severely hinder readability. Some lines are dense.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

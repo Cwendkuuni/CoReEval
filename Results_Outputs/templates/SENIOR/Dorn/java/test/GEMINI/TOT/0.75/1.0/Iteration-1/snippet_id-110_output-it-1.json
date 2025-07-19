@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is very low due to major anti-patterns. The code uses duplicated, inefficient `for` loops with `Thread.sleep` for waiting, which should be replaced by a proper explicit wait utility. The empty `catch` blocks dangerously swallow exceptions. Hardcoded locators and magic numbers ('90', '30000') increase fragility and reduce clarity. The lack of abstraction (e.g., Page Object Model) makes the test's intent difficult to understand and maintain.",
+  "groundtruth_score": 3.992307663,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

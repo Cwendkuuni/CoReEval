@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code heavily relies on macros (e.g., `MAKE_MFN_NTLM_KERNEL1_8LENGTH`, `MD4HH`) obscuring kernel structure, thread/block indexing, memory access patterns, and synchronization. Absence of comments and token pasting (`##pass_len`) further reduce clarity. Long argument lists (e.g., `checkHash128LENTLM`) hinder comprehension. While variable names offer some hints, overall CUDA-specific readability is very low.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

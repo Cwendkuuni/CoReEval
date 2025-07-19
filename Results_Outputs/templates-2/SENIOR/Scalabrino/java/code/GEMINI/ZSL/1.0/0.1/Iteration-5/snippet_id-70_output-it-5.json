@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure is logical for `equals`: identity, type, field checks. Nesting is flat. Goal (object equality) is clear. Length is concise. However, field comparison lines (e.g., `if (detailId != null ? ...`) pack multiple actions (null checks, `equals` call, ternary logic) into a single complex conditional expression on one line with a `return`. This significantly impacts 'Inline Actions' and makes 'Reading Flow' less natural, requiring mental deconstruction of the dense logic.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

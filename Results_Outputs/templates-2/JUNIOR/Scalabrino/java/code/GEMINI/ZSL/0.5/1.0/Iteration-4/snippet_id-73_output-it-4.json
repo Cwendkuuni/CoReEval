@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical: a new thread runs the test, with a `finally` block ensuring `runFinished` is called. Nesting is moderate (3 levels: method > anonymous class method > try/finally), which is acceptable for this pattern. The goal\u2014asynchronously running a test\u2014is clear from names and actions. Code length is concise for the task. Inline actions are well-managed, with one primary action per line. Reading flow is natural for Java developers familiar with threading and anonymous inner classes. The anonymous class adds slight verbosity and nesting compared to modern alternatives like lambdas, preventing a perfect score.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Lacks comments entirely. Heavy macro use (`MAKE_MFN_NTLM_KERNEL1_8LENGTH`, `MD4HH`) and token pasting obscure kernel structure, thread/block indexing, and explicit memory access patterns. While variable names (e.g., `deviceGlobal...`, `shared...`) offer clues to memory hierarchy and formatting is consistent, the high complexity and opacity make CUDA-specific execution details (like synchronization or coalescing) hard to discern without macro expansion.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code demonstrates a moderately readable structure.  1. Kernel Structure: The kernels are organized logically, with separate kernels for visible and hidden units computations, and smaller kernels for smaller data sizes. (2) 2. Nesting: The code is not excessively nested, with the deepest nesting level being the kernel calls. (3) 3. Understandable Goal: The purpose of each kernel is clear from their names. (4) 4. Code Length: The code is concise, with functions and kernels being appropriately sized. (5) 5. Inline Actions: Actions are generally single, but there are a few lines with multiple assignments. (6) 6. Reading Flow: The thread/block indexing is mostly natural, with the exception of the if-else block for determining which kernel to use based on data size. However, this could be improved by using a more readable conditional statement or function.  Overall, the code is readable, but could benefit from some refactoring to improve the readability of the conditional block.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

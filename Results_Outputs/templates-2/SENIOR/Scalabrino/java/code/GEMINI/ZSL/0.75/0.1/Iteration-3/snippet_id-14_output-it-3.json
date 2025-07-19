@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code Structure: Logical, with validation steps clearly sequenced (super call, annotation check, index validation, usage validation). Nesting: Acceptable, max 3 levels deep within loops and conditionals, not excessively nested. Understandable Goal: Clear - the method `validateFields` aims to validate `@Parameter` annotations for index bounds and unique usage. Code Length: Moderately concise; error messages are verbose but informative, contributing to line length but the core logic is not unnecessarily long. Inline Actions: Mostly one action per line; the chained call `each.getField().getAnnotation(Parameter.class).value()` is a common pattern for a single logical retrieval. Reading Flow: Natural, following a standard two-pass validation logic (first pass collects usage and validates individual indices, second pass checks aggregate usage counts).",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

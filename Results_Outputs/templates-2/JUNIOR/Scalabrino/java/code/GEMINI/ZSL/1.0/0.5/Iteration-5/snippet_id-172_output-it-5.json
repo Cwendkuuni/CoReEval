@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Logical try-finally. Large commented sections significantly clutter active code, making it seem tangled. Nesting: Good, active code is flat (max 2 levels). Goal: Highly ambiguous. `runs` is always 0, making `opsPerMS(duration, 0)` call questionable. Commented code further obscures current purpose. Length: Active code concise, but commented sections nearly double visual length, adding substantial noise. Inline Actions: Good, mostly one action per line; single-line `if`s are acceptable. Flow: Active logic sequential, but `runs=0` creates a major logical question. Commented code distracts.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

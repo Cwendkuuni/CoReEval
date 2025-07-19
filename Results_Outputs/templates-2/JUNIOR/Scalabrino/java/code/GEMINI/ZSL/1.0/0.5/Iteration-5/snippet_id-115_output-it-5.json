@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure is mostly logical, but an unnecessary outer block and loop label (`_loop119`) add minor clutter. Nesting is commendably flat. The goal (processing statements) is fairly clear from context (e.g., `caseSList`, `statement()`). Code could be more concise by removing the redundant block and using a direct `while` loop instead of the more verbose `do-while(true)/break` construct, which impacts length. Inline actions are good (one per line). Reading flow is decent but slightly impeded by the loop style and extra block.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

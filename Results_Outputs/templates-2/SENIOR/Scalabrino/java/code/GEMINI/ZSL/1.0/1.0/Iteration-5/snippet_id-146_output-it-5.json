@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is mostly logical with sequential setters, but tangled by two 'if' conditions for 'customPersisterClassName' using different checks ('isNotEmpty' vs '!=null') and contexts ('currentBindingContext' vs 'metadata'), potentially causing overwrites or subtle bugs. Nesting is commendably flat. The goal of binding plural attributes is clear from naming and actions. Code length is concise for setting numerous properties. Inline actions are mostly one per line; chained calls are acceptable. Reading flow is natural for setters but disorganized by the confusing 'if' logic, which requires careful analysis to understand its precise effect.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

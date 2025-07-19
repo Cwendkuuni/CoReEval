@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: No clear Arrange-Act-Assert. A `while/switch` state machine makes the structure unreadable. 2. Test Names: `testTearDownBlogsEntryCP` is vague and uses an old convention. 3. Assertions: Unclear. A `fail(\"timeout\")` is the only explicit assertion; the main check is for flow control. 4. Test Code Size: Verbose due to a manual wait loop with `Thread.sleep`. 5. Test Purpose Clarity: Very low. The code navigates, which contradicts the 'TearDown' name. 6. Fixture Simplicity: Complex setup logic is entangled with test execution.",
+  "groundtruth_score": 3.5418326855,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

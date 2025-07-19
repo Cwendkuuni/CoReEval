@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Snippet is host-code. `cudaInterQueryPrf` name is fair. Formatting is good. However, the `pMemcpy2DToArray` call's parameters are difficult to interpret (e.g., magic number `32`, role of `prfLength*sizeof(int4)` terms), obscuring the intended 2D GPU memory layout. Lack of GPU-specific comments for this critical CUDA API call significantly reduces readability.",
+  "groundtruth_score": 1.9523808956,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

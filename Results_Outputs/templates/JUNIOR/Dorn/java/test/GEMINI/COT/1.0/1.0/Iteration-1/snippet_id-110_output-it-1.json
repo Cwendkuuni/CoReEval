@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The code has major structural issues. The polling loop logic is duplicated, indicating a lack of helper methods for common actions like waiting for an element. This repetition, combined with the heavy use of \"magic strings\" for UI locators and timeouts, makes the code hard to maintain. A critical flaw is the empty catch block, which dangerously swallows exceptions, obscuring potential errors. The complete absence of comments makes the intent behind the complex XPath locators unclear.",
+  "groundtruth_score": 3.992307663,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

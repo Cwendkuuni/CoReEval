@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is very low due to severe anti-patterns. The use of infinite `for` loops with `Thread.sleep` for polling is brittle and inefficient. Empty `try-catch` blocks dangerously swallow exceptions, hiding potential failures. The code suffers from duplication (e.g., wait loops), hardcoded 'magic numbers' and fragile string-based locators. The lack of helper methods or comments makes the test's intent difficult to decipher and maintain.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

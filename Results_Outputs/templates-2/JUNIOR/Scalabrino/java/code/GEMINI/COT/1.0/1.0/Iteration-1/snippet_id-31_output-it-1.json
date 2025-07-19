@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1.Structure: Logical; sequential steps (get name, get condition with fallbacks, process aliases, add filter).\n2.Nesting: Flat; `if` statements are sequential, not deeply nested, and the `while` loop is a single level.\n3.Goal: Clear; method name `parseFilter` and parameters imply parsing filter data from `filterElement`.\n4.Length: Concise; suitable for its specific task of handling one filter element.\n5.Inline Actions: Mostly one per line. However, `autoAliasInjection` initialization uses a complex ternary, and `aliasTables.put` involves multiple attribute lookups on one line, making them dense.\n6.Flow: Natural; logic proceeds top-down, with clear conditional fallbacks and alias processing loop.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

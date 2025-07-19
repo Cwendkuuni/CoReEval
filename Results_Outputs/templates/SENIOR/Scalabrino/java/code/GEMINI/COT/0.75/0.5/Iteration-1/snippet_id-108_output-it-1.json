@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is clear (e.g., `toColumns`, `propertyName`, `CollectionPropertyNames.*`, `memberPersister`). Step 2: The primary readability concern is the long `if-else if` chain for 7+ conditions, making the method hard to scan and maintain; a Map or switch could improve this. Step 3: Indentation is consistent. Formatting has minor inconsistencies (spacing around `if` parentheses, `cols.length!=1` vs `cols.length != 1`). Step 4: Contains commented-out code, which is undesirable. No other comments explain logic or error conditions. Step 5: Method is moderately long with high cyclomatic complexity due to extensive branching, though individual branch logic is simple.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

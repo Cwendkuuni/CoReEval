@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is tangled due to deeply nested anonymous inner classes (e.g., `TestInfinispanRegionFactory` contains another anonymous `HibernateTransactionManagerLookup`). This deep nesting (2+ levels of anonymous classes) makes the reading flow disorganized, requiring significant mental context switching. While the method's overall goal (`createRegionFactory`) is somewhat clear, the internal logic for transaction management is obscured. Code length is inflated by this style. Inline actions are generally fine.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

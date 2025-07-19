@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Goal is clear (Javadoc, names) & nesting is flat. Code is concise. Structure is logical (lock, try-finally) but min/max updates via `for` loops are tangled. These loops severely impact readability: they perform multiple complex inline actions (get, compare, CAS, re-get in one line's condition/update) and disrupt reading flow by using `for` unconventionally for spin-wait CAS, not iteration.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

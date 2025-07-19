@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal is clear (method name, Javadoc). Nesting is flat (single loop, inner ifs). Inline actions are mostly one per line. However, code structure suffers significantly from near-identical duplication of a 10-line loop block, making it less logical. This duplication makes the code unnecessarily long and disrupts reading flow, as one must verify if the blocks are truly identical or subtly different. Refactoring the loop body into a helper method would greatly improve these aspects.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

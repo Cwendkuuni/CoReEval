@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Snippet is host-side CUDA API code, not a kernel. Thus, key factors like kernel organization, thread indexing, and device-side synchronization are not assessable. Device array naming (`cudaInterQueryPrf`) is adequate, formatting is good. Use of `pFreeHost` suggests pinned memory (good practice for transfers). Lacks GPU-specific comments for CUDA calls (e.g., `pMemcpy2DToArray` purpose/layout) and visible CUDA error checking. Score reflects limited applicability of kernel-centric criteria.",
+  "groundtruth_score": 1.9523808956,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

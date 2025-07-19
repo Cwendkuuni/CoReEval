@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Good naming (e.g., `executionMinTime`), structure (try-finally for lock), and indentation. Javadoc and inline comments are helpful, though the lock's purpose comment is slightly convoluted. The `for` loops using `compareAndSet` for atomic min/max updates, while efficient for concurrency, are dense and reduce immediate readability for those unfamiliar with this advanced pattern. Overall, good for concurrent code but with these complexity points.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

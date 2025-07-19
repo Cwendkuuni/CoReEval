@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical event firing (get listeners, loop, check type, lazy init event, notify). 2. Nesting: Acceptable (3 levels: for > if > if). 3. Goal: Clear from method name 'fireTreeStructureChanged' and Javadoc. 4. Length: Concise, no unnecessary code. 5. Inline Actions: Mostly one/line; 'e =\\n new...' formatting for event instantiation is slightly unconventional. 6. Flow: Generally natural; uses standard `EventListenerList` iteration (reverse, step -2) & lazy init. The 'new' formatting is a minor disruption.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

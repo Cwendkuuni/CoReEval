@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is logical, nesting flat, goal clear, and length concise. These are strong positives. However, the CAS update loops (e.g., `for(long o=v.get();(x<o)&&!v.compareAndSet(o,x);o=v.get());`) severely impact readability. They grossly violate 'one action per line' by packing initialization, complex conditional logic with side-effects (CAS), and re-fetch into one dense line with an empty body. This makes the 'Reading Flow' for these critical lines unnatural and difficult to parse quickly.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

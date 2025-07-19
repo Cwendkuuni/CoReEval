@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Highly unreadable. Unconventional field naming (e.g., `_bytes`). Structure is extremely poor due to a massive, dense `return` statement with numerous chained conditions, making logic flow obscure. Indentation is present but completely ineffective against the overwhelming complexity. Lacks explanatory comments; only commented-out code. Logic is highly complex and error-prone: manual array comparisons are verbose, object equality checks (e.g., `(a==b) || a.equals(b)`) risk NPEs and are not robust, and direct array element access (e.g., `custom[0]`) is unsafe. Overall clarity is exceptionally low, making verification and maintenance nearly impossible.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

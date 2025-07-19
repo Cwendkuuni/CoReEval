@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is severely hampered by multiple anti-patterns. The use of an infinite `for` loop with `Thread.sleep` creates a brittle and inefficient wait. A critical flaw is the empty `catch` block, which dangerously swallows all exceptions, hiding potential errors. The code is also syntactically incomplete as it's missing closing braces, rendering it uncompilable and forcing the reader to guess the structure.",
+  "groundtruth_score": 3.4795918465,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

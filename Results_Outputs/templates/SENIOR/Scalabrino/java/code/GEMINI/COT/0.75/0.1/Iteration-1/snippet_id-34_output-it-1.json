@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Step 1: Naming is largely clear (e.g., `selectString`, `associations`, `entityAliasCount`). `buf` is common but less descriptive. Step 2: Structure is logical with an initial empty list check and a main loop; an early return for the empty list would be slightly cleaner. Step 3: Indentation and formatting are mostly consistent, with minor spacing variations. Ternary operator formatting is acceptable. Step 4: Good Javadoc explains the method's purpose. Inline comments for complex suffix logic or alias conditions could be beneficial. Step 5: Method length is moderate. However, its cyclomatic complexity (around 9) is notable due to several conditional expressions (ternaries, ifs) and management of alias counts. The raw type cast for list elements (`(OuterJoinableAssociation) associations.get(i)`) is a concern for type safety and readability.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

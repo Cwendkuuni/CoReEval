@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The method benefits from a clear Javadoc, good overall structure, and mostly descriptive naming. Indentation is correct. However, a very long method call chain (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract()`) significantly impacts clarity by creating a \"train wreck\" and suggesting high coupling (Law of Demeter violation). The parameter `autodiscovertypes` also uses non-standard casing. These issues prevent a higher score despite other positive readability aspects.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

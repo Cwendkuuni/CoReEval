@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is largely logical with sequential setters. Nesting is minimal (flat). The method's goal is clear from its name and content. Code length is concise for the number of properties being set. Inline actions mostly adhere to one action per line. Reading flow is generally natural, top-to-bottom. The primary readability concern stems from the two consecutive `if` statements for `CustomPersisterClassName`; their interaction (one using `isNotEmpty`, the other `!= null`) could lead to `setCollectionPersisterClass` being called twice from different contexts. This specific part requires careful analysis to understand the exact behavior, slightly tangling that piece of logic and impacting an otherwise smooth reading flow.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

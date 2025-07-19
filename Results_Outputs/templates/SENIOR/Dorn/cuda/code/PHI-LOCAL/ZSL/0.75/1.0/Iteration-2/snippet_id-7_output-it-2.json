@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code shows clear kernel naming with `_R` and `_C` for row and column, though the duplicate definitions with reversed indices might confuse. The GPU kernel organization with thread block indexing is consistent. Formatting is generally consistent, with some duplicated `#define` directives which could be streamlined. GPU-specific comments are minimal but present. Memory access patterns are coherent with shared memory use for optimizing performance. Thread/block indexing is logical, though could be made more explicit with consistent naming. Complexity is moderate but manages well given the constraints. Synchronization clarity is present with `__syncthreads()` calls. Overall, the code is fairly readable with minor issues.",
+  "groundtruth_score": 2.2575106621,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical (try-finally for lock, sequential atomic updates). 2. Nesting: Flat (single try block, no deep nests). 3. Goal: Clear (Javadoc, descriptive names like `executed`, `executionMinTime`). 4. Length: Concise (short, focused method). 5. Inline Actions: `for` CAS loops are dense, packing multiple ops (get, compare, set, re-get) in their header with empty bodies, harming readability. Other lines ok. 6. Flow: Mostly natural (lock-update-unlock). CAS `for` loops, a spin-wait pattern, can be initially hard to parse, disrupting flow for the unfamiliar.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

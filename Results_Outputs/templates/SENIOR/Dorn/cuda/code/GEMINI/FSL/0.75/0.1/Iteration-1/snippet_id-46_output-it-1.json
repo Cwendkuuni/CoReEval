@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Kernel `de_selection` is well-named with clear indexing (e.g., `posID`) and synchronization (`__syncthreads`). Memory access patterns appear reasonable. However, readability is impacted by an overly complex ternary expression for `DE_EXPONENTIAL` logic, inconsistent `switch` statement bracing in the first snippet, and a lack of detailed comments within `de_selection` (e.g., for `BETTER_THAN` macro or overall purpose).",
+  "groundtruth_score": 2.6404957771,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

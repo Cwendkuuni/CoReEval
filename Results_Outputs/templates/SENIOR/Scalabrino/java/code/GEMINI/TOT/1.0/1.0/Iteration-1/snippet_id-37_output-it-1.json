@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Key readability flaw: `if` condition uses `getSqlTypeCode()`, creating severe ambiguity (recursion or confusingly named overloaded getter). This, plus no comments for complex Hibernate logic or this check, greatly reduces clarity. Use of an unclear `name` variable (assumed class member) in catch block adds to confusion. Code is hard to understand and maintain, despite good indentation.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

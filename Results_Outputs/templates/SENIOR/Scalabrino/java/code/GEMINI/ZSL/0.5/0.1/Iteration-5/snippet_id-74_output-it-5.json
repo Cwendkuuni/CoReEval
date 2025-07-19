@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Critical NPE risks in many object comparisons (e.g., `(x==y) || x.equals(y)` if `x` is null). Unsafe `custom` array access (NPE/AIOOBE risk). Severe indentation errors in `_bytes` block. Manual `_bytes` comparison is verbose & less clear than `Arrays.equals`. Long `&&` chain is hard to scan. Commented-out code. Unconventional `_` field prefix.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

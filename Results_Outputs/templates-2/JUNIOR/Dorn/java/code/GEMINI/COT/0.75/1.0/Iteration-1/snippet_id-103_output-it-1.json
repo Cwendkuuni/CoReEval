@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical, sequential DB ops; conditional upgrade logic. Not tangled.\n2. Nesting: Mostly flat; DB part 1 level (try-catch), upgradeProcess reaches 3 levels for conditions, which is acceptable but not perfectly flat.\n3. Goal: Clear; first part updates DB indexes, second handles build-based software upgrade.\n4. Length: Concise; methods are focused, variable/method names descriptive, no unnecessary verbosity.\n5. Inline: Good; generally one main action or declaration per line, aiding clarity.\n6. Flow: Natural; DB operations follow setup-execute. Upgrade logic uses early returns and clear conditional fallbacks.",
+  "groundtruth_score": 3.2340426445,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

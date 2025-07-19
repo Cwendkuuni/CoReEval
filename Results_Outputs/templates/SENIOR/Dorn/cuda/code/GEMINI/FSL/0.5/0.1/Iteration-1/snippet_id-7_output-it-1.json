@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The kernel's logic is obscured by highly complex and uncommented indexing (`tx`, `idx += (n << 4)`). The purpose of many macros (`KERNEL`, `HMATRIX`) is unclear, and the presence of commented-out alternative macro definitions creates confusion. While it uses a standard shared memory tiling pattern, the implementation is exceptionally difficult to follow, severely impacting maintainability and readability.",
+  "groundtruth_score": 2.2575106621,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

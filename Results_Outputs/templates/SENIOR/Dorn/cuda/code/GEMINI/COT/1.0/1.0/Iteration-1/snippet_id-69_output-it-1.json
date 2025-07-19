@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Naming clarity is mixed; CUDA-specific names are descriptive (e.g., `deviceGlobal*`), but crypto-specific (`MD4HH`, `MD4S*`) and opaque terms (`MFN`) hinder understanding. The structure relies heavily on a large macro for kernel generation, a common CUDA optimization that reduces direct readability. Indentation is generally consistent. The complete absence of comments is a major flaw for such complex, domain-specific (NTLM, MD4) code. Complexity is high due to cryptographic operations, nested conditionals, and extensive preprocessor use.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

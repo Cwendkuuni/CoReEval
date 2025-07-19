@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is severely hindered by unconventional and confusing control flow, including a `goto`-like `label` and `continue` statement. The code contains critical anti-patterns like an empty `catch` block that swallows exceptions, and a manual wait loop with `Thread.sleep`. Hardcoded XPath locators and magic numbers further reduce clarity and maintainability, making the test's intent difficult to decipher and unsafe to modify.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

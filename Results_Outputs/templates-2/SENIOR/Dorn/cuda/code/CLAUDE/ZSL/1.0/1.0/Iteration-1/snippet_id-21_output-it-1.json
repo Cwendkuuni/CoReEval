@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code shows a CUDA parallel reduction pattern with good structure. The flow is clear (reducing values across threads), and each line performs a single logical action (min operation). The nesting is moderate. However, multiple assignments in expressions (smem[tid] = mySum = min(...)) reduce readability. The EMUSYNC macro is unexplained and the closing braces lack context of opening statements.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

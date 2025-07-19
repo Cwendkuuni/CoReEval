@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Logical structure (try-finally) and clear goal (from Javadoc). However, readability is severely impacted by using `for` loops for CAS operations. This crams multiple complex actions into one line and creates a highly unnatural reading flow, sacrificing clarity for a micro-optimization. The core logic is dense and hard to parse at a glance, disrupting an otherwise well-structured method.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

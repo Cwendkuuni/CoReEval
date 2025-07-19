@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Structure is tangled: indirect logic for finding affected posters (iterating all posters, then checking removed items), global `Designer` access. Nesting is 3 levels deep (while > for > if) with `break` and `continue`, harming flow. Goal is obscured by this complex implementation and a `//source?` comment, creating ambiguity. Length is concise. Inline actions are mostly clear. Reading flow is disorganized by nested loops, flag logic (`anyInPoster`), `continue`, and dated APIs (Vector/Enumeration).",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

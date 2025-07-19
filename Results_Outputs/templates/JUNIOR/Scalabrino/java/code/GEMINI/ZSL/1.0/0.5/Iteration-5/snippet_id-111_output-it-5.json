@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Naming: `isUnequivocallyNonDirty` clear, but `$$_hibernate_hasDirtyAttributes` obscure. Main issue: first `if`'s `return ((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes();` logic likely contradicts `isUnequivocallyNonDirty` intent (if `$$_hibernate_hasDirtyAttributes` means 'is dirty'), causing confusion, especially as other branches use `!isDirty`. No comments for complex Hibernate logic. Long chained calls increase cognitive load. Inconsistent snippet indentation. `@SuppressWarnings` adds minor noise.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

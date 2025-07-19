@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Structure: Logical; method follows a clear sequence of session opening, performing database work via an anonymous class, and session closing. 2. Nesting: Moderate; the anonymous `Work` inner class and the `try-catch` block introduce nesting, so it's not flat. 3. Goal: Clear; the method name `afterSessionFactoryBuilt` and SQL commands ('drop table Point', 'create table Point') clearly indicate database schema initialization. 4. Length: Concise in terms of line count, but individual lines are excessively long and dense due to deep method chaining. 5. Inline Actions: Poor; multiple chained method calls are prevalent on single lines (e.g., statement creation and execution lines), violating the one-action-per-line principle. 6. Flow: High-level flow is natural (setup, execute, cleanup), but the extremely long, chained calls and casts `(SessionImplementor)` severely disrupt detailed reading and comprehension.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

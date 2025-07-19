@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Score is low due to severe anti-patterns. An empty catch block dangerously swallows exceptions, hiding potential test failures. The custom 'for' loop for waiting is a verbose and error-prone alternative to standard framework waits. Hard-coded 'magic string' locators and duplicated code blocks significantly harm clarity and maintainability, making the test's intent difficult to parse and trust.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

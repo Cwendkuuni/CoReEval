@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The method has good initial structure with null/identity checks, but deteriorates into a single massive return statement with excessive nesting and multiple inline conditions. The ternary operators are deeply nested (5+ levels) making the logic extremely difficult to follow. While the goal is clear (compare tables), the implementation is unnecessarily complex and would benefit from breaking the comparison into separate, well-named helper methods for schema and catalog comparisons.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

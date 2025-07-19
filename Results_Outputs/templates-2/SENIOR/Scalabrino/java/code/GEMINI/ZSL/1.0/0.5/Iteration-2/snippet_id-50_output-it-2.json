@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure (2.5/3): Logical overall; `rowItem` extraction is locally complex. Nesting (1.5/3): Reaches 4 levels (if->for->for/if->if), reducing ease of reading. Goal (3/3): Clear - update UI selection for new targets; flags manage re-entrancy. Length (2/3): Moderately long for its task; `rowItem` logic and loops could be more concise with helpers. Inline Actions (1.5/3): `rowItem` line is a complex chain of multiple actions; `target = ((Fig) target).getOwner()` also combines actions. Flow (1.5/3): Disrupted by the very complex `rowItem` retrieval (multiple calls, casting) and state management flags which require careful attention.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

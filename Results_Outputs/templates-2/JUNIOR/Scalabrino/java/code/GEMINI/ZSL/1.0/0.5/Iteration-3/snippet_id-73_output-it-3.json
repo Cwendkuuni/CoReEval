@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical: a new thread is created for test execution with a `finally` block ensuring `runFinished()` is called. Nesting is moderate (4 levels) due to the anonymous `Thread` class and `try` block; this is not flat and slightly impacts reading flow. The goal of asynchronous test execution is clear. Code length is concise. Inline actions are well-managed, with one main action per line. Reading flow is generally natural, but the anonymous class syntax adds verbosity.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

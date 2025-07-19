@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is very low. Cryptic names (`p001`, `w000`) and poor formatting (multiple statements/line: `p101=p001; p101.z+=1;`) obscure logic. Absence of comments, especially GPU-specific, is critical. `d_output` access features verbose, repeated index math and `+=` ops hinting at unaddressed atomicity needs. The `}` before `__syncthreads()` makes kernel organization unclear or flawed. Synchronization purpose isn't evident from the snippet.",
+  "groundtruth_score": 2.6292135715,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

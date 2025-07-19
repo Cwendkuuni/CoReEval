@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Kernels `sa_step` & `sa_selection` have clear names & good organization. Formatting is consistent. Thread indexing is mostly logical (e.g., `posID`), suggesting coalesced access. `__syncthreads` is used clearly. Readability is significantly hampered by undefined macros (`IMUL`, `BETTER_THAN`) and a complete lack of comments, making full comprehension of indexing and selection logic difficult without external context.",
+  "groundtruth_score": 3.6666667461,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

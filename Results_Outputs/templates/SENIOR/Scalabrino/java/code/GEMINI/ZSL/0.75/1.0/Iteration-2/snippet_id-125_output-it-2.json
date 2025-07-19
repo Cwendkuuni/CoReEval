@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Generally clear naming (`currThreadException`, `stuckThread`) and logical structure. Indentation is good, and complexity is low. Readability is reduced by the lack of comments, which would be beneficial for explaining the `fLookForStuckThread` field's role and the overall stuck thread detection logic. The method `createTimeoutException` also has a significant side effect (`thread.interrupt()`), which is somewhat unexpected for a 'create' method and slightly obscures its precise responsibility.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

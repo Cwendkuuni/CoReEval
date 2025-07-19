@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical (try-finally for lock, grouped updates). Good.\n2. Nesting: Flat (single try block, no nested loops). Good.\n3. Understandable Goal: Clear (Javadoc, method name, atomic updates for stats). Good.\n4. Code Length: Concise. Good.\n5. Inline Actions: Poor; `for` loop headers pack multiple actions (get, complex CAS condition, re-get) into single lines, reducing clarity.\n6. Reading Flow: Impeded; the dense, idiomatic CAS `for` loops are unnatural for general readers, requiring effort to parse.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

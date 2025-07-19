@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code Structure: Logical (lock, atomic updates). Nesting: Flat (single try-finally). Understandable Goal: Clear (good Javadoc, names). Code Length: Concise. However, Inline Actions criterion is poorly met: the CAS `for` loops (`for(...;...&&!...compareAndSet(...);...);`) pack multiple distinct operations (get, compare, conditional set, re-get) into single, dense lines. This also degrades Reading Flow, as these idiomatic but non-obvious loops require careful parsing, disrupting a natural top-down comprehension.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

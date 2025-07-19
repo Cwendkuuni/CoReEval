@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Logical if-else for property names, but `invokeLater` adds async complexity & there's repetition in handling 'incoming'/'outgoing'. Nesting: Moderate (3 effective levels due to `Runnable` and inner `if`s). Understandable Goal: Comment clarifies intent, but `eName == \"incoming\"` (string `==` comparison) and `TODO` comments create major ambiguity about correctness. Code Length: Acceptable, though minor redundancy exists. Inline Actions: Mostly one per line; `((Collection) trCollection).iterator().next()` is dense. Reading Flow: Disrupted by `invokeLater` (asynchronous nature) and critically by the questionable string comparison, which forces a reader to question the logic's validity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

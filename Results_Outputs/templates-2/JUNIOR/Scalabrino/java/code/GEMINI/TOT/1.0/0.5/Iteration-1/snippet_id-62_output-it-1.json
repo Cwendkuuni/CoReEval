@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code scores well on **Understandable Goal** (clear purpose from Javadoc/names), flat **Nesting** (single `try` block), and concise **Code Length**. However, the `for` loops used for atomic CAS updates significantly impair readability. These loops violate **Inline Actions** by packing multiple complex operations (get, compare, CAS, re-get) into single lines with empty bodies. This makes the **Code Structure** locally tangled and disrupts the **Reading Flow**, as the logic is dense and not immediately intuitive for many. While an efficient concurrency pattern, its low immediate clarity is a major drawback.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

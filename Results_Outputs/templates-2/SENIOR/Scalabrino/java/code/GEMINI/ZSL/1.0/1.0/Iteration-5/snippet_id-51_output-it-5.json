@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: logical loop/conditional, but tangled by `oldAction`'s unclear purpose (fetched via key, then only its key used, assumes not null). Nesting: flat (1 loop, 1 if-else). Goal: very clear. Length: method concise, but conditions are verbose. Inline actions: standard Java (one main action, parameters can be method calls). Flow: hampered by repetitive `newActions[i]` access (local var would help) and `oldAction` complexity.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

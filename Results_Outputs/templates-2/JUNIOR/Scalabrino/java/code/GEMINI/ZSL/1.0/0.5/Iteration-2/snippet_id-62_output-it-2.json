@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical (Criterion 1) with proper lock management. Nesting is minimal (Criterion 2). Goal is clear (Criterion 3) from Javadoc and names. Length is concise (Criterion 4). However, readability suffers due to the `for` loops for atomic updates. These lines violate 'Inline Actions' (Criterion 5) by packing complex conditions and `compareAndSet` operations into the loop header. This makes the 'Reading Flow' (Criterion 6) unnatural for these critical update lines, requiring careful parsing of the CAS logic.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

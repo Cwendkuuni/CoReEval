@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical (loop with conditionals). Use of `oldAction` to get a key already available via `newActions[i].getKey()` is slightly tangled. `oldAction` lacks a null check after `shortcutHash.get()`, a potential issue.\n2. Nesting: Flat. A single `for` loop contains one level of `if-else if-else` structure, which is good for readability.\n3. Goal: Clear. The method name `saveShortcuts` and Javadoc clearly state the intent to save actions to configuration.\n4. Length: Mostly concise. Conditions like `newActions[i].getCurrentShortcut() == null && ...` are verbose. Repeated calls to `Configuration.makeKey(oldAction.getKey())` and `newActions[i]` could be reduced by using local variables.\n5. Inline Actions: Generally one main action per line. Nested method calls as arguments (e.g., `Configuration.makeKey` within `setString`) are present but acceptable.\n6. Flow: Natural top-down flow. The logic of `oldAction` (its necessity and safety) slightly impedes smooth reading. Comments within conditional branches help clarify intent.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

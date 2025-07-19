@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Kernel structure is tangled with macro expansion (CUDA_SSHA_KERNEL_CREATE). Deep nesting in password processing loop. Goal is clear (SHA1 hash checking), but obscured by verbosity. Excessive parameter passing (16+ vars per call) harms readability. Some single-action lines, but many multi-action. Thread/block flow is unclear due to macro magic.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

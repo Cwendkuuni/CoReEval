@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: No Arrange-Act-Assert. The flow is obscured by a `case` statement, a `continue`, and a manual `for` loop for waiting. \n2. Test Names: No test name is provided. \n3. Assertions: The only assertion is `fail(\"timeout\")`, which is hidden inside a complex wait loop, making the verification condition unclear. \n4. Test Code Size: The code is compact, but the logic is not concise due to the verbose manual wait. \n5. Test Purpose Clarity: Extremely low. The intent is lost in procedural steps and control flow. \n6. Fixture Simplicity: The in-test setup (the custom wait loop) is complex and brittle.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

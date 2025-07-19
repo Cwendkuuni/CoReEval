@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The code's structure is fundamentally flawed, using a `case` label and `continue` to simulate a `goto`, which severely obscures the control flow. Naming is poor (e.g., 'label'), and magic numbers are prevalent. The custom timeout loop with `Thread.sleep` and an empty `catch` block is a dangerous anti-pattern that swallows exceptions, making the test brittle and hard to debug. The complete absence of comments exacerbates these readability issues.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

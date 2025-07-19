@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Naming is adequate. Structure is critically flawed: the first loop appears to be a busy-wait (per its `Thread.sleep` indentation), contrasting with the second polling loop; this inconsistency and the busy-wait are severe. Repetitive logic is also present. Indentation is poor and misleading, and try-catch formatting is non-standard. Absence of comments is a major issue, especially for empty generic catch blocks that swallow all exceptions. Use of raw `Thread.sleep` and poor exception handling reduce clarity and robustness.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

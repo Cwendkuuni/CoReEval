@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical, creating an exception for timeouts, optionally including stuck thread details. Nesting is shallow (max 2 levels). Goal is clear: create a detailed timeout exception. Length is concise. Inline actions are mostly good, but a few lines combine multiple operations (e.g., String.format in new Exception, Arrays.asList in constructor), slightly reducing perfect one-action-per-line. Reading flow is natural with clear conditionals.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: Logical with try-finally for locks and atomic ops. Nesting: Flat. Goal: Clear (Javadoc, names). Length: Concise. Inline Actions: The `for` loops for CAS operations are dense, packing multiple logical steps (get, compare, conditional set, re-get) into their headers. Reading Flow: Standard for locks, but the CAS `for` loops disrupt natural flow for unfamiliar readers, requiring specialized knowledge.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

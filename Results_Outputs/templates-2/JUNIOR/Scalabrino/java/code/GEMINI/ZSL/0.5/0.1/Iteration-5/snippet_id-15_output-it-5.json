@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code structure is tangled due to complex option parsing logic, especially for '--filter'. Nesting is severe (up to 6 levels), significantly harming readability and making the reading flow disorganized; this is the primary issue. The high-level goal (parsing options) is clear from the method name, but specific logic paths within the nested conditions are obscure. Code length is moderate, but its density is high; extracting the filter parsing logic would improve conciseness. Inline actions are generally good, adhering to one action per line. The reading flow is unnatural due to deep nesting, a 'break' statement within a nested conditional, and mixed return patterns.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Step 1: Naming of visible elements (e.g., `net_accept`, `client_fd`, `sock_fd`) is mostly clear and follows common C conventions. Some abbreviations like `casize` or `bptr` are acceptable but less explicit. Step 2: Structure is severely compromised. The snippet starts with a mid-function block (likely from `net_listen`), and `net_recv` is truncated. Only `net_accept` is presented as a complete, well-structured function. This fragmentation critically impairs overall understanding. Step 3: Indentation and formatting style within the visible, coherent blocks are consistent (Allman/GNU brace style, good spacing). Step 4: There is a complete absence of comments, which is a major detriment to readability and maintainability, especially for understanding context or non-obvious logic. Step 5: The `net_accept` function is short and has low complexity. Other functions are incomplete, but discernible parts suggest manageable complexity. The primary issues are severe fragmentation and lack of comments.",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

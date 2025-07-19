@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical progression from initial setup (stack trace, stuck thread check) to conditional exception creation and return. Nesting: Very flat, with `if` blocks only one level deep. Goal: Clear from method name (`createTimeoutException`), though `thread.interrupt()` introduces a side-effect not strictly part of 'creating'. Length: Concise for the logic involved (handling two potential exceptions, formatting). Inline Actions: Mostly one distinct action per line; object instantiations with parameters (e.g., `new Exception(String.format(...))`) are standard and readable. Reading Flow: Natural and sequential; conditional logic for `MultipleFailureException` is straightforward, though the mid-flow `interrupt()` is a slight disruption to a pure 'creation' flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

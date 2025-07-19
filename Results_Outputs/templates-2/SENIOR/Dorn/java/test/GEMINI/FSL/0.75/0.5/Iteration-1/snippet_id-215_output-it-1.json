@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Extremely poor structure; actions and assertions are completely interleaved, violating AAA. The verbose `for` loop with `Thread.sleep` for waiting is an anti-pattern. Test purpose is obscured by brittle XPath locators, magic numbers (90), and unclear calls like `RuntimeVariables.replace`. The `case 3:` suggests a monolithic, hard-to-understand test method. Assertions are poorly positioned and difficult to read.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

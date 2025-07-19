@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel structure is obscured by a complex macro; variable names like b0-b15, p0-p15 are cryptic, severely hindering data flow tracking. GPU-specific comments are absent. While thread indexing is clear and shared memory is utilized, the extreme variable proliferation, macro-based logic (including ##length## token pasting), and unclear synchronization aspects result in very low readability and high complexity for the kernel part.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Structure: No clear Arrange-Act-Assert. The code mixes waiting, acting, and asserting. The `case` statement is a major anti-pattern. \n2. Names: No test name is provided. \n3. Assertions: Hard to read due to brittle XPath locators and regex. \n4. Size: Verbose and inefficient custom wait loop with `Thread.sleep`. \n5. Purpose: Obscured by magic numbers (`li[6]`) and lack of context. \n6. Fixture: The custom wait loop is complex inline setup.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; distinct paths for `bufferReader` vs. `getParent()`, then optional buffering. Clear separation.\n2. Nesting: Flat; max 2 levels (e.g., `if { if {}}`), enhancing readability.\n3. Goal: Clear; `internalNextEvent()` gets next XML event, managing a buffer. Comments & names help.\n4. Length: Concise; appropriate for its dual-path logic and buffering rules.\n5. Inline Actions: Good; mostly one distinct action per line. Conditions are standard and clear.\n6. Flow: Natural; top-down, conditional logic and return paths are easy to follow.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

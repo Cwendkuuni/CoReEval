@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal is clear (Javadoc/name). Structure is logical (`try-finally` for lock), nesting minimal. Method length is concise. Readability suffers greatly from `for` loops for atomic updates: they pack multiple actions (get, compare, CAS, re-get) into headers with empty bodies, violating 'one action per line'. This makes reading flow unnatural/disorganized for those unfamiliar with this dense CAS spin-lock pattern, making the core logic appear tangled.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

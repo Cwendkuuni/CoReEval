@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code readability is very low. The primary issue is the `while/switch/label/continue` structure, creating obscure, goto-like control flow that's extremely hard to follow. Other detractors include: poor variable naming ('label'), magic numbers/strings (e.g., \"30000\", locators), brittle XPath locators, lack of comments explaining the complex logic, an empty catch block hiding potential errors, repetitive code, and the use of `Thread.sleep` instead of explicit waits.",
+  "groundtruth_score": 2.8064515591,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

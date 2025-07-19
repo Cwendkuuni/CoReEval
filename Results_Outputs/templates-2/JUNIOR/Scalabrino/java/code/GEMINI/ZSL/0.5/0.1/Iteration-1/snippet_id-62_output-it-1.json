@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal is clear via Javadoc/name, nesting is flat, and length is concise. However, readability suffers significantly due to the `for` loops used for atomic compare-and-set operations. These loops violate 'One action per line' by packing complex get/compare/set/re-get logic into a single line, disrupting the natural reading flow and making the core structure less immediately logical. While clever, this pattern requires careful parsing, reducing overall clarity.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

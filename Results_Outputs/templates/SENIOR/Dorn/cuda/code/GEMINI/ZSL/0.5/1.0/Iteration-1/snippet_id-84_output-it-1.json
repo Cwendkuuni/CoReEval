@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Extensive macro use (CREATE_SHA1_CH_KERNEL) for kernel logic obscures structure. GPU-specific comments are entirely absent. The crucial `chain_index`'s derivation from CUDA thread/block indices is missing, hindering analysis of memory access patterns (e.g., `OutputArray32`) and thread workload distribution. While some names are descriptive (SHA1_Candidate_Device_Chain_Length), overall complexity is high and low-level details (b0-b15) dominate.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

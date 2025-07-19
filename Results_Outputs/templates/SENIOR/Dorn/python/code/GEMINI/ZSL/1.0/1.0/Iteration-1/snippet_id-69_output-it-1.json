@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code has clear function names and good indentation. However, its readability is severely hampered by the convoluted and undocumented initialization of the `codes` dictionary. The pattern `codes[name] = codes[hex_string]`, multiple layers of aliasing, and a confusing reassignment (`white` = `bold`) create high cognitive load and potential bugs. The lack of comments explaining this non-obvious data structure is a major weakness, decreasing maintainability.",
+  "groundtruth_score": 3.6263735294,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

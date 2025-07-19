@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical: it iterates elements, checks for 'element-collection', then sequentially calls helpers for sub-parsing. Nesting is flat (for->if). Goal is very clear due to Javadoc, name, and the explicit string check. Code length is an issue: the `if` block is long with ~20 distinct helper calls, reducing conciseness. Inline actions are good (one per line). Reading flow is sequential but very dense due to the numerous calls, making it effortful to grasp the complete transformation.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

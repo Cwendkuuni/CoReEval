@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "This code is moderately readable with a clear purpose, each kernel binds a texture to a specific variable (sourceTexture, positionFieldTexture, maskTexture, sourceMatrixTexture). However, there is some nesting, particularly in the binding of the sourceMatrix texture to the device. Additionally, the code is not overly verbose but could be somewhat more concise, such as by using CUDA array functions for initializing the sourceRealToVoxel_d array. Lastly, the reading flow is natural but could be improved by separating the unbinding of textures from the kernel call for better organization.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

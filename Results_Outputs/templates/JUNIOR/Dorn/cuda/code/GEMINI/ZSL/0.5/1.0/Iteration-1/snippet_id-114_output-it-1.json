@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Extensive macro use (`CUDA_SSHA_KERNEL_CREATE`) obscures kernel definition. Functions take excessive similar arguments (e.g., `b0`-`b15`), hindering data flow/memory access pattern understanding. Formatting is inconsistent within the loop. Thread/block indexing and explicit synchronization are absent in snippet. GPU-specific comments are sparse. Overall complexity is very high due to argument patterns and macros.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

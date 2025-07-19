@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical flow: initialize optimistic lock state, get loaded state if needed, determine delete SQL, execute deletes. Not tangled.\n2. Nesting: Max depth of 2 (one 'if' inside another), generally flat and easy to follow.\n3. Goal: Clear from method name ('delete') and Javadoc. Logic aligns with ORM entity deletion, including optimistic locking considerations.\n4. Length: Concise for its functionality (approx. 20 lines of code), handling specific ORM logic without unnecessary verbosity.\n5. Inline Actions: Mostly one distinct action per line. The boolean assignment for `isImpliedOptimisticLocking` combines checks but is a common pattern.\n6. Reading Flow: Natural top-down progression with clear conditional branches. Comments effectively explain the rationale behind key logic blocks, aiding comprehension.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

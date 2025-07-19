@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Host-side setup for a CUDA kernel. Naming is mostly clear (e.g., `_d` suffix, `c_` for symbols); grid/block names are descriptive but verbose. Code is well-organized into logical sections (symbol/texture binding, grid setup). Formatting is consistent. GPU-specific comments mark sections but lack detail on design rationales (e.g., why `NMI` is a symbol). Memory setup (symbols, textures) indicates good practice for kernel performance. Grid/block dimension calculations are standard. `CUDA_SAFE_CALL` implies robust error handling.",
+  "groundtruth_score": 3.9411764145,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

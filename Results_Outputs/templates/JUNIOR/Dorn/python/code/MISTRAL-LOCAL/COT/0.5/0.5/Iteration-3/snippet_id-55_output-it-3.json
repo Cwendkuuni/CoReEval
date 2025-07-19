@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code starts with a clear copyright notice and license information, which is a good practice. However, the naming of the class `TempFiles` is not very descriptive, as it does not immediately convey its purpose. The function `get_temp_file` has a clear and descriptive name. The structure and organization of the code is good, with functions and classes logically grouped together. Indentation is consistent and follows the PEP 8 style. Comments are present and relevant, explaining the purpose of the `TempFiles` class and the `get_temp_file` function. The function length is reasonable, but the overall complexity could be reduced by extracting the common operation of registering the temporary file into a separate method within the `TempFiles` class. The function `cleanup` has a high complexity due to the try-except block and the platform-specific code. The use of `pylint: disable-msg=W0702` is a good practice to suppress warnings, but the comment could be more descriptive.",
+  "groundtruth_score": 2.6344537735,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

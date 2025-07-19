@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is severely impacted by unconventional control flow, including a switch-case structure that mimics a 'goto' and a poorly constructed 'for' loop for waiting that uses Thread.sleep and an empty catch block. The code is littered with magic strings (hardcoded XPath locators) and magic numbers (timeouts), making it brittle and difficult to maintain. The lack of abstraction (like the Page Object Model) requires deep inspection to understand intent.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

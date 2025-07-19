@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has clear naming (e.g., `executionMinTime`) and structure (lock with try-finally). Javadoc and comments explain concurrency choices well. Indentation is standard. The primary readability challenge comes from the dense `for` loops implementing `compareAndSet` (CAS) logic for min/max updates. While an efficient concurrency pattern, these loops are not immediately obvious and require familiarity with CAS, impacting ease of comprehension for some readers.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code benefits from `CUDA_SAFE_CALL` macros for error handling and logical grouping of API calls. However, readability is severely hampered by poor naming conventions, mixing extremely verbose names (e.g., `Grid_reg_getVoxelBasedNMIGradientUsingPW`) with cryptic ones (`G1`, `B1`). The complete absence of comments to explain the algorithm, texture purposes, or kernel launch configuration makes the code difficult to maintain and understand.",
+  "groundtruth_score": 1.2625482082,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

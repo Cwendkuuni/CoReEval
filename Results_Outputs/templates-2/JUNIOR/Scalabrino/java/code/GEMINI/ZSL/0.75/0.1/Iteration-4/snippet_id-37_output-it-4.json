@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "1. Structure: Partially logical (try-catch), but the `if` condition `(getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)` introduces tangled logic, likely due to an erroneous recursive call. 2. Nesting: Good; flat with a maximum of two levels. 3. Goal: Method name suggests the goal, but the `if` check's purpose is highly ambiguous due to the confusing `getSqlTypeCode()` call. 4. Length: Concise and appropriate. 5. Inline Actions: Mostly one action per line; `type.sqlTypes(mapping)[getTypeIndex()]` is slightly dense. 6. Flow: Disorganized; the recursive `getSqlTypeCode()` call within the `if` disrupts natural reading and understanding of the intended logic.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

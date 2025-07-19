@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; it first checks the event's property name, then retrieves and casts the new value, checks for null, and finally performs a series of update actions. This sequence is clear and well-organized. 2. Nesting: Flat; there are only two levels of `if` statements, which is minimal and easy to follow. 3. Understandable Goal: Clear; the method name `propertyChange` and the specific check for `ProjectManager.CURRENT_PROJECT_PROPERTY_NAME` clearly indicate its purpose is to react to changes in the current project and update relevant application components. 4. Code Length: Concise; the method is short and to the point, performing its intended operations without unnecessary lines of code. 5. Inline Actions: Mostly one logical action per line. Method chaining like `evt.getPropertyName().equals(...)` or `TargetManager.getInstance().setTarget(...)` is standard Java practice and represents a single conceptual step. 6. Reading Flow: Natural; the code reads top-down, and the conditional logic guides the flow in an intuitive manner.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Structure: Logical; setup (context, clearing collections), then a loop for processing collection entries. Not tangled.\n2. Nesting: Flat; maximum nesting depth is 2 (for-loop containing an if-else), which is shallow and easy to follow.\n3. Goal: Clear; the method name `postFlush`, initial comments, and ORM-specific terms (PersistenceContext, CollectionEntry) clearly indicate managing collection states after a database flush.\n4. Length: Concise; the method is appropriately sized for its specific tasks without unnecessary verbosity.\n5. Inline Actions: Mostly one logical action per line; chained calls like `persistenceContext.getCollectionsByKey().clear()` are common and readable for single conceptual operations.\n6. Flow: Natural; logic proceeds top-down from setup, through iteration over entries, to conditional processing (remove or re-map), making it easy to follow.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical; outer `if` filters relevant events, inner `if`s handle specific stereotype add/remove cases. Not tangled.\n2. Nesting: Flat (max depth 2), which is good for readability.\n3. Understandable Goal: Clear; method name `updateListener` and logic checking for \"stereotype\" property changes on `modelElement` clearly indicate intent. Comments support this.\n4. Code Length: Concise; appropriate for the task it performs.\n5. Inline Actions: Mostly one distinct action or logical check per line. Compound `if` conditions are standard.\n6. Reading Flow: Natural top-down flow. Guard condition followed by specific case handling.\nOverall good readability. Minor points: very long compound `if` conditions could be broken down with intermediate boolean variables for slightly better clarity, and `obj` variable name is generic.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

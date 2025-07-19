@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical, not tangled; a new thread is created for the test, and a try/finally block ensures `runFinished()` is called. 2. Nesting: Not flat, moderately nested (3 levels: method > anonymous inner class > try block). 3. Understandable Goal: Clear; the method `runTest` aims to execute a `Test` asynchronously. 4. Code Length: Concise for creating a thread with this execution logic. 5. Inline Actions: Good; generally one action per line (e.g., `t.start()`). 6. Reading Flow: Natural for this common Java idiom, though the anonymous inner class adds verbosity and indirection compared to modern alternatives, slightly impacting the directness of flow.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

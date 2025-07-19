@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Code exhibits severe readability and maintenance issues. It relies on anti-patterns like `Thread.sleep` and a busy-wait loop for synchronization instead of explicit waits. Empty catch blocks dangerously swallow exceptions, hiding potential errors. Brittle XPath locators and magic numbers are hardcoded and duplicated, violating the DRY principle and making the test fragile and difficult to understand or modify.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

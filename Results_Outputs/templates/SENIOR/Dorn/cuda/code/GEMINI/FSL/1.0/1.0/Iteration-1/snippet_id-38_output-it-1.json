@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Kernel uses macro-specialization, clear thread indexing, shared memory for 'charset', and likely coalesced output\u2014all good CUDA practices. However, the complete absence of comments for inherently complex SHA1 logic, coupled with dense macro formatting and numerous opaque constants/macro calls (e.g., SHA_TRANSFORM, SHA1_Generate_Device_...), severely hinders readability. Local variable names (b0-b15) are algorithm-specific but cryptic. `LoadMD5Registers...` in a SHA1 kernel function is potentially confusing.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

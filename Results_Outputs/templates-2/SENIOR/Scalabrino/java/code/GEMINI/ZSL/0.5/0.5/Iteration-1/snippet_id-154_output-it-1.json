@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "1. Structure: Logical `if-else if` but `invokeLater` adds a layer. \n2. Nesting: Deep (6 levels), significantly reduces readability. \n3. Goal: Critically flawed by `eName == \"incoming\"` (use `equals()`); comment describes intent not met. TODOs add to ambiguity. \n4. Length: Moderately concise. \n5. Inline Actions: Some multi-action lines (e.g., `iterator().next()`). \n6. Flow: Disorganized by deep nesting, `invokeLater`, and the critical string comparison bug.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

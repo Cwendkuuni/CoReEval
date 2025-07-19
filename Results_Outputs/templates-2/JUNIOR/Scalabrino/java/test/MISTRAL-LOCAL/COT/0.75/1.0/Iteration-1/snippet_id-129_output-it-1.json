@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Test Structure: Clear Arrange-Act-Assert usage is present, but the 'Act' part is implicit in the persist(c2) and the Assert is in the catch block, which can be made more explicit. 2. Test Names: testOneToOnePropertyRefGeneratedIds is descriptive, but it doesn't clearly state the expected behavior, making it less understandable. 3. Assertions: Clear and easy to follow, as the test asserts that a TransientObjectException is thrown when flushing the session. 4. Test Code Size: Compact and concise, but could be made more so by extracting the setup code into a method and moving the cleanup into a separate finally block. 5. Test Purpose Clarity: The purpose of the test is to verify that a TransientObjectException is thrown when flushing the session with a child entity that has a one-to-one relationship with a transient ChildInfo entity. However, this purpose is not clearly stated in the test name. 6. Fixture Simplicity: Simple setup code, but the cleanupData() method is not shown, making it difficult to assess its complexity.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

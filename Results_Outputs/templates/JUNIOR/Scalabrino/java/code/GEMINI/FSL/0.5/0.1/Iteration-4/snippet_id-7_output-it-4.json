@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Clear naming (e.g., `loadBundle`) and Javadoc. `LOG.debug` statements aid traceability. The structure is logical for resource loading with fallbacks. Readability is reduced by inconsistent indentation (notably in a multi-line `LOG.debug`, potentially mixed tabs/spaces) and the use of a raw `Iterator` with casting, which is less concise and type-safe than modern for-each loops. Nested `try-catch` blocks contribute moderate complexity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; the outer `if` correctly filters relevant events, followed by specific handlers for add/remove cases. Not tangled. 2. Nesting: Flat; maximum nesting depth is 2, which is good and avoids complexity. 3. Understandable Goal: Clear; method name `updateListener` and logic focusing on \"stereotype\" property changes make the purpose evident. 4. Code Length: Concise; the method is appropriately sized for its functionality without verbosity. 5. Inline Actions: `if` conditions combine multiple checks (e.g., `instanceof && methodCall()`). While common, this is technically multiple logical actions per line. Actions within blocks are singular. 6. Reading Flow: Natural and top-down, aided by comments. Compound conditions in `if` statements require minor additional parsing effort but do not make it disorganized.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

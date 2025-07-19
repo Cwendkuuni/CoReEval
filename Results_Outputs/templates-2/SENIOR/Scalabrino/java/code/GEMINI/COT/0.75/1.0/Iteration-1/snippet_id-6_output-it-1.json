@@ -1,0 +1,7 @@
+{
+  "score": "20",
+  "reasoning": "1. Structure: Logical - sequentially checks for `\\n`, then `\\r`, with a final default return. 2. Nesting: Flat - `if` statements are at the same top level, with only one level of nesting for their bodies. 3. Goal: Clear - Javadoc (`find the start of a line-end`) and explicit char checks (`\\n`, `\\r`) clearly state the purpose of identifying line-ending characters. 4. Length: Concise - minimal lines, no extraneous code for its function. 5. Inline Actions: One action per line - assignments (e.g., `hasLf = true`) and `return` statements are on separate lines. 6. Reading Flow: Natural - top-down execution, early returns for matched conditions simplify logic and make it easy to follow.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 5.0,
+  "likert_category": "readable"
+}

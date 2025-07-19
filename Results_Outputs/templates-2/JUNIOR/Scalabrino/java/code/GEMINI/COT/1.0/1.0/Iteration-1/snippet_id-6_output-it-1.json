@@ -1,0 +1,7 @@
+{
+  "score": "20",
+  "reasoning": "1. Code Structure: Logical; sequential independent `if` checks for `\\n` and `\\r` ensure clarity, avoiding tangled logic.\n2. Nesting: Flat; `if` blocks are at the same shallow level, not nested within each other, promoting easy reading.\n3. Understandable Goal: Clear; Javadoc and code unambiguously show the method detects line-end characters and sets specific boolean flags (`hasLf`, `hasCr`).\n4. Code Length: Concise; the method is minimal and directly achieves its purpose without unnecessary lines or verbosity.\n5. Inline Actions: One action per line; assignments (e.g., `hasLf = true;`) and `return` statements are on separate lines.\n6. Reading Flow: Natural; logic flows top-down with early returns for matched characters, making it very easy to trace.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 5.0,
+  "likert_category": "readable"
+}

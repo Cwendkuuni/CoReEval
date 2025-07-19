@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good indentation and structure (try-catch). Method/variable names (e.g., `getSqlTypeCode`, `mapping`) are mostly clear. However, the call to `getSqlTypeCode()` (no-args) within method `getSqlTypeCode(Mapping mapping)` is highly confusing due to name collision, severely impacting readability. Lack of comments for this potentially non-obvious logic and for `getTypeIndex()` is a drawback. Exception messages are informative.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

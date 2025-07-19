@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code's goal (asynchronous test execution with cleanup) is clear, and its structure is logical for this task. It's concise and generally uses one action per line. However, readability is impacted by deep nesting: the core action `test.run(result)` is 5 indentation levels deep (relative to class definition) due to the anonymous inner class, its `run` method, and the `try` block. This makes the reading flow less direct, moving it away from 'flat', despite the overall logic being sound.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

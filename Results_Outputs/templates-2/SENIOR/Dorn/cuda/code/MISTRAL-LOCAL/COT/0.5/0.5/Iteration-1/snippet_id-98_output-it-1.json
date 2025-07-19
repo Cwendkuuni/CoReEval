@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Kernel Structure: The code is organized into a single kernel with a clear purpose - performing a SHA-1 transformation and password cracking. However, the large number of block and shared memory variables (b0-b15, p0-p15) could be considered tangled. (2/5)\nNesting: The code is deeply nested due to the recursive nature of the SHA-1 transformation and password cracking functions. This makes it difficult to follow the logic flow. (1/5)\nUnderstandable Goal: The purpose of the kernel is clear, but the specifics of the SHA-1 transformation and password cracking might be ambiguous to someone unfamiliar with these algorithms. (3/5)\nCode Length: The code is concise for the tasks it performs, but the large number of variables and nested functions make it somewhat verbose. (3/5)\nInline Actions: Multiple actions are performed per line, which can make the code harder to read. (2/5)\nReading Flow: The thread/block indexing seems natural, but the deeply nested structure and large number of variables make it difficult to follow the logic flow. (1/5)",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

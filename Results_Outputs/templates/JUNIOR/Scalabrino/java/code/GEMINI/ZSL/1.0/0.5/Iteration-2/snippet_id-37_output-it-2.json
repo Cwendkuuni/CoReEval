@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming (e.g., `sqlTypeCode`, `mapping`) is mostly clear, though `getValue()` and `getType()` are generic. Structure (try-catch) and indentation are correct. Readability is notably reduced by the `if` condition: `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`. This involves a potentially redundant repeated call to `getSqlTypeCode()` (a presumed no-arg getter), making the comparison less direct. Lack of comments for this check further obscures intent. Exception messages are informative.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

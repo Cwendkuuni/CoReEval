@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from extremely long method chains (Law of Demeter violation) and repeated casting, e.g., `((SessionImplementor)session).getTransactionCoordinator()...`, making it hard to follow. Absence of comments for SQL operations and the ignored exception further reduces clarity. While indentation is good, the high cognitive complexity from deep object navigation severely impacts readability and maintainability.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

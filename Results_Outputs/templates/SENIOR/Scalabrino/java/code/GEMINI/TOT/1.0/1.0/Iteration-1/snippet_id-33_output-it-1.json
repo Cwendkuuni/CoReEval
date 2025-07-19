@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code benefits from a clear Javadoc, good method signature formatting, standard indentation, and proper try-catch resource management. Naming is generally descriptive (e.g., `getResultSet`, `autodiscovertypes`). However, the very long chained method call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` significantly impairs readability and clarity, suggesting high coupling and violating the Law of Demeter. This is the primary factor preventing a higher score.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

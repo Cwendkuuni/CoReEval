@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Goal is somewhat clear via comments, but TODOs add ambiguity. Structure: `if/else if` is logical, but `invokeLater` adds a layer & `tr` logic is repeated (tangled). Nesting is moderately deep (4-5 levels in `run`). Length: increased by repetition. Inline Actions: multiple actions/line (e.g., casting, iter.next). Flow: disrupted by `invokeLater`, `eName == \"string\"` (bug/distraction), TODOs, & repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

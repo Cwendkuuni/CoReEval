@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code suffers from inconsistent naming conventions (e.g., `set_inViewMatrix`, `detector_rotat`) and poor formatting, particularly the dense, hard-to-read matrix element assignments. It employs an unsafe `MAX` macro instead of an inline function. The function unnecessarily uses `calloc`/`free` for temporary variables that should be on the stack, mixing memory management with logic and increasing complexity and risk. Commented-out includes suggest messy code.",
+  "groundtruth_score": 3.2063491344,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

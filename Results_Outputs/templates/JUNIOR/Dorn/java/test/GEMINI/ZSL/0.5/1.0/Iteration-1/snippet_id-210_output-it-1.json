@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Indentation is correct, but overall readability is very low. Critical issues include: pervasive magic numbers (e.g., 90, 30000), extremely complex and fragile XPath locators embedded directly, and a complete absence of comments. Duplicated polling loops with dangerous empty catch blocks (swallowing all exceptions) severely hinder understanding and debugging. Obscure names like '_126_keywords' and repetitive 'RuntimeVariables.replace(\"\")' calls further reduce clarity.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

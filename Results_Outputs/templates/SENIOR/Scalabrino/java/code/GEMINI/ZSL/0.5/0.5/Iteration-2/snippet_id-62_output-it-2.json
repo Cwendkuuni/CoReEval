@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Excellent naming and clear Javadoc. Structure is sound with `try-finally` for lock management, and `AtomicLong`s are used effectively for concurrency. The `for(;;);` style CAS loops for min/max, while very concise and a common concurrent idiom, can be dense for those less familiar, slightly impacting immediate parseability. Comments clarify lock strategy and performance considerations. Overall, high-quality, efficient concurrent code.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

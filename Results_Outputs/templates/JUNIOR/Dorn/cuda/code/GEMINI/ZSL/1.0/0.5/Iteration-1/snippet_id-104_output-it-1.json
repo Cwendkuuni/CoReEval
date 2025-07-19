@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code exhibits good readability with clear naming conventions (e.g., `et_..._kernel`, `g_`/`s_`/`c_` prefixes) and consistent formatting. Kernel organization is logical. Thread indexing and boundary checks are well-implemented. Memory access patterns are efficient, featuring coalesced global accesses and appropriate shared memory usage. Synchronization (`__syncthreads` correctly omitted) is clear upon analysis. GPU-specific comments are sparse; more detail on algorithmic mapping would enhance clarity. The `BLOCK` macro's definition is external to the snippet.",
+  "groundtruth_score": 2.6045198441,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

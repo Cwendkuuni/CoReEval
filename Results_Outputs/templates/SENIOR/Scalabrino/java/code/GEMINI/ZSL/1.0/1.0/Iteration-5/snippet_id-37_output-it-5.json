@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good structure and indentation. Naming is mostly adequate, but `getSqlTypeCode(Mapping)` calling a presumed `getSqlTypeCode()` (getter) significantly adds to cognitive load due to similarity; a more distinct name for the calculation method is needed. The `if` condition is dense with repeated calls to this getter. No comments clarify the validation logic. Exception messages are informative but built with verbose string concatenation. Low cyclomatic complexity, but moderate cognitive load.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

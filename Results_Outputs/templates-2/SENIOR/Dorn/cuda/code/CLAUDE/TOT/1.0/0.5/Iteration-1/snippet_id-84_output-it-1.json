@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The CUDA experts agree this code has poor readability. The kernel structure is disorganized with unclear thread/block indexing. There's excessive nesting in conditionals and loops. The purpose is somewhat clear (SHA1 hashing) but implementation details are confusing. Code is verbose with multiple actions per line (especially in SHA_TRANSFORM). Memory access patterns are non-coalesced with complex indexing that hinders warp efficiency.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

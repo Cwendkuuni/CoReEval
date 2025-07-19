@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Very low readability. Critical issues: empty exception catch block severely hinders debugging. Repetitive polling loops with magic numbers (e.g., `90`, `1000`) and `Thread.sleep` indicate poor wait strategy. The second loop is incomplete, obscuring its function. Lack of comments for non-trivial logic. While some method names are clear, overall structure and error handling are problematic.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

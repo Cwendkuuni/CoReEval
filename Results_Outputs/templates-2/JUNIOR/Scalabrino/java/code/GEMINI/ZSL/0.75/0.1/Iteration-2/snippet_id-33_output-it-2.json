@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical (try-catch, sequential steps) and nesting is shallow (max 2 levels). The goal is very clear due to explicit Javadoc and a descriptive method name. Code length is concise for its functionality. The reading flow is natural. However, readability is moderately impacted by long chained method calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`), which consolidate multiple conceptual actions onto single lines, violating the 'one action per line' principle and reducing immediate clarity on those lines.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

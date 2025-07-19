@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is severely low. Macros (SH, SVW) are cryptically named and used unconventionally to declare shared arrays (e.g., `SH(R,C)` helps form `sh[C][R]`). This non-obvious macro role is highly misleading. `SH` further implements transposed access (`sh[c][r]`), adding complexity. Terse variable names (W,H,V) and a total lack of comments for this mechanism, parameters (n,m,r), or kernel purpose ('_AD') make the code exceptionally hard to parse and maintain.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

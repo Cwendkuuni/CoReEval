@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Score reflects severe readability issues: numerous cryptic, brittle XPath locators ('magic strings') dominate the code. A complete absence of comments makes test intent and flow obscure. Custom polling loops with empty catch blocks are poor practice, hiding potential errors and being less robust than explicit waits. The usage of `RuntimeVariables.replace` with literal string arguments also adds confusion.",
+  "groundtruth_score": 2.9604520798,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

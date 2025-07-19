@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; uses an anonymous thread for asynchronous test execution, with a `try-finally` block ensuring proper cleanup (`runFinished`).\n2. Nesting: Moderate (4 levels: method > anonymous class > run method > try block); this is a common pattern for inline threads, though not perfectly flat.\n3. Understandable Goal: Clear; the method name `runTest`, parameters, and the `runFinished` call in `finally` clearly indicate asynchronous test execution with guaranteed cleanup.\n4. Code Length: Concise; the code is appropriately short for creating, defining, and starting a thread with essential error/cleanup handling.\n5. Inline Actions: Good; mostly one distinct action per line. The anonymous class definition, though multi-line, is a single conceptual unit.\n6. Reading Flow: Natural; the logic flows well from defining the thread's task (run test, then cleanup) to starting the thread.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "The score is very low due to numerous anti-patterns. The test relies heavily on brittle, non-descriptive XPath locators and magic strings for values and timeouts, making it hard to read and maintain. A custom wait loop with an empty catch block dangerously hides potential errors. The code lacks structure, such as the Page Object Model, resulting in a noisy, repetitive, and unclear script. The business logic being tested is obscured by implementation details.",
+  "groundtruth_score": 3.3829786777,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

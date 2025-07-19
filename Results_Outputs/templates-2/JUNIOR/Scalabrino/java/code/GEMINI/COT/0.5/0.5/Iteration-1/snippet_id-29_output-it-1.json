@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Mostly logical with sequential `if`s. The first `if` combines multiple OR conditions, with a nested `if` specific to only one of these conditions, making its internal logic slightly tangled. (3/4)\n2. Nesting: Contains only one level of nesting, which is shallow and perfectly acceptable for readability. (3/3)\n3. Understandable Goal: The method name `isEntityClassType` is clear. The logic, checking `classType` against `AnnotatedClassType` enums and handling specific cases (non-entities, errors, entities), makes the purpose evident. (3/3)\n4. Code Length: Concise at 18 lines, including comments and braces. It effectively implements its logic without unnecessary verbosity. (3/3)\n5. Inline Actions: Adheres well to one main action per line. The multi-part boolean condition in the first `if` is standard and readable. (3/3)\n6. Reading Flow: Generally top-down: handles early `false` returns for non-entity types, then an error condition, and finally the `true` case. The complexity of the first `if` (combined ORs and a specific nested `if`) slightly impedes an otherwise smooth flow. (3/4)",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

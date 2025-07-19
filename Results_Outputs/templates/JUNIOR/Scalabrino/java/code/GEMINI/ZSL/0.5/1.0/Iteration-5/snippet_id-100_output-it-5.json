@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code exhibits extremely low readability due to excessive, repetitive method chaining into Hibernate internals (e.g., `getTransactionCoordinator().getJdbcCoordinator()`), violating the Law of Demeter. This makes the logic very hard to follow. The complete absence of comments for these complex, low-level DDL operations, coupled with an ignored exception, further degrades clarity. While indentation is correct, the high cognitive load and reliance on internal APIs make the code difficult to understand and maintain.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

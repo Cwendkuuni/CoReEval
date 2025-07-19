@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Very low readability. Heavy reliance on macros obscures essential CUDA aspects: kernel structure (though specialization is hinted by `MAKE_MFN_NTLM_KERNEL*`), thread indexing, detailed memory access patterns, and synchronization. Naming is mixed; `deviceGlobal*` is clear, `shared*` indicates shared memory, but single-letter variables and macro-generated names are opaque. The total absence of comments for intricate logic makes comprehension exceptionally difficult.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

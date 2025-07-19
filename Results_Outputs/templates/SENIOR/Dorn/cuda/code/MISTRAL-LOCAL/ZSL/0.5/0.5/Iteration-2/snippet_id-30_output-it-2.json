@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code has a clear structure with separate kernels for visible and hidden units, but the naming could be improved for better clarity. The GPU kernel organization is good. Formatting is consistent, but there are no GPU-specific comments to explain complex operations. Memory access patterns are not optimized for large data sets, leading to suboptimal performance. Thread/block indexing is used, but could be more explicit. Synchronization is clear, but the use of #ifdef for step size could lead to confusion. Complexity is moderate due to the presence of multiple kernels and conditional compilation.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

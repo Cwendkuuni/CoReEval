@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code has a logical structure with guard clauses and a standard loop/switch. Nesting is moderate but acceptable for a parser. However, the goal is ambiguous. The name `getElementText` implies reading a single element's text, but the loop condition (`!event.isEndDocument()`) and lack of an `END_ELEMENT` case mean it reads until the document ends or fails. This logical flaw makes the code's actual behavior contradict its stated goal, harming readability.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

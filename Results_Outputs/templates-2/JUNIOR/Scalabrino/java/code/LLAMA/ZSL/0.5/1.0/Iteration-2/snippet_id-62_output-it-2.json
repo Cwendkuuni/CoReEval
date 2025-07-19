@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical, with a clear purpose and concise length. The use of a read lock and try-finally block for thread safety is well-organized. However, the method has multiple inline actions (e.g., updating multiple variables within a single block) and some deeply nested blocks (e.g., the for loops with compareAndSet). The reading flow is mostly natural, but the use of compareAndSet and getAndIncrement methods may require some mental processing to understand the logic.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

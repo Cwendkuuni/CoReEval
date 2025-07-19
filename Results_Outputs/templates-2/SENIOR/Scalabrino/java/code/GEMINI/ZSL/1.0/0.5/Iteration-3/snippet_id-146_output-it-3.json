@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is mostly logical with sequential setters, but two `if` blocks for `customPersisterClassName` are tangled, using different conditions/contexts for the same source property and target setter, causing confusion. Nesting is flat (good). Goal (attribute binding) is clear. Length is acceptable for numerous configuration setters. Inline actions are good (one main action per line). Reading flow is mostly natural but significantly hindered by these confusing dual `if`s.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

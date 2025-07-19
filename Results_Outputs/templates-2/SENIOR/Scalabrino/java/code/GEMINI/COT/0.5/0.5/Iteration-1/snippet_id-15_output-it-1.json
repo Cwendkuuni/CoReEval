@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Code structure is tangled, mixing parsing, state mutation, and error handling. Nesting is extremely deep (up to 6 levels), making logic very hard to follow. The reading flow is disorganized due to manual loop counter modification (++i), multiple early returns, and a 'break' statement. The method's goal is ambiguous because of side effects on external state ('parserErrors', 'filter') and multiple, different return conditions. It's unnecessarily long and complex.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

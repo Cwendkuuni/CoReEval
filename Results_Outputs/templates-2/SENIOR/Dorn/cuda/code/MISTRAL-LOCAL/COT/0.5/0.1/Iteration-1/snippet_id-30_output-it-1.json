@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code demonstrates a moderately readable structure.  1. Kernel Structure: The kernels are organized logically, with separate kernels for visible and hidden units, and smaller kernels for smaller data sizes. However, the use of both global and inline kernels might confuse some readers.  2. Nesting: The code is not excessively nested, with the deepest nesting level being 3 (ComputeStatusUnits function).  3. Understandable Goal: The purpose of each kernel is generally clear, but the use of abbreviations like RBM, I, J, and INITIAL_BIAS_HIDDEN_UNITS might require some context to fully understand.  4. Code Length: The code is concise, with most functions having a reasonable number of lines. However, the RandomizeWeights function could be more concise by combining some of the kernel calls.  5. Inline Actions: There are multiple actions per line in some places, which could be improved for readability by separating them into multiple lines.  6. Reading Flow: The thread/block indexing is generally organized naturally, but the use of global variables and the conditional execution of different kernels based on data size might make the flow less straightforward.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

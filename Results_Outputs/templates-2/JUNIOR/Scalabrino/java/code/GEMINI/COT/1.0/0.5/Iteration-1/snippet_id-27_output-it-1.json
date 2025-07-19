@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Structure: Logical (2 loops for field/property), but redundant. (3/4)\n2. Nesting: Flat (max depth 2), good. (4/4)\n3. Goal: Method name clear, but map usage (e.g., `AccessType.FIELD` property put into `propertyAccessMap`) is highly confusing if map names are literal. Logic implies inverted map roles (e.g., `propertyAccessMap` for field-accessed items). Log messages are incorrect/misleading. (1/4)\n4. Length: Okay, but repetition in loops suggests potential for more conciseness. (2/3)\n5. Inline Actions: Good, one action per line. (3/3)\n6. Flow: Disorganized. Confusing map updates (due to naming) and incorrect log messages obscure data movement and make the intended logic hard to follow without assuming inverted map names. (1/2)",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

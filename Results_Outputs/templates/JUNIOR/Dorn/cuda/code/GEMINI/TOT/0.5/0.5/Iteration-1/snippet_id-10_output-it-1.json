@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code follows standard CUDA structure (kernel/host, shared memory tiling) with some descriptive naming (e.g., d_, s_ prefixes) and helpful section comments. However, readability is significantly reduced by highly complex arithmetic for shared memory indexing and halo boundary conditions, leading to dense logic. Long lines, partly due to verbose macro names, further hinder scannability. Critical non-obvious details, like the '+1' in s_Data, lack explanation.",
+  "groundtruth_score": 3.3333332539,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

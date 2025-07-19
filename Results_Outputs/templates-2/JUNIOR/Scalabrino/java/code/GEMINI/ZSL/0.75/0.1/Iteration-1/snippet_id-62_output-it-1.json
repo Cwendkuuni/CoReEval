@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Understandable Goal: Clear (4/4) via Javadoc/naming. Code Structure: Logical (3/4) with proper lock use. Nesting: Flat (3/3). Code Length: Concise (3/3). Readability severely impacted by dense CAS loops, e.g., `for(...get(); cond && !CAS(); ...get());`. These affect Inline Actions (multiple complex operations per line, 0/3) and Reading Flow (unnatural for many, requiring careful parsing, 1/3).",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

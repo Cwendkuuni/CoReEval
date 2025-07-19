@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Snippet is host code, not a CUDA kernel, making factors like kernel org, thread indexing & sync N/A (effectively 0 for readability score). Naming: `ppc` is obscure, `h_` prefix is a minor positive if for host data. Formatting: good. Comments: absent, making `ppc/2` limit & indexing purpose unclear (vital if data is for GPU). Memory access/indexing: `m*ppc/2+i` pattern not self-explanatory. Complexity: simple arithmetic but indexing adds cognitive load. Low overall clarity for CUDA context.",
+  "groundtruth_score": 2.4678361416,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

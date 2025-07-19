@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal is clear (Understandable Goal) & nesting is flat. Lock/try-finally provides logical structure (Code Structure). However, the CAS `for` loops significantly impact readability. They are concise (Code Length) but pack multiple complex operations (get, compare, set, retry) into single lines (Inline Actions). This makes the min/max update logic initially appear tangled (Code Structure) & disrupts natural reading flow (Reading Flow) for those unfamiliar with this advanced concurrency idiom.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure is logical (if-else if within `invokeLater`). Nesting is moderately deep (up to 4 levels including the Runnable). Goal is partially clear from a comment, but `TODO`s and incorrect string comparison (`eName == \"incoming\"`) create significant ambiguity. Length is acceptable, though with internal repetition. Some lines have multiple inline actions (casting, chained calls), reducing clarity. Reading flow is disrupted by `invokeLater`'s deferred execution, `TODO`s, the string comparison error, and repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Structure is somewhat logical with `if-else if` and a helpful comment. However, nesting reaches 3 levels within `invokeLater`. The stated goal is undermined by `TODO`s and a critical `eName == \"string\"` comparison (likely bug, should be `.equals()`), creating ambiguity about actual behavior. Code is longer due to repetitive blocks for 'incoming'/'outgoing'. Multiple actions per line (casting, chaining) are present. Reading flow is significantly disrupted by these issues and `invokeLater`.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

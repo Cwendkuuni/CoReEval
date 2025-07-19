@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is generally readable. It demonstrates clear organization of CUDA API calls (symbol/texture binding, kernel launch setup), consistent use of an error-checking macro (`CUDA_SAFE_CALL`), descriptive names for symbols and textures, and standard grid/block dimension calculations. GPU-specific comments mark sections. The primary factor slightly reducing readability is the extreme verbosity of grid/block variable names (e.g., `Grid_reg_getVoxelBasedNMIGradientUsingPW`), impacting conciseness. `cudaThreadSynchronize()` is clear but a full device sync. Good clarity overall.",
+  "groundtruth_score": 1.2625482082,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

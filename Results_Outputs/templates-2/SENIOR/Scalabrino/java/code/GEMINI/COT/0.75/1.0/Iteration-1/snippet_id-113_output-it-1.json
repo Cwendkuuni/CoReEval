@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical, with sequential byte assignments. Nesting: Excellent, completely flat. Understandable Goal: Clear, well-defined by Javadoc and method name. Code Length: Explicit assignments are clear but the repeated `(val << N) >> 56` bitwise pattern is less concise and direct than simpler shifts (e.g., `val >> M`), making it slightly verbose. Inline Actions: Good, one main assignment per line. Reading Flow: Sequential, but the chosen bit manipulation pattern is less intuitive than direct shifts for byte extraction, slightly hindering immediate comprehension of the byte value being extracted.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

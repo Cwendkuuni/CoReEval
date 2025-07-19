@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Code structure is tangled by 3 levels of nesting, significantly impairing reading flow. While the overall goal is discernible, long chained calls (e.g., `mappings.getObjectNameNormalizer().normalizeIdentifierQuoting(...)`) create lengthy lines and obscure the transformations' intent. A sequence of three assignments to `columnName` in one branch is verbose and its logic isn't immediately clear. The `//Do nothing otherwise` comment highlights an empty conditional block, adding to clutter.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

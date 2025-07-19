@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Consensus: The code's goal to run a test asynchronously is very clear, and the overall structure is logical with a proper try/finally block. However, readability is significantly harmed by the use of a verbose anonymous inner class. This creates deep nesting and unnecessary code length, which are major drawbacks. The reading flow is sequential but is interrupted by the nested blocks. A modern lambda would have greatly improved conciseness and flatness.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

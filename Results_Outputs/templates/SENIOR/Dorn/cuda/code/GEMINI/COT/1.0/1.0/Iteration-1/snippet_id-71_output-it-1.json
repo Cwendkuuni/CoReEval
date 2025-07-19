@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming (e.g., `realPosition`, `c_ActiveVoxelNumber`) & helpful high-level comments. Logical flow for voxel processing. Matrix transformation is verbose but explicit. The boundary condition (`voxelPosition.x <= sourceImageSize.x`) combined with the relative position calculation `(voxelPosition.x+0.5f)/c_SourceDim.x` is potentially problematic, as it can lead to texture coordinates >=1.0, requiring specific texture addressing modes. Internal indentation is mostly good, but the final closing brace is distinctly misaligned. Overall complexity is low.",
+  "groundtruth_score": 3.5999999046,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

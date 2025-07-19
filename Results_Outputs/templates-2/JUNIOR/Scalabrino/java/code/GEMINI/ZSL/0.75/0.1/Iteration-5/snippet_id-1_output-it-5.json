@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Goal: Clear (async test run). Structure: Logical (thread for async, try-finally for cleanup). Length: Concise. Inline Actions: Good (one per line). Flow: Natural for async. Nesting: Main issue; 4 levels (method > anon class > run > try) due to the anonymous inner class, reducing flatness. This makes it less 'highly readable' than a flatter alternative (e.g., lambda). The comment about 'VA/Java' and the commented-out line add slight obscurity.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

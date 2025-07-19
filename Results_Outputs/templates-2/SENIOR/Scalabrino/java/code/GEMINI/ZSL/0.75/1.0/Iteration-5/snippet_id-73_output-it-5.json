@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical for async test execution with cleanup in `finally`. Nesting is moderate (3 levels for anonymous `Thread` and `try` block), but standard for this pattern. The goal of running a test asynchronously is clear. Code length is concise for creating/starting a thread. Inline actions are well-managed (mostly one per line). Reading flow is natural: define thread, implement run logic, start. Overall readable, though anonymous class adds slight verbosity.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

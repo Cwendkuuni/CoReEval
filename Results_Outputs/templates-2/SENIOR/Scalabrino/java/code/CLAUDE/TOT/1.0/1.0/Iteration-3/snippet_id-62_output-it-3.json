@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure is logical with clear lock pattern, but the nested loops with CAS operations are tangled. Nesting is moderate. Goal is somewhat clear from method name and comments, but implementation details are complex. Length is reasonable for functionality. The inline CAS operations in the for loops combine multiple actions, making them hard to read. The flow is disrupted by complex atomic operations that require significant mental parsing. Concurrency handling is sophisticated but reduces readability.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

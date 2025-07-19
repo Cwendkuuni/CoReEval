@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is mostly logical with sequential setters, but the two consecutive `if`s for `customPersisterClassName` create tangled logic, as the second likely overwrites the first if the name is non-empty. Nesting is flat (good). The overall goal (attribute binding) is clear, though the intent of the two `if`s is ambiguous. Code length is acceptable for the number of properties set. Inline actions are good (one per line). Reading flow is natural for setters but disorganized by the confusing `if` logic, hindering comprehension.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

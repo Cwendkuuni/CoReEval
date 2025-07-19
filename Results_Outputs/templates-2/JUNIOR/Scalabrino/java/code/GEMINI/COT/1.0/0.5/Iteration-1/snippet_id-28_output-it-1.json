@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; operations are grouped by annotation (DiscriminatorColumn, Formula, Value, Options), making it easy to follow. Not tangled.\n2. Nesting: Flat; uses shallow single-level if-blocks and ternary operators, avoiding deep nesting and enhancing readability.\n3. Understandable Goal: Clear; the method name `processDiscriminatorProperties` and types like `XClass`, `EntityBinder`, and various annotations clearly indicate its purpose of ORM discriminator setup.\n4. Code Length: Concise; appropriate for handling several distinct annotation processing steps without being unnecessarily verbose.\n5. Inline Actions: Mostly one action per line. Ternary operators are used for conditional assignments; the one for `discrimValue` is slightly dense (combining check, get annotation, access value).\n6. Reading Flow: Natural; logic progresses sequentially from annotation retrieval to conditional processing and property setting, making it straightforward to understand.",
+  "groundtruth_score": 2.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

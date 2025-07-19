@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Goal is clear from Javadoc. Code length is concise; inline actions are one per line. However, Code Structure is tangled and Reading Flow disorganized by the initial `if (lists.contains(cls)) { lists.get(cls); }`. `contains()` (on Hashtable) checks for values while `get()` uses `cls` as a key, creating ambiguity that also affects Understandable Goal of this specific code block. The subsequent search logic is clearer but features 3-level Nesting (while->for->if), impacting flatness.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

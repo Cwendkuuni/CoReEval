@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Code structure is tangled, especially in '--filter' parsing (e.g., 'arg.equals(\"--filter\")' then '++i; if (i < args.length)') and the mid-loop 'break'. Nesting is deep (6 levels), severely impacting readability. The goal ('parseOptions') is clear. Code is unnecessarily long due to nested logic that could be refactored. Inline actions are mostly fine, but one line ('filter = filter.intersect(...)') is dense. Reading flow is disorganized by deep nesting and abrupt control changes.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

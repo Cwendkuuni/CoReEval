@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code lacks CUDA kernels, so GPU-specific factors (kernel organization, GPU memory access, threading, sync) are largely unassessable from this snippet. Host functions like `set_inViewMatrix` and `iDivUp` have clear names and low-moderate complexity. `set_inViewMatrix` features helpful algorithmic comments but uses verbose temporary allocations and has dense assignments. General formatting is inconsistent. The `#endif` without a visible preceding directive is an issue for snippet integrity.",
+  "groundtruth_score": 1.8972972631,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

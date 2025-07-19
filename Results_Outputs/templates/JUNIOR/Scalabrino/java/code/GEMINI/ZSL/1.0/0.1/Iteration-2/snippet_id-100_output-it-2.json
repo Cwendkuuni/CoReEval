@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Readability is critically low. Excessive method chaining (e.g., `session.getTransactionCoordinator()...`) and casting to `SessionImplementor` create extreme cognitive complexity and indicate deep, fragile coupling with Hibernate internals. The complete lack of comments, especially for an ignored exception, further obscures intent. While indentation is correct, the core database interaction logic is very difficult to parse and maintain.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

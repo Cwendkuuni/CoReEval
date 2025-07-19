@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Lacks any clear Arrange-Act-Assert pattern. Actions, waits, and assertions are completely mixed, creating a procedural script. 2. Test Names: No test method name is provided. 3. Assertions: An `assertEquals` is buried mid-script. The main failure conditions are complex `for` loops with a `fail()` call, which is very hard to read. 4. Test Code Size: Very verbose due to repetitive, manual wait loops. 5. Test Purpose Clarity: Extremely low. The goal must be inferred from magic strings and brittle XPath locators. 6. Fixture Simplicity: Complex and unclear. It uses an unknown `RuntimeVariables` helper and hardcoded file paths.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Goal is clear (Javadoc/name), structure logical (try-finally), nesting flat, and code concise. However, the spin-wait `for` loops, used for atomic updates, pack multiple complex actions and conditions into their single-line headers with empty bodies. This significantly reduces one-action-per-line clarity and disrupts natural reading flow for those unfamiliar with this advanced concurrent programming idiom.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

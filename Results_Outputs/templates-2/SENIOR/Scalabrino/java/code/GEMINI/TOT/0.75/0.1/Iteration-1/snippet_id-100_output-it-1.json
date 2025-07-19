@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Consensus score: 5/20.\n1. Structure: Tangled; deep, repetitive calls to Hibernate internals like `getTransactionCoordinator().getJdbcCoordinator()` obscure logic.\n2. Nesting: Moderate; anonymous inner class and try-catch add depth.\n3. Goal: Clear (schema setup via SQL), but how it's achieved is not.\n4. Length: Unnecessarily long due to verbose, repeated chains.\n5. Inline Actions: Poor; multiple actions hidden in long, chained calls.\n6. Flow: Disorganized; hard to follow due to long lines, repetition, and an ignored exception.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

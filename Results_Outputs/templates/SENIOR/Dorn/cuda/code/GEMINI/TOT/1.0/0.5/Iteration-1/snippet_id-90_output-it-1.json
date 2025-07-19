@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Good structure, comments (incl. source link), and indentation. Naming is mostly domain-appropriate (e.g., `tnear`, `invR`), though `M,v,r` in `mul` are terse. Main readability concern: `intersectBox`'s `largest_tmin`/`smallest_tmax` lines use a mathematically correct but unconventional and dense nested `fmaxf`/`fminf` structure (e.g., `fmaxf(fmaxf(X,Y),fmaxf(X,Z))` instead of simpler `fmaxf(X,fmaxf(Y,Z))`), making logic less immediately clear. `mul` functions are clear.",
+  "groundtruth_score": 2.1470587254,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

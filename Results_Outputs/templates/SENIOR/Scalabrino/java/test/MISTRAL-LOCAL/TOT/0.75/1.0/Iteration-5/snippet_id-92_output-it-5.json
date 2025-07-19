@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code follows a logical structure with clear variable and method naming (e.g., 'testDistinctSelectWithJoin', 'Entry', 'tags', 't','surrogate', 'entries', 'firstEntry'). The use of annotations (@Test, @SuppressWarnings) improves readability by reducing unnecessary boilerplate. However, the absence of comments and the lack of indentation for the SQL query and the following code blocks make it less readable, potentially confusing the reader. The use of'remove(0)' to remove the first element from the list and then checking for its presence in the list using 'contains(firstEntry)' could be replaced with a more idiomatic approach, such as 'ArrayList.remove(0) &&!entries.contains(firstEntry)', improving readability. The absence of error handling is also a concern, which could be addressed to improve overall readability.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

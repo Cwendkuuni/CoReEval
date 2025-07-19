@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Kernel logic, thread/block indexing, and synchronization are obscured by heavy macro usage. Abysmal variable naming (p0-p47, b0-b15) and excessive function parameters make data flow and memory access patterns opaque. Lack of GPU-specific comments further hinders comprehension. While specialized kernel generation via macros can be a CUDA optimization, its implementation here severely impacts readability. Some device memory hints (DEVICE_HashTable) are present but insufficient.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

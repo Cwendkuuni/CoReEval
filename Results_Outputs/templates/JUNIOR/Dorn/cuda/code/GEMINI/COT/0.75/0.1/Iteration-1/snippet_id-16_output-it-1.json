@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Step 1: Naming is poor. While high-level names like `DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG` are clear, the use of dozens of sequentially numbered variables (p0-p47, b0-b15) is cryptic and severely harms readability. Step 2: The macro-based code generation is a standard technique, but the internal structure is weak, exemplified by a function call with an unmanageable number of arguments (~60). Step 3: Formatting and indentation are consistent. Step 4: There are no comments, which is a critical failure for such complex code. Step 5: The cognitive complexity is extremely high due to the massive, unstructured parameter lists, making the code exceptionally difficult to understand or maintain.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

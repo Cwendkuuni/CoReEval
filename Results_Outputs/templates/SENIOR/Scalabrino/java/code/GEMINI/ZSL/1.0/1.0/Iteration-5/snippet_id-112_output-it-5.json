@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code is mostly clear: good naming (e.g., `expandBatchIdPlaceholder`), logical structure, consistent indentation, and helpful comments for branching logic. However, the composite key handling line `final String tuple = \"(\" + StringHelper.repeat( \"?\", keyColumnNames.length, \",\" );` likely misses a closing parenthesis. This makes the subsequent `repeat(tuple, ...)` call's output unclear for generating valid SQL row value constructors, reducing overall clarity as it might indicate a bug or rely on non-obvious helper behavior.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

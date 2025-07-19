@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code is well-indented with standard getter structure and Javadoc for `hashCode`/`equals`. Field naming with `_` is a common convention. Individual methods are simple. However, `hashCode` considers `_autoIncrement` while `equals` does not (it uses `getSimpleName()`), an inconsistency that impacts the clarity of the object's equality contract.",
+  "groundtruth_score": 3.1012146473,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

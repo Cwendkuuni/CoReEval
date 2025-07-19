@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical (try-catch, switch) and nesting is flat (2 levels). The goal of extracting constraint names from SQL error codes is clear, aided by comments, and the code is concise. Reading flow is natural due to the switch statement. However, lines like `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))` and return statements with nested method calls combine multiple actions, deviating from the 'one action per line' criterion.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

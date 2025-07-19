@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Very poor naming (f, fr, mAry), awkward loop structure (`while (line != null)` then `if (line != null)`), and no try-with-resources. The core section parsing logic is highly complex, stateful (inSection), and flawed: it incorrectly associates section content with the subsequent section's ID and misses the last section's data. This makes the code extremely hard to understand and trust. Minimal Javadoc and no inline comments exacerbate this. Indentation is good.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

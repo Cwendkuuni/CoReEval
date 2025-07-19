@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code has a clear structure, with separate sections for symbol binding, texture binding, and kernel launch. The goal of the code is understandable, launching a kernel to compute voxel-based NMI gradient. However, the code is somewhat verbose, with multiple cudaMemcpyToSymbol calls. The use of CUDA_SAFE_CALL macros adds to the verbosity. The reading flow is mostly natural, but the large number of cudaMemcpyToSymbol calls can make it hard to follow. The kernel launch parameters are well-defined, but the use of a large number of pre-defined constants (e.g. Block_reg_getVoxelBasedNMIGradientUsingPW) can make the code harder to understand.",
+  "groundtruth_score": 1.2625482082,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

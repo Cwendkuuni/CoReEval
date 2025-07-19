@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Logical core but tangled by `do-while(true)`, a labeled break, and an unnecessary outer block. \n2. Nesting: Deep (3-4 levels for simple logic) due to the chosen structure and extra block; could be much flatter. \n3. Understandable Goal: Fairly clear (loop calling `statement()` based on a token condition), especially common in parser-generated code. \n4. Code Length: Verbose for its function; a standard `while` loop would be more concise. \n5. Inline Actions: Good; typically one distinct action or control statement per line. \n6. Reading Flow: Disorganized by the `do-while(true)/break _loop119;` construct and the extra block, making it less natural to follow than a simple `while` loop.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

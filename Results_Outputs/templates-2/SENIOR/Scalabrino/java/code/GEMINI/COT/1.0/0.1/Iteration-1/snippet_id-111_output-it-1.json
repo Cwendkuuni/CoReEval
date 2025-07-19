@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; sequential if-checks with early returns prevent tangling. 2. Nesting: Flat; no nested control flow, enhancing clarity. 3. Goal: Clear; method name `isUnequivocallyNonDirty` and focused logic directly match purpose. 4. Length: Mostly concise. Long method chains (e.g., `persistenceContext...`) increase line length but overall method length is acceptable. Extracting repeated `getPersister()` calls could improve. 5. Inline Actions: Good; mostly one action/line. `if (cond) return val;` is fine for guards. 6. Flow: Natural; top-down execution with early returns aids comprehension.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

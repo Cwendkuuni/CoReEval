@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Clear goal, flat nesting, and concise length contribute positively. The overall code structure is logical for its concurrent nature (lock, try-finally). However, the `for` loops used for atomic min/max updates significantly degrade readability. These loops pack multiple actions and complex conditions into single lines, violating 'one action per line' and making that part of the logic appear tangled. This specialized CAS pattern disrupts a natural reading flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

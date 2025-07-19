@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code exhibits a logical structure with flat nesting (sequential single-level `if`s) and a clear goal from its descriptive name (`isUnequivocallyNonDirty`). Code length is concise. However, the 'Inline Actions' criterion is not fully met: lines like `persistenceContext.getSession().getFactory().getCustomEntityDirtinessStrategy()` and conditions/returns involving `customEntityDirtinessStrategy.isDirty()` or `getInstrumentationMetadata()` involve multiple chained method calls. This density of operations per line slightly impedes 'Reading Flow' by requiring careful parsing of these complex statements, reducing overall readability from a higher score.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

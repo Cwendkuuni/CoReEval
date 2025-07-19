@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The code suffers from poor kernel structure with macro-based generation creating 13 nearly identical kernels. Parameter passing is excessive with 50+ parameters passed between functions. The purpose is somewhat clear (NTLM hash checking), but implementation is overly verbose with poor flow. Macros obscure the actual GPU execution model and thread indexing patterns.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

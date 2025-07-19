@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The code fragment's readability is low. Heavy reliance on macros (`CUDA_MD4`, `checkHashMulti`) with exceptionally long and opaque parameter lists (e.g., `b0-b15`, `p0-p15`) obscures the underlying logic and data flow. The token-pasting macro `incrementCounters##length##Multi` further complicates understanding without external context. Complete absence of comments for these complex operations is a major drawback. While `DEVICE_` prefixed names and formatting are adequate, crucial CUDA elements like memory access patterns, thread indexing, and synchronization are not evident in this snippet, mostly hidden within the macros.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

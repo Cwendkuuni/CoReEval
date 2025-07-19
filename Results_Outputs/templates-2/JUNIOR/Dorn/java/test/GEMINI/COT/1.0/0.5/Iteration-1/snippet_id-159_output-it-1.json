@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Test Structure: Poor. Lacks a clear Arrange-Act-Assert pattern, instead interleaving setup (`getCalendar`) and assertions. 2. Test Names: Very poor. `testRecurrence` is generic and fails to describe the behavior under test (e.g., boundary checking). 3. Assertions: Weak. A custom `assertRecurrenceEquals` helper obscures the logic, and multiple unrelated assertions are used. 4. Test Code Size: Good. The code is compact. 5. Test Purpose Clarity: Poor. The vague name and mixed assertions make the goal unclear. 6. Fixture Simplicity: Poor. Magic numbers (`3`, `1`) in `getRecurrence` make the setup difficult to understand without context.",
+  "groundtruth_score": 3.7239999771,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code Structure: Tangled by an unnecessary outer block; the `do-while(true)/if-break` pattern is less direct than a simple `while` loop for this case. Nesting: Deep (5 levels including method, outer block, do, if, statement) for its simple function. Understandable Goal: Ambiguous; `caseSList` and `statement()` hint at the goal, but the condition `_tokenSet_6.member(LA(1))` and label `_loop119` are cryptic without external tool-specific knowledge. Code Length: Unnecessarily long due to the verbose loop choice and the extra block. Inline Actions: Mostly good, adhering to one main action per line/block. Reading Flow: Disorganized by the `do-while/break` structure and cryptic identifiers, hindering a natural top-down comprehension.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

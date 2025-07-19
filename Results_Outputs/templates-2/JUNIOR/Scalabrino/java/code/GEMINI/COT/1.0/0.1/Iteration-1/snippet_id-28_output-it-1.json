@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical. Variables are initialized, then annotations (`DiscriminatorColumn`, `DiscriminatorFormula`, etc.) are fetched and processed sequentially to configure discriminator properties. 2. Nesting: Flat. `if` blocks are at the top level, not nested within each other, maintaining a shallow structure. Ternary operators are used for simple conditional assignments. 3. Understandable Goal: Clear. The method name `processDiscriminatorProperties` and parameter types (e.g., `XClass`, `EntityBinder`) clearly indicate its purpose of configuring ORM discriminator settings based on class annotations. 4. Code Length: Concise. The method is appropriately sized for its task of handling several related annotations and configurations without unnecessary verbosity. 5. Inline Actions: Mostly one action per line. Ternary operators combine condition and assignment (e.g., for `discriminatorType`), which is a standard and readable practice for such cases. 6. Reading Flow: Natural. Logic proceeds top-down: initialize, fetch annotations, apply conditional logic based on inheritance state and annotation presence, configure the entity binder, and return the discriminator column. The flow is easy to follow.",
+  "groundtruth_score": 2.3333333333,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

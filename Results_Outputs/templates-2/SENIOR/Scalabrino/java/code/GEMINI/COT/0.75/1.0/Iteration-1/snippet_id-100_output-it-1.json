@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "1. Structure: Logical (session ops, DDL) but deep chains (`session.getX().getY().getZ()`) feel tangled. 2. Nesting: Moderate (method > anon class > method > try), acceptable. 3. Goal: Clear (DB 'Point' table setup/reset). 4. Length: Lines are too long/repetitive due to chains, not total line count. 5. Inline Actions: One main action/line, but lines are dense from chained calls. 6. Flow: High-level natural; long chains disrupt detailed reading.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Clear goal (Javadoc). Logical structure (try-finally, atomic ops). Flat nesting. Concise length. However, 'for' loops for CAS are dense, packing multiple actions (init, complex condition with CAS, update) per line. This specific idiom disrupts natural reading flow for general readers, despite being a concurrent pattern. Comments explain locks but not the loop's density.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

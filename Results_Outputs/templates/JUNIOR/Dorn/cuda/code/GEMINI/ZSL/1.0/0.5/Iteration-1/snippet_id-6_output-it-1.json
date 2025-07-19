@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Critically lacks thread/block indexing for shared memory initialization (`rms = *rmsF;`), rendering parallel execution logic obscure & likely flawed\u2014a fundamental CUDA readability issue. Non-standard `KERNEL`/`cudafloat` reduce general clarity. No comments. Parameter list is very long (11 params) with some unclear (`r`, `rmsF`) or verbose names. Missing sync for shared memory. Basic formatting is consistent.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

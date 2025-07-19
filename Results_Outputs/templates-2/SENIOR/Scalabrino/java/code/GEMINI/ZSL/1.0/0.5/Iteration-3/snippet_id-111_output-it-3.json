@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical (sequential early-exit `if`s). Nesting: Flat. Goal: Clear name (`isUnequivocallyNonDirty`), but 1st `if`'s logic (returning `hasDirtyAttributes()`) potentially conflicts if `hasDirtyAttributes` means 'is dirty', making that part's contribution to the goal ambiguous. Length: Concise. Inline Actions: One `if` combines condition/return. Flow: Top-down, but 1st `if`'s potential conflict can disrupt.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

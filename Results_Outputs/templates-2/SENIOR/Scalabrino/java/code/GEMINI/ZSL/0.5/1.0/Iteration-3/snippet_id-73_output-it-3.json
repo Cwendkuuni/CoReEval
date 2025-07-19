@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "**Code Structure**: Logical; uses a new thread for test execution with `finally` for cleanup.\n**Nesting**: Moderate (4 levels: method > anonymous class > run > try); not flat.\n**Understandable Goal**: Clear; `runTest` executes a test in a new thread, then calls `runFinished`.\n**Code Length**: Concise for an anonymous inner class thread pattern.\n**Inline Actions**: Good; mostly one action per line.\n**Reading Flow**: Natural; thread definition, task, then start. `try-finally` maintains order.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

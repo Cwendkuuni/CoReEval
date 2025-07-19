@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical for a lexer rule, clearly processing input for tokenization. Nesting: Moderate (max 3 levels with the anonymous block and switch cases), not excessively deep. Understandable Goal: Clear (match a hexadecimal digit) due to the `mHEX_DIGIT` name and `matchRange` calls. Code Length: Reasonably concise for its purpose; the switch statement is explicit but common in lexers. Inline Actions: Mostly one action per line, but the initial variable line `int _ttype; Token _token=null; int _begin=text.length();` combines multiple declarations, reducing clarity. Reading Flow: Natural for a lexer: lookahead, match characters, and create token. The unused `_saveIndex` is a minor distraction.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

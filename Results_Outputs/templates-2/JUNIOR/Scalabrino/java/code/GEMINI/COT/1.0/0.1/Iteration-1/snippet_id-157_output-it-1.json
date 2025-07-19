@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Logical decision flow (checking target, then kind), but becomes tangled due to deep if-else nesting rather than a flatter structure.\n2. Nesting: Deeply nested (up to 4 levels of if/else blocks), which significantly hinders readability and makes following control flow difficult.\n3. Understandable Goal: The goal (setting a selected command based on an object's aggregation kind) is discernible, though verbose static calls make it less immediate.\n4. Code Length: The method isn't excessively long in lines, but it's verbose due to repeated, lengthy static method calls (e.g., `Model.getAggregationKind()`) and constants.\n5. Inline Actions: Mostly adheres to one main action per line. Chained method calls are present but generally acceptable for assignments or conditions.\n6. Reading Flow: Disorganized. The deep nesting and repetition of long method calls break the natural reading flow, requiring mental effort to track conditions and outcomes.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is logical with try-catch, but the `if` condition introduces confusion. Nesting is good (max 2 levels). The goal is ambiguous due to `getSqlTypeCode()` called within itself in the `if` (and in an exception message), suggesting flawed recursion and obscuring the check's purpose. Length is concise. Inline actions are present: `type.sqlTypes(mapping)[getTypeIndex()]` is dense, and `getSqlTypeCode()` is called multiple times. Reading flow is disorganized by this confusing conditional logic.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

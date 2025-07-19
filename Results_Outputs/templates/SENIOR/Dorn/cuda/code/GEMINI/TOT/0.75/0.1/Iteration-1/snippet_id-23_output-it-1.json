@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Benefits from `CUDA_SAFE_CALL`, clear structure (setup, kernel, cleanup), descriptive naming (`_d`/`_h` convention), section comments, and good indentation. Main readability concern: the matrix preparation for `sourceRealToVoxel_d` is dense. Its manual memory ops and specific 3-row copy logic are complex and could be clearer or encapsulated. Minor: combined declaration/allocation.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

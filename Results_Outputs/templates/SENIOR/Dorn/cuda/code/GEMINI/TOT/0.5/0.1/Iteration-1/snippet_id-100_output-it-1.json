@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Readability is low (8/20). Key issues: The `set_inViewMatrix` function populates `invViewMatrix` via extremely dense, multi-assignment lines that are hard to read and verify (e.g., 3 assignments per line with complex indexing). Generic variable names for matrices (`m`, `scale`, `rotation`) hinder understanding. Frequent `calloc`/`free` for small temporary matrices adds clutter. `detector_rotat` is an awkward name. Section comments help, but don't redeem core clarity issues.",
+  "groundtruth_score": 3.2063491344,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

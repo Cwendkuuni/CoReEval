@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Goal is clear (Javadoc/name). Structure: logical (lock, try-finally). Nesting: flat. Length: concise. However, readability is impacted by the `for` loops for CAS operations: 1. Inline Actions: Loop conditions are dense, combining checks and `compareAndSet`, not one action per line. 2. Reading Flow: This compact CAS pattern, while efficient, is less common and harder to parse immediately than typical `do-while` CAS loops, disrupting natural flow for some readers.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

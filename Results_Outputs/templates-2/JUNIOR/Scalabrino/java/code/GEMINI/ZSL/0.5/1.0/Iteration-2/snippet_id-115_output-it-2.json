@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: `do-while(true)/break` for a top-condition loop is less logical than a direct `while`; an unnecessary outer `{}` block further degrades structure. 2. Nesting: Flat (2 levels: method -> loop -> if), which is good. 3. Goal: Fairly clear (parsing a list of statements) from method/variable names and exception types. 4. Length: Concise, which is excellent. 5. Inline Actions: One action per line, good. 6. Flow: Less natural due to the `do-while(true)/break` idiom, the `_loop119` label, and the empty outer block; a standard `while` loop would improve flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

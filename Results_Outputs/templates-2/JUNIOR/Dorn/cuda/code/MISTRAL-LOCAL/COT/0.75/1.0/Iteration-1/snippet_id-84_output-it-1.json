@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Kernel Structure: The code is logically organized into separate kernels (CREATE_SHA1_CH_KERNEL) for each iteration of the SHA-1 algorithm, which enhances readability. However, the main kernel is tangled due to the nested loops and multiple actions within. (Score: 8/20) \n 2. Nesting: The code features deeply nested GPU blocks, particularly the for loop that iterates through the steps of the SHA-1 algorithm. This can make the code difficult to follow. (Score: 4/20) \n 3. Understandable Goal: The purpose of the main kernel is clear, as it performs SHA-1 hashing. However, the specific goals of each line within the kernel are less clear due to the tangled structure. (Score: 10/20) \n 4. Code Length: The kernel is relatively concise for its complexity, as it performs a complex algorithm in a limited number of lines. (Score: 10/20) \n 5. Inline Actions: Each line generally contains a single action, but the multiple assignments within the if-else statement and the for loop make it hard to follow. (Score: 6/20) \n 6. Reading Flow: The indexing and flow of the code are disorganized due to the deeply nested structure, making it difficult to follow the logic. (Score: 2/20)",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

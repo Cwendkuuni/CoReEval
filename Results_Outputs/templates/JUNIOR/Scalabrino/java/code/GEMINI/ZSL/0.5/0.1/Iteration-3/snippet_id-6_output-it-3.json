@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code is simple, well-structured with clear flags (`hasLf`, `hasCr`), and consistently indented. Score deduction primarily due to the Javadoc comment 'Overridden to find the start of a line-end,' which is imprecise; the method checks if the *current* char *is* a line-end char, not 'finds' one. The name `addChar` could also be more specific to its detection/flag-setting role if no 'adding' occurs, though `{@inheritDoc}` implies it might be constrained.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

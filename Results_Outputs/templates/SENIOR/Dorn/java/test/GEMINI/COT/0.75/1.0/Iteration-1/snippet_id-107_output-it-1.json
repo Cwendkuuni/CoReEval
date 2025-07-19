@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Step 1: Naming is mixed; standard Selenium methods are clear, but 'label' is generic and XPath locators are 'magic strings'. Step 2: Structure is problematic; an implied 'goto' using 'label' and 'continue' within a switch (partially shown) is confusing. The empty 'catch (Exception e) {}' block is a bad practice. The polling loop is functional but less elegant than explicit waits. Step 3: Initial indentation is inconsistent; subsequent blocks are mostly fine. Step 4: No comments are present, hindering understanding of intent, especially for locators and the polling loop. Step 5: The snippet's complexity is elevated by the unconventional control flow, magic strings, and the raw polling loop with a silent exception catch, making it harder to follow and maintain.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

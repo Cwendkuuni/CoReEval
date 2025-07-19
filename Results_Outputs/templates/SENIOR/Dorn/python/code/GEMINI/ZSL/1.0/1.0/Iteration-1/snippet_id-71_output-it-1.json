@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The code is structurally broken, with a code block floating outside any function and a call to the undefined function `conv_filename`. It relies on global variables for function return values, a harmful practice that obscures data flow. Naming is inconsistent (e.g., 'f' for a file handle), and it lacks a standard `if __name__ == '__main__'` guard. These fundamental flaws make the code extremely difficult to read, debug, and maintain.",
+  "groundtruth_score": 3.3333332539,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

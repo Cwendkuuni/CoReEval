@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Non-standard `KERNEL` macro (not `__global__ void`) and implied missing return type severely harm CUDA-specific clarity. Kernel signature is one excessively long line with inconsistent parameter spacing. Lacks comments. Thread indexing (`idnx`, `idny`) is standard and clear. Crucial aspects (memory access, overall organization, synchronization) are unassessable due to snippet brevity. `cudafloat` type is non-standard.",
+  "groundtruth_score": 3.4603173733,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

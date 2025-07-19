@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Incomplete kernel, limiting full evaluation. Kernel name `UpdateW_AD` is fair. Highly unconventional use of macros (`SH`, `SVW`) for shared memory declaration and access. `SH` macro transposes indices (`sh[C][R]`), while `SVW` does not (`svw[R][C]`), creating inconsistency and reducing clarity. Critically lacks comments for parameters, logic, or these unusual macro choices. Terse shared memory array names (`sh`, `svw`).",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

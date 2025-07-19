@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal of UI config setup is clear from method name & UI calls. Nesting is acceptable (anonymous class with loop). Mostly one action/line. However, code is long. Crucially, reuse of 'parameter_group' by adding more items (dm, am) *after* a 'createGroup' call, without re-initialization or a subsequent 'createGroup' call for these new items within the snippet, makes the structure tangled and reading flow disorganized, as group contents become ambiguous.",
+  "groundtruth_score": 3.5434782505,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

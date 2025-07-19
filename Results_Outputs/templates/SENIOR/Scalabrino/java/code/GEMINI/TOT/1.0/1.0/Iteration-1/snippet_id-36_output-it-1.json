@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Naming and initial guard clauses are adequate. However, readability plummets due to the final return statement: a single, extremely dense line with deeply nested ternary operators for name, schema, and catalog comparisons. This structure makes the logic for null handling and case-sensitivity (via quoting) exceptionally obscure, hard to verify, debug, and maintain. The absence of comments for such complex logic further degrades clarity, making the code highly unreadable.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

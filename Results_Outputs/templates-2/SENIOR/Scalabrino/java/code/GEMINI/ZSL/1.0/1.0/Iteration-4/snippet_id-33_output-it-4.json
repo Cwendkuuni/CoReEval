@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code has a logical structure with a clear try-catch block for error handling. Nesting is flat (max 1 level within try and if blocks). The goal is very understandable, aided by explicit Javadoc and a clear method name. Code length is concise and focused. The reading flow is natural and sequential. However, for Inline Actions, lines like `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` involve multiple chained method calls. While forming a single assignment, these chains consolidate multiple functional steps onto one line, which can slightly reduce the ease of tracing each distinct action.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

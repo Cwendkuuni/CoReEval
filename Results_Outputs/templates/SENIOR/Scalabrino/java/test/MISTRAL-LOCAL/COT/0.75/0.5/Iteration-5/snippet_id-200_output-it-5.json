@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Variable and method names are descriptive (B, C, D, E, F, G for objects, setX and getX for setters and getters, openSession, merge, delete, commit, and close for Hibernate operations). The structure and organization of the code are clear, as it follows a logical order of removing associations and then deleting objects. Indentation and formatting style are consistent. Comments are not present, which could improve readability by explaining the purpose of the cleanup method and the relationship between the objects. Method length is acceptable, but the overall complexity could be reduced by extracting some operations into separate methods. For example, the deletion of objects could be done in a loop, and the merging of objects could be done outside the cleanup method if they are not modified within it.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code benefits from clear variable names and a good guard clause structure. However, its readability is significantly reduced by un-idiomatic and confusing logic in the first `if` statement. Comparing a bitwise AND result to `None` is likely a bug (it should probably be `== 0`), and using `== None` instead of the standard `is None` is poor practice. The docstring is also too minimal to provide meaningful context.",
+  "groundtruth_score": 3.9372196198,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

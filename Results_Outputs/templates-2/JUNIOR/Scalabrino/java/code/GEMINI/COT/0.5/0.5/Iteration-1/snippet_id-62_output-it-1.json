@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Code Structure: Logical; `try-finally` for lock is standard, CAS loops are a structured concurrency pattern. (3/3)\n2. Nesting: Flat; only one `try-finally` level, loops are sequential, not nested. (3/3)\n3. Understandable Goal: Clear; Javadoc and method signature `executed(rows, time)` explicitly state the purpose of updating statistics. (3/3)\n4. Code Length: Concise; effectively updates multiple atomic statistics in a few lines. (3/3)\n5. Inline Actions: Multiple actions per line in CAS `for` loops; conditions like `(time < old) && !executionMinTime.compareAndSet(old, time)` pack comparisons and state-modifying calls, violating one action per line. (1/4)\n6. Reading Flow: Natural overall (lock-update-unlock). However, the dense CAS `for` loops are a specialized pattern that can hinder comprehension and flow for readers unfamiliar with it. (2/3)",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Method has good Javadoc and indentation. Naming is mostly clear (`buf` is generic, `suffixes`/`collectionSuffixes` lack immediate context). An early exit for empty lists clarifies one path. However, the main loop's readability is low due to: 1) Complex ternary operators for variable initialization. 2) A dense, multi-argument call to `selectFragment` with inline conditionals. 3) Unexplained use of `trim()`. 4) Missing inline comments for these intricate parts. High cognitive load.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

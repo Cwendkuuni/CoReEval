@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "While naming is clear, the code has severe structural and quality issues. The wait logic is duplicated, which should be extracted into a helper method. The empty `catch (Exception e)` block is a critical flaw, as it silently swallows errors, making debugging impossible. The test uses arbitrary `Thread.sleep` calls, leading to flaky and slow tests. The code is also incomplete, ending in the middle of a loop, and lacks any explanatory comments.",
+  "groundtruth_score": 1.9914163351,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

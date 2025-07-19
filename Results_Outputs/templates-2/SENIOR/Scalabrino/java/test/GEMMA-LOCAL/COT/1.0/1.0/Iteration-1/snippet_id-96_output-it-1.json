@@ -1,0 +1,7 @@
+{
+  "score": "0-20",
+  "reasoning": "The test code readability is low due to several factors.  **Test Structure:** Although the code follows the Arrange-Act-Assert pattern, the nested classes like `HqlExecutor` and `CriteriaExecutor` make it difficult to understand the flow. The test setup is complex and requires extensive knowledge of the `criteriaExecutor` and `hqlExecutor` classes.  **Test Names:** The test name `testEntityWithLazyAssnList` is descriptive, but it does not clearly indicate the purpose of the test case.  **Assertions:** The assertions are clear and readable, but there are a lot of them. The complex assertions involving `Hibernate` initialization and null checks make the code harder to read and understand.  **Test Code Size:** The test code size is large and verbose, which further contributes to its unreadability.  **Test Purpose Clarity:** The purpose of each test case is not clearly expressed in the code, making it difficult to understand the overall goal of the test.  **Fixture Simplicity:** The fixture setup is complex and involves multiple classes, which makes it difficult to understand the test flow and reproduce the test conditions.  Overall, the readability of this test code is poor due to the nested classes, numerous assertions, large code size, and lack of purpose clarity.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "The provided code demonstrates a moderate level of readability. Here's the breakdown:      1. Kernel Structure: The code does not contain GPU kernels, but it manages CUDA contexts, which is a crucial part of CUDA programming. The structure is logical, but it could be improved by separating the context management from the main function. Score: 7/10.      2. Nesting: The code is not deeply nested, which is good for readability. However, the use of semaphores for synchronization adds some complexity. Score: 8/10.      3. Understandable Goal: The purpose of the code is clear - it manages CUDA contexts for a specific handler function. However, the comments could be more detailed to explain the context switch and the need for manual context setting. Score: 7/10.      4. Code Length: The code is concise, which is a positive aspect. Score: 9/10.      5. Inline Actions: Each line contains a single action, which is good for readability. Score: 10/10.      6. Reading Flow: The flow of the code is somewhat disorganized due to the use of semaphores and the mixing of context management with the main function. Score: 6/10.      Overall, the code could benefit from better comments, separation of concerns, and a more organized flow.",
+  "groundtruth_score": 3.0215053558,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

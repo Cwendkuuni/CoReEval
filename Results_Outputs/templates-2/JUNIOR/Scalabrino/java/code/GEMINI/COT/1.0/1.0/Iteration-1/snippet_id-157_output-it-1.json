@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Structure: Logical high-level concept (setting state based on kind), but implemented in a tangled way using deeply nested `if-else {if}` instead of a flatter `else if` structure or a switch. (2/4)\n2. Nesting: Very deep, with conditional logic nested up to 4 levels. This significantly harms readability. (1/4)\n3. Goal: The purpose of the method (to set a selected state based on the target's aggregation kind) is fairly understandable due to descriptive names like `getAggregationKind`, `setSelected`, and command constants. (3/4)\n4. Length: The method feels verbose. Repetitive calls to `Model.getAggregationKind().get...()` and `kind.equals(...)` contribute to this, as does the nested structure over many lines. (2/3)\n5. Inline Actions: Generally good. Each line performs a single clear action (variable assignment, method call, or condition check). No multiple unrelated actions are crammed onto single lines. (3/3)\n6. Flow: The reading flow is unnatural and disorganized due to the deeply nested `if-else {if-else {if-else}}` pattern. A sequential `if-else if-else` chain would be much easier to follow. (1/2)",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

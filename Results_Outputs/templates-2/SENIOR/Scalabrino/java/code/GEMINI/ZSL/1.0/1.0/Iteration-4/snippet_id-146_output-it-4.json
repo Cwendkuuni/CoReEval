@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure: Most setters are logical, but significantly tangled by two similar `if` statements for `customPersisterClassName`. These use different contexts (`currentBindingContext`, `metadata`) and result in an overwrite if the class name is non-empty, making the logic confusing. Nesting: Excellent (flat). Goal: Clear for attribute binding, but ambiguous for `collectionPersisterClass` due to the overwrite. Length: Reasonable for many setters, but the dual `if`s add complexity not conciseness. Inline Actions: Mostly good (one main action per line), though some getter chains are long. Flow: Disrupted by the confusing conditional logic for the persister.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

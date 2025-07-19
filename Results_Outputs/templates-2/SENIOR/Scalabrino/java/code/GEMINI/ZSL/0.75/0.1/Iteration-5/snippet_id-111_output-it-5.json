@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical (sequential `if`s, early exits). Nesting: Flat (good). Goal: Clear by name, but the 1st `if`'s `return ((SelfDirtinessTracker)entity).$$_hibernate_hasDirtyAttributes()` is ambiguous. If `$$_hibernate_hasDirtyAttributes()` means 'is dirty', this contradicts the method's 'non-dirty' purpose, confusing the reader. Length: Some lines very long (chained calls); `getPersister()`/`getSession()` calls are repeated, reducing conciseness. Inline actions: Mostly fine. Flow: Sequential, but long lines & 1st `if` ambiguity disrupt comprehension.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

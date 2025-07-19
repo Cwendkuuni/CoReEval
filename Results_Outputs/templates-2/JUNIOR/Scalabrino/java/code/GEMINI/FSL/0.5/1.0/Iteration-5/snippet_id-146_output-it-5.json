@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Nesting is flat, inline actions are singular, and length is concise. Goal is generally clear (attribute binding). However, code structure is partially tangled by two consecutive 'if' statements for 'CustomPersisterClassName'. The first uses 'isNotEmpty', the second '!= null'. If a non-empty class name exists, the second 'if' also triggers, overwriting the result of the first. This makes that specific logic ambiguous and its reading flow disorganized.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10/20",
+  "reasoning": "The method name `isUnequivocallyNonDirty` suggests it returns true if the entity is clean. However, the first conditional return `((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes()` likely returns true if the entity *is* dirty (assuming `hasDirtyAttributes` standard meaning). This creates significant ambiguity. Other names are descriptive. Structure is a sequence of checks, acceptable. Formatting is good. Crucially, no comments explain this ambiguous logic or internal method behaviors, reducing clarity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

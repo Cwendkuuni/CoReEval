@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical: sets up optimistic lock state, then determines SQL delete strings, finally executes deletion in a loop. Clear progression.\n2. Nesting: Flat: maximum nesting depth is 2 (an `if` within an `if`), which is easily manageable and does not obscure logic.\n3. Goal: Clear: method name `delete` and Javadoc explicitly state the purpose. Logic involving `isImpliedOptimisticLocking` and `loadedState` aligns with ORM entity deletion.\n4. Length: Concise: the method is reasonably short for handling deletion with optimistic locking considerations. No unnecessary verbosity.\n5. Inline Actions: Good: mostly one distinct action or assignment per line (e.g., `final int span = getTableSpan();`, `loadedState = entry.getLoadedState();`).\n6. Flow: Natural: reads top-down. Conditional logic for `deleteStrings` is clear. Comments explain non-obvious parts like implied optimistic locking.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

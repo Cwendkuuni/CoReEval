@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code suffers from extremely long, brittle XPath locators, making element identification obscure. It uses a poor custom wait loop with `Thread.sleep` instead of standard explicit waits. The `try-catch` block swallows exceptions, hiding potential issues. Magic numbers (90, 1000) and lack of comments reduce clarity. Duplicated timeout logic exists. Overall structure is hard to follow and maintain.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

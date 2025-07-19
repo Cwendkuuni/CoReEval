@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Kernel structure is mainly logical in organization and GPU blocks are mostly flat (crit 1, 2). The kernel/device purpose is clear: compute voxel NMI gradient (crit 3). Code length could be shorter by merging repeated patterns (crit 4). Inline actions are mostly single, performing one operation per line (crit 5). However, repeated patterns with slight modifications can disorganize the natural GPU logic flow, slightly affecting the reading experience (crit 6).",
+  "groundtruth_score": 3.75,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

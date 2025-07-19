@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Kernel name is okay and `__shared__` memory is used. However, readability is low due to: an extremely long/complex parameter list (many `**`), the non-standard `KERNEL` macro, and a complete absence of GPU-specific comments. Critically, fundamental CUDA elements like thread/block indexing and synchronization primitives are missing, making the parallel execution strategy and shared memory usage patterns entirely unclear from the provided snippet.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

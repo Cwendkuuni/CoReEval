@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The CUDA code has poor readability due to: 1) Complex kernel structure with unclear organization, 2) Multiple actions per line (SHA_TRANSFORM followed by multiple reverse() calls), 3) Poor reading flow with complex indexing patterns, 4) Unclear purpose of operations like reduceSingleCharsetNormal, 5) Verbose array access patterns. The macro CREATE_SHA1_CH_KERNEL suggests some modularization, but overall the code is difficult to follow.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical pre-commit sequence (notifications, flush calculation, conditional flush, conditional completion, close). Nesting: Flat (max 1 level for `if` statements), promoting easy comprehension. Goal: Clear from method name `beforeTransactionCommit` and aligned actions. Length: Concise for the operations performed. Inline Actions: Adheres to one main action per line; boolean assignment is one logical step. Flow: Natural, top-down. The `flush` boolean's condition is a bit dense due to chained calls and negations, requiring focused reading, but overall readability is high.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

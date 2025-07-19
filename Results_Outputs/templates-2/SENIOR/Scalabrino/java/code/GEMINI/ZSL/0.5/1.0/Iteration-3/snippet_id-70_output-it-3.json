@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical for `equals`, nesting is flat, goal is clear, and length is concise. However, readability is reduced by the field comparison lines (e.g., `detailId != null ? !detailId.equals(...) : ...`). These lines use dense ternary operators, packing multiple conditions and an `equals` call into a single `if` statement. This results in multiple inline actions and a less natural reading flow, requiring more cognitive effort than alternatives like `Objects.equals` or more explicit branching.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

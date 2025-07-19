@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The readability of this CUDA code is somewhat high. The kernel and device names are generic and uninformative, 'getVoxelBasedNMIGradientUsingPW', suggesting an intended function but without clear context. Kernel organization is somewhat clear, with dimensions B1 and G1 being calculated but not shown. There are comments explaining important calculations, which is helpful. Memory access patterns are defined with 'entropies_h' and 'NMI' but could be improved with explicit alignment or shared memory usage details if applicable. Global structure 'histogramTexture' is used without initialization. Memory bindings are consistent, and synchronization is not an issue in this snippet, but there's no mention of synchronization between blocks or threads, which is a missed opportunity for clarity. Consistency in formatting could be slightly improved with more uniform commenting and spacing.",
+  "groundtruth_score": 3.9411764145,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

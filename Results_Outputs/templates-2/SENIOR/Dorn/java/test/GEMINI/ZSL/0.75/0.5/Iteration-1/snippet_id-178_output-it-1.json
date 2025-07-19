@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Test Structure is poor; one test buries the Act/Assert in a loop, while the other uses a verbose, outdated try-catch-fail block. Assertions are weak; the loop hides which specific input fails, and the try-catch pattern for exceptions is less readable than modern alternatives (e.g., assertThrows). Test Code Size is verbose, especially for the exception test. The purpose of the first test is broad, not specific.",
+  "groundtruth_score": 3.3154761791,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

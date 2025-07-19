@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good indentation and structure with a standard try-catch block. Naming is mostly clear (e.g., `sqlTypeCode`, `mapping`). However, readability suffers due to the complete lack of comments and a potentially confusing `if` condition that calls `getSqlTypeCode()` within itself, possibly referring to a field or causing recursion ambiguity. Using the fully qualified name `org.hibernate.type.Type` instead of an import slightly reduces conciseness.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

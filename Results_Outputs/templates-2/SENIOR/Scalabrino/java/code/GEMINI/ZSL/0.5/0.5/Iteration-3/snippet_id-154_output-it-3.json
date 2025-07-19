@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Structure: Logical `if/else` for `eName`; `invokeLater` adds standard UI indirection. Nesting: Moderately nested (3 levels in `Runnable`). Goal: Comment helps, but `eName == \"incoming\"` (string `==` error) and TODOs create critical ambiguity on behavior. Length: Okay, but `tr` extraction is repetitive. Inline Actions: Common Java style with multiple ops/chained calls per line. Flow: Disrupted by async `invokeLater`, the string comparison flaw/TODO, and code repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

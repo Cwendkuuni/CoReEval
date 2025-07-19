@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code demonstrates clear function and variable naming, with descriptive names that indicate their purpose, such as 'DEVICE_Hashes', 'DEVICE_HashTable', 'charsetLen', 'pass_length', etc. The structure and organization facilitate understanding by separating setup, computation, and cleanup phases. Indentation, although consistent, could potentially be aligned based on function boundaries for even better readability. The formatting style is consistent with C++ conventions and is suitable for CUDA but could benefit from using braces for function bodies even in single statements. Comments, while present, are minimal and would greatly aid in comprehending the algorithm's logic and flow. The function length is moderately long, indicating complexity, but overall, it is a reasonably focused and concise function. However, the algorithm complexity and code's length, given the nature of parallel computation in CUDA, warrant a score lower than perfect because CUDA is often used to perform operations that would benefit from parallelization, and thus the algorithm is an integral part of the implementation. An additional score reduction is given for not explicitly showing how the 'constantSaltLengths' array is populated or how 'CUDA_GENERIC_MD5' and 'checkHashMulti' work, increasing the abstraction level from a human reader. Thus, a total score of 15 out of 20 is appropriate.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

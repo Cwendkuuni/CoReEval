@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code Structure: Logical `if-else if` handling property names; `invokeLater` is standard for Swing but adds a layer. Nesting: Deep (5 levels in `run()`) makes logic harder to trace. Understandable Goal: Very clear due to an excellent explanatory comment. Code Length: Moderate; repetition in \"incoming\"/\"outgoing\" logic could be refactored. Inline Actions: Some lines combine multiple operations (e.g., casting with `iterator().next()`). Reading Flow: Affected by nesting, `invokeLater` context switch, and a significant string comparison issue (`==` for strings).",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical, nesting is shallow, the goal is clear, and overall length is concise. These aspects are highly readable. However, the `for` loops used for CAS updates significantly degrade readability based on 'Inline Actions' and 'Reading Flow'. These loops pack multiple complex actions (get, compare, conditional set, re-get) into single, dense lines. This makes their logic hard to parse and their reading flow unnatural for those unfamiliar with this specific CAS idiom.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

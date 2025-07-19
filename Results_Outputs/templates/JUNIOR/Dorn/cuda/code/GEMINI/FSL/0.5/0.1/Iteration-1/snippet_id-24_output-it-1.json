@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Kernel name (`CUDA_MD4_Search_##length`) is descriptive despite macro usage; `DEVICE_` prefixes are good. Thread indexing is standard. Shared memory usage is positive. However, readability is severely hampered by: 1) Complete absence of comments for complex MD4 logic. 2) Extremely long, poorly formatted parameter lists for helper functions. 3) Macro-specific syntax (`##`, `\\`) obscuring direct code flow. 4) High number of individual state variables passed around.",
+  "groundtruth_score": 2.4959015846,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

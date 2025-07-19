@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical test setup flow (session init, entity creation/saving in sequence, commit/close). 2. Nesting: Flat, all statements are at the same level within the method, enhancing clarity. 3. Goal: Clear; `prepareTest` method name and ORM operations (creating/saving `Parent`, `Child`) unambiguously indicate data setup for a test. 4. Length: Concise for explicitly defining test data; repetition in object creation/saving is present but manageable for this scale. 5. Inline Actions: Strictly one action per line (e.g., `Child child_1_1 = new Child(...)` or `s.save(...);`). 6. Flow: Natural top-down progression, making the sequence of operations easy to follow.",
+  "groundtruth_score": 4.4444444444,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

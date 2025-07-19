@@ -1,0 +1,7 @@
+{
+  "score": 14,
+  "reasoning": "The code demonstrates a typical CUDA pattern for checksum computation. However, improvements in readability are clearly needed. Variable names like `hash_to_check` and `b` are vague, without clear intentions; `LoadPasswordAtPosition`, `ClearB0toB15`, and `SetCharacterAtPosition` functions lack self-descriptive names; function `hash_to` is truncated and incomplete - `copySSHADataToConstant`, while presenting a clear purpose, is part of an incomplete code. The absence of comments is also problematic, especially for complex routines such as cryptographic operations. Function length exceeds ~50 lines, indicative of potential complexity and possible overly long method implementations. While the structure seems logical to a CUDA programmer familiar with such patterns, the generalist's understanding might be challenged by numerous cryptographic operations that are not standard and can be difficult to visualize without detailed documentation. Overall, readability would benefit from clearer naming, detailed comments explaining cryptographic steps, and possible breaking down of long functions into smaller more focused fragments with self-explanatory names.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

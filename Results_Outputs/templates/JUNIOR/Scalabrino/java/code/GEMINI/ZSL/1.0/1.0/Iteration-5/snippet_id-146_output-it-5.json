@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Naming is domain-specific & mostly clear; indentation good. Readability is severely hampered by two consecutive `if` conditions for `CustomPersisterClassName`: the second likely overwrites the first if the class name is non-empty, creating confusion and a potential bug. Long chained calls (e.g., `source.getPluralAttributeNature()...`) and lack of comments for a method setting ~15 properties also reduce clarity.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical for asynchronous test execution using an anonymous Thread class. The goal is very clear from method/parameter names (`runTest`, `Test`, `TestResult`). Code length is concise for the task. Inline actions are generally one per line, following good practice. Reading flow is natural: define thread behavior (run test, then ensure `runFinished`), then start thread. The main readability concern is nesting, reaching 4 levels (method -> anonymous class -> run method -> try block), which is moderate. The commented-out code and explanatory comment add minor clutter.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "The code structure is logical for basic setters but becomes tangled with two `if`s for `CustomPersisterClassName` that likely cause an overwrite. Nesting is flat (good). The overall goal is clear (attribute binding), but the purpose of the first `setCollectionPersisterClass` call is ambiguous due to the overwrite, impacting understandability. Code length is moderate. Inline actions are mostly one per line. However, the reading flow is disorganized by this ambiguous conditional logic.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical, creating exceptions sequentially for the timed-out thread and an optional stuck thread. Nesting is flat (max 1 level), enhancing clarity. The goal is very clear from the method name (`createTimeoutException`) and its logic. Code length is concise and appropriate for its functionality. Inline actions: some lines combine multiple functional steps (e.g., `String.format` within a constructor, `Arrays.asList` within a constructor for the return statement), which is not strictly one conceptual action per line, though idiomatic. Reading flow is natural and sequential. Overall, the code is highly readable.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

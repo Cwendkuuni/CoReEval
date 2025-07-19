@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Step 1: Naming is descriptive but verbose (e.g., `isUnequivocallyNonDirty`, `customEntityDirtinessStrategy`); `$$_hibernate_hasDirtyAttributes` is framework-specific. Step 2: Structure is logical with multiple conditional early returns, checking different strategies. Step 3: Indentation is consistent; formatting is generally good, though some lines are long due to chained calls. Step 4: Explanatory comments are absent for the complex, framework-specific (Hibernate) checks, which significantly impacts understandability for those unfamiliar with the internals. The `@SuppressWarnings` is noted. Step 5: Method length is acceptable. Cognitive complexity is moderate due to deep call chains (e.g., `persistenceContext.getSession().getFactory()...`) and reliance on implicit framework knowledge.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

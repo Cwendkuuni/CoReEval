@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Step 1: Naming is clear and conventional (e.g., `loadBundle`, `resource`, `BUNDLES_PATH`). Step 2: Structure is logical with an early exit for cached bundles. However, the nested try-catch blocks within the `while` loop increase cognitive load. Step 3: Indentation is largely consistent (4-space style). Minor formatting quirks include an oddly broken string concatenation in a log statement and an extra newline within a catch block. Step 4: Excellent Javadoc for the method. `LOG.debug` statements provide good runtime insight but no inline comments explain complex parts. Step 5: Method length is acceptable. Complexity is moderate, primarily due to the nested error handling for multiple class loaders. Overall, the code is quite readable, with the primary area for improvement being the management of nesting.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

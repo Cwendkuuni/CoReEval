@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Severe readability issues. Using 16 individual variables (b0-b15) instead of a struct/array creates unmanageable function calls. The macro-style formatting with backslashes is poor practice for a kernel body. While thread indexing is standard, the high complexity, coupled with a total lack of comments for a non-trivial cryptographic algorithm, makes the code exceptionally difficult to understand and maintain.",
+  "groundtruth_score": 1.962962985,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

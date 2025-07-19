@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear naming (e.g., `totalExecutionTime`) and Javadoc. Correct indentation and good `try-finally` structure. Comments explain the locking rationale. Readability is impacted by the dense CAS spin-loops for min/max updates, which require familiarity with atomic operations. The explicit `readLock` with `AtomicLong`s, though justified for coordination with another method, adds a layer of concurrency reasoning, making it less immediately transparent.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

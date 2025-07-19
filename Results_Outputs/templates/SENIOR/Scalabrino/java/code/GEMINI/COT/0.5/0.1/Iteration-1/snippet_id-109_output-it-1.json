@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `bindIndex`, `indexColumn`, `PropertyHolder`), though some local variables (`list`, `value`) are generic; types provide context. Step 2: The `if-else` structure is straightforward. However, the main `if` block is dense, performing multiple setup and configuration tasks that could potentially be extracted into helper methods for better organization. Step 3: Indentation and formatting are consistent and clean. Step 4: There are no comments. Given the method's interaction with potentially complex ORM framework components and logic (e.g., `IndexBackref` creation), comments explaining the purpose of different sections would be highly beneficial. Step 5: The method's length is moderate. While cyclomatic complexity is low, the cognitive complexity within the main `if` block is high due to numerous sequential operations and object manipulations. Lack of comments and the density of the primary logic block are the main detractors.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

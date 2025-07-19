@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Extremely poor readability. Test structure is non-existent, replaced by convoluted control flow (case, for-loop, continue). Test purpose is completely obscured. Assertions are implicit, brittle waits using `Thread.sleep` and a `fail()` call, with a dangerous empty catch block. Fixture state seems managed by a 'label' variable, which is a severe anti-pattern. The code is verbose and unmaintainable.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

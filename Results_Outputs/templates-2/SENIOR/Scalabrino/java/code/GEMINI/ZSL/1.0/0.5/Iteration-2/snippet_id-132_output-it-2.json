@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Structure is tangled due to deeply nested anonymous classes. Nesting is significant: method -> anonymous class -> method -> anonymous class -> method. The high-level goal (create factory) is clear, but the specifics of the nested overrides are complex and less immediately understandable. Code length is moderate, but it's very dense due to anonymous class definitions. Some lines combine actions (e.g., `if (manager != null) return manager;`, `jta.injectServices(ServiceRegistryBuilder.buildServiceRegistry())`). Reading flow is disorganized, requiring mental context-switching between nested anonymous class definitions.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

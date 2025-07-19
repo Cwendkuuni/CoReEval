@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "**Code Structure**: Logical, with an early exit for cached bundles. **Nesting**: Moderately deep (3 levels: outer catch > while loop > inner try-catch), not flat, which is the main readability concern. **Understandable Goal**: Clear, thanks to the method name and Javadoc. **Code Length**: Concise for the implemented logic (caching, default load, fallback loaders). **Inline Actions**: Mostly one distinct action per line. **Reading Flow**: Natural for the primary execution path, but becomes somewhat disorganized and harder to follow within the nested error handling logic for multiple class loaders. An oddly indented multi-line log string also slightly hinders visual flow.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

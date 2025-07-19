@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The score is very low primarily due to a severe anti-pattern: a busy-wait `for` loop is used for synchronization instead of a modern explicit wait. This core logic is inefficient and makes the test's intent difficult to understand. Readability is further diminished by a magic number (90) for the timeout, a generic `throws Exception` clause, and ambiguous naming (`AddAddress1`). The snippet is also incomplete.",
+  "groundtruth_score": 3.1772150993,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

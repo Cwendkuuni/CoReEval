@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code has a logical structure, flat nesting, and a clear goal (configuring 'binding' from 'source'). It's concise for the number of properties set, with one action per line. The main readability concern is the reading flow due to two consecutive `if` blocks for `setCollectionPersisterClass`. They use similar conditions (`isNotEmpty` vs `!= null`) and different contexts (`currentBindingContext` vs `metadata`), potentially causing confusion or an override that isn't immediately obvious.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

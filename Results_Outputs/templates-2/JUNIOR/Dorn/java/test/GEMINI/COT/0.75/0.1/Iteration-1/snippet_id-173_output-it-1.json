@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Lacks any clear Arrange-Act-Assert pattern. Actions, waits, and assertions are completely mixed, making the test flow a procedural script. 2. Test Names: No test name is provided. 3. Assertions: An `assertEquals` is buried in the middle of actions. The `fail('timeout')` logic is part of a verbose, custom polling loop. 4. Test Code Size: Very long due to manual polling loops with `Thread.sleep`. 5. Test Purpose Clarity: Obscured by magic strings, complex XPaths, and `RuntimeVariables` calls. 6. Fixture Simplicity: Setup is complex, using brittle XPaths and a hardcoded file path.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

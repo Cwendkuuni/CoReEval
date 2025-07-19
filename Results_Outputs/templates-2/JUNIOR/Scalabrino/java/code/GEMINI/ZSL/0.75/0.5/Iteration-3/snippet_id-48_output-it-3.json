@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure: Section parsing logic is tangled; content is counter-intuitively mapped to the *next* section's ID. (C1)\nNesting: Deeply nested (4 levels in the loop), harming readability. (C2)\nUnderstandable Goal: Obscured by `mAry` and the confusing section-to-content mapping; potential data loss for the last section at EOF. (C3)\nCode Length: Concise. (C4)\nInline Actions: Good, one action per line. (C5)\nReading Flow: Disorganized by `inSection` state, `while/if (line!=null)` structure, and perplexing logic. (C6)",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

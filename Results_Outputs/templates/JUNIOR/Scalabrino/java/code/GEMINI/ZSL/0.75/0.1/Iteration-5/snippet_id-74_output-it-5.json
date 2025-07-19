@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code has low readability and potential NPE bugs. Indentation is inconsistent (e.g., _bytes block). The long, chained return statement uses verbose, error-prone equality checks. For instance, `_foo.getKey().equals(other._foo.getKey())` and `custom[0].equals(...)` risk NPEs if `other._foo` or `other.custom` (or `this.custom`) are null when their counterparts are not. `Objects.equals()` and `Arrays.equals()` (used inconsistently) would be safer and clearer. Commented-out code adds clutter.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Structure: Logical `if-else if`; `invokeLater` is standard but adds an async layer; `tr` extraction is repetitive. Nesting: Moderate (3 conditional levels within `run`). Goal: Comment helps, but `eName == \"incoming\"` (string reference comparison) creates major ambiguity/likely bug; `TODO`s add unclarity. Length: Reasonable, minor verbosity from repetition. Inline Actions: Mostly one per line; one dense line for `tr` initialization. Flow: Disorganized by async call, the `==` string issue, and `TODO`s, making logic hard to follow confidently.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

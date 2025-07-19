@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: The test follows the Arrange-Act-Assert pattern, with setup in HqlExecutor and ResultChecker, query execution in runTest, and assertions in checker. (5/5)  2. Test Names: The test name is descriptive and standardized, indicating the HQL query used and the expected results. (5/5)  3. Assertions: Assertions are clear and readable, using JUnit's assertEquals and assertNull methods. The use of Hibernate.isInitialized is helpful for checking if collections are initialized. (5/5)  4. Test Code Size: The test code is compact and non-verbose, with the use of inner classes to encapsulate setup and assertion logic. (4/5)  5. Test Purpose Clarity: Each test expresses a distinct intent, in this case, testing an HQL query that fetches a Student with a lazy one-to-many relationship. (5/5)  6. Fixture Simplicity: The fixture is lightweight and understandable, with the use of inner classes to encapsulate setup code. (5/5)  Total: 29/30",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

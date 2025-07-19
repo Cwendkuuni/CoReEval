@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Step 1: Naming: Function names ('write_data', 'trim_spectrum') are clear. Variable names 'channels', 'bins', 'norm' are good. 'ofp' is a common abbreviation. 'ppc' is understandable from context. However, 'h_o' and 'h_h' are cryptic without further context or comments, even if 'h_' implies host memory in CUDA. Step 2: Structure: Code is well-structured with two distinct, simple functions. Organization is logical. Step 3: Indentation: Consistent indentation and formatting style (K&R variant for braces) are used, enhancing readability. Step 4: Comments: 'trim_spectrum' has a clear, relevant comment explaining its purpose. 'write_data' critically lacks a descriptive comment; only an empty comment block '*/' is present, indicating an omission. Step 5: Complexity: Functions are short, with low cyclomatic complexity, performing straightforward array manipulations. Overall: Good structure, formatting, and low complexity. Readability is mainly reduced by unclear variable names ('h_o', 'h_h') and the significant missing comment for 'write_data'.",
+  "groundtruth_score": 2.3854749203,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

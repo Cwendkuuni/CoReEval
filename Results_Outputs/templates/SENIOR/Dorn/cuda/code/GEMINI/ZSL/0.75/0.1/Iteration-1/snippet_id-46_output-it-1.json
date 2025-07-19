@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear kernel naming (`de_selection`) and thread indexing (`IMUL` macro). `__shared__` memory and `__syncthreads` are used well. Formatting is consistent. However, a highly complex nested ternary in crossover logic significantly hurts readability. GPU-specific comments on memory patterns (e.g., `r1+tid` access) or design choices are sparse. Overall, a decent foundation but the complex line and lack of GPU-specific comments reduce clarity.",
+  "groundtruth_score": 2.6404957771,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

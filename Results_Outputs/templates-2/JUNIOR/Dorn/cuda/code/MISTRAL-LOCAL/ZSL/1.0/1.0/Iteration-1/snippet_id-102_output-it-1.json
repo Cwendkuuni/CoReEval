@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code is reasonably readable with a clear goal (accepting and processing network connections), but it has some issues. Kernel structure is not strictly GPU related, with logic involving system calls and errors. Nesting is moderately deep due to the accept() function's inner workings and the for loop in net_recv(). Code length is average. Inline actions are multiple per line, which can make the code harder to follow, despite the use of comments. Reading flow is somewhat disorganized due to the mixed use of functions and inline code, and the nesting of the for loop in net_recv().",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

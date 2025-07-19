@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "The `h_findBestFitness` function's extensive if-else if chain for kernel launching is highly repetitive, significantly reducing readability and maintainability. Naming conventions (e.g., `g_`, `h_` prefixes) are acceptable, though some names like `setup_kernel` are generic. Comments are sparse, notably absent for explaining magic numbers or the inconsistent shared memory sizing logic (e.g., 2x block size for small blocks, 1x for larger). The snippet begins with an out-of-context line, a fragment of another function.",
+  "groundtruth_score": 3.1005916595,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

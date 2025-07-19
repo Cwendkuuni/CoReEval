@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor readability due to excessive magic strings (URLs, locators, timeouts, text) lacking context. Brittle XPath locators are embedded directly. Uses fragile polling loops (`for ;;`) with swallowed exceptions and `Thread.sleep` instead of robust explicit waits. Repetitive code blocks (`waitForPageToLoad`, `loadRequiredJavaScriptModules`, polling loops) hinder maintainability. Lack of comments and unclear `RuntimeVariables.replace` calls further obscure intent.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

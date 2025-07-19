@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical (lock-try-finally). Nesting: Flat. Goal: Clear (Javadoc, name). Length: Concise. Inline Actions: Poor; CAS `for` loops pack multiple complex actions (init, get, compare, CAS, re-get) into single-line headers with empty bodies. Reading Flow: Disrupted by unconventional `for` loops; their spin-retry logic in the header requires non-linear parsing and isn't immediately obvious.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

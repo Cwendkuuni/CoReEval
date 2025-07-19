@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel structure shows some tangling, especially when mlock is commented out. There is a reasonable nesting level with device allocation and copy operations. The code goals are clear but a brief comment could explain the purpose of the transfer size. Verbose kernels like dynamic shared memory initiation are missing; only device pointers are allocated. Each action is on its own line, readable. Thread and block indexing is absent as the provided code does not engage in parallel GPU execution.",
+  "groundtruth_score": 2.5422222614,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

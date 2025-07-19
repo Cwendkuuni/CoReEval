@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Fails completely. There is no clear Arrange-Act-Assert pattern; actions, waits, and assertions are chaotically intertwined. 2. Test Names: No method name is provided, making the test's intent undiscoverable. 3. Assertions: The single `assertEquals` is unclear, using a brittle XPath selector and an obfuscated `RuntimeVariables` call. 4. Test Code Size: Extremely verbose and repetitive, with long polling loops and `Thread.sleep` calls. 5. Test Purpose Clarity: The purpose is very unclear; it's a long, procedural script of UI interactions, not a focused test of a specific behavior. 6. Fixture Simplicity: Setup is complex, not isolated, and relies on convoluted, custom-built wait loops.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

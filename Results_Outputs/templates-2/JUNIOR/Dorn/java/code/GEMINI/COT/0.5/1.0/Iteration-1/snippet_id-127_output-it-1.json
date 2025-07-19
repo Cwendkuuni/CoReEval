@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical, not tangled. Grouped `updatePortletPermissions` calls followed by `getLayout` method start. 2. Nesting: Flat for permission calls; `getLayout` uses a shallow (1-level `try`) block, not deeply nested. 3. Understandable Goal: Clear purpose (explicit permission updates, layout data fetching intent), not ambiguous. 4. Code Length: Concise calls. Multi-line arrays aid readability, not unnecessarily long. 5. Inline Actions: One action per line (method calls, assignments), not multiple. 6. Reading Flow: Natural logic for sequential updates and standard DB resource setup in `getLayout`, not disorganized.",
+  "groundtruth_score": 3.4758064747,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

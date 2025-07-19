@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Code suffers from severe incompleteness (truncated at start & in `net_recv`'s loop) and a critical bug in `net_recv` causing an infinite loop on data reception if `rbytes > 0`. The complete absence of comments, coupled with `exit()` calls in potentially reusable network functions, drastically reduces clarity, maintainability, and reusability. Inconsistent indentation and some terse variable names further impede readability. The code is misleading and difficult to safely use or understand.",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

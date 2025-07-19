@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; processes annotations sequentially (DiscriminatorColumn, Formula, Value, Options), conditionally builds column, updates binder. Not tangled.\n2. Nesting: Flat; `if` statements are not deeply nested. Ternary operators are used for assignments, keeping blocks shallow.\n3. Goal: Clear; method name `processDiscriminatorProperties` and JPA/Hibernate annotations clearly indicate configuring entity discriminator settings.\n4. Length: Concise; handles multiple related annotations and logic appropriately within ~20 effective lines, not unnecessarily long.\n5. Inline Actions: Mostly one action per line. One ternary for `discrimValue` assignment is slightly dense due to chained method calls within it.\n6. Flow: Natural; logic proceeds top-down from fetching annotations to conditional processing and setting values, making it easy to follow.",
+  "groundtruth_score": 2.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

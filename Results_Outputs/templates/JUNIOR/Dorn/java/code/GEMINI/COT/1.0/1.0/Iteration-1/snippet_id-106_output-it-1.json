@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Naming is mostly clear (e.g., `createInstallationConfigGroup`), though some variables are short (lp, dm, am) requiring type inference for full clarity. Indentation and formatting are consistent and good. The method structure is a sequential setup of UI components. However, the `parameter_group` variable is augmented after the `createGroup` call, but this augmented list is not visibly used further for grouping within this snippet, causing confusion. A comment regarding `parameter_group` reuse is misleading in this context. The method length is moderate and complexity primarily stems from managing multiple UI parameters and an anonymous listener. The `parameter_group` handling is the main readability concern.",
+  "groundtruth_score": 3.5434782505,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

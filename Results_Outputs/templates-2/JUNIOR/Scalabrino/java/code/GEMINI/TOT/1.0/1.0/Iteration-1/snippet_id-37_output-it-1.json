@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Consensus: 1. Structure: Tangled due to recursive `getSqlTypeCode()` in `if`, creating illogical flow. 2. Nesting: Acceptable (3 levels). 3. Goal: Ambiguous; method name clear, but recursive `if` makes logic unclear, likely defective. 4. Length: Concise lines, but recursion adds cognitive load. 5. Inline Actions: `if` has problematic repeated recursive calls. 6. Flow: Disorganized; self-referential `if` suggests recursion bug, hindering comprehension.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

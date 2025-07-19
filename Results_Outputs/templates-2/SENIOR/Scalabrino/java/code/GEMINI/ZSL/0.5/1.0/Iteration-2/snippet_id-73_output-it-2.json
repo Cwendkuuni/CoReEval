@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical: a new thread is created for `test.run()`. Nesting is moderate due to the anonymous `Thread` class and its `run` method containing a `try-finally` block; not perfectly flat but manageable. The goal is clear: execute a test asynchronously and ensure `runFinished()` is called. Code length is acceptable for this pre-lambda pattern; concise for its purpose. Inline actions are good, with one distinct action per line. Reading flow is natural for thread creation and execution logic.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure and indentation are good. Naming is mostly adequate (e.g., `sqlTypeCode`). However, readability suffers from: 1. No comments, especially for the `if` condition's logic and the Hibernate-specific calls. 2. The `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` is confusing: it implies a `getSqlTypeCode()` method (different from the main one, likely returning `Integer`) and calls it redundantly. 3. Error message string concatenation is verbose. Clarity on the no-arg `getSqlTypeCode()`'s source and purpose is crucial and missing from this snippet.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

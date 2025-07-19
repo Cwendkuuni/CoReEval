@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "The code, likely a kernel body for SHA1, shows structured memory access (e.g., `OutputArray32`) suitable for GPUs and uses descriptive constants (e.g. `SHA1_Candidate_Device_Chain_Length`). However, its readability is severely hampered by extreme density, a complete lack of comments explaining the complex cryptographic logic, and reliance on opaque custom macros (e.g., `SHA_TRANSFORM`, `reduceSingleCharsetNormal`). Numerous individual variables (`b0`-`b15`) add visual clutter. Overall, the specific SHA1 steps are hard to parse without deep domain knowledge or seeing macro definitions. The `LaunchSHA1CandidateHashKernel` function name is clear.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

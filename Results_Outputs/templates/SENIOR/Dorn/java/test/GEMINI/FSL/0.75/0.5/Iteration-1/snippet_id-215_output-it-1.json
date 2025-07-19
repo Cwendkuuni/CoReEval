@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor readability. Uses brittle, repeated XPath locators with magic numbers (e.g., li[6]). Employs `Thread.sleep` instead of explicit waits. Contains an anti-pattern polling loop that swallows exceptions (`catch (Exception e) {}`). Lacks comments explaining logic. Relies on unclear `RuntimeVariables`. Structure is confusing due to partial code and unconventional `case` statement. Overall clarity is very low.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

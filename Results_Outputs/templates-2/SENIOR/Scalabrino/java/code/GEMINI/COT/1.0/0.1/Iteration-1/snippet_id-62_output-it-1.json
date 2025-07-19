@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Str: Logical (lock, try-finally, grouped updates). 2. Nest: Flat (single try-finally). 3. Goal: Clear (Javadoc/code align on stats update). 4. Len: Concise; CAS loops compact but dense. 5. Inline: CAS `for` loops pack multiple actions (get, compare, cond. set, re-get) in headers, empty bodies; not 1 action/line. 6. Flow: Natural for lock/atomics, but dense CAS loops are a hurdle, needing expertise to parse quickly despite being a known pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

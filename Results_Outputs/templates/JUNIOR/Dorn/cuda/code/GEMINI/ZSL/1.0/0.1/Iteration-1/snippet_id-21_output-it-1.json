@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "The code implements a common shared memory reduction pattern. `volatile` is correctly used for shared memory access. Variable names like `tid` and `smem` are standard. However, overall readability is significantly hampered by poor formatting (especially misaligned closing braces and dense single-line `if` statements), a complete absence of comments, and the use of a non-standard `EMUSYNC` macro which obscures the actual synchronization primitive (likely `__syncthreads`).",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

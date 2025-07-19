@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical for `equals`. Nesting is flat. Goal is clear. Length is concise. Field comparisons use dense ternary operators (e.g., `A ? !A.equals(B) : B != null`). While compact and a known pattern for null-safe inequality, this packs multiple logical steps into one conditional expression. This makes the condition evaluation less straightforward than alternatives, somewhat impacting 'Reading Flow' and 'Inline Actions' clarity (condition feels like multiple sub-actions).",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

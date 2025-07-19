@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Critically flawed shared memory declaration (`__shared__ cudafloat SH(32, 32);`) makes the code likely uncompilable and its intent obscure. This is not a valid way to declare a shared memory array. Terse macro names (`SH`, `SVW`) and underlying variable names (`sh`, `svw`) hinder clarity. The `KERNEL` macro obscures standard CUDA syntax. Lack of comments for macros, their differing access patterns (`SH` vs `SVW`), and purpose of commented-out alternatives severely impacts readability.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

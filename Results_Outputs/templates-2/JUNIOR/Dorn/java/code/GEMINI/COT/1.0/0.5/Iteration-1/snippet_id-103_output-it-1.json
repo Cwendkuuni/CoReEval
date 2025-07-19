@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. First part handles DB setup/update, second manages upgrade logic.\n2. Nesting: Mostly flat. Max 3 levels in `upgradeProcess` (e.g., `if->if->if(_log.isInfoEnabled())`), which is manageable.\n3. Understandable Goal: Clear. First part updates DB indexes. Second part manages version upgrade process.\n4. Code Length: Concise. Each block/method is short and focused.\n5. Inline Actions: Good. Generally one action per line. Multi-line calls like `StringUtil.read` are for readability.\n6. Reading Flow: Natural. Sequential in DB ops; `upgradeProcess` uses clear conditional logic and early exit.",
+  "groundtruth_score": 3.2340426445,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

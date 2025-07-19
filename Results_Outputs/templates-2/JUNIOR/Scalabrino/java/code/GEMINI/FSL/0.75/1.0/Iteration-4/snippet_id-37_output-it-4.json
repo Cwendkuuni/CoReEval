@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Standard structure (try-catch) and flat nesting are good. Length is concise. However, readability is significantly impaired by the ambiguous `getSqlTypeCode()` call within the `if` (recursive bug or poor naming?), making its specific goal unclear and disrupting flow. Multiple lines, notably the `sqlTypeCode` calculation and the `if` condition itself, pack too many actions, further hindering clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

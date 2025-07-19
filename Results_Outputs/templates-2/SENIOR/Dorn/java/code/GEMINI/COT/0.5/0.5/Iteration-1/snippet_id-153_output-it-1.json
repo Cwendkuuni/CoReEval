@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Structure: Logical; cohesive methods for `PollsQuestion` operations. The first method deletes questions, subsequent methods retrieve question data.\n2. Nesting: Flat; the first method has a single for-loop (1 level), other methods are direct returns (0 levels), enhancing readability.\n3. Goal: Clear; method names (`getQuestion`, `getQuestionsCount`) and parameters (`groupId`, `questionId`) are self-descriptive and unambiguous.\n4. Length: Concise; all methods are short and focused, each performing a single, well-defined task.\n5. Inline Actions: One main action per statement; e.g., `deleteQuestion(question);` or `return pollsQuestionPersistence.findByPrimaryKey(questionId);`.\n6. Flow: Natural; code reads top-down easily, method signatures are clear, and logic within each method is straightforward.",
+  "groundtruth_score": 2.2674896717,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

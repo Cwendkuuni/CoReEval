@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The `__global__` kernel `d_tt_backproject_ray` itself is quite readable: clear kernel/parameter names (e.g., `volumeVoxels`), standard 2D thread indexing with boundary checks, logical setup, and consistent formatting. GPU-specific comments are present, though one (`maxSteps`) is slightly unclear. However, the initial code block (`r.x = ...`) is severely detrimental: it lacks a function signature, uses generic variable names (`r, v, M`), and its purpose/context (host/device) is undefined, making the overall provided code appear fragmented and poorly organized.",
+  "groundtruth_score": 3.469827652,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

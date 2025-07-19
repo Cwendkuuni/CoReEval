@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is logical with clear lock management and minimal nesting. The goal is well-defined by Javadoc and naming. Code length is concise. However, the `for` loops used for atomic updates are very dense, packing multiple actions (get, complex conditional CAS, re-get) into single statements with empty bodies. This violates 'one action per line', significantly impacting the 'Inline Actions' criterion and disrupting the 'Reading Flow' for those unfamiliar with this specific CAS spin-loop idiom.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

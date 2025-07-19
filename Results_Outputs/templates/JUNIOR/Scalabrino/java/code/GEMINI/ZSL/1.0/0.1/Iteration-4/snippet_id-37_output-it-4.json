@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming is generally clear. Structure uses a standard try-catch, with good indentation. However, the `if` condition `(getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)` is dense due to the repeated `getSqlTypeCode()` call, slightly impacting readability and efficiency. The complete absence of comments is a significant drawback, especially for understanding the intent behind this specific `if` check and the error conditions. Complexity is moderate due to chained method calls and the conditional logic. Overall clarity could be improved with comments and by refactoring the `if` condition.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

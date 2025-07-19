@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical (guard, outer loop for targets, inner loop for rows), but the nested search is a bit complex. 2. Nesting: Main weakness; 4 levels of nesting (if->for->if/for->if) significantly impact readability of the core logic. 3. Understandable Goal: Clear from method/variable names (update UI selection based on added targets). 4. Code Length: Concise and appropriate for the operations performed. 5. Inline Actions: Good; generally one action per line. Complex `rowItem` retrieval is well-formatted. 6. Reading Flow: Hampered by deep nesting and the `updatingSelectionViaTreeSelection` flag toggling, despite a good initial guard clause.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

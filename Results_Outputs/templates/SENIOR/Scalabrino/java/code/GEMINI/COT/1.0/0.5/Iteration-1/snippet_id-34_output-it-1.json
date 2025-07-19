@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `associations`, `entityAliasCount`). `buf` is acceptable. Step 2: Structure is logical with a loop, but an early return for the empty list case would be cleaner. The logic for suffixes and `selectFragment` arguments is dense. Step 3: Indentation is generally consistent, but brace style for if/else is inconsistent, and single-line `if`s lack braces. Ternary operator formatting is awkward. Step 4: Good Javadoc exists, but complex logic (suffix determination, `selectFragment` call) lacks inline comments for clarity. Step 5: Method length is moderate. Complexity arises from managing alias counts, intricate suffix logic based on external arrays, and the conditional argument passing to `selectFragment`.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

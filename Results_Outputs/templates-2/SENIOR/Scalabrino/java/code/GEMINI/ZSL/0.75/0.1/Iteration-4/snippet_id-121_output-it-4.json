@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Goal is clear (Javadoc, method name). Nesting is flat (one loop, two inner ifs). Inline actions are mostly singular. However, code structure is weakened by two nearly identical loops processing `items` from different offenders (`getOwner()` then `this`). This duplication makes the code unnecessarily long and disrupts the reading flow, forcing re-evaluation of similar logic. A helper method would improve structure, conciseness, and flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

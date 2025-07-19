@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear naming, good structure with `try-finally` for locks, and perfect indentation. Javadoc explains purpose. Core complexity lies in the `compareAndSet` loops for atomic min/max updates; while idiomatic for concurrency, they reduce immediate readability for those unfamiliar. A comment on 'context switch' for these loops is slightly distracting from the main atomicity goal.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

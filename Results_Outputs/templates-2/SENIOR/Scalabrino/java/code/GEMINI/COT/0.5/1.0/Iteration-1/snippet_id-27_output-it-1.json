@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Dual loops logical for stages, but internal map updates (e.g., `propertyAccessMap.put` for `FIELD` access from `fieldAccessMap`) are counter-intuitive, feeling tangled.\n2. Nesting: Good, flat (2-3 levels deep).\n3. Understandable Goal: Stated via name/comments (explicit access), but map operations are ambiguous, obscuring how the goal is met.\n4. Code Length: Repetitive loops; could be more concise.\n5. Inline Actions: Clear, generally one action per line.\n6. Reading Flow: Disorganized. Map updates contradict conditions/names (e.g., adding to `propertyAccessMap` when `AccessType.FIELD` is confirmed). Mismatched log messages. Severely hinders understanding.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

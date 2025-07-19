@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Naming is mostly clear (e.g., `SelfDirtinessTracker`), though `isUnequivocallyNonDirty` is verbose. Structure uses guard clauses, but very long chained method calls (e.g., `persistenceContext.getSession().getFactory()...`) significantly increase coupling and reduce immediate clarity. Indentation is consistent; minor inconsistency in brace usage for the first `if`. One helpful inline comment exists, but a method Javadoc is missing for such a specific method. Length is fine; complexity is moderate due to multiple distinct checks and the aforementioned chained calls.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

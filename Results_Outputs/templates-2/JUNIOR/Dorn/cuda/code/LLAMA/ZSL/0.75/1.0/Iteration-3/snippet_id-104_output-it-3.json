@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Kernel structure is logical, with a clear separation of loading data to shared memory and backprojection. The nesting is flat, with only one level of loop. The goal of the kernel is clear: to perform backprojection. Code length is concise, with no unnecessary verbosity. Inline actions are mostly single, except for the combined increment and assignment in the loop. Reading flow is mostly natural, but the indexing could be improved for better clarity. The use of meaningful variable names and constants enhances readability.",
+  "groundtruth_score": 2.6045198441,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

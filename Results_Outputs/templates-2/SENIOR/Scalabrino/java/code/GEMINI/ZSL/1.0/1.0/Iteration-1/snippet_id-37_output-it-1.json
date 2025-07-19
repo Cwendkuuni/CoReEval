@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The code structure is a logical try-catch, and nesting is shallow. The goal is clear from the method name. However, readability is poor due to multiple inline actions and a disorganized reading flow. The line `type.sqlTypes(mapping)[getTypeIndex()]` is dense, hiding steps. Crucially, the confusing `if` condition calls `getSqlTypeCode()` within itself, which makes the logic ambiguous and hard to follow, appearing like a bug or infinite recursion.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

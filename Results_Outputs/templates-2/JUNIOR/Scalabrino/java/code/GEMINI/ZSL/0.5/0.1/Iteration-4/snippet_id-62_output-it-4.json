@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code structure is mixed; logical lock management but the for-loops for CAS updates are tangled. Nesting is good (flat). The overall goal is clear from Javadoc/name, but the for-loop update mechanism is ambiguous without careful parsing. Code length is concise. Inline actions are poor in the for-loops, packing initialization, complex conditions with side-effects (CAS), and re-fetch into their headers. Reading flow is severely disrupted by these unconventional for-loops, making their atomic update logic hard to follow quickly.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

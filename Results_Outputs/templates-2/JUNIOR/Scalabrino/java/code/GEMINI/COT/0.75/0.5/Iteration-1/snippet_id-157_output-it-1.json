@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "1. Structure: Logical (decision tree for 'kind'), but the implementation uses deep nesting which is less ideal than a flatter if-else-if structure. \n2. Nesting: Poor. Four levels of `if` statements create deeply nested blocks, significantly harming readability. \n3. Goal: Understandable. The method aims to set a 'selected' state based on the 'aggregation kind' of a target object. \n4. Length: Verbose. The nested structure and repeated long static calls (e.g., `Model.getAggregationKind().getX()`) make it longer than necessary. \n5. Inline Actions: Good. Mostly one action per line. Conditions spanning multiple lines are formatted for clarity. \n6. Flow: Disorganized. The deep nesting makes the logic flow hard to trace through the various `if-else` branches.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

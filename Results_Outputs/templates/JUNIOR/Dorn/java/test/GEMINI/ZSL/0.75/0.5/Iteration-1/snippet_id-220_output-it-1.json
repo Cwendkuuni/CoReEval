@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code uses discouraged custom busy-wait loops (`for`, `Thread.sleep`) instead of Selenium's explicit waits. Magic numbers (90, 1000, 30000) obscure intent. An empty `catch` block dangerously hides exceptions. Locators like the auto-generated ID `_145_addApplication` and literal text are brittle. Lack of comments makes understanding the purpose difficult. Indentation is correct, but overall structure and poor practices severely impact readability and maintainability.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

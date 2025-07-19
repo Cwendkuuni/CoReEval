@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; attempts a fast direct lookup, then proceeds to a more detailed search with a caching mechanism. The flow is not tangled.\n2. Nesting: Moderately deep; reaches 3 levels of nesting (while -> for -> if). While understandable, it's not perfectly flat, slightly impacting quick scanning.\n3. Understandable Goal: Clear; the Javadoc and method name (`lookupChecklist`) explicitly state the purpose of finding a Checklist, considering class/interface relationships, and caching the result.\n4. Code Length: Concise; the method's length is appropriate for the logic it implements (lookup, iteration, interface checking, caching) without unnecessary verbosity.\n5. Inline Actions: Mostly one distinct action per line. Casts like `(Checklist) lists.get(cls)` are standard and don't constitute problematic multiple actions on a single line.\n6. Reading Flow: Natural; the logic progresses from a simple case (direct cache hit) to a more complex search, followed by a cache update. The use of `Enumeration` is dated, but the overall sequence of operations is easy to follow.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

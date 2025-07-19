@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good indentation and standard structure (try-catch). Naming is problematic: `getValue()`, `getTypeIndex()` lack context, and `getSqlTypeCode()` called within `getSqlTypeCode(Mapping)` (likely a getter for a field/property with the same name) is very confusing. No comments are provided to clarify these, or the `if` check's intent. The `type.sqlTypes(...)[...]` expression is dense. Overall clarity is mediocre, primarily due to the critical naming ambiguity which hinders immediate understanding.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Naming is mostly clear (e.g., `invViewMatrix`, `set_inViewMatrix`). The host function `set_inViewMatrix` has a logical flow for matrix construction, aided by block comments. However, readability is significantly impacted by very dense lines for matrix element assignments (e.g., `invViewMatrix[0]=m->m[0][0]; invViewMatrix[1]=...;`) and inconsistent spacing in function calls. A stray `#endif` at the end indicates an incomplete or malformed snippet. Dated includes (`cutil_inline.h`) and manual C-style matrix operations detract from modern practices and maintainability.",
+  "groundtruth_score": 1.8972972631,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

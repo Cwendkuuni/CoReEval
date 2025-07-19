@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Step 1: Naming clarity is mixed; `setEnclosingFig` and `encloser` are clear, but `nod` and `comp` are too short and undescriptive. Step 2: Code structure suffers significantly from deep conditional nesting (up to 5 levels) in the first half, making logic flow difficult to follow. The `else if (encloser == null)` is redundant. Step 3: Indentation is mostly consistent, but a major formatting flaw exists where comments are placed directly within a multi-line conditional expression, severely harming its readability. Step 4: Some comments are present (including a useful TODO), but they are poorly positioned and insufficient to clarify the complex conditional logic. Commented-out code is also present. Step 5: The method exhibits high cyclomatic complexity due to numerous branches and conditions, making it hard to understand and maintain despite its moderate line count. Overall, readability is significantly hampered by these combined issues.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

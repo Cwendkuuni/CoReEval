@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Structure is logical, processing distinct fetch types (bidirectional, then others) sequentially. Nesting is flat (max 2 levels within loops), promoting clarity. Goal (`resolveEntityKey`) is mostly clear from its name and operations like hydration, but the recursion where `fetchSource` parameter takes an `EntityReferenceInitializer` requires careful tracing. Length is concise and appropriate for the logic. Inline actions are well-managed, generally one per line. Reading flow is top-down with clear loops/conditionals, but recursive calls inherently add complexity to the flow.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

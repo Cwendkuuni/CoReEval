@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. The first method initializes a result list, iterates through input plugins, applies filtering logic based on settings and permissions, and returns the filtered list. This is a clear, sequential structure. 2. Nesting: Flat. It uses one `for` loop with one `if` statement inside (nesting depth of 2), which is very manageable and avoids deep nesting. 3. Understandable Goal: Clear. The method name `restrictPlugins` and parameters `companyId`, `userId` clearly indicate its purpose: to filter plugins based on company-specific settings and user permissions. 4. Code Length: Concise. The method is short and focused on its single responsibility of filtering plugins. 5. Inline Actions: Mostly one action per line. The `if` condition `pluginSetting.isActive() && pluginSetting.hasPermission(userId)` combines two checks, which is standard and readable. 6. Reading Flow: Natural. The logic flows top-down: setup, iteration, condition check, addition to list, return. The second method is incomplete, so its readability cannot be fully assessed.",
+  "groundtruth_score": 3.0546219349,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

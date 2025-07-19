@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: sequential checks. Nesting: flat (good). Goal 'isUnequivocallyNonDirty': clear method name. Length/inline actions: fine. Main readability issue: 1st 'if' returns `obj.$$_hibernate_hasDirtyAttributes()`. If `hasDirtyAttributes` means 'is dirty', this path returns 'true' for 'isNonDirty' when entity *is* dirty \u2013 a contradiction. This makes logic tangled & goal ambiguous for this path, disrupting flow. If `hasDirtyAttributes` means 'is clean', its own name is misleading.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

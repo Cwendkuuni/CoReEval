@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is logical with a clear try-finally for locking. Nesting is flat. Goal is very clear from Javadoc/name. Code is concise. However, inline actions are a major issue: the `for` loops pack multiple complex operations (gets, comparisons, CAS) into their headers with empty bodies. This makes the reading flow unnatural for these critical lines, as they are idiomatic CAS loops not typical iterations.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical (setup, conditional logic for state/SQL, action loop); not tangled.\n2. Nesting: Flat (max 2 levels deep for an if-statement); very readable and avoids deep indentation.\n3. Understandable Goal: Clear (delete entity, handles optimistic locking); confirmed by method name `delete`, Javadoc, and ORM-specific terms like `isImpliedOptimisticLocking`.\n4. Code Length: Concise (~25 lines of logic); appropriate for its functionality including conditional optimistic locking handling.\n5. Inline Actions: Mostly one action per line; the compound boolean assignment for `isImpliedOptimisticLocking` is standard and acceptable.\n6. Reading Flow: Natural; logic progresses sequentially. Comments aid understanding of the `isImpliedOptimisticLocking` block and its purpose.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

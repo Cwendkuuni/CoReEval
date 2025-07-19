@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability due to critical issues: empty `catch` blocks swallow all exceptions, making error states and actual behavior opaque. `Thread.sleep` introduces brittle fixed waits, hindering understanding of timing. Absence of comments for magic numbers (90, 30000) and polling logic. Repetitive wait structure without abstraction reduces clarity. These anti-patterns significantly impede comprehension, debugging, and trust in the code's reliability.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

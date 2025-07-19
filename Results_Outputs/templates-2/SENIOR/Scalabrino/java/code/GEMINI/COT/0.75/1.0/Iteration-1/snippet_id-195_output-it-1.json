@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical flow: init list, check existing 'schema'/'catalog' presence, early return if both exist, conditionally add defaults, create and return new instance. 2. Nesting: Flat; `if` statements are not deeply nested, maximum one level, which aids readability. 3. Goal: Clear; method name `overrideSchemaCatalogByDefault` and parameters explicitly indicate the intent to set default schema/catalog values if not present. 4. Length: Mostly concise. Explicit boolean flags (`schemaDefined`, `catalogDefined`) add slight verbosity but don't significantly hinder understanding. 5. Inline Actions: Good; generally one distinct action per line. Method calls like `AnnotationValue.createStringValue` are well-formatted over multiple lines for clarity. 6. Flow: Natural; reading proceeds top-down with an early exit condition, making logic easy to follow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

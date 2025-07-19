@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code Structure: Tangled due to repetitive `instanceof` checks and complex branching for `ANY_EVENT` vs specific types, with some logic appearing redundant. Nesting: Reaches 3 levels (e.g., if-else -> if type range -> if instanceof), impacting immediate clarity. Understandable Goal: The goal of dispatching events to typed listeners is clear. Code Length: Unnecessarily long due to repeated conditional blocks and casts; could be more concise. Inline Actions: Mostly good, with one primary action (method call) per line, though casts are inline. Reading Flow: Disorganized by the main `if-else` structure combined with nested `if`s and repeated checks, making the precise conditions for each handler call harder to trace quickly.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

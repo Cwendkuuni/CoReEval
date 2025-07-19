@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Structure is logical: guard clause, then primary attempt, then fallback loop. Goal is clear from Javadoc/name. Length is concise for resource loading with fallbacks. Inline actions are mostly singular. Nesting is a weakness: the `catch` block contains a `while` loop with an inner `try-catch`, reaching 3 levels of block nesting, which slightly complicates reading flow. Despite this, overall readability is good.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "1. Code Structure: Tangled. The logic contains a recursive call `getSqlTypeCode()` within an `if` condition that checks the method's own return value, which is logically flawed and likely a bug. 2. Nesting: Flat. The code is well-structured with only one level of nesting (an `if` inside a `try`), which is very readable. 3. Goal: Ambiguous. While the method name is clear, the implementation is confusing due to the paradoxical self-call. 4. Length: Concise. The method is short. 5. Inline Actions: The `if` condition contains multiple, redundant calls on one line. 6. Flow: Disorganized. The recursive call severely disrupts the natural top-down reading flow, forcing a reader to question the logic.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

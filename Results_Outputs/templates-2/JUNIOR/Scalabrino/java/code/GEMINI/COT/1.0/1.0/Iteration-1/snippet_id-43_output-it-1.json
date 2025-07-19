@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Code Structure: Main `if/else` logical; repeated `instanceof` checks cause tangling. \n2. Nesting: 3 levels deep (e.g. `else->if->if`), slightly obscures paths.\n3. Understandable Goal: Clear: event dispatch by event/listener type. Names help.\n4. Code Length: Moderate; repetition of listener dispatch makes it longer than needed.\n5. Inline Actions: Good: one action/line (check or call). Inline casts ok.\n6. Reading Flow: `else` part disorganized: sequential, similar `if`s for event ranges + `instanceof` impair flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

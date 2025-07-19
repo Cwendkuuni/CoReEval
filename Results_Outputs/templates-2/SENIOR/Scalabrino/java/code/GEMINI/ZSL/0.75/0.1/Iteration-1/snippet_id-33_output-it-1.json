@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical (try-catch, sequential operations) and nesting is commendably flat (max 1 level within try). The goal is clear from Javadoc and method name, and overall code length is concise. Reading flow is generally natural. However, lines like `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` perform multiple chained method calls (actions) on a single line, which impacts the 'one action per line' criterion and makes the reading flow dense at these specific points. Despite this, the overall sequence is understandable.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

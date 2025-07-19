@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical loop, clear conditional branches. Nesting: Good (max 2 levels); conditions are a bit long. Goal: Clear (save shortcuts); `oldAction` for key only is slightly confusing, assumes key exists in `shortcutHash` and matches `newActions[i].getKey()`. Length: Verbose due to `newActions[i].get...()` repetition and `oldAction` var. Inline Actions: Good, one main config action per line. Flow: Top-down, but `oldAction` and repeated accessors reduce smoothness.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

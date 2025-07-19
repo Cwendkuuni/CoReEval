@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Structure: Logical `try-finally` for lock. 2. Nesting: Flat. 3. Goal: Clear from Javadoc/name. 4. Length: Concise. 5. Inline Actions: Very poor. The `for` loops are used as complex, single-line spin-locks, cramming multiple actions (get, compare, set) into the loop definition. 6. Reading Flow: Highly unnatural. This non-standard use of `for` is confusing and forces the reader to decipher an obscure pattern, severely harming readability for a micro-optimization.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

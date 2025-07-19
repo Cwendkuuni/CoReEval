@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Test structure is clear with Arrange-Act-Assert pattern. Test names are not descriptive (testEntityWithLazyAssnList), but the purpose is somewhat clear from the code context. Assertions are clear and well-positioned, but the use of Hibernate.isInitialized() could be moved to a separate helper method for better readability. Test code size is compact, but the repetition of assertNull and assertFalse for the second student object could be reduced. Fixture simplicity is good, but the use of multiple executors (CriteriaExecutor, HqlExecutor) might be confusing. A single Executor with multiple strategies could improve readability.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

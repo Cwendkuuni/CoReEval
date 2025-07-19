@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Goal is clear, nesting acceptable. Structure: `_bytes` part logical, but main return is a monolithic, repetitive block. Length: excessive due to many fields and verbose comparisons (e.g., `(X==Y) || X.equals(Y)`) instead of helpers like `Objects.equals`. Inline actions: `if...return` used. Flow: poor in the long return statement, hindered by its size and interspersed comments, making verification hard.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

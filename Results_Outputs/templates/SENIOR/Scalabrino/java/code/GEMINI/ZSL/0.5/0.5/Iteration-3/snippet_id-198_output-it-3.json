@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming (e.g., 'optionalEntityName') and correct indentation. A helpful comment clarifies a specific path. However, readability is significantly impacted by a very long and complex conditional statement (`entityPersister.isInstance(...) && ...`) involving multiple chained method calls and boolean operators. This condition increases cognitive load. Extracting it into a well-named boolean variable or a private helper method would notably improve clarity. The nested if-else structure is otherwise manageable.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

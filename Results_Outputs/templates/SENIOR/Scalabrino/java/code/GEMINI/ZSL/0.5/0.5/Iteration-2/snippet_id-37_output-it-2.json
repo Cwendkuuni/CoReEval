@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is severely impacted by the ambiguous `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`. The call to `getSqlTypeCode()` within itself (or an identically named overload) is highly confusing, suggesting a bug or very poor naming, and obscures the validation logic. This makes a core part of the method hard to understand. `getValue()` and `getTypeIndex()` lack context. No comments. Good indentation. Exception messages are informative.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

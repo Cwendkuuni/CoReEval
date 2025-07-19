@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Consensus: The code's goal is clear (C3) and nesting is flat (C2), both positive. The `try-finally` structure is logical (C1). Code is concise (C4). However, readability is significantly reduced by the two `for` loops. These loops violate 'one action per line' (C5) by packing multiple operations (get, compare, CAS) into their single-line definitions. This makes the 'Reading Flow' (C6) unnatural for these critical lines, requiring deep parsing and making the internal 'Code Structure' (C1) of the loops feel tangled, despite the pattern's known efficiency for concurrent updates.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical (try-finally for lock management). 2. Nesting: Flat (single try block, loops are not nested within each other). 3. Understandable Goal: Clear (Javadoc and method/variable names like 'executionMinTime' clearly state purpose). 4. Code Length: Concise. 5. Inline Actions: Poor; the `for` loops for min/max updates pack multiple operations (get, compare, CAS, re-get) into their control structure with an empty body, far from 'one action per line'. 6. Reading Flow: Disorganized by the dense `for` loops; their CAS logic is unnatural and hard to follow immediately without specific knowledge of this optimization pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

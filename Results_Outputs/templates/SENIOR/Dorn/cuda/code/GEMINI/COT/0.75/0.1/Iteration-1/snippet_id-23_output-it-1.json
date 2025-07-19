@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Naming is generally clear (e.g., `_d`/`_h` suffixes, `_kernel`). Code structure follows a logical CUDA setup/launch/cleanup flow. Indentation is mostly consistent, but `float4 *var; CUDA_SAFE_CALL(...)` on one line reduces clarity. Comments are present but sometimes imprecise (e.g., repeated 'Bind positionField to texture' for different textures) or missing for domain-specific logic (e.g., `sform_code`). The snippet's complexity is moderate due to multiple API calls and data preparation steps.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

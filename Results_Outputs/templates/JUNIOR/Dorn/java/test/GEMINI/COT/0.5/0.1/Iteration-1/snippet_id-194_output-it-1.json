@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Step 1: Naming clarity is poor due to numerous hardcoded XPath locators and magic strings (e.g., '//input[@value=\\'New Message\\']', 'socialofficefriendfn...'). Step 2: Structure is weak; repetitive polling wait loops using Thread.sleep should be refactored into helper methods using explicit waits. Step 3: Indentation is mostly consistent, but try-catch block formatting differs between loops. Step 4: No comments are present. Step 5: Complexity is increased by brittle locators and problematic wait logic (swallowed exceptions, fixed sleep).",
+  "groundtruth_score": 2.9604520798,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

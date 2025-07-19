@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical `if-else` for `ANY_EVENT`, but `else` has repetitive blocks for specific types, reducing elegance. Nesting: Up to 3 levels (e.g., `else -> if range -> if instanceof`). Not flat, but still manageable. Goal: Clear; dispatches events to typed listeners based on event type. Naming aids this. Length: Unnecessarily long due to repeated `instanceof` checks and similar conditional logic for different event types. Inline Actions: Good; mostly one action per line, method calls are distinct. Inline casting is acceptable. Flow: Initial `if` is clear. The `else` block's series of similar conditional checks for event ranges and listener types makes the flow somewhat disjointed and repetitive.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

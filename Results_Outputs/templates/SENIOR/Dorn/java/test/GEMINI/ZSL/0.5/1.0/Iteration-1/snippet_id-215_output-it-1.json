@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code is incomplete (starts mid-statement, ends mid-case). Uses brittle XPath locators directly in code. Employs a manual polling loop with `Thread.sleep` and a magic number (90) instead of explicit waits. Swallows exceptions (`catch (Exception e) {}`), hiding potential issues. The purpose of `RuntimeVariables.replace` is unclear without context. Lacks comments explaining the logic or locators. Overall clarity is low due to these factors.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code's structure is logical (switch for hex cases) and nesting is flat. Its goal (mHEX_DIGIT) is clear, and reading flow is natural. Code length is acceptable. However, readability is significantly reduced by 'Inline Actions': line 2 (`int _ttype; Token _token=null; int _begin=text.length();`) and `_token.setText(new String(...));` both perform multiple actions per line. This violation was the primary reason for not scoring higher.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

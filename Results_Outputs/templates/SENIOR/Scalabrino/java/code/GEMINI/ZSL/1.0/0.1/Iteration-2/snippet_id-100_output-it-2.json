@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is very low (7/20). The primary issue is the excessive use of extremely long, deeply-nested, and repetitive method chains to access internal framework APIs (e.g., `getTransactionCoordinator().getJdbcCoordinator()`). This creates high complexity, strong coupling, and violates the Law of Demeter, obscuring the underlying logic. The absence of comments for these non-obvious operations further hinders comprehension. While indentation is correct, the overall clarity is severely impacted.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

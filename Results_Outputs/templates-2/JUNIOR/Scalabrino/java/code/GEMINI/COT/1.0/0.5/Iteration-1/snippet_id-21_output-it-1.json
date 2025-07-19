@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; constructor calls `super()` then registers functions sequentially. 2. Nesting: Flat; all `registerFunction` calls are at the same level within the constructor, no deep nesting. 3. Understandable Goal: Clear; Javadoc and method name explicitly state purpose (dialect construction), body registers specific SQL functions. 4. Code Length: Concise; appropriate for initializing six functions, no verbosity. 5. Inline Actions: Mostly one action per line; `new SQLFunctionTemplate` instantiation is inline as an argument, a common and readable pattern. 6. Reading Flow: Natural; logic flows top-down from superclass initialization to sequential function registrations.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

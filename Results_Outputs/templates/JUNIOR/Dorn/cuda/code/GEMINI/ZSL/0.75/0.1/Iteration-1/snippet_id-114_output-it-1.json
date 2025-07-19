@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "The code is nearly unreadable due to extreme reliance on macros (`CUDA_SSHA_KERNEL_CREATE`, `SHA_TRANSFORM`), which completely obscure kernel structure and logic. Abysmal variable naming (`b0..b15`, `p0..p15`) and huge function argument lists make the data flow impossible to follow. Thread/block indexing is hidden, and a key comment is factually incorrect. While it hints at performance optimizations, it sacrifices all clarity and maintainability.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

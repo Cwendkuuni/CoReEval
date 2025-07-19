@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Good variable names, Javadoc/inline comments, indentation, and standard lock structure. Uses `AtomicLong` correctly. However, the complex `compareAndSet` loops for min/max updates, while efficient, significantly reduce immediate readability for those unfamiliar with this atomic pattern. Method name 'executed' is slightly vague. Overall clear intent but complex implementation details.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

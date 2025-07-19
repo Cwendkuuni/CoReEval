@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is very low. Naming is poor due to pervasive 'magic strings' for XPath locators and test data. The structure is a long, procedural script with significant repetition (e.g., `waitForPageToLoad`). A custom wait loop with a swallowed exception (`catch (Exception e) {}`) is a major anti-pattern. The complete absence of comments makes the complex, multi-step workflow incredibly difficult to follow. The method is too long and complex.",
+  "groundtruth_score": 3.3829786777,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

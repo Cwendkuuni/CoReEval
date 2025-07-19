@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Excellent Javadoc clarifies complex logic and caching. However, readability is significantly impacted by: 1. Probable bug: `lists.contains(cls)` (checks for value) likely meant `lists.containsKey(cls)`, crucial for correctness and understanding the first lookup. 2. Misleading 'lists' name for a Hashtable. 3. Inconsistent indentation (mixed spaces/tabs). 4. Dated raw Hashtable/Enumeration with casts, reducing clarity/type-safety. Logic is hard to trust due to API misuse.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

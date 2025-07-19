@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is generally well-structured with clear naming conventions and appropriate comments. It uses a private static method to encapsulate the bundle loading logic, which is good for maintainability. The variable names like 'bundles', 'BUNDLES_PATH', and 'LOG' are descriptive, though 'bundles' could be more specific. The use of 'containsKey' and 'getBundle' methods are clear and appropriate. The code also handles the exception when a resource is not found by iterating through class loaders, which is a good practice. However, the complexity of the code is slightly increased due to the nested try-catch block, which could be refactored for better readability. The code could benefit from additional comments explaining the purpose of the 'classLoaders' iterator and why it's necessary to iterate through multiple class loaders.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

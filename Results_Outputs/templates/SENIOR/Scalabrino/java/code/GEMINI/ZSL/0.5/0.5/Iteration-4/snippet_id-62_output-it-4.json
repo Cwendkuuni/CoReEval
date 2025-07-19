@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code exhibits clear naming (e.g., `executionMinTime`) and good Javadoc. The `try-finally` for `readLock` is well-structured, and a crucial comment explains its unusual use for updates (guarding against another method, `AtomicLong` handling concurrency). However, the core logic uses compact but dense CAS `for` loops (e.g., `for(...; (time < old) && !executionMinTime.compareAndSet(...); ...);`). While efficient and idiomatic for concurrent code, this pattern reduces immediate clarity for those less familiar, slightly impacting overall readability.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

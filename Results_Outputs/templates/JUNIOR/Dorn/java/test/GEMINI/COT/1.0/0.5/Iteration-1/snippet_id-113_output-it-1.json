@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is very poor. The code relies on extremely long, unreadable, and duplicated XPath locators (magic strings). A critical anti-pattern is the empty catch block, which dangerously hides errors. The waiting logic uses an inefficient polling loop (`for` + `sleep`) instead of modern explicit waits. The complete absence of comments makes the code's intent obscure and difficult to maintain. The overall structure is brittle and hard to debug.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

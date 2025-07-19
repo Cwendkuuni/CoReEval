@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code demonstrates a moderate level of readability.  Step 1: Variable and function names are descriptive, such as `numberOfPasswords`, `LoadPasswordAtPosition`, `LoadSalt`, `SetCharacterAtPosition`, `SHA_TRANSFORM`, `checkHashMultiSHA1`. However, the use of `b0`, `b1`, `b2`, etc., for block memory could be improved with more descriptive names.  Step 2: The structure is organized in a loop that iterates through the passwords, performing a series of operations on each one. The organization is clear, but the presence of multiple kernels (`CUDA_SSHA_KERNEL_CREATE`) could be consolidated for better readability.  Step 3: Indentation is consistent, but the formatting style could be improved for better readability. For example, the `checkHashMultiSHA1` function call is indented differently from the other lines in the loop.  Step 4: Comments are present, but they are not extensive. They explain the purpose of some functions (like `copySSHADataToConstant`) but do not provide much context for the main loop.  Step 5: Function length and complexity are moderate. The main loop is relatively short, but the individual kernels (`CUDA_SSHA_KERNEL_CREATE`) are not visible within the provided code, making it difficult to assess their complexity.  Overall, the code is readable but could benefit from improved variable naming, consolidation of the kernels, and more comprehensive comments.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical (try-catch, switch). Nesting is flat (max 2 levels). Goal is clear: extract constraint name, aided by SQL state comments. Method length is concise; case lines with string literals are somewhat long, slightly impacting conciseness. Inline actions: `sqlState` assignment and case returns perform multiple distinct actions per line (e.g., chained method calls, then assignment/return), not strictly one-action-per-line. Reading flow is natural.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

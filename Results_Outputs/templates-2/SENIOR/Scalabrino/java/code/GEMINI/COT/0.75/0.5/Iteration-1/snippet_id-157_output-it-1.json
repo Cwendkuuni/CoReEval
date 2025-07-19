@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Structure: Logical, but verbose due to repeated static calls (e.g., `Model.getAggregationKind()`) and re-fetching `getTarget()`. Nesting: Very deep (4 levels), creating an 'arrow shape' which severely harms readability. Goal: Moderately clear (setting a selected state based on an aggregation kind). Length: Unnecessarily long due to repetition and deep nesting; could be more concise (e.g., using `else if` or a switch). Inline Actions: Mostly fine, one main action per line. Reading Flow: Disorganized and difficult to follow due to the deep nesting and verbose, repetitive calls.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

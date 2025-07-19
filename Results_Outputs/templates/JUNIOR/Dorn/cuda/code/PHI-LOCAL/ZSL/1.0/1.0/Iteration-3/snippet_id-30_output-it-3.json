@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code lacks meaningful kernel/device naming clarity. Despite using 'ComputeStatus...RBM' and 'KernelComputeStatus...RBM' as kernels, which is a good practice, they are not named unambiguously to indicate their purpose (e.g., for visible units vs. hidden units). GPU kernel organization is somewhat disordered, with KernelComputeStatusHiddenUnitsSmallRBM and ComputeStatusHiddenUnitsSmallRBM being mixed up. Formatting consistency and relevant GPU-specific comments are almost absent. Memory access patterns are not optimized and lack explanations. Thread/block indexing doesn''t match up well with the provided block sizes. Complexity is moderate but needs reduction. Synchronization clarity is missing.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Naming is largely clear (e.g., `DEVICE_HashTable`, `CUDA_MD4`), with `bX`/`pX` being common for block data. The structure is a sequence within a macro; however, `checkHashMulti`'s extremely long argument list severely impacts readability and maintainability. Indentation is consistent. A critical flaw is the total lack of comments, making it hard to understand argument purposes and macro specifics (like `##length##Multi`). Complexity is heightened by high-arity function calls and preprocessor metaprogramming.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

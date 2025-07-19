@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical (try/finally for lock, grouped atomic updates). Nesting: Flat (single 'try' block). Understandable Goal: Clear, thanks to Javadoc and descriptive names. Code Length: Concise. Inline Actions: The `for` loops used for CAS operations are dense; their conditions combine checks and the `compareAndSet` action, and the entire loop (init, condition, update) is on one line with an empty body, not adhering to 'one action per line'. Reading Flow: Mostly natural, but these compact CAS `for` loops can be a stumbling block, requiring specific knowledge and interrupting smooth comprehension for some readers.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

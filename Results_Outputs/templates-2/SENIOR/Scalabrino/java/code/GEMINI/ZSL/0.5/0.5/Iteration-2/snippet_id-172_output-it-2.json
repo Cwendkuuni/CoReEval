@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Logical structure (try-finally) and flat nesting are good. However, the goal is highly ambiguous: `runs` is initialized to 0 and never changed in active code, yet passed to `opsPerMS`. This, combined with a large block of commented-out run-incrementing logic, makes the code's current purpose unclear and suggests it might be non-functional for its apparent intent. The commented code adds unnecessary length and disrupts reading flow. Inline actions are clear (one per line).",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Excellent Javadoc, clear naming (`fromLong`, `longValue`), perfect structure and indentation. Core logic converts a long to bytes using bitwise operations. The chosen pattern `(val << i*8) >> 56` to isolate bytes, while consistent and correct, is slightly less direct than alternatives (e.g., `val >> (56-i*8)`), marginally increasing cognitive effort. The repetition of 8 assignments is explicit but verbose. Overall, very readable for its intended low-level task.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

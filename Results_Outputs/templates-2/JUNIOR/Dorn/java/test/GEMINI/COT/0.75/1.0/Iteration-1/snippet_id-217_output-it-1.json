@@ -1,0 +1,7 @@
+{
+  "score": "1",
+  "reasoning": "1. Structure: No Arrange-Act-Assert. `case` and `continue` create confusing, non-linear procedural flow. 2. Names: No test name provided to evaluate. 3. Assertions: Unclear; the success path lacks an explicit assert, while `fail()` is buried in a complex loop. 4. Size: The manual wait loop with `Thread.sleep` is verbose and not concise. 5. Purpose: Obscured by `goto`-like logic and magic numbers. 6. Fixture: Hardcoded locators create a brittle setup.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.2,
+  "likert_category": "unreadable"
+}

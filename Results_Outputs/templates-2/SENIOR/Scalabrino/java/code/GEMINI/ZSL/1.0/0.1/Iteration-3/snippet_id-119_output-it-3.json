@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical for the event type, but the repetitive type-check `if`s are tangled. Nesting is moderate at 3 levels; the innermost is a flat sequence of `if`s. The goal of handling model element removal/addition based on type is clear. Code length is unnecessarily long due to many similar `if (Model.getFacade().isA...())` blocks. Inline actions are good, with mostly one distinct action per line. Reading flow is disrupted by the verbose, repetitive block of type checks, hindering a natural flow.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

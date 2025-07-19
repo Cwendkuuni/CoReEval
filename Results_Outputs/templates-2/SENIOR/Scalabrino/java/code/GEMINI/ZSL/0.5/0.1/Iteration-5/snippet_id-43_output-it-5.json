@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure: Logical top-level `if-else`, but the `else` block's sequential `if`s for event ranges, each with repeated listener checks, feels tangled. The `ANY_EVENT` logic also seems inconsistent with other event types. Nesting: Moderate at 3 levels; could be flatter. Understandable Goal: General event dispatch is clear, but inconsistencies (e.g., `ANY_EVENT` listeners) and verbose range checks create some ambiguity. Code Length: Unnecessarily long due to significant code duplication in listener checks, casting, and dispatch calls. Inline Actions: Good, mostly one action per line. Reading Flow: Disrupted by repetition and multiple similar conditional blocks, especially in the `else` part, hindering a smooth read.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

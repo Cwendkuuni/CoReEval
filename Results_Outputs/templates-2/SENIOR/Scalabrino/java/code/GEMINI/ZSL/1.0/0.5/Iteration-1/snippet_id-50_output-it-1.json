@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code structure is logical with a guard clause, but readability is hampered by deep nesting (4 levels: if -> for -> if/for -> if). The goal (updating UI selection on target addition) is fairly clear, though specific types (Fig, TreeNode) and state flags (`updatingSelection`) add cognitive load. The line retrieving `rowItem` is dense, packing multiple actions (casting, chained method calls), reducing clarity. This, along with nesting, disrupts the reading flow. Length is moderate; could be improved by refactoring the nested loops.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

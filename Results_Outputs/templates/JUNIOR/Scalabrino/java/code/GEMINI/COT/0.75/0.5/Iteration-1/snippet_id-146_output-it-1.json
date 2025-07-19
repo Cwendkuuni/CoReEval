@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Step 1: Naming is clear (e.g., `doBasicPluralAttributeBinding`, `PluralAttributeSource`). Step 2: Structure is mostly sequential setters, but there's problematic duplicated conditional logic for `setCollectionPersisterClass` using different contexts (`currentBindingContext`, `metadata`) and conditions (`isNotEmpty`, `!= null`), which is a structural flaw. Step 3: Indentation and formatting are consistent and readable. Step 4: No comments are present, which is a drawback, especially for the confusing conditional logic. Step 5: Method length is reasonable; complexity is low apart from the duplicated conditions.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

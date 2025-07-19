@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Highly unconventional macro use for shared memory declaration (e.g., `__shared__ cudafloat SH(32,32)` expands to `__shared__ cudafloat sh[32][32]`) severely obscures actual variable names and declaration syntax, greatly harming readability. Access macros hint at optimized transposed access, a good CUDA practice, but lack vital explanatory comments. Kernel name `UpdateW_AD` is fair. Formatting is consistent. Incomplete.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

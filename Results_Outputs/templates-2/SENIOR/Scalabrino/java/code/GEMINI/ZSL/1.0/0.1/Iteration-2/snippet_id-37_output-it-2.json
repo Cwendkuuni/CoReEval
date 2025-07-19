@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: Mostly logical. The `if` condition implies `getSqlTypeCode()` refers to a different method/field (as this one returns `int`), but using the same name is confusing. Nesting: Good, flat (max 2 levels). Goal: Somewhat ambiguous. The aim seems to be deriving and validating an SQL type code against a stored one, but the identical naming `getSqlTypeCode()` for both operations causes confusion. Length: Concise. Inline Actions: `type.sqlTypes(mapping)[getTypeIndex()]` is dense. The `if` calls the presumed other `getSqlTypeCode()` twice. Flow: Natural, but slowed by the need to disambiguate the overloaded/identically named `getSqlTypeCode()` calls.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

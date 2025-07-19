@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Critically, lacks `other == null` check, risking NPE if `other` is null. Indentation is poor (e.g., _bytes loop, method closure). Naming uses unconventional '_' prefix. Structure includes a very long, hard-to-read boolean expression. Contains multiple error-prone patterns: `obj.equals()` without null checks (e.g., `key`, `theLocale`) and `(x==y) || x.equals(y)` (e.g. `_boolean`), risking further NPEs. `custom` array handling is fragile. Commented-out code clutters. Overall, low clarity and high risk.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

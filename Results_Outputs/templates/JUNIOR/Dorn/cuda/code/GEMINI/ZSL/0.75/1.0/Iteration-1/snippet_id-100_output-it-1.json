@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Primarily host-side C, not a CUDA kernel, limiting assessment against many CUDA-specific criteria (kernel org, threading, sync). `iDivUp` is clear. `set_inViewMatrix` function/param names are okay. Readability suffers due to dense matrix assignments, `calloc`/`free` for small temporary objects, inconsistent formatting, and lack of GPU-specific comments on data structures or usage. Low demonstration of CUDA practices.",
+  "groundtruth_score": 3.2063491344,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

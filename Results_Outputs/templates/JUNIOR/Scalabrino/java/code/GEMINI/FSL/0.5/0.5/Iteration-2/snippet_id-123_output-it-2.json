@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Clear method name (`getDependencies`). Logic is a sequence of Facade calls. Readability suffers due to: 1) No comments explaining `parent` or dependency types. 2) Inconsistent indentation for `set.add...` and `set.addAll...` lines. 3) Returning `null` instead of an empty set, which is less safe for callers. Variable `set` could be more descriptive.",
+  "groundtruth_score": 4.6666666667,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

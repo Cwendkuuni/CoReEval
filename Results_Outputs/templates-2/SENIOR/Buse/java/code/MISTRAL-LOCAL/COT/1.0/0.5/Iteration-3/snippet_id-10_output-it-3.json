@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure (logical vs. tangled): The function has a clear structure with a simple if-statement and a switch-case for handling different key events. 2. Nesting (flat vs. deeply nested): The code is not deeply nested, which is good. The if-statement and switch-case are at the highest level. 3. Understandable Goal (clear vs. ambiguous): The function's goal is clear - to move a unit in the game when a specific key is pressed. 4. Code Length (concise vs. unnecessarily long): The code is concise, but could be made slightly more so by combining the two cases for KeyEvent.VK_NUMPAD1 and KeyEvent.VK_END. 5. Inline Actions (one action per line vs. multiple): There is one action per line for the if-statement, but the switch-case has multiple actions. This could be improved by using a method for moving the active unit. 6. Reading Flow (natural vs. disorganized): The flow is natural as it follows the logical order of checking if the mapboard actions are enabled, then handling the key event. However, the code could be more organized by separating the main menu case from the movement case, or by using comments to explain the purpose of the two cases.",
+  "groundtruth_score": 3.347107438,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

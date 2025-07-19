@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is severely hindered by extremely long, repeated chained method calls accessing deep Hibernate internals (Law of Demeter violation). This creates high complexity and makes the code brittle and hard to understand. The complete absence of comments, use of magic strings for SQL, and an ignored exception further reduce clarity. While indentation is correct, the core logic is obscured by these anti-patterns.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

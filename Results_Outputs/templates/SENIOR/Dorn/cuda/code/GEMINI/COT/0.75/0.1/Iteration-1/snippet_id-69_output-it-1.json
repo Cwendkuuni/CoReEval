@@ -1,0 +1,7 @@
+{
+  "score": "10/20",
+  "reasoning": "Dense, macro-heavy CUDA code for MD4. Naming is partly domain-specific (MD4Sxx, bX), partly clear (pass_len), with some opaque terms (MFN). Structure relies on macros (MD4HH, MAKE_MFN_...), obscuring direct flow but enabling specialization. Good indentation. Absence of comments is a major flaw for such complex logic. High algorithmic and metaprogramming complexity, with long parameter lists (e.g., checkHash128LENTLM).",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

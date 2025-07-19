@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Superficially logical (guards, loop, switch) but `event` init combined with `switch` logic creates a tangled path to immediate failure. Nesting: Flat. Goal: Name `getElementText` is clear, but code seems to always throw on `START_ELEMENT` itself (via `default` case), making its purpose ambiguous and unachievable. Length: Concise. Inline Actions: Good (one per line). Reading Flow: Highly disorganized, as logic flows to an exception if preconditions are met, not to text gathering.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

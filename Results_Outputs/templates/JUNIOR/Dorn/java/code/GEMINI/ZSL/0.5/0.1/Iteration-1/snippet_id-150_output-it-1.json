@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear naming (e.g., `_dataType`) and low method complexity. Javadoc for `hashCode`/`equals` is good. Indentation within methods is fine, but brace style for method definitions appears inconsistent (K&R vs. Allman style implied by snippet). Major clarity issue: `hashCode` uses `_autoIncrement`, but `equals` only checks `getSimpleName()`. This violates their contract, making the object's equality semantics unclear and error-prone, significantly impacting overall clarity.",
+  "groundtruth_score": 3.1012146473,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

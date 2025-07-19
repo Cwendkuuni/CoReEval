@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "The snippet demonstrates standard CUDA setup (texture binding, memset, launch config) with logical flow and error checking (`CUDA_SAFE_CALL`). Naming is inconsistent: `_d` suffix is clear, but `Grid_reg_getVoxelBasedNMIGradientUsingPW` is excessively verbose with an ambiguous `reg_` prefix, while `B1`/`G1` are terse. Formatting is adequate. The major readability impediment is the complete absence of comments, obscuring the purpose of textures and variables. Kernel-specific aspects like memory access and thread indexing are only implied by this setup code.",
+  "groundtruth_score": 2.5767195225,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

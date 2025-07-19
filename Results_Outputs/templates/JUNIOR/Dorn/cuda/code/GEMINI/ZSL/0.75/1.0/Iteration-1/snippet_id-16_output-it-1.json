@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability. Kernel naming via macros (`DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG`) is common for CUDA specialization but adds indirection. A device function call (`checkDuplicatedHashMultiLong`) with ~65 parameters and generic variable names (`p0-p47`) severely hinders comprehension. The snippet lacks GPU-specific comments. Critical CUDA details like thread/block indexing, memory access patterns, and synchronization are not visible.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

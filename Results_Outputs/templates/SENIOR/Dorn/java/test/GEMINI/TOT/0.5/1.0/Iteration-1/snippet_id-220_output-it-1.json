@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "The score is low due to severe anti-patterns. It uses a brittle `for(;;)` loop with `Thread.sleep` for waiting, which is inefficient and unreliable. A dangerous empty catch block swallows all exceptions, hiding potential failures. The code is difficult to maintain due to hard-coded 'magic strings' for selectors and 'magic numbers' for timeouts. The wait logic is also duplicated, showing a lack of abstraction.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Naming is clear (e.g., `ArgoEvent`). Structure suffers from deep `if` nesting and significant repetition: `instanceof` checks and handler calls for `ArgoModuleEventListener` and `ArgoNotationEventListener` are duplicated. Indentation of wrapped method arguments is inconsistent and misaligned. No comments explain the complex dispatch logic (e.g., `ANY_EVENT` vs. ranged types). High cyclomatic complexity. Overall clarity is low due to these combined issues.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

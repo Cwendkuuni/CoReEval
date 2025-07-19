@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "1. Structure: Logical for event handling (guard, iterate, update) but tangled by deep nesting. 2. Nesting: Deep (4 levels: if->for->if->for->if), significantly impacting readability. 3. Goal: Method name `targetAdded` is clear; updating UI selection is discernible. However, `Fig` type and boolean flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) add some ambiguity without full context. 4. Length: Not excessively long in lines, but dense due to nesting and complex expressions, making it feel less concise. 5. Inline Actions: Mostly one action per line, but the `rowItem` retrieval (`((DefaultMutableTreeNode)getPathForRow(j).getLastPathComponent()).getUserObject()`) crams multiple operations, harming clarity. 6. Flow: Disrupted by deep nesting, the complex `rowItem` line, and state management via boolean flags, making it harder to follow smoothly.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

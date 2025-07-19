@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Non-standard macros like `KERNEL` and confusing syntax (`__shared__ cudafloat SH(32, 32);`) obscure the kernel's definition and shared memory declaration. Abstraction macros (`SH`, `SVW`) hide a critical memory access optimization (transposing) rather than clarifying it. Single-letter parameter names (`n, m, r`) reduce clarity. The code is needlessly cryptic and hard to follow without deep inspection.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

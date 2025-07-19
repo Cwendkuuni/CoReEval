@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is mostly logical but tangled by `Designer.theDesigner()` global access (note `//source?`). Nesting is moderate (3 levels: while->for->if), not flat. Goal is fairly clear (update tree on item removal per poster) but `Designer` adds opaqueness. Length is acceptable, not overly verbose. Inline actions are good, mostly one per line. Reading flow is hampered by the `anyInPoster` flag, `continue`, older `Vector`/`Enumeration` APIs, and manual `path` array construction.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

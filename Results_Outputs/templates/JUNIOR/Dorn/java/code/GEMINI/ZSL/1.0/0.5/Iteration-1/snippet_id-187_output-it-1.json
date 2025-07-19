@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Indentation is inconsistent, particularly at the snippet's start. No comments are present. Naming is mostly clear (`_schemaDetails` uses a leading underscore, a minor style point). The logic for `schemaLoadInfo.tableTypes` is confusing: its types are set via constructor argument, then immediately reset to an empty array, and then conditionally repopulated. This overwrite obscures intent and makes the initial constructor argument misleading. Conditional checks are repetitive. The `if/else` for `loadProcedures` can be simplified to a direct assignment. Overall clarity is low due to these structural, verbosity, and style issues.",
+  "groundtruth_score": 2.7909605503,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

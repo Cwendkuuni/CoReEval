@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has clear naming (e.g., `executionMinTime`) and good structure with `try-finally` for lock safety. Javadoc is helpful. However, the manual CAS loops for min/max updates are dense and significantly reduce immediate clarity compared to alternatives like `accumulateAndGet` (if Java 8+). Comments explain the locking strategy, which is vital for understanding the concurrent behavior with `getExecutionAvgTime`. Overall, robust but the CAS loops are a notable readability hurdle.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

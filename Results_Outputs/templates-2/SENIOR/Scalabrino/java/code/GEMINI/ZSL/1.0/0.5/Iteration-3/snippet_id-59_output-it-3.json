@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is logical due to repetitive `doTest` calls. Nesting is deep within each line (e.g., `doTest(buildBasicKey(CacheableResultTransformer.create(...)))`). The goal is fairly clear from the long method name and the pattern of testing different boolean arrays. However, each line is long and contains multiple inline actions (array creation, `create`, `buildBasicKey`, `doTest`). This makes the reading flow per line disorganized, requiring careful parsing of nested calls.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code is a fragment using problematic patterns: a hardcoded, complex XPath; an empty catch block (hides errors); and Thread.sleep for polling. Lacks crucial comments for such brittle logic. Deeply nested (implied by indentation). While 'selenium.isVisible' is clear, the XPath is obscure and 'e' for a generic Exception in a silent catch is insufficient. Overall very low readability and maintainability.",
+  "groundtruth_score": 3.8650794029,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

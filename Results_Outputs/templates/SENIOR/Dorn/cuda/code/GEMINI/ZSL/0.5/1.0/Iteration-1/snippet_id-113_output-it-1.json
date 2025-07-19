@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code exhibits consistent formatting and clear register usage (`reg` prefix). CUDA-specifics like `tex2D` and `THREADS_PER_WARP` are present. Data flow for `regT` across blocks is somewhat subtle. Readability is mainly impacted by extensive manual loop unrolling, leading to verbose, repetitive code. While comments segment blocks, they are generic. Variable names like `regH0.w`, `regH1.x` for sequential elements are slightly awkward. Abstraction for repeated logic would improve general clarity.",
+  "groundtruth_score": 2.5336787701,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

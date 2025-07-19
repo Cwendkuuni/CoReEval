@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical; a new thread is created for test execution, and a `try/finally` block ensures `runFinished()` is always called. 2. Nesting: Moderate; there are three levels (method -> anonymous `Thread` class -> `try` block). While a common Java pattern, this is the main factor preventing a higher score. 3. Understandable Goal: Clear; the method `runTest` and its parameters, along with threading, indicate asynchronous test execution. 4. Code Length: Concise; appropriate for the task of creating and starting a managed thread. 5. Inline Actions: Good; actions like `test.run(result)` and `t.start()` are on separate lines. 6. Reading Flow: Fairly natural for Java threading, though the anonymous inner class syntax creates a larger block than a lambda, slightly impacting the directness of the flow.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

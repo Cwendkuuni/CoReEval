@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code's structure is logical, running a test in a new thread with a `finally` clause for cleanup. However, nesting is deep (4 levels: method > anonymous class > run method > try block), which is not flat and harms readability. The goal is clear. Code length is increased by anonymous class boilerplate, making it less concise. Inline actions are good (one per line). The reading flow, while sequential, is made less direct by the deep nesting and verbosity.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

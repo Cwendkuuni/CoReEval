@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical, with sequential processing of annotations and related state (initialize, DiscriminatorColumn, DiscriminatorFormula, inheritance check, DiscriminatorValue, DiscriminatorOptions). 2. Nesting: Flat; 'if' statements are shallow (max 1 level), and ternary operators are simple, not creating deep structural nests. 3. Understandable Goal: Clear; the method name `processDiscriminatorProperties` and operations on ORM annotations (JPA, Hibernate) clearly define its purpose of configuring entity discrimination. 4. Code Length: Concise for its scope; the method effectively handles multiple related aspects. Lines are somewhat long due to fully qualified names (FQNs), but the overall logic isn't verbose. 5. Inline Actions: Mostly one main action per line. Ternary operator for `discrimValue` could be slightly optimized by fetching the annotation once. 6. Reading Flow: Natural and top-down. FQNs slightly increase line scan time, but the overall logical progression is maintained and easy to follow.",
+  "groundtruth_score": 2.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

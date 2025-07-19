@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Clear naming (e.g., `executionMinTime`) and Javadoc. The `try-finally` for `readLock` is well-structured. However, the `for` loops implementing compare-and-set logic for min/max are dense and less immediately readable than alternatives like `AtomicLong::accumulateAndGet` (if Java 8+). An inline comment on context switches is slightly distracting. The overall logic is sound but requires familiarity with atomic operations and locking nuances.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

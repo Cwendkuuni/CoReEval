@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code exhibits some unreadable conventions such as poor naming clarity ('sessionFactory', 'doWork') and lack of comments. Class and method names could be more descriptive, 'Session' type hinting is absent, and magic strings are used without context, making it hard for new developers to understand what 'drop table Point' and 'create table Point' statements in the SQL perform. Variables are missing proper data types or descriptions, and try-catch blocks catching 'Exception' are overly general. The use of inline objects for Java 8 or higher enhances readability if well documented; however, in this snippet, it falls short. Indentation is consistent, but the complexity of nested anonymous inner class and the tightly coupled code structure could make it difficult to maintain. Overall, there's room for improvement in line with best practices in Java code design and documentation.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

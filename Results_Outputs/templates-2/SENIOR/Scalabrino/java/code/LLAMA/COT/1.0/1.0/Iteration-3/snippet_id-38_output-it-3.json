@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code structure is logical (1 point) and the goal of the method is clear: to provide serialization support (1 point). The code length is concise (1 point), displaying only the essential actions. The method is not deeply nested (1 point). The actions per line are mostly single (1 point), although the stream calls are repeated. The reading flow is natural (1 point), with related actions grouped together. However, the multiple calls to SerialUtilities.write* methods can be seen as a block of code that could be extracted into a separate method (deducting 1 point) and the deeply related calls and fields make the code slightly tangled (deducting 1 point). The inline actions could be made more readable if lists of similar calls (like the color or stroke actions) could be separated into their own line or method (deducting 1 point) and there are four fields which could be grouped up (deducting 1 point).",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

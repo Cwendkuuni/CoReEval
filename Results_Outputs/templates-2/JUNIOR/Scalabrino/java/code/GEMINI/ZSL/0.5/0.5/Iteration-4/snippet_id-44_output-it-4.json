@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code Structure: Intended logic (fast lookup, then detailed search with caching) is sound. Nesting: Reaches 3 levels, which is moderate. Understandable Goal: Javadoc clearly states the goal, but the `lists.contains(cls)` call is ambiguous (if `lists` is a `Hashtable`, this likely should be `containsKey(cls)`), creating confusion about the code's precise initial action. Code Length: Concise for the described functionality. Inline Actions: Mostly one distinct action per line. Reading Flow: Natural for the most part, but the ambiguity of `lists.contains(cls)` hinders smooth comprehension of the first conditional block, requiring the reader to infer intent.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

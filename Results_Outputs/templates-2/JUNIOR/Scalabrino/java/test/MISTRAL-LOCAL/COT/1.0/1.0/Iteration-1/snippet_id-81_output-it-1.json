@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: Arrange-Act-Assert is followed as Session is arranged, a query is executed (Act), and error checking (Assert) is done. However, error handling is not clearly separated from test setup, reducing readability. (16/20)\n2. Test Names: Test name does not provide enough information about the test. A more descriptive name like 'testFetchInSubqueryThrowsQueryException' would be more understandable. (2/4)\n3. Assertions: Error check is clear and easy to follow, assuming the meaning of 'fail' is known. (4/4)\n4. Test Code Size: The test is compact and concise, with minimal lines of code. (4/4)\n5. Test Purpose Clarity: It is clear that this test verifies that executing a query with a fetch join in a subquery throws a QueryException. (4/4)\n6. Fixture Simplicity: Simple setup code for a Session is used, with minimal duplication. (4/4)",
+  "groundtruth_score": 4.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

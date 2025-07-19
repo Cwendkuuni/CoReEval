@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Clear kernel/device naming (`KernelCalculateRMS`) & formatting. Host uses a repetitive switch for templated kernel launches with dynamic shared memory. Kernel snippet (`threadIdx.x == 0`) is a standard finalization pattern. Readability reduced by complete lack of comments and verbosity of the switch. Synchronization is implied for the snippet, not explicit. `cudafloat` macros & `#ifdef FERMI` add minor indirection.",
+  "groundtruth_score": 2.6509804726,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

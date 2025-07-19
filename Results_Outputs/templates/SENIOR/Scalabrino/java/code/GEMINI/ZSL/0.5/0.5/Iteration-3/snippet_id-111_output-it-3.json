@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Descriptive names (e.g., `isUnequivocallyNonDirty`) and early returns offer some clarity. However, readability is significantly reduced by very long, deeply chained method calls (e.g., `persistenceContext.getSession().getFactory()...`), which increase cognitive load and expose internal object structures (Law of Demeter violation). Multiple distinct conditional paths without explanatory comments make the logic dense to parse. The `$$_hibernate_...` method is an exposed internal detail.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

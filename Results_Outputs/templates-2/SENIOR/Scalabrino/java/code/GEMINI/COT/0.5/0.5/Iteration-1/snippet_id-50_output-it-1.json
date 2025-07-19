@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code Structure is tangled; a boolean flag `updatingSelection` gates the entire logic, mixing event handling with UI updates. Nesting is deep (4 levels: if->for->for->if), which is hard to follow. The Goal is ambiguous due to complex state management flags. Code Length is long for one method. Inline Actions are complex, e.g., `((...)).getUserObject()`. The Reading Flow is disorganized by the nested loops and state flags, making logic difficult to trace.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

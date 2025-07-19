@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code relies heavily on macros (e.g., MD4HH, ##pass_len concatenation, MAKE_MFN_NTLM_KERNEL generating structure), obscuring direct CUDA kernel logic, thread indexing, and explicit memory access patterns. Cryptic names (MD4S*, bN) combined with a complete absence of comments make the NTLM hashing algorithm difficult to follow. While formatting within macros is consistent and some long variable names are descriptive, the high level of abstraction significantly impacts CUDA-specific readability.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

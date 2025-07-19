@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure is mostly logical but tangled by a nested search (targets loop, then rows loop). Nesting reaches 4 levels, which is moderately deep. The goal (update UI selection on target addition) is clear. Code length is concise for its functionality. Inline actions are a major issue: `rowItem` assignment chains multiple method calls and casts, making it hard to parse. Reading flow is disrupted by this complex line and the nested loops, though the initial guard clause is good.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

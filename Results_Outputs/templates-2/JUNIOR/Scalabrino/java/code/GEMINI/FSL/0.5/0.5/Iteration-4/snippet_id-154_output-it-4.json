@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure is logical (uses `invokeLater`). Nesting is good (max 2 levels in `run`). Goal is severely obscured by `eName == \"incoming\"` (incorrect string comparison for non-interned strings) and a `TODO` questioning it, creating ambiguity. Code length suffers from repetition of logic for 'incoming' and 'outgoing', reducing conciseness. Inline actions are mostly fine. Flow is disrupted by the string comparison issue and repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

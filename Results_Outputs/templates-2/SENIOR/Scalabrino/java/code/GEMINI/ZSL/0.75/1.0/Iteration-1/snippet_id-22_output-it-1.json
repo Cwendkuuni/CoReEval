@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical (try-catch block containing a switch statement for SQL states). 2. Nesting: Flat (2 effective levels: try, switch), which is good. 3. Goal: Clear (method name `extractConstraintName` and SQL state handling explicitly state the purpose). 4. Length: Concise; achieves its goal in few lines. 5. Inline Actions: Some lines combine multiple actions (e.g., `sqlState` initialization involves two method calls and assignment; `case` lines involve `getMessage`, `extractUsingTemplate`, and `return`). This deviates from 'one action per line'. 6. Flow: Generally natural and easy to follow for SQL state mapping, aided by comments, though action density on some lines can require more focus for step-by-step understanding.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

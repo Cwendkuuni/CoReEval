@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Understandable Goal: Clear (Javadoc, naming). Code Structure: Logical (try-finally for lock). Nesting: Flat. Code Length: Method is concise, but key lines are dense. Inline Actions: Poor; `for` loops for CAS updates pack multiple complex operations (init, get, compare, CAS, re-get) into headers with empty bodies. Reading Flow: Disorganized; these `for` loops make the min/max update logic non-obvious and hard to follow naturally.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

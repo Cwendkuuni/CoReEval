@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is low due to hardcoded, brittle XPath locators (magic strings) and repeated magic numbers ('30000'). The code lacks abstraction; a Page Object Model would be superior. Control flow is unclear due to the partial 'case' block and ambiguous variables like 'label'. Significant code duplication (e.g., 'waitForPageToLoad') and a total lack of comments make the test's purpose and maintainability extremely poor.",
+  "groundtruth_score": 2.7991967201,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

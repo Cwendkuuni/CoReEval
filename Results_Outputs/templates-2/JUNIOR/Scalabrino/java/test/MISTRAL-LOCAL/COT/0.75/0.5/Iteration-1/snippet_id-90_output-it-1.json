@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: Clear Arrange-Act-Assert usage is present, with the Arrange part setting up the MBeanServer and querying for ObjectNames, Act part checking attributes of the found ObjectName, and Assert part using assertEquals and assertTrue for verification. (4/5) \n2. Test Names: The test name 'testHHH6635' is not very descriptive, but it is understandable in the context of the codebase. (2/5) \n3. Assertions: Clear and easy to follow, as they are explicitly checking the expected values against the actual values. (5/5) \n4. Test Code Size: Compact and concise, but the code could be further improved by extracting the common attribute retrieval code into a helper method. (4/5) \n5. Test Purpose Clarity: The purpose of the test is to verify the c3p0 settings for a PooledDataSource, which is clear. (5/5) \n6. Fixture Simplicity: Simple setup code is used to query for the ObjectName and retrieve the attributes, but the code could be simplified by using a for-each loop instead of a traditional for loop. (4/5)",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

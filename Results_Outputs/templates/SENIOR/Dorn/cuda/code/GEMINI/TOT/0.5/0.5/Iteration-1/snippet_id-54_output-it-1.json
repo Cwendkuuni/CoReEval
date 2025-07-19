@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Extremely low readability. If interpreted as CUDA device code, it's non-functional due to stdio calls. If host code, the commented-out 'fclose' (to avoid segfaults) indicates severe instability and resource mismanagement. Cryptic 'cpgebuf' name, commented-out logic, inconsistent indentation, and unclear structure make it nearly unreadable and unmaintainable as part of any CUDA application.",
+  "groundtruth_score": 2.6352458,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

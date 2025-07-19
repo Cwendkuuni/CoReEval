@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Naming is generally clear (e.g., `Table`, `schema`, `isQuoted`). Initial null/identity checks are standard. However, the primary return statement is an extremely dense single line with multiple `&&` conditions and deeply nested ternary operators for name, schema, and catalog comparisons. This includes complex null handling and case sensitivity logic, making the core logic exceptionally difficult to parse, verify, and maintain. Lack of comments for this critical expression further hinders understanding. This severely impacts overall readability.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

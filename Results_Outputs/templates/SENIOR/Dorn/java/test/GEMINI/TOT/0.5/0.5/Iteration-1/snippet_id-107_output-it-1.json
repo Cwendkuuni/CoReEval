@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Severe anti-patterns make this code nearly unreadable. A `for` loop with `Thread.sleep` and a swallowed exception is used for waiting instead of a proper mechanism. Control flow is obscured by a `goto`-like jump between `case` statements. This, combined with inconsistent indentation, hardcoded locators, and magic numbers, results in fragile and unmaintainable test code with very low clarity.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

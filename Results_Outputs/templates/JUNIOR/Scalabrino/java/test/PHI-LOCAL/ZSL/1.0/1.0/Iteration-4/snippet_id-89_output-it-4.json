@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The test method name is clear, and the comments are useful for understanding the purpose behind different conditionals. Variable names like 'param' and 'bar' are simplistic, lacking context but aren't too confusing by themselves. String literals and function calls are clearly named, allowing for most of the code to be easily readable. However, repetitive pattern matching with 'assertTranslation' could be abstracted or documented for improved clarity. Variables such as 'lower' and 'upper' in 'lower(upper('foo') || upper(:bar)) like 'f%' are not parameterized and can potentially lead to issues. Some indentation issues make the code hard to follow. Lastly, exception handling or fallbacks are not present, which might impact readability negatively depending on the environment setup.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

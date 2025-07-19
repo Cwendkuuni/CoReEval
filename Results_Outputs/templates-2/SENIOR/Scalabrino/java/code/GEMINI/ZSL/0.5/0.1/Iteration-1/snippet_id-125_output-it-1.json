@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Code Structure: Logical, clearly separating current thread timeout handling from optional stuck thread analysis. Nesting: Excellent, very flat with only single-level conditional blocks. Understandable Goal: Method name (`createTimeoutException`) and implementation clearly convey the purpose. Code Length: Concise and appropriate for its functionality. Inline Actions: Mostly one action per line; the return statement creating `MultipleFailureException` is slightly dense (combining list creation, object instantiation, and return) but is a common and readable pattern. Reading Flow: Natural and easy to follow; the `thread.interrupt()` side-effect is distinct but logically placed within the timeout handling sequence.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

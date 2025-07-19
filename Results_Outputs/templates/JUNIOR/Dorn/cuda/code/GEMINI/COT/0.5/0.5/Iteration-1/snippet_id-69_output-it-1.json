@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Naming is mixed: long variables are descriptive (e.g., `deviceGlobal...NTLM`), but macros (`MD4HH`, `MFN`) and standard crypto abbreviations (`a,b,c,d`, `MD4S*`) reduce clarity without domain expertise. Structure is heavily macro-driven (token pasting like `##pass_len`, repeated `MD4HH` calls), obscuring the underlying code despite good indentation. The complete absence of comments is a major flaw for this complex, domain-specific (cryptography, CUDA) code. High complexity arises from the algorithm, extensive macro usage, and very long function parameter lists.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

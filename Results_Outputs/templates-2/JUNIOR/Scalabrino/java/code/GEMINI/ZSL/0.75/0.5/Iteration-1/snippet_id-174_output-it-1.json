@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Logical structure using a builder and an anonymous inner class for the Integrator. Nesting is moderate (method -> builder -> anonymous class -> method logic is 3-4 levels deep). The goal of adding a custom load listener is clear. Code length is reasonable for Java; the anonymous class adds some inherent verbosity. Inline actions are mostly one per line, though a key line `serviceRegistry.getService(...).prependListeners(...)` chains multiple actions, which is common but dense. Reading flow is natural, following the super call, builder pattern, and delegation to a private helper method within the integrator. Overall, good readability.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

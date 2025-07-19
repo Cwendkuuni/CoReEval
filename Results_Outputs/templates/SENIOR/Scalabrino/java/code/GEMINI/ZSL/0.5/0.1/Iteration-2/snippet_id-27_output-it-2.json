@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good naming and indentation. However, readability is severely impacted by: 1. Significant code duplication in the two main loops. 2. Highly counter-intuitive logic where items confirmed for one access type (e.g., FIELD) are added to the map representing the other access type (`propertyAccessMap`). 3. Misleading debug messages in `else` clauses that don't match the actual condition (e.g., logging about FIELD access when PROPERTY access was specified).",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

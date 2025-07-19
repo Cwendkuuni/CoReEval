@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Naming is mostly clear (e.g., `targetImageValue`, `jointEntropyDerivative_X`). Structure suffers from deep nesting (5 levels of if/for statements), impacting readability. Indentation is consistent and good. Initial comments are present but confusing regarding binning logic and have typos (e.g., 'resample', 'et'); more comments on complex math are needed. The initial `if` condition is long; `val==val` for NaN checks is less explicit than `!isnan()`. Math logic is dense, increasing complexity.",
+  "groundtruth_score": 3.0114941597,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

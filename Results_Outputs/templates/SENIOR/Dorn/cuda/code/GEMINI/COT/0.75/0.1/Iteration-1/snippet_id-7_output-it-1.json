@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor naming (cryptic macros SH, SVW; unclear kernel suffix _MD; generic n,m,r). Shared memory declaration (e.g., `__shared__ cudafloat SH(32,32)`) clashes confusingly with access macros (e.g., `#define SH(_R,_C) sh[(_C)][(_R)]`), obscuring actual array names (`sh`, `svw`) and access patterns. Critical lack of comments for parameters, complex logic, or algorithm. High complexity due to CUDA specifics and obscure code, hindering comprehension.",
+  "groundtruth_score": 2.2575106621,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

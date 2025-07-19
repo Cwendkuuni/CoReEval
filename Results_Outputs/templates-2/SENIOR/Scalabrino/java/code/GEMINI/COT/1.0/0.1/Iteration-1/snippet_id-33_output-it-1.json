@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical; uses a standard try-catch for resource management and exception handling, with operations sequenced clearly within the try block. 2. Nesting: Flat; maximum nesting depth is one level (inside try or if), promoting easy comprehension. 3. Understandable Goal: Clear; the Javadoc and method name `getResultSet` explicitly state the purpose, which is well-reflected in the code's actions. 4. Code Length: Concise; appropriate for the number of distinct operations performed. 5. Inline Actions: Mostly one high-level action per line, but lines like `session...extract()` and `session...release()` chain multiple method calls. While forming a single assignment/statement, these chains pack several sub-actions, slightly obscuring intermediate object interactions. 6. Reading Flow: Natural; proceeds top-to-bottom with standard control flow (if, try-catch), making it easy to follow. Overall good readability, slightly reduced by the long method chains.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

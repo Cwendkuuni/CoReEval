@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Kernel definition obscured by `CUDA_SSHA_KERNEL_CREATE` macro, hiding thread indexing & sync. Kernel logic (loop) uses functions with excessive, undifferentiated parameters (e.g., b0-b15), severely impacting readability. Formatting is consistent. GPU-specific comments sparse. Host-side `copySSHADataToConstant` is clear. Overall readability low due to kernel complexity & opacity of core GPU mechanisms.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

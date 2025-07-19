@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from extremely long, repetitive method chains and casts (e.g., `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()...`), severely hindering readability and maintainability. This deep coupling to Hibernate internals obscures the DDL operations. Lack of comments and an ignored exception further reduce clarity. While indentation is adequate, the overwhelming complexity of accessing JDBC statements is the primary detractor.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical: retrieves listeners, iterates, checks type, lazily creates event, then notifies. Nesting reaches 3 levels (for > if > if), not perfectly flat. Goal is very clear from method name and Javadoc. Code length is concise. Inline actions are mostly one per line; a cast+call on one line is a common idiom. Reading flow is aided by comments, but `EventListenerList`'s specific iteration (i-=2, type/instance pairs) requires context.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

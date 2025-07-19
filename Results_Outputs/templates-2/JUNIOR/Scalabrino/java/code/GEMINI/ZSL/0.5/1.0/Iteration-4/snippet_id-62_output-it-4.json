@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal is clear (Javadoc, naming), nesting minimal, and length concise. Overall structure (locking, try-finally) is logical. However, readability is significantly reduced by the dense `for` loops implementing CAS operations. These loops pack multiple actions (get, compare, conditional CAS, re-get) into single complex lines with empty bodies, severely impacting 'Inline Actions' and 'Reading Flow' for those unfamiliar with this compact pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

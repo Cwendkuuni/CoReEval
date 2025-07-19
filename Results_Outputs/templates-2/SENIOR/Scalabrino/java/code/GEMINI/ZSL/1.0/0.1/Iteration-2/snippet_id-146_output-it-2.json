@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code's readability is decent. Structure: Logical (sequential setters), but the two `if`s for `customPersisterClassName` create a notable tangle and potential logic issue, as the second may always overwrite the first if the class name is not empty. Nesting: Excellent and flat. Goal: Very clear (attribute binding). Length: Acceptable, but could be more concise (e.g., local var for `getHibernateTypeDescriptor()`, refactor `if`s). Inline Actions: Good, mostly one per line. Reading Flow: Natural for setters, but the two `if`s significantly disrupt it due to their confusing interaction.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

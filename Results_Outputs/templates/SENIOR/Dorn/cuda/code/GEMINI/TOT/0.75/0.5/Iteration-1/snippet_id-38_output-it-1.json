@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Score reflects severe readability issues. Defining an entire CUDA kernel via macro (`CREATE_SHA1_GEN_KERNEL`) severely hinders clarity. Cryptic variables (e.g., `b0`-`b15`) and potentially misleading function names (e.g. 'MD5' in SHA1 context) obscure logic. The total absence of comments for complex crypto operations and CUDA indexing makes it exceptionally hard to understand. Monolithic structure and high complexity are worsened by these poor practices.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

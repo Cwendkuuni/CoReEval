@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Extremely long parameter lists (e.g., ~34 for checkHashMultiSHA1) with many generic variable names (b0-b15, p0-p15) make data flow obscure and increase complexity. Token pasting (##length##) reduces directness. Lacks comments for these complex operations. Function names like SHA_TRANSFORM_SMALL are somewhat descriptive.",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

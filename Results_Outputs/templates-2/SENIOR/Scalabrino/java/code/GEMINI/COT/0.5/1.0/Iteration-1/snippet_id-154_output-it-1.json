@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Logical `if-else if`. `invokeLater` adds layer. Duplication in `run()` tangles. Nesting: 4 levels (method->Runnable->if->if), moderately deep. Goal: Comment helps. `TODO` & `eName == \"string\"` (bug) obscure behavior. Length: `Runnable` adds lines. Duplicated `tr` logic increases length. Inline Actions: `((Collection)trCollection).iterator().next()` is multiple actions. Flow: `invokeLater` defers. `eName == \"string\"` (bug) disrupts. Duplication.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Method/param names (`getClosestPoint`, `anotherPt`) are clear, indentation is excellent. `xs`, `ys` are terse but common. However, readability is significantly hampered by the magic number '5' (should be `xs.length` or a named constant). Crucially, there are no comments to explain the non-obvious logic for `xs` and `ys` (midpoints of rectangle sides, with the first point repeated, likely for a polyline) or the meaning of '5'.",
+  "groundtruth_score": 4.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

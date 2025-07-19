@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code Structure: Logical (get listeners, iterate, lazy event creation, notify). Nesting: Moderate (3 levels: for > if > if), not excessively deep. Understandable Goal: Method's overall goal is clear from name/Javadoc; `EventListenerList` iteration logic is API-specific. Code Length: Concise for its functionality. Inline Actions: Mostly one per line; listener invocation `((Type)obj).method()` is a compact, common idiom. Reading Flow: Generally top-down; `EventListenerList` reverse iteration (`i-=2`) is standard for that API but less intuitive for general readers.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

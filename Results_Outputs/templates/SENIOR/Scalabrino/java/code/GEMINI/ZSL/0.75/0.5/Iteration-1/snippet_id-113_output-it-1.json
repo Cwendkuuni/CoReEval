@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Clear naming (fromLong, longValue), good structure, and correct indentation. Javadoc is present but slightly misdescribes output ('binary' vs. byte array). Logic uses bitwise shifts; while functional and explicit, the repeated `(val << N) >> 56` pattern is slightly less intuitive/idiomatic than direct right shifts (e.g., `val >> 56`, `val >> 48`, etc.). Overall very readable, especially for devs familiar with bit manipulation.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

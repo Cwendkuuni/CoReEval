@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code is mostly readable, but there are some areas that could be improved.  **Strengths:**  * **Clear goal:** The code's goal is clear - to test task status based on its planned start date and prerequisites. * **Concise:** The code is concise - it uses few lines and avoids unnecessary complexity. * **Inline actions:** Most actions are inline - each action is performed on a single line, improving readability.  **Areas for improvement:**  * **Nestedness:** Some nesting is necessary due to the task relationships, but it could be further reduced by extracting helper functions. * **Reading flow:** The code flow is a bit disorganized - it jumps between different tasks and their relationships, making it difficult to follow the flow of thought. * **Variable assignment:** The variable assignment `expectedStatus = task.status.late if planned < self.now else task.status.inactive` is a bit complex and could be broken down into smaller, more readable statements.  Overall, the code is mostly readable, but there are some areas that could be improved to make it even more readable. By addressing the areas for improvement, the code could be made more concise, organized, and easier to read.",
+  "groundtruth_score": 3.7374300957,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

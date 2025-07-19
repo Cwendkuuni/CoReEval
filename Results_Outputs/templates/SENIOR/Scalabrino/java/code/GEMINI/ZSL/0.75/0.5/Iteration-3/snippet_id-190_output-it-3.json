@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Good indentation and clear high-level method/param names. However, readability is notably reduced by: 1. Potentially misleading `getSaw...` method names if they modify state (implied by `resetRegionUsageState`), violating Command-Query Separation. 2. High code repetition for listeners and region names, hindering conciseness and maintainability. 3. Absence of comments to clarify the listener interaction mechanism within a reset context.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; sequential array init and population (`bytes[0]` to `bytes[7]`) with a consistent pattern. 2. Nesting: Flat; no control flow statements, zero nesting. 3. Goal: Clear; Javadoc (\"long as binary\") and signature (`byte[] fromLong`) define intent. 4. Length: Concise; 8 explicit assignments are direct for fixed size, not overly verbose. 5. Inline Actions: One assignment per line; RHS bitwise ops `(byte)((val << X) >> 56)` form one conceptual calculation. 6. Flow: Natural; top-to-bottom sequential population. Repetitive calculation structure aids predictability.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

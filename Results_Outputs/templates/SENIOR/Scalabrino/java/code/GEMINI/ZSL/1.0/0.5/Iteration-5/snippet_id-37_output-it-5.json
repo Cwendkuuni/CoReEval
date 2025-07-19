@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Indentation is good, and most variable/method names are clear. However, the crucial `if` condition containing `getSqlTypeCode()` calls is highly problematic. If it's a recursive call, it's a bug causing infinite loops. If it calls an overloaded getter, the naming is extremely confusing. This ambiguity severely degrades structural clarity, increases cognitive complexity, and obscures the method's intent. Lack of comments for this critical section and the generic exception handling further reduces readability. Minor typo in error message.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

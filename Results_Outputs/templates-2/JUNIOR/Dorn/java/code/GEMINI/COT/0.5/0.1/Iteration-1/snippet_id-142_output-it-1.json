@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; model attributes are set sequentially, not tangled.\n2. Nesting: Flat; `if-else` blocks are only one level deep, avoiding deep nesting.\n3. Understandable Goal: Clear; the purpose is to populate `passwordPolicyCacheModel`, handling null dates (to `Long.MIN_VALUE`) and empty strings (to `null`).\n4. Code Length: Concise; while date handling `if-else` could use ternaries, the current form is explicit and not unnecessarily long.\n5. Inline Actions: Good; mostly one action per line. Conditions like `(name != null) && (name.length() == 0)` are standard.\n6. Reading Flow: Natural; logic proceeds top-down, attribute by attribute, making it easy to follow.",
+  "groundtruth_score": 3.5319149494,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

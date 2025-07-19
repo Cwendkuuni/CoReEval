@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Goal is clear (equalsFoo). Structure: `_bytes` logic is separate, then a massive boolean expression for other fields. Nesting: moderate (max 3 levels in `_bytes` check). Length: very long due to many field comparisons and verbose null-handling patterns. Inline Actions: several `if (...) return false;` on single lines. Reading Flow: poor due to the extremely dense and long return statement, commented-out code, and numerous complex conditions, hindering verification and comprehension.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

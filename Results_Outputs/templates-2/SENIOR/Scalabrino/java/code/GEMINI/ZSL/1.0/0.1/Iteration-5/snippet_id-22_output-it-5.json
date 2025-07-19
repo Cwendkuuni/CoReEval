@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical (try-catch, switch). Nesting is flat (2 levels). Goal is clear (extract constraint name from SQLException), aided by comments. Code is concise. Major weakness: 'Inline Actions' criterion is poorly met; e.g., `sqlState` initialization and `case` statement returns involve multiple chained method calls and assignments on single lines, instead of strictly one action per line. Reading flow is mostly natural but these multi-action lines require more parsing effort.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

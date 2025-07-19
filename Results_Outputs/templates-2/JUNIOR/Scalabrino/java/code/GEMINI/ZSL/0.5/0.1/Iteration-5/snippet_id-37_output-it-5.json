@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical `try-catch` separates execution/error paths. Nesting: Flat (max 2 levels: `try`, `if`), easy to follow. Understandable Goal: Clear - get/validate SQL type code (assuming internal `getSqlTypeCode()` in `if` is a getter for a class field). Code Length: Concise for its task. Inline Actions: Mostly single; `type.sqlTypes(mapping)[getTypeIndex()]` is dense. Repeated getter in `if` is minor. Reading Flow: Natural sequence of get, validate, return/throw.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

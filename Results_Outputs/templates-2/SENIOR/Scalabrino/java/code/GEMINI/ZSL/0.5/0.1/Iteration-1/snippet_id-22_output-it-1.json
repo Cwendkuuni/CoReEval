@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code Structure: Logical, using try-catch for parsing and a switch for SQL states. Nesting: Flat, with only two effective levels (try, switch). Understandable Goal: Clear, thanks to the descriptive method name `extractConstraintName` and crucial comments explaining the SQL state magic numbers. Code Length: Concise, achieving its goal without verbosity. Inline Actions: Mostly one distinct action per line; the `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))` chain is short and common. Reading Flow: Natural and top-down, from parsing to conditional logic. Highly readable, with only a minor point for using magic numbers (though well-commented).",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

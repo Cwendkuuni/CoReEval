@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Naming is mostly clear (`parseOptions`, `filterSpec`), and indentation is standard. However, the code lacks comments, which significantly obscures the moderately complex logic for handling the `--filter` option (both `--filter=val` and `--filter val` forms). This section, with its explicit `++i` and nested conditions, is hard to follow quickly. Multiple return paths and side effects (populating `parserErrors`) also slightly reduce overall clarity.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

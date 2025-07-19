@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Good method name and indentation. However, readability is severely hindered by: 1. Duplicated logic in two loops. 2. Highly counter-intuitive map updates (e.g., adding to `propertyAccessMap` when `@Access(FIELD)` is found on an item from `fieldAccessMap`). 3. Misleading `LOG.debug` messages irrelevant to their conditional branches. These issues make the code's intent obscure and suggest potential logical flaws, requiring significant effort to decipher.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

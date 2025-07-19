@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code structure is logical, creating a thread for test execution and cleanup. Nesting is moderate (3 levels: method -> anonymous class -> run -> try), not perfectly flat. The goal to run a test asynchronously and call `runFinished` is clear. Code length is concise for the chosen anonymous class pattern. Inline actions are good, with one main action per line (e.g., `t.start()`). Reading flow is natural for Java; the anonymous class is standard but introduces a nested block.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

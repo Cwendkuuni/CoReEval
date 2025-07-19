@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Code Structure: Logical; appends select fragments sequentially, with a conditional block, then calls super. Not tangled. (Good)\n2. Nesting: Flat; one `if` statement creates a single, shallow nesting level. (Good)\n3. Understandable Goal: Clear for ORM/query building context (applying select fragments for root returns); descriptive names aid comprehension. (Good)\n4. Code Length: Concise method body. Lines are long due to necessary chained calls, not excessive logic or verbosity. (Good)\n5. Inline Actions: Each primary statement performs one main action (e.g., `appendSelectClauseFragment`). However, arguments are built via dense, chained method calls on the same line, increasing cognitive load for that line. (Okay)\n6. Reading Flow: High-level logic (append, if-append, super) is natural. However, the deeply chained calls within arguments can disrupt smooth detailed line-by-line reading, requiring careful parsing. (Okay)",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

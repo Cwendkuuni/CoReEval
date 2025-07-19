@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. The outer `if` correctly filters events by `modelElement` and `pce.getPropertyName() == \"stereotype\"`. Inner `if` statements then handle specific `AddAssociationEvent` and `RemoveAssociationEvent` types.\n2. Nesting: Flat. Maximum nesting depth is 2 (one `if` within another), which is easily manageable and avoids deep indentation.\n3. Understandable Goal: Clear. The method `updateListener` aims to add or remove element listeners based on stereotype changes in `modelElement`, as indicated by the logic.\n4. Code Length: Concise. The method is short and focused, performing its task without unnecessary verbosity or complex constructs.\n5. Inline Actions: Mostly one action per line. `if` conditions combine multiple checks (e.g., `instanceof` and `Model.getFacade().isAStereotype(...)`), which is standard. Method calls are distinct.\n6. Reading Flow: Natural. The code flows top-down, from general event filtering to specific event handling. Comments and multi-line argument formatting for listener methods enhance flow.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

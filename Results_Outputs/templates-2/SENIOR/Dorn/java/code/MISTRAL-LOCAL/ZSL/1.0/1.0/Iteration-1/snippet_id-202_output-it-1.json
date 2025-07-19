@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The provided code has a clear goal (retrieving a list of SCProductVersion objects using SQL queries), but it could be improved in several ways. First, code structure is somewhat tangled due to the SQL concatenation and QueryUtil calls mixed with JPA's session management. Second, nesting can be reduced by separating concatenation, QueryUtil, and JPA code. Third, some actions are inline like the exception handling and FinderCacheUtil methods, which could be extracted to improve readability. Fourth, the number of lines could be shorter with proper function and variable naming. Lastly, the reading flow could be better organized by dividing the code into smaller, more manageable functions.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}
