@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The code is highly unreadable as the core CUDA kernels are completely hidden behind macros (`MD5_CUDA_KERNEL_CREATE_LONG`). The only visible function has a factually incorrect comment describing the data transfer direction (it copies to device, not host). The use of undefined macros and a magic number (8192) further obscures the logic, making it impossible to assess key CUDA aspects like memory access or thread organization.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

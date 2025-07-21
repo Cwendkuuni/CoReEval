@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Readability is severely hampered by unconventional control flow that simulates a 'goto' (`label = 3; continue;`), making logic difficult to follow. The use of an infinite `for` loop with `Thread.sleep` for waiting is brittle and inefficient. A critical `try-catch` block dangerously swallows all exceptions, hiding potential failures. The code is also littered with magic strings and numbers, and has inconsistent indentation, harming maintainability.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

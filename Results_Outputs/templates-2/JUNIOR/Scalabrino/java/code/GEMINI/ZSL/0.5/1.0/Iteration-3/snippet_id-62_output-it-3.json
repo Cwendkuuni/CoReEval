@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical (lock, try/finally, updates), nesting flat (single try block), goal clear (Javadoc, naming), and length concise. Readability is primarily reduced by the `for` loops used for CAS updates. These loops pack initialization, a complex condition with a `compareAndSet` action, and update logic into their single-line headers with empty bodies. This makes these lines dense (violating 'one action per line' spirit for conceptual actions) and can disrupt reading flow for those unfamiliar with this specific concurrency pattern.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

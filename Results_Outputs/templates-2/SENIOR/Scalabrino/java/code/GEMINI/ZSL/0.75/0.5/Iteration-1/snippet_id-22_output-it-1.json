@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical with `try-catch` for parsing and `switch` for SQL states. Nesting: Good, only 2 levels (try, switch). Goal: Clear from method name, `SQLException` parameter, and explicit `case` statements for constraint types. Length: Concise, effectively using `switch` for different outcomes. Inline Actions: Multiple lines combine several actions (e.g., `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))` and `return extractUsingTemplate(...)`), not strictly one action per line. Flow: Natural, top-down logic, easy to follow case distinctions.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

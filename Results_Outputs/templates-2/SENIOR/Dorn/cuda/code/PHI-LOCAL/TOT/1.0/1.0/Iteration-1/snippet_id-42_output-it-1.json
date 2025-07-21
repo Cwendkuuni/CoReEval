@@ -1,7 +1,0 @@
-{
-  "score": 14,
-  "reasoning": "Sparse use of shared memory and conditional compilation results in potential confusion. Despite well-named functions and modular structure, the combination of __shared__ declarations, externals, and conditional #defines complicates understanding. Recommend refactoring shared memory usage into GPU kernels and removing conditional compilation where possible to streamline logic flow.",
-  "groundtruth_score": 4.0447154045,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code exhibits several issues influencing its readability. Firstly, naming is clear ('hash_to_check', 'numberOfPasswords') but could be enhanced for constants as 'constantSaltLengths', 'constantSalts', etc. The structure and organization could be better by separating the loop body into smaller, concise steps. Indentation follows a consistent but awkward pattern; using spaces for alignment would improve it. Comprehensive inline comments describing the purpose and function of large blocks or complex operations are missing. Variable names like 'b0' to 'b15' are non-standard and would benefit from 'bi' or 'B[i]'. Lastly, some functions like 'SHA_TRANSFORM' and 'checkHashMultiSHA1' are relatively long with unclear logic, suggesting that their length can be reduced for better readability. The presence of proper comments and clarity on the purpose of the CUDA block provide a helpful context, so there's some quality present. Overall, the code needs a considerable rewrite for clarity.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

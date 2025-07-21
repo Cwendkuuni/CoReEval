@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal: Clear (update UI selection on target-added event). Inline Actions: Good (mostly one per line; complex ones broken down). Structure: Logical guard for `updatingSelection`, but `updatingSelectionViaTreeSelection` flag hints at tangled UI state. Nesting: Deep (4 levels), harming flat readability. Length: `rowItem` retrieval is verbose & could be a helper. Flow: Disrupted by deep nesting and the multi-cast `rowItem` retrieval, reducing natural reading.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Good naming (e.g., `getSqlTypeCode`), structure, and indentation. However, it lacks comments. The line `type.sqlTypes(mapping)[getTypeIndex()]` is dense. The primary readability flaw is the conditional `if (getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)`. This appears as a recursive call within its own condition, making the logic extremely confusing, hard to follow, and likely buggy, severely obscuring the method's intent.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

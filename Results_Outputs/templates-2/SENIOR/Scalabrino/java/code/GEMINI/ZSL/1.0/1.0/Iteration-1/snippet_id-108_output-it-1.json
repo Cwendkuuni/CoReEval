@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code Structure: Logical `if-else if` chain for dispatch. Nesting: Flat, max 2 levels within branches, which is good. Understandable Goal: Clear; the function maps specific `propertyName` strings to SQL column expressions. Code Length: A weakness; there's significant repetition of guard clauses (e.g., `!memberPersister.hasIndex()`, `cols.length!=1`) across multiple `else if` blocks, making the code unnecessarily long and a candidate for refactoring. Inline Actions: Mostly one action per line; guard clauses like `if (...) throw ...;` are acceptable. Reading Flow: Natural top-down progression through the conditions. The verbosity from repetition slightly hinders overall conciseness.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

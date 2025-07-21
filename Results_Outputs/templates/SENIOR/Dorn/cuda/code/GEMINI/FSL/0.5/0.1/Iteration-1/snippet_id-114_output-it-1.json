@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Macros (e.g., `CUDA_SSHA_KERNEL_CREATE`) obscure direct kernel logic and critical details like thread indexing. Function calls with an excessive number of undifferentiated arguments (e.g., `b0-b15`, `p0-p15`) severely hinder readability and suggest high complexity. While formatting is consistent and host-side copies are clear, the core GPU logic is difficult to parse. GPU-specific comments are sparse.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

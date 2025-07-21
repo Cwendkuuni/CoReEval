@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Structure: Logical; test runs in a new thread with `finally` for cleanup. 2. Nesting: Moderately nested (4 levels: method > anonymous class > run > try), slightly impacting readability. 3. Goal: Clear; executes a test asynchronously, ensuring `runFinished` is called. 4. Length: Concise for its functionality. 5. Inline Actions: Good; generally one action per line. 6. Flow: Natural for threaded execution; anonymous class is standard but verbose.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

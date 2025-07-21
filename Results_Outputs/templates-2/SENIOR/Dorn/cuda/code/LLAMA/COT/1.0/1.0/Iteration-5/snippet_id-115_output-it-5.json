@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Kernel structure: tangled ( lowered score by 4), as many actions, including texture bindings, cudaMemcpy, and allocations are performed without clear separation. Nesting: generally flat ( score remains). Understandable goal: the purpose is somewhat clear regarding copying device memory and texture bindings, but some variables are unclear (lowered score by 2). Code length: somewhat verbose (lowered score by 2). Inline actions: mostly single actions per line (score remains). Reading flow: generally natural, although the decision to perform multiple operations in the same block may cause issues (score remains). Total deductions: 8.",
-  "groundtruth_score": 2.0051021576,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

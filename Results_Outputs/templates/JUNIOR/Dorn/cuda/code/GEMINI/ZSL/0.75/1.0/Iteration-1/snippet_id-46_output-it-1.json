@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code exhibits mixed readability. The `de_selection` kernel is well-structured with clear synchronization (`__syncthreads`) and thread indexing patterns (though `IMUL` is undefined). Memory access appears generally coalesced. However, a highly complex nested ternary operator in the `DE_EXPONENTIAL` case severely impacts readability. Formatting is inconsistent (e.g., first switch statement's bracing). GPU-specific comments are present but could be more comprehensive (e.g., for `tid==0` logic).",
-  "groundtruth_score": 2.6404957771,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

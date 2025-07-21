@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code suffers from very low readability. The long chain of boolean ANDs in the return statement is dense and hard to parse. Naming is inconsistent (e.g., `_bytes` vs `blob`) and uses confusing names like `_null`. The common comparison pattern `(A == B) || (A.equals(B))` is error-prone for nullable objects (potential NPEs). Array comparison for `custom` is brittle. Lack of comments for complex logic and commented-out code further reduce clarity.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code uses large macros (`CREATE_SHA1_CH_KERNEL`) for kernel generation, obscuring structure. Launcher naming is clear, but internal variables (`b0-b15`) and functions with many arguments (`clearB0toB15`) hinder readability. The complete absence of comments for complex SHA1 logic, memory access (likely SoA, potentially coalesced but `chain_index` origin is vital and unknown), and thread indexing is a major flaw. Formatting has long lines. Overall, low readability due to missing context and stylistic choices.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

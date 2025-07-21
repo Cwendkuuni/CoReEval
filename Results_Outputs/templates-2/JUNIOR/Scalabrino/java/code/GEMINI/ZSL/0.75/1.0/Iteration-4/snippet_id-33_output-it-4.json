@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code Structure: Logical (try-catch, sequential steps). Nesting: Flat (max 2 levels). Understandable Goal: Very clear (good Javadoc & method name). Code Length: Concise. Inline Actions: Significantly impacted by long chained calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`) packing multiple object navigations and a method call into one line, reducing parseability. Reading Flow: Natural and sequential. Overall good, but the dense inline actions in key lines detract.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

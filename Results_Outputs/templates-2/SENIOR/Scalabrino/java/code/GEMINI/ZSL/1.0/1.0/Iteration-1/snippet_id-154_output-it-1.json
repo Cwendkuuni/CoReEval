@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Code structure is tangled by an anonymous `Runnable` and duplicated logic for 'incoming'/'outgoing' event types. Nesting is deep (up to 5 levels), significantly impairing comprehension. The goal is ambiguous due to the `eName == \"string\"` comparison (a likely bug, highlighted by TODOs), obscuring intent despite a contextual comment. Code is unnecessarily long from this repetition. Inline actions are mostly acceptable. Reading flow is disorganized by nesting, the string comparison issue, and `invokeLater`.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

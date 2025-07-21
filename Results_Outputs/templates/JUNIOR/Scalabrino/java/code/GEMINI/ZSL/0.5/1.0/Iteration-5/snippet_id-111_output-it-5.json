@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The code's structure with early returns is clear. Naming is mostly descriptive (e.g., `isUnequivocallyNonDirty`), though some names are very long, and `$$_hibernate_...` indicates internal usage. Readability is significantly impacted by very long lines with deeply chained method calls (e.g., `persistenceContext.getSession().getFactory()...`) and incorrect indentation of the `@SuppressWarnings` annotation. A single comment provides some context, but more would be beneficial for the complex Hibernate-specific logic. High cognitive complexity due to framework depth and dense expressions reduces overall clarity, particularly for those less familiar with Hibernate's internals.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

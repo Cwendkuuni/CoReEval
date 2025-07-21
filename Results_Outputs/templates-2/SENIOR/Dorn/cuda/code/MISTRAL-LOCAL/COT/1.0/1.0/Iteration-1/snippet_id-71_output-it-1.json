@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Kernel Structure: The kernel organizes logically as it computes a specific task - getting the position and value from textures based on thread index, and writing the result to an array. However, the code could be further abstracted into smaller functions for better organizational clarity.    2. Nesting: The code has a moderate level of nesting with three nested loops to check voxel position within the source image and two nested calls to tex1Dfetch for each voxel position calculation. While not overly deep, this could still be made flatter for improved readability.    3. Understandable Goal: The goal of the kernel is clear - to map voxel positions from world space to a source image and write the corresponding result to an array. However, it could benefit from clearer variable naming to improve understanding.    4. Code Length: The code is moderately concise, but could still be made more succinct by reducing repetition, especially in the calculation of voxelPosition.    5. Inline Actions: There is a mix of single actions and multiple actions per line, which is acceptable as long as the actions are related and not overly complex.    6. Reading Flow: The thread/block indexing follows a natural flow, as the code moves through the specified conditions and calculations. However, the block might benefit from more comments or a visual outline to aid in understanding the overall structure.",
-  "groundtruth_score": 3.5999999046,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

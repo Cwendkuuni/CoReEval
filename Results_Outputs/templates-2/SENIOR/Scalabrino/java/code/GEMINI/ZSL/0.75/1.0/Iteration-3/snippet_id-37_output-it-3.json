@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure is logical (try-catch) and nesting is flat. Length is concise and inline actions are generally clear. However, readability is significantly impacted by the `if` condition: `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`. The repeated call to `getSqlTypeCode()` (same name as the current method) is highly ambiguous. It could be an unintended recursive call or a poorly named getter for a pre-existing value, making the goal of this check unclear and disrupting the reading flow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

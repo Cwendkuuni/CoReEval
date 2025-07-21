@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical, using an anonymous inner class for the Integrator. Nesting is moderate (method -> builder -> anonymous class -> method) due to this class structure. The goal\u2014registering a custom load listener\u2014is very clear from class/method names. Code length is somewhat verbose due to the anonymous class syntax and the two public `integrate` methods delegating to a private one. Inline actions are generally one logical operation per line; the chained call is acceptable. Reading flow is natural for Java, following standard override and builder patterns.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

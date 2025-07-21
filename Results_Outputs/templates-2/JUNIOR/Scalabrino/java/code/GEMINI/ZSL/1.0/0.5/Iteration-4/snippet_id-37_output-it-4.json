@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code has flat nesting and is concise. However, readability is severely impacted by the `if` condition. Its recursive call to `getSqlTypeCode()` (which returns `int`, making the `!= null` check redundant and confusing) makes the goal ambiguous, the code structure tangled there, and reading flow disorganized, likely causing a StackOverflowError. This flaw makes the method's logic hard to understand. The repeated call in the `if` also harms clarity.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

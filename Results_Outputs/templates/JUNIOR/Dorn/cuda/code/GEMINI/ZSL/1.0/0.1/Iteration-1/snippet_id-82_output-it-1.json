@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Poor CUDA readability. Cryptic var names (p000, w001) & no comments obscure logic. Inconsistent formatting & verbose, repeated global memory indexing (d_output) hinder clarity. Crucial thread/block indexing is absent. __syncthreads() usage is unclear; potential races on d_output += ... without atomics. Incomplete snippet limits full kernel organization assessment.",
-  "groundtruth_score": 2.6292135715,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

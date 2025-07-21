@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code has clear naming (fromLong, longValue), good structure, and proper indentation. Javadoc describes the function's purpose. The primary readability issue lies in the non-standard bit manipulation `(val << X) >> 56` for byte extraction. This pattern is less direct and more cognitively demanding than common alternatives (e.g., `val >> Y`), somewhat obscuring the otherwise simple logic of converting a long to its byte representation.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

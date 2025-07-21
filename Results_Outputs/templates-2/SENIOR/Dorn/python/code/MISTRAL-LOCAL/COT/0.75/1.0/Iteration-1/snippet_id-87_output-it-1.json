@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The provided code exhibits a semi-structured approach with the use of classes and methods. However, it could be improved in several areas.  1. Code Structure: While the code is structured around classes and methods, the functions `stop` in both classes have similar implementations which could be refactored to a common method. 2. Nesting: The code is not deeply nested, but the `if` statements within the `onFileChanged` method could be extracted to improve readability. 3. Understandable Goal: The goal of the `FilesystemNotifier` class is clear, but the `onFileChanged` method lacks a clear purpose as it raises an error. 4. Code Length: The code is concise but could be more so with better variable and function naming, and by extracting common code. 5. Inline Actions: The `onFileChanged` method could be improved by breaking down the single-line `raise` statement into multiple lines for clarity. 6. Reading Flow: The reading flow is disorganized due to the lack of comments and inconsistent naming conventions.  By addressing these points, the code's readability can be improved.",
-  "groundtruth_score": 4.2789473534,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

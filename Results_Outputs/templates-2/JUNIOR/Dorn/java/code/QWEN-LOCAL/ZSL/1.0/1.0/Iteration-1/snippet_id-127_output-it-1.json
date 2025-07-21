@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The code is logical and follows a clear pattern with repeated `updatePortletPermissions` calls. However, it's not very flat due to the presence of a try-with-resources block after the method calls. The purpose is clear, but the overall length of the try-catch block could be reduced by extracting the database operations into a separate method, making it more concise. Each database operation is handled on one line, which aids readability. The reading flow is natural, though it abruptly ends without completing the layout retrieval method.",
-  "groundtruth_score": 3.4758064747,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

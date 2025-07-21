@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Goal is clear (Javadoc) & structure is logical with flat nesting (try-finally). Code is concise. However, readability suffers due to inline actions: the `for` loops for min/max time are dense CAS operations, packing multiple checks & atomic updates into their conditions. This makes the reading flow unnatural & disorganized for those unfamiliar with this specific concurrency pattern, despite helpful comments.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": 6,
-  "reasoning": "Code structure is tangled due to the unconditional break statement, which makes it unclear what loop this code is a part of (1/5). Nesting is minimal, but there is an if statement and a try-catch block, so it's not perfectly flat (2.5/5). The goal of waiting for an element to be visible is somewhat understandable, but the break statement and the empty catch block introduce ambiguity (2.5/5). Code length is a bit long but concise for the task (3.5/5). There are multiple actions in a few lines, particularly with Thread.sleep and try-catch block, and a conditional break, disorganizing the reading flow (2/5). Some inline actions, like the catch block, can be one-lined, while others, such as checking the visibility and then sleeping, feel disorganized and unclear in their relationship (2.5/5). Overall, the code feels dense, disorganized, and somewhat ambiguous.",
-  "groundtruth_score": 3.632478714,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

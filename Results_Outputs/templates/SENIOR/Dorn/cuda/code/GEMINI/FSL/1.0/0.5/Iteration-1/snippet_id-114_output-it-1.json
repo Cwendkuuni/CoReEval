@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Heavy macro usage (CUDA_SSHA_KERNEL_CREATE) obscures kernel names & structure. Cryptic var names (b0-b15, p0-p15) & long param lists hinder clarity. Crucially, thread/block indexing, vital for CUDA, is not visible in kernel logic. Lacks comments in complex sections. Some helper functions (e.g., copySSHADataToConstant) and formatting are clearer, but overall kernel readability is low due to these omissions.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

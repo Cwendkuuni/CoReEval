@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code structure is tangled due to deep nesting (up to 4 levels), a major readability issue. The goal (setting selection based on aggregation kind) is understandable but obscured by this structure and verbose, repetitive static calls (e.g., `Model.getAggregationKind().get...()`) that inflate code length and harm conciseness. Inline actions are mostly fine (one per line). However, reading flow is severely disorganized by the deep nesting and verbosity, making logic hard to follow.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

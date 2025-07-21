@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming is generally clear (e.g., 'optional' prefixes) and indentation is correct. A helpful comment is present. Readability is primarily reduced by a very long, chained conditional statement: `entityPersister.isInstance(...) && !entityPersister.getEntityMetamodel()...`. This dense condition, with multiple chained calls and logical ANDs, makes that logic branch hard to parse quickly and increases cognitive load. Nested if-else structures also contribute. Breaking down the complex condition would significantly improve clarity.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

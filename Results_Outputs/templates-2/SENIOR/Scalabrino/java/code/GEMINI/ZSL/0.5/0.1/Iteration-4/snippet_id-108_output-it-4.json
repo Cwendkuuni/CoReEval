@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code Structure is logical (if-else if). Nesting is flat (max 1 level for guards), promoting readability. Understandable Goal: clear; the method maps property names to SQL representations. Code Length: unnecessarily long due to numerous `else if` branches and repetitive guard clauses (e.g., `!memberPersister.hasIndex()`); a switch/map with helper methods would be more concise. Inline Actions: several `if (condition) throw exception;` statements are on a single line, slightly harming clarity. Reading Flow is natural and sequential.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

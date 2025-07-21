@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Logical structure (try-catch) and shallow nesting. Goal (get SQL type code) is fairly clear, but `getSqlTypeCode()` in the `if` (likely a getter) requires context. Length is concise. However, several lines contain multiple operations: `getValue().getType()`, `type.sqlTypes(mapping)[getTypeIndex()]`, and `getSqlTypeCode()` is called repeatedly in the `if` and exception. This makes these lines dense, reducing readability and flow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

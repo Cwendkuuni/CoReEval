@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure is logical: dedicated thread for test execution ensures isolation, `finally` guarantees cleanup. Nesting is moderate due to anonymous inner class and `try-finally` (4 levels deep), not perfectly flat. Goal is clear: run a test asynchronously. Code length is concise for its purpose. Inline actions are well-managed (e.g., `t.start();`, `test.run(result);` on separate lines). Reading flow is natural for asynchronous operations with `finally` ensuring `runFinished` executes.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

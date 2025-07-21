@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code structure is logical with clear lock management and helpful comments. Nesting is flat. The goal is clear from Javadoc and naming. Code is concise. However, the `for` loops used for CAS operations pack multiple complex actions (get, compare, conditional set, re-get for retry) into single lines with empty bodies. This significantly hurts 'Inline Actions' (multiple actions per line) and 'Reading Flow' (unnatural for those unfamiliar with this specific CAS idiom), making these lines dense and requiring careful parsing.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

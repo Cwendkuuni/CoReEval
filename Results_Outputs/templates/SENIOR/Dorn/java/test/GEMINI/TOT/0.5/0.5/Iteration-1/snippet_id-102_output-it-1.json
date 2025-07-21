@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is very low due to an obscure `while/switch` control flow that makes the test logic difficult to follow. A critical flaw is the empty catch block, which dangerously swallows exceptions and hides potential errors. The custom polling loop with `Thread.sleep` is brittle and inefficient. The variable 'label' is poorly named, adding to the overall confusion. The structure appears to be machine-generated and is not idiomatic Java.",
-  "groundtruth_score": 3.5418326855,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

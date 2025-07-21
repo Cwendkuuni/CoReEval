@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The code has good indentation and generally acceptable naming for a test. The structure implements a common polling pattern. However, readability is significantly impacted by the empty `catch (Exception e)` block, which silently swallows all exceptions, obscuring error handling and hindering debugging. The `for (;;)` loop is functional but less conventional than a `while` loop for this purpose. Minor comments could improve clarity for the timeout value.",
-  "groundtruth_score": 3.3535354137,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

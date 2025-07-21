@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Naming is largely clear (e.g., `getResultSet`), with minor abbreviations (`st`, `rs`). Code structure is logical with `try-catch`, but a deeply chained call (`session...extract()`) significantly impacts maintainability by violating Law of Demeter and increasing coupling. Indentation and formatting are excellent. A relevant Javadoc comment exists but lacks standard tags (`@param`). Method length is good and apparent complexity low, but the chained call hides underlying complexity.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

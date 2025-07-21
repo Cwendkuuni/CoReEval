@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code structure is logical for asynchronous test execution. Nesting reaches 4 levels due to the anonymous Thread class, impacting flatness. The goal is clear: run a test in a new thread and ensure cleanup via finally. Length is acceptable, though an anonymous class adds verbosity over lambdas. Inline actions are mostly one per line. Reading flow is natural, aided by the standard try-finally pattern. A commented-out line adds minor clutter.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

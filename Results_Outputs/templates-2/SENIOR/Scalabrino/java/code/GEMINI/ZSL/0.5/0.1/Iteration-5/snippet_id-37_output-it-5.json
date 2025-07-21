@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Structure: try-catch is logical, but the `if` condition is critically flawed (compile error: `int` compared to `null`; also recursive call), tangling its logic. Nesting: good, flat (2 levels). Goal: obscured; the `if` condition's compile error and recursive nature make its purpose unintelligible. Length: concise. Inline Actions: mostly one per line, though `type.sqlTypes(...)[...]` is dense. Reading Flow: severely disrupted, halted by the compile error and confused by the recursion in the `if`.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

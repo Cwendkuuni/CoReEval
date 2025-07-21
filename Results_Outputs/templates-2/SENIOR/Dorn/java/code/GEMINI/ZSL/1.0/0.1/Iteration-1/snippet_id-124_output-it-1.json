@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code Structure is tangled; the empty catch block is a severe anti-pattern that swallows all exceptions, making the logic unreliable and hard to debug. The Understandable Goal of waiting for an element is ambiguous due to this poor implementation; a proper explicit wait would be clearer. Reading Flow is disorganized because the empty catch forces the reader to guess about error handling. Nesting is moderate (if/try/loop). The code is not concise for the task.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

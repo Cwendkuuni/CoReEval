@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: Logical; starts with a guard clause, then a try-catch for primary resource loading, followed by a loop with a nested try-catch for fallback class loaders. Nesting: Moderately deep (3 levels: outer try -> while loop -> inner try), which slightly impacts the ease of flow. Goal: Clear, well-defined by Javadoc and method name ('loadBundle'). Length: Concise for the functionality, handling caching and multiple loading attempts. Inline Actions: Mostly one distinct action per line; string concatenations for logging are standard. Reading Flow: Generally natural for resource loading with fallbacks, though the nested error handling requires careful attention. Logging statements aid understanding.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

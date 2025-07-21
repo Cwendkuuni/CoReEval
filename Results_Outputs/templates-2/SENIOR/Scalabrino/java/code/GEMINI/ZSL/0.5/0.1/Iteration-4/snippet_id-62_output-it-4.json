@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure: Logical (lock, CAS updates, atomic increments, unlock). Nesting: Flat, no deep block nesting. Goal: Clear from Javadoc and method name. Length: Concise. Inline Actions: Poor; the `for` loops for CAS pack initialization, a complex condition (comparison and CAS), and an update step all into the loop header with an empty body, violating 'one action per line'. Reading Flow: Disrupted; these unconventional `for` loops are hard to parse quickly compared to standard `do-while` CAS patterns, making the flow unnatural for this specific logic.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

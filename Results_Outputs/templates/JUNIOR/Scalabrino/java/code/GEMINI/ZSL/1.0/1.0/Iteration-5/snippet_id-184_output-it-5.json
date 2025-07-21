@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code exhibits clear naming (e.g., `transactionCoordinator`, `isFlushModeNever`) and logical structure, notably aided by extracting the `flush` condition into a separate boolean variable. Indentation is correct and consistent. A relevant comment clarifies potential side effects of `managedFlush()`. The primary point modestly affecting immediate readability is the dense boolean expression for `flush` (`!A && (B || !C)`), which involves multiple negations and chained method calls, requiring a moment to parse. Overall, the code is well-written and quite readable.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical; the method first processes bidirectional entity references, then iterates through other fetches, handling entity and composite fetches distinctly. This separation is clear.\n2. Nesting: Acceptable; the first loop is flat. The second loop has a maximum nesting of 3 levels (for -> if -> if), which is manageable and localized.\n3. Understandable Goal: Clear; the method name `resolveEntityKey` and parameters like `ResultSet`, `FetchSource`, and `EntityReference` strongly suggest its purpose of resolving entity identifiers during result set processing.\n4. Code Length: Concise; the method handles several cases (bidirectional, entity, composite fetches) effectively without being overly verbose. Each block is focused.\n5. Inline Actions: Good; generally adheres to one action per line. Method calls with multiple arguments are formatted for readability across lines.\n6. Reading Flow: Natural; the logic proceeds sequentially through reference types, with clear conditional branching. Recursive calls to `resolveEntityKey` are standard for hierarchical data processing.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

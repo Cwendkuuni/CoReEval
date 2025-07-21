@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code structure is tangled by nested anonymous inner classes. Nesting is very deep (method -> anon class -> method -> anon class -> method), severely impacting readability. The method's goal (create factory) is clear from its name, but the complex instantiation logic within is hard to follow. Code length is inflated by anonymous class boilerplate. Mostly one action per line, with one exception (`jta.injectServices(ServiceRegistryBuilder.buildServiceRegistry())`). Reading flow is disorganized due to the deep nesting, forcing frequent mental context shifts.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

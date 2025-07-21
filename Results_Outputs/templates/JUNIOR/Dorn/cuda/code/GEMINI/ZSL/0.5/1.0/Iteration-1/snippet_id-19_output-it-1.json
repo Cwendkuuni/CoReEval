@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Good formatting and comments explain choices like endian swap and a performance-justified `goto`. However, the `goto` severely impacts control flow readability. Bitwise logic for endianness is dense; a helper function could improve clarity. Naming (e.g., `DEVICE_Hashes_32`) is acceptable. Memory access patterns are somewhat clear but indexing `*2` lacks immediate context. Snippet nature limits full CUDA-specific assessment (threads, sync).",
-  "groundtruth_score": 3.0655736923,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

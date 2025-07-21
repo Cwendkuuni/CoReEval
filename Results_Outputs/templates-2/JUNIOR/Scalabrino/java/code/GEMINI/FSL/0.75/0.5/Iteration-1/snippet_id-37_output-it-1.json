@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Logical structure (try-catch) and clear goal (get SQL type code). Nesting is shallow (2 levels). Code length is concise. However, some lines have multiple inline actions, notably `type.sqlTypes(mapping)[getTypeIndex()]` which is dense, and the `if` condition calls `getSqlTypeCode()` twice. This makes these specific parts less immediately readable and slightly disrupts an otherwise natural reading flow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

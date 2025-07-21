@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Structure: Logical high-level (session, DDL), but tangled by deep chains like `session.getTransactionCoordinator()...createStatement()`. Nesting: Good, max 3 levels. Goal: Clear (drop/create 'Point' table). Length: Lines are excessively long due to method chaining, reducing conciseness despite few total lines. Inline Actions: Poor; multiple actions/deep navigation per line (e.g., statement creation). Flow: Disrupted by very long, complex lines and casts, despite a natural overall sequence.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

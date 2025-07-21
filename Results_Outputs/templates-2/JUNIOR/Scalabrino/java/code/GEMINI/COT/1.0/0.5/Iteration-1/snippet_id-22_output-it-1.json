@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical. Uses a `try-catch` block for error handling and a `switch` statement for different SQL states, which is a clear structure.\n2. Nesting: Flat. Maximum nesting is 3 levels (method -> try -> switch -> case), which is not considered deeply nested and is easy to follow.\n3. Understandable Goal: Clear. The method name `extractConstraintName` and the `switch` on specific SQL error codes (with comments) clearly indicate the purpose of extracting constraint names from `SQLException` messages.\n4. Code Length: Concise. The method is short and to the point, with no redundant or unnecessarily verbose code.\n5. Inline Actions: Mostly one action per line, especially within the `switch` cases. The `sqlState` initialization line combines multiple calls, which is a common Java idiom but slightly dense.\n6. Reading Flow: Natural. The logic flows sequentially: attempt to parse SQL state, then `switch` based on it. Error handling (`catch`) is clear.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

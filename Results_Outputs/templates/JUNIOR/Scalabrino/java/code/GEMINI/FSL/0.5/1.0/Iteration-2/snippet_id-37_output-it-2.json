@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Good indentation and some clear names. However, readability is severely hampered by the `if` condition: `getSqlTypeCode()` (returns `int`) is checked against `null`, and its ambiguous (recursive?) use is highly confusing/likely a bug. `name` is an undeclared field. No comments for complex logic. Catches generic `Exception`.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low. Kernel/device naming is mixed (good `DEVICE_` prefix, poor `b0-b15` args). GPU kernel organization is simple but macros obscure logic. Formatting is consistent. Crucially, there are no GPU-specific comments. Memory access patterns are hinted but unclear. Parameter complexity for `CUDA_MD4` and `checkHashMulti` is excessively high, with many generic arguments, severely hindering comprehension. Token-pasting macros also reduce clarity.",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

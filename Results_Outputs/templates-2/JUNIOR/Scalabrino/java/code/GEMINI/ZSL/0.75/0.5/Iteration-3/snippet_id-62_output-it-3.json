@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal, structure, nesting, and length are good. Javadoc clearly states purpose. Code structure is logical with try-finally for lock management, and nesting is shallow. However, readability is significantly impacted by the dense CAS `for` loops used for min/max time updates. These loops pack multiple complex actions (get, compare, conditional set, re-get) into their headers with empty bodies, violating 'one action per line' and disrupting 'natural reading flow'. They require careful parsing despite comments.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

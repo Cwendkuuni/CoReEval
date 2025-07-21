@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Code has a logical structure and section comments. However, readability is significantly impacted by highly complex memory indexing for shared/global memory using numerous macros (e.g., `COLUMNS_BLOCKDIM_Y`, `_RESULT_STEPS`), making data flow hard to trace. The unexplained `+1` in shared memory size, dense ternary operators for halo logic, obscure indexing into `c_Kernel`, and long macro names further reduce clarity. More inline comments for intricate parts are needed.",
-  "groundtruth_score": 3.3333332539,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

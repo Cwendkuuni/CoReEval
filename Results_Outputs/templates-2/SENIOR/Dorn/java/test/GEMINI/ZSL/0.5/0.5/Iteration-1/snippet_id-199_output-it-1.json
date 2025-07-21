@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "This JUnit 3 suite lacks a test structure; it has no Arrange-Act-Assert and no assertions. Its purpose is obscured by the sequential ordering of test classes (`AddSitesTest`, `TearDownSitesTest`), which implies a complex, stateful, and shared fixture. This inter-test dependency is a known anti-pattern that severely damages readability and maintainability, making it difficult to understand the intent or state of any single test.",
-  "groundtruth_score": 2.4468085766,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

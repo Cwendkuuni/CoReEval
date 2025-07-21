@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low readability due to non-descriptive, brittle XPath locators ('//td[2]/a', '//b') and magic numbers (30000, 90). The code is highly repetitive, lacking abstractions like a Page Object Model. A critical flaw is the custom wait loop using `Thread.sleep` and an empty catch block, which is an unreliable anti-pattern that swallows exceptions. The reliance on `RuntimeVariables.replace` for every string adds unnecessary noise, obscuring intent.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

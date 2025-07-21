@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code structure is sequential with two loops, but map updates are counter-intuitive to comments, reducing clarity. Nesting is good (max depth 2). Goal is initially clear from name/JPA spec, but becomes ambiguous due to code actions (e.g., `AccessType.FIELD` leading to `propertyAccessMap.put`) contradicting comment implications. Length is moderate; loop repetition suggests potential for conciseness. Inline actions are clear. Reading flow is poor due to the comment/code discrepancy and confusing log messages, requiring significant effort to reconcile.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

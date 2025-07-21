@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Test Structure: No Arrange-Act-Assert. Logic is a procedural script mixing actions, waits, and implicit checks. 2. Test Names: No method name provided, which is a critical readability failure. 3. Assertions: Very unclear. The only explicit assertion is a buried `fail(\"timeout\")`. Success is implied by breaking a loop. 4. Test Code Size: Verbose. The `for` loops with `Thread.sleep` are a bulky anti-pattern. 5. Test Purpose Clarity: Low. The sign-out flow is obscured by complex polling logic. 6. Fixture Simplicity: Complex. The polling loops are a convoluted way to handle waits.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

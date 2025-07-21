@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "The code has poor kernel structure with CUDA-specific context buried in macros (CUDA_SSHA_KERNEL_CREATE). Deeply nested logic is masked by macros. Kernel purpose is unclear without seeing macro definitions. Highly verbose with excessive parameter passing. Many lines perform multiple GPU actions. Thread/block indexing organization is obfuscated by macro expansion, making execution flow hard to follow.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

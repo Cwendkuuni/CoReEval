@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "The code uses some readable patterns like a single thread (`tid == 0`) writing to shared memory followed by `__syncthreads`. However, readability is severely impacted by inconsistent formatting (brace style, indentation) and very complex logic, especially the nested ternary operator for exponential crossover. The use of undefined macros like `IMUL` and `BETTER_THAN` obscures the underlying arithmetic and comparison logic, requiring external context to fully understand.",
-  "groundtruth_score": 2.6404957771,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code Structure: Sequentially logical loops, but internal map update logic (e.g., an item from `fieldAccessMap` with an `AccessType.FIELD` annotation being moved to `propertyAccessMap`) is very confusing and seems contradictory. Nesting: Excellent (flat, max 2 levels). Understandable Goal: Method name hints at JPA access type resolution, but the actual implementation with confusing map transfers and misleading debug messages makes the precise goal highly ambiguous. Code Length: Lines are concise, but the two loops are near-duplicates, indicating potential for more conciseness. Inline Actions: Excellent (one action per line). Reading Flow: Severely disrupted. The counter-intuitive map updates and incorrect debug messages require significant effort to follow and understand the intended logic.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

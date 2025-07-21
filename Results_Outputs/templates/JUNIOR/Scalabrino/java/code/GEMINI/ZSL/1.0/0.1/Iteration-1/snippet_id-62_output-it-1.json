@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Good naming, structure, indentation, and Javadoc. Comments explain locking rationale. However, the compare-and-set loops for min/max updates significantly reduce readability and increase complexity compared to simpler alternatives. The use of a read lock for updates, relying on underlying atomics, also requires careful reasoning to understand the concurrency model. Prioritizes non-blocking performance over simplicity.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

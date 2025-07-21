@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The readability of this CUDA code suffers due to numerous issues aligned with the specified human-centric criteria. For kernel 'reg_resampleSourceImage_kernel', with only a single global thread block with multiple threads (dim3 G1[1]), the logic can be considered tangled. While the variables and memory allocations are named intuitively, certain operations such as texture bindings and unbindings lack inline actions, with multiple lines required to manipulate a single GPU action. The nested code blocks reduce the understandability when trying to grasp the overall purpose, and excess verbosity in certain sections detracts from conciseness. Despite a readable flow for individual thread/block logic, the overarching execution structure is disjointed.",
-  "groundtruth_score": 3.3016529083,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

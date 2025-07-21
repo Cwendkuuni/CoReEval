@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code suffers from low readability due to extensive use of magic strings for locators ('link=...', '//input[..]') and timeouts ('30000'). Repetitive calls to 'waitForPageToLoad' and 'loadRequiredJavaScriptModules' indicate poor structure and lack of abstraction. The custom 'for' loop wait mechanism is complex, unconventional, and uses a problematic empty catch block. Absence of comments further obscures the test's purpose and flow.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

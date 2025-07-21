@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "The provided CUDA source code demonstrates clarity in variable naming with descriptive variables such as `pass_length`, `CurrentStep`, and `password_index`. It uses a consistent naming pattern for functions, indicative of the purpose of each, which increases readability. However, there are instances of repetition in the `SHA_TRANSFORM` function call, both before and after the intermediate `reverse` function, which could be condensed for better readability. The structure is modular with clear delineation of steps, but it could benefit from additional comments explaining the purpose of the SHA1_Generate_Device_* constants and functions. Indentation and formatting are consistent, though additional newlines could be introduced before certain long function blocks for better readability. The code is complex due to the inclusion of lower-level details such as sharing, memory management, and cryptographic operations. Function length is necessary but could be adjusted to maintain clarity.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

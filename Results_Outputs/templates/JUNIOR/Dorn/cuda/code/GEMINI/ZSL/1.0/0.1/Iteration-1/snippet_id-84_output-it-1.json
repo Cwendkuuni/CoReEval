@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "The code suffers from a complete lack of comments, making the complex SHA1 logic (e.g., bitwise ops, `b0-b15` variables) difficult to follow. Kernel structure is partly obscured by the `CREATE_SHA1_CH_KERNEL` macro. Memory access to `OutputArray32` is verbose and its efficiency depends on unstated `chain_index` mapping. While some names are clear (e.g., `LaunchSHA1CandidateHashKernel`), the overall density and absence of explanatory text significantly hinder readability.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

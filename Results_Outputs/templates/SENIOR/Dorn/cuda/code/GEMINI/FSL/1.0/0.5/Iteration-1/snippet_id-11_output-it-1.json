@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Kernel name `UpdateW_AD` is fair, but `KERNEL` macro obscures `__global__`. Shared memory declaration (e.g., `__shared__ cudafloat SH(32,32)`), relying on macro `SH` to expand to `sh[32][32]`, is highly unconventional and severely hinders readability by obfuscating array `sh`'s declaration. Commented-out alternative macros add clutter. GPU-specific comments for this pattern, parameters, or logic are absent. Kernel body missing.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

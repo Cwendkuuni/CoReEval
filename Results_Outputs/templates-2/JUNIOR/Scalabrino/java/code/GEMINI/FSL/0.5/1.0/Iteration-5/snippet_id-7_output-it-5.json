@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Goal is clear (loadBundle) & structure is logical (cache check, default load, then iterate classloaders). Nesting is moderately deep (4 levels: if->catch->while->try), which impacts reading flow, especially for the nested error handling. Code length is adequate for its functionality. Inline actions are good (one per line). The overall flow is mostly natural but complicated by the nested try-catch blocks.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

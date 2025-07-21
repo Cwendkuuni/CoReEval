@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical, employing a standard try-catch-finally for data access. The snippet starts abruptly after a '}', but the subsequent structure is sound. Nesting: Flat, with conditional blocks (if/else) within try and finally not exceeding 2-3 levels, promoting readability. Goal: Clear - to fetch a list of SCProductVersion entities, sort them conditionally, and manage caching. Length: Concise, appropriate for the database interaction, sorting, and caching logic. Inline Actions: Mostly one distinct action per line; casts like (List<SCProductVersion>) are present but typical for such operations. Reading Flow: Generally natural. The conditional logic for invoking different QueryUtil.list methods and the subsequent Collections.sort requires attention to fully grasp the sorting strategy, slightly impacting flow. The finally block's caching logic is clear.",
-  "groundtruth_score": 3.0753769875,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

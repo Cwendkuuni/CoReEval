@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical; uses try-catch for parsing and a switch for SQL states. (76 chars)\n2. Nesting: Flat; only 2 levels (try > switch), which is easy to follow. (70 chars)\n3. Understandable Goal: Clear; method name, SQLException parameter, and comments effectively explain its purpose of extracting a constraint name. (130 chars)\n4. Code Length: Concise; no unnecessary verbosity or boilerplate code. (68 chars)\n5. Inline Actions: Very good. `sqlState` initialization (`Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`) nests two calls, a common and readable pattern. `case X: return Y;` is a standard, clear switch idiom. (200 chars)\n6. Reading Flow: Natural; the top-down logic is straightforward and easy to understand. (85 chars)\n\nThe code is highly readable. The minor nesting of calls in `sqlState` initialization is a common practice and doesn't significantly impede comprehension.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

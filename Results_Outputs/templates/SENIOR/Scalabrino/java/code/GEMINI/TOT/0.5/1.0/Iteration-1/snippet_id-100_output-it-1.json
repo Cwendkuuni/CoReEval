@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Score reflects severe structural issues: deep coupling with Hibernate internals (SessionImplementor, etc.) violating Law of Demeter, making code brittle. Repeated verbose calls. Embedded DDL is poor practice. Lack of comments, especially for ignored exceptions and complex logic, hinders understanding. Naming is mostly adequate and indentation is correct, but these don't offset the major maintainability and clarity concerns.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

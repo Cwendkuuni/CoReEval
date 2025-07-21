@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming is mostly clear (e.g., `search_index`), but `a` is generic. Formatting is excellent. Comments are high quality, especially the `goto` justification. However, the `goto` itself severely degrades structural clarity and readability, making control flow hard to trace. Dense bitwise logic and the array access `[(search_index - 1) * 2]` (implying an unclear memory layout) add cognitive load. The `goto` is the primary readability concern.",
-  "groundtruth_score": 3.0655736923,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

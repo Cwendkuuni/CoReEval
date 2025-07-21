@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The code is moderately readable with clear naming for shared memory (iw), and use of CUDA-specific keywords (threadIdx, blockDim, __syncthreads, __shared__). However, the lack of consistent formatting, comments explaining complex sections, and memory access patterns (reusing iw[threadIdx.x] without proper explanation) reduces the readability. Additionally, the code contains a complex structure with nested if-statements and multiple functions (SumBeforeWarp, SumWarp) without proper definitions, which increases the complexity.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

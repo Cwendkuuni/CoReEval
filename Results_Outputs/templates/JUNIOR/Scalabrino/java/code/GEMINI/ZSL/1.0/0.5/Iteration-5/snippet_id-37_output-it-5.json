@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Good structure and indentation. Naming is mostly clear, though `getSqlTypeCode` does more than just get (it calculates & validates). Readability is reduced by the dense `type.sqlTypes(mapping)[getTypeIndex()]` expression and the `if` condition calling `getSqlTypeCode()` twice; a local variable for its result would improve clarity/efficiency. A comment for the `if`'s validation logic and less verbose exception strings would help. Minor typo in an error message.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

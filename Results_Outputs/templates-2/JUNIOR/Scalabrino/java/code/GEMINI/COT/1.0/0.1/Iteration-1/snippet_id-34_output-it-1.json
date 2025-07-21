@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Code Structure: Logical; handles an empty list scenario first, then proceeds to loop through associations to build a string. (Good)\n2. Nesting: Up to 3 explicit levels (if/else -> for -> if). However, complex ternary operators for variable assignments (`next`, `entitySuffix`, `collectionSuffix`) significantly increase cognitive load, acting like inline nested logic. (Moderate)\n3. Understandable Goal: Clear; the Javadoc comment and method name `selectString` effectively communicate the purpose of generating a SQL-like select list string. (Excellent)\n4. Code Length: The method's line count is acceptable for its task. However, several lines are overly dense due to complex ternary expressions and a long argument list for `selectFragment`. (Fair)\n5. Inline Actions: High; multiple logical operations (conditions, assignments, casts, method calls) are frequently combined on single lines, particularly within the ternary operators. (Poor)\n6. Reading Flow: Hampered; while the overall logic is top-down, the dense lines containing complex ternaries and the multi-argument `selectFragment` call disrupt smooth comprehension and require careful parsing. (Fair)",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

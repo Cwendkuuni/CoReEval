@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Good: descriptive naming (e.g., `_kernel`, `_d`), consistent formatting, `CUDA_SAFE_CALL` usage.\nBad: Readability severely hit by critical error/inconsistency in kernel launch setup. Block dims (`B1`) use grid size vars, grid dims (`G1`) use block size consts in 2/3 functions (e.g., `B1(Grid_var)`, `G1(Block_const)`). The 3rd function is correct, making inconsistency stark. Minimal GPU-specific comments explaining design choices like texture usage.",
-  "groundtruth_score": 4.1565656662,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

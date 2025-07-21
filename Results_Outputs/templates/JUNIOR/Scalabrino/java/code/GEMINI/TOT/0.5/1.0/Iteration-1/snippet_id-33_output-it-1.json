@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code benefits from excellent indentation, clear Javadoc, and generally good naming. However, readability is significantly hampered by a long chained method call (session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)), which obscures logic and suggests high coupling (violating Law of Demeter). A complex 'if' condition with double negations also adds minor cognitive overhead. These factors reduce overall clarity.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

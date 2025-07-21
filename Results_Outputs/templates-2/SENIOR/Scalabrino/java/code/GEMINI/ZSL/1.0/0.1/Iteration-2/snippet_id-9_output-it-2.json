@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Logical structure: gets listeners, iterates, notifies. Nesting: 3 levels (for > if > if), not perfectly flat. Understandable goal: clear from method name/Javadoc. Code length: concise for its functionality. Inline actions: mostly one/line; the cast+method call `((Type)obj).method()` is an accepted idiom. Reading flow: natural for event dispatch, but the `i-=2` loop & `listeners[i+1]` access are `EventListenerList`-specific, slightly impacting general flow intuition for those unfamiliar.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

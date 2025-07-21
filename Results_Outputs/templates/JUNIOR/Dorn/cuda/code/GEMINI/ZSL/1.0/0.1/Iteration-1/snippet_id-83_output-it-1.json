@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Uses macros (`MD5_CUDA_KERNEL_CREATE_LONG`) to generate many kernels. Macro name is partly clear, but `LONG` & numeric args (19-48) are opaque. Formatting is consistent. However, all crucial CUDA details (memory access, threading, sync, complexity of individual kernels) are hidden. Lack of comments for this repetitive, opaque generation of 30 kernels severely impacts understanding of GPU-specific design choices and overall readability.",
-  "groundtruth_score": 2.4043715,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

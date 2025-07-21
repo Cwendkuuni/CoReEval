@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code uses some standard CUDA naming conventions (g_, h_). However, readability is severely impacted by the large, repetitive if-else block in `h_findBestFitness`. While this pattern can be a necessary workaround for C++ template limitations, it is verbose, error-prone, and hard to maintain. The complete lack of comments to explain this complex structure or the magic numbers used in kernel launches makes the code difficult to understand and trust.",
-  "groundtruth_score": 3.1005916595,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

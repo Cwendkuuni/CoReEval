@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Code Structure: Logical, using sequential guard clauses.\n2. Nesting: Flat, enhancing clarity.\n3. Understandable Goal: Ambiguous. Method name is clear, but `return entity.$$_hibernate_hasDirtyAttributes()` in the first `if` likely contradicts the \"NonDirty\" goal if `hasDirtyAttributes` means \"is dirty\" (as is conventional). Other checks are consistent.\n4. Code Length: Concise. Minor verbosity from repeated `getPersister()` calls.\n5. Inline Actions: Good, mostly one action per line.\n6. Reading Flow: Disorganized by the first `if`'s ambiguity; otherwise, guard clauses create a natural flow.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

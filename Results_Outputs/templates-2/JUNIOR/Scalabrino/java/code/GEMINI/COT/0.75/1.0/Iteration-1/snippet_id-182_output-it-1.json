@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical, not tangled; applies a base select fragment, then a conditional one for many-to-many, followed by a super call. 2. Nesting: Flat; only one level of `if` statement nesting, not deeply nested, which is good for readability. 3. Understandable Goal: Clear purpose; method and variable names like `applyRootReturnSelectFragments` and `selectFragment` indicate it's building parts of a SQL SELECT clause. Not ambiguous, especially in an ORM context. 4. Code Length: Concise method logic; however, individual lines are long due to chained method calls, which can slightly reduce immediate scannability compared to shorter lines. 5. Inline Actions: Mostly one primary action per statement line (e.g., `appendSelectClauseFragment`). However, arguments to these methods involve multiple chained 'get' and 'select' actions. 6. Reading Flow: Natural; the logic proceeds sequentially with a clear conditional branch, making it easy to follow, not disorganized.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure is logical: gets listeners, iterates, checks type, lazy-creates event, notifies. Nesting is moderate (3 levels: for > if > if), fitting the conditional logic, not deep. Goal is very clear from method name & Javadoc. Length is concise. Inline actions are mostly singular; `((Cast)var).method()` is a common, readable idiom. Flow is natural for event dispatch; `i-=2` loop is standard for `EventListenerList`.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

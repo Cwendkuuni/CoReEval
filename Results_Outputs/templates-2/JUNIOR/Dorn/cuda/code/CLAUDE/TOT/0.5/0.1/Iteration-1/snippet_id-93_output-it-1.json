@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Kernel has clear structure with thread indexing and early exit, but readability suffers from excessive line continuation (\\) and very long parameter lists. Nesting is reasonable (2 levels), but function calls with 15+ parameters harm understandability. The code flow follows logical GPU operations, but inline actions often pack multiple operations per line. The purpose seems to be password hashing, but lacks comments explaining the algorithm.",
-  "groundtruth_score": 1.962962985,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

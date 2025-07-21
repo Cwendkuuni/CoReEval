@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The code has good structure, indentation, and a helpful Javadoc. Naming is generally clear, though the parameter 'autodiscovertypes' could consistently use camelCase ('autoDiscoverTypes') like the method it conditionally calls. The primary issue impacting readability is the very long method chain `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`. This chain violates the Law of Demeter, increases cognitive load by requiring knowledge of intermediate objects, and obscures which object is directly responsible for the extraction. This significantly reduces overall clarity despite other positive aspects.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

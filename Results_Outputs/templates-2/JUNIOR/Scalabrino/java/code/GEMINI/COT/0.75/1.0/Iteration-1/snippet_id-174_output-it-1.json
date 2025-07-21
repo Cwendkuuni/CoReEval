@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical. Overrides method, uses builder, defines an anonymous `Integrator`. Standard for framework integration; not tangled.\n2. Nesting: Moderate. Anonymous class (level 1), its methods (level 2), core logic (level 3). Manageable for this common Java idiom.\n3. Understandable Goal: Clear. Method/class names (`prepareBootstrapRegistryBuilder`, `Integrator`, `EventListenerRegistry`) clearly state purpose: register custom load listener.\n4. Code Length: Concise. Appropriate for defining an anonymous class and its methods; no undue verbosity.\n5. Inline Actions: One main action per line. The chained call `serviceRegistry.getService(...).prependListeners(...)` is a standard, readable fluent API style.\n6. Reading Flow: Natural. Logic proceeds from override to builder to `Integrator` implementation. Private helper `integrate` method aids clarity.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

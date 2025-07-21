@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Structure is logical with `try-finally` for locking and sequential atomic operations. Nesting is flat. The method's goal is clear from Javadoc/name, but the `for`-loop CAS logic for min/max updates is obscure. Code is concise, but the `for`-loops are overly terse, sacrificing clarity. Inline actions are poor: these `for`-loops cram multiple operations (get, compare, conditional CAS, re-get on fail) into single lines. Reading flow is unnatural due to these unconventional `for`-loops; a `do-while` CAS pattern would be clearer.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

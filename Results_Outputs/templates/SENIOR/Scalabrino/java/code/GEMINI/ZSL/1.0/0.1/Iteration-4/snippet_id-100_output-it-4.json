@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Severe readability issues due to long, repeated method chains violating Law of Demeter (e.g., `session.get...().get...()`) and casting to internal classes (`SessionImplementor`). This increases cognitive load and brittleness. An ignored exception and lack of comments further detract. Indentation is good, but overall clarity is poor.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Lacks any discernible Arrange-Act-Assert structure. The assertion logic is critically flawed; `isVisible` is wrapped in a silent `try-catch` that swallows exceptions, making test behavior unpredictable and hiding the root cause of failures. The purpose is obscured by this anti-pattern (a manual polling loop), which makes the code brittle and extremely difficult to understand or debug. It's a fragment of unreadable, fragile code.",
-  "groundtruth_score": 3.7096774578,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

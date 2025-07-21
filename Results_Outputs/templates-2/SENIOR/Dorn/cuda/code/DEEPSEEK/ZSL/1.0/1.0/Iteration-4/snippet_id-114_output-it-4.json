@@ -1,7 +1,0 @@
-{
-  "score": 8,
-  "reasoning": "Kernel structure is tangled with macro usage (CUDA_SSHA_KERNEL_CREATE). Deep nesting in password hashing loop. Goal is clear (password cracking) but obscured by verbosity. Multiple actions per line (e.g., SHA_TRANSFORM with 21 params). Thread/block flow is disrupted by macros. Verbose parameter passing harms readability.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

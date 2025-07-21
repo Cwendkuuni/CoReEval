@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Step 1: Naming is largely clear (e.g., `sourceTexture`, `_d`/`_h` suffixes for device/host). Domain-specific names like `sform_code` are acceptable. Step 2: Code exhibits a logical structure: resource binding, data preparation, kernel execution, and cleanup. `CUDA_SAFE_CALL` is good practice. Step 3: Indentation is mostly consistent, but `float4 *sourceRealToVoxel_h;CUDA_SAFE_CALL(...)` on one line harms readability. Step 4: Comments mark sections (e.g., `// Unbind`) but are sometimes redundant or could be more descriptive for matrix operations. Step 5: The snippet's length is reasonable for its tasks; complexity is moderate, typical for CUDA API usage.",
-  "groundtruth_score": 3.3016529083,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

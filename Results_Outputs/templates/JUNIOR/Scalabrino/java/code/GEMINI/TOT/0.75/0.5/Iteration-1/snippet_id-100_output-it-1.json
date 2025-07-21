@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code readability is very low due to excessive method chaining (Law of Demeter violation), making logic difficult to trace. Repeated casting to SessionImplementor and the use of short variable names like 'st' add to obscurity. A critical issue is the ignored exception, which is poor practice. Lack of comments explaining the DDL operations within 'afterSessionFactoryBuilt' further reduces clarity and maintainability.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

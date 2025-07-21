@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code uses a macro `MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE` for kernel generation, a common specialization pattern. Naming is descriptive but verbose; numeric arguments (8-16) lack context without the macro definition. Formatting is consistent. However, critical CUDA details (kernel logic, memory access, threading, sync) are entirely abstracted by the macro, severely limiting direct readability of the GPU implementation itself. No comments.",
-  "groundtruth_score": 3.0044248104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

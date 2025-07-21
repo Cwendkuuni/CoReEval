@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming is generally clear and indentation is correct. However, the extensive `if-else if` chain leads to high cyclomatic complexity and repetition of checks (e.g., `hasIndex`, `cols.length`). This structure reduces maintainability and readability. Comments are minimal. While individual branches are simple and error handling is present, the overall design could be improved using a map-based dispatch or strategy pattern to reduce branching and repetition.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

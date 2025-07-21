@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code Structure: Logical; variables defined first, then operations grouped by listener (local, then remote), followed by logging. Nesting: Flat, with no nested blocks, which significantly aids readability. Understandable Goal: Clear from the method name `resetRegionUsageState`. The actions on listeners for `StandardQueryCache` and `Account` class names reinforce this, though `getSaw...` method names could be ambiguous if they modify state. Code Length: Slightly verbose due to repeated call patterns for `stdName` and `acctName` across listeners and action types (modification/access). While explicit, it could be more concise with a helper or loop if more regions were involved. Inline Actions: One distinct action per line, promoting clarity. Reading Flow: Natural and sequential; the code reads top-to-bottom as a series of steps.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

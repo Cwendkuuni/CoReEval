@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Understandable Goal: Clear (equalsFoo method). Code Structure: `_bytes` check is logical; main part is a monolithic boolean expression with flawed logic for object null-safety. Nesting: Up to 3 levels in `_bytes` check. Code Length: Excessive due to numerous field comparisons, severely impacting readability. Inline Actions: Used (e.g., `if (cond) return;`). Reading Flow: Poor; massive return statement is dense, uses a verbose and NPE-prone object comparison pattern `(X==Y || X.equals(Y))`, and commented code disrupts.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The provided CUDA code demonstrates a moderately readable structure. Here's the breakdown:  1. Kernel Structure: The code organizes multiple SHA1 generation kernels in a macro, which is a logical approach to manage similar kernels. However, the macro itself is tangled with the kernel definition, which could be improved by separating the macro and the kernel.  2. Nesting: The code uses a single level of nested loops, which is acceptable. However, the nested if-statements could be refactored to reduce complexity.  3. Understandable Goal: The purpose of the kernel is clear as it generates SHA1 chains. The variable names and comments provide a good understanding of the kernel's functionality.  4. Code Length: The code is concise for its purpose, but could be further optimized by extracting common functions such as `clearB0toB15`, `LoadMD5RegistersFromGlobalMemory`, `SHA_TRANSFORM`, `reverse`, `reduceSingleCharsetNormal`, and `SaveMD5RegistersIntoGlobalMemory` into separate functions.  5. Inline Actions: Each line performs a single action, which is good for readability.  6. Reading Flow: The thread/block indexing is clear and follows a logical pattern. The code flow is generally natural, but the nested if-statements could be refactored for better readability.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

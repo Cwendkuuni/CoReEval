@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Uses non-standard macros (`KERNEL`, `SH`, `SVW`) that obscure function. The declaration `__shared__ cudafloat SH(32, 32);` is syntactically incorrect and confusing, using a macro as a variable name. Commented-out alternative macros add to the confusion. The intent is barely discernible due to these obfuscations and errors, making the code extremely difficult to read and maintain.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

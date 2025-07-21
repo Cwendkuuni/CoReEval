@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Goal (DB setup) is clear & nesting is acceptable. Structure: overall logical (session lifecycle), but long chains like `session.getTransactionCoordinator()...createStatement()` create local tangles. Length: lines are excessively long due to these chains. Inline Actions: multiple complex actions (casting, many getters, final call) per line. Reading Flow: severely disrupted by these chains, making detailed logic hard to follow. Score reflects these significant drawbacks despite a clear high-level purpose.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: Logical; sets up data, creates base exception, then conditionally adds stuck thread info. Nesting: Flat; uses shallow, single-level 'if's. Goal: Mostly clear ('createTimeoutException'), though `thread.interrupt()` is a side-effect. Length: Concise. Inline Actions: Acceptable; ternary & return statement with object creation are compact. Flow: Natural, but `stackTrace != null` check (getStackTrace usually returns empty array, not null) & side-effect interrupt slightly disrupt perfect flow.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

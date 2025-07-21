@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Code structure is logical (session lifecycle) but `doWork` is tangled by deep Hibernate internal calls. Nesting from anonymous class & try-catch is minor; severe conceptual nesting via chains. Goal (DB DDL) is clear from SQL but obscured by verbose, repetitive Java calls. Lines are excessively long & dense. Multiple actions are crammed per line via extreme chaining. Reading flow is very poor due to these long, hard-to-parse, repetitive chains.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

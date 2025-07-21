@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Structure uses `invokeLater` with an anonymous class, adding indirection. Nesting is 4 levels deep. The goal is severely obscured: a comment describes logic for \"incoming\"/\"outgoing\" transitions, but the use of `eName == \"string\"` (instead of `.equals()`) likely makes this core logic unreachable, creating major ambiguity. Length is concise. Multiple inline actions are used (e.g., chained calls). Reading flow is poor due to deferred execution, `TODO`s, and the critical string comparison error that makes the main logic appear non-functional.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

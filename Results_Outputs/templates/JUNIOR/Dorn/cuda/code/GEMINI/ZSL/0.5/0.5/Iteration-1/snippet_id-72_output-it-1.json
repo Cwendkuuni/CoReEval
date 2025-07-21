@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Good kernel naming (`et_line_integral_attenuated_gpu_kernel`) & `d_` prefix for device vars. `CUDA_SAFE_CALL` is a plus. Formatting is consistent. However, critical readability is lost due to generic `G1,B1` for grid/block dimensions, obscuring the parallelization strategy. GPU-specific comments are sparse; launch parameters & sync rationale are unstated. The commented code provides some context but also clutters.",
-  "groundtruth_score": 2.7572255135,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

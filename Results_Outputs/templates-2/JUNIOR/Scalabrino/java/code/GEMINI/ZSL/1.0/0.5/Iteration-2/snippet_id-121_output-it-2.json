@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "The code's goal is clear (good Javadoc) and nesting is flat. Inline actions are mostly singular. However, significant code duplication in the two `for` loops makes the Code Structure tangled and Code Length unnecessarily long. This duplication also harms Reading Flow, as one must compare blocks to ensure no subtle differences exist and to track shared state like `iconX`. Refactoring to a helper method would greatly improve readability.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is critically low. The `if` condition's call to `getSqlTypeCode()` within a method of the same name creates severe ambiguity (recursion or poor getter name?), making logic obscure and error-prone. This reflects very poor naming choice and increases complexity. Further issues: `name` variable in catch block lacks context, generic `Exception` is caught, no comments explain this confusing section, and an error message typo ('code's'). Indentation is good.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure: Logical, sequential `if`s with early returns. Nesting: Flat. Goal: Method name `isUnequivocallyNonDirty` is clear, but the first `if`'s return `((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes()` likely contradicts this if `$$_hibernate_hasDirtyAttributes` means 'is dirty', creating significant ambiguity. Length: Moderate; long chains and repetition (e.g., `getPersister()`) reduce conciseness. Inline Actions: Good, mostly one per line. Flow: Disrupted by the first `if`'s ambiguity and dense chained calls.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

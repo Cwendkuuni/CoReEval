@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "The code, part of a SHA1 kernel macro, shows potentially good memory access patterns (e.g., `OutputArray32`) beneficial for GPU coalescing and consistent indentation. Kernel generation via `CREATE_SHA1_CH_KERNEL` is clear. However, readability is significantly impaired by the complete absence of comments, crucial for the complex cryptographic logic. Some variable names are cryptic (e.g., `b0-b15`), and one line crams multiple statements.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low. Key detractors: a custom wait loop with a hazardous empty `catch(Exception e){}` block, which masks critical errors. Significant code repetition (e.g., `waitForPageToLoad`, `loadRequiredJavaScriptModules`) bloats the script and impedes maintainability. Use of magic numbers (30000, 90), unclear string literals like 'selen01', and non-descriptive locators (e.g., `_125_keywords`) severely reduces clarity. Absence of comments compounds these issues.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

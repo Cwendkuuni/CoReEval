@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Naming is clear, and initial null/identity checks are good. However, readability is severely low due to an extremely complex, deeply nested ternary operator in the return statement. This single line crams comparisons for name, schema, and catalog, including quoting and null logic, making it very hard to parse and maintain. Lack of comments for this complex expression exacerbates the problem. Indentation is consistent but doesn't overcome the ternary's inherent unreadability.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

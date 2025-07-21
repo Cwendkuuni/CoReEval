@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "This is host-side CUDA support code, not actual CUDA kernels. While it's reasonably well-structured with clear functions for writing data and trimming spectra, it lacks any actual GPU code (no __global__ functions, no thread/block indexing, no device memory operations). The functions are simple with moderate nesting and clear purpose, but they're CPU-only functions that likely support CUDA operations elsewhere.",
-  "groundtruth_score": 2.3854749203,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

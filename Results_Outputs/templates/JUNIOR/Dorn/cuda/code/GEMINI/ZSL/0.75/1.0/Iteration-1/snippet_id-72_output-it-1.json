@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Active code (kernel launch, sync) is clear. Kernel name (`et_line_integral_attenuated_gpu_kernel`) and device var prefixes (`d_`) are good; `G1`,`B1` for grid/block dims are generic. Formatting is consistent. Low complexity of the snippet aids readability, and synchronization is explicit. However, commented-out code lines significantly harm readability by adding clutter and suggesting an unfinished or unclean state. No relevant GPU-specific comments explain active logic. Kernel internals (memory access, thread indexing, full organization) are not shown and thus not assessable.",
-  "groundtruth_score": 2.7572255135,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

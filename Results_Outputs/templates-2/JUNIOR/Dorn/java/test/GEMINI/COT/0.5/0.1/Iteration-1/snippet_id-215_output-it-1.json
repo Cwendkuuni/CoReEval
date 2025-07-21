@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Test Structure: Fails Arrange-Act-Assert. Actions, waits, and assertions are interleaved. The `switch-case` is an extremely poor and unreadable structure for a test. 2. Test Names: Not provided. 3. Assertions: Unclear. They rely on brittle XPaths, a regex, and `RuntimeVariables`, hiding the expected outcome. 4. Test Code Size: Verbose. The `for` loop with `Thread.sleep` is a bad practice and much wordier than a proper explicit wait. 5. Test Purpose Clarity: Very low. The purpose is obscured by the `switch`, magic strings, and complex locators. 6. Fixture Simplicity: The setup within the test is complex and fragile due to the manual polling loop.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

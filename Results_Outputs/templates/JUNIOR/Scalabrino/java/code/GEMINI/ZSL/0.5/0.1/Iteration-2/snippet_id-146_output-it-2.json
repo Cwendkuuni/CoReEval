@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is descriptive and indentation consistent. Structure is mainly sequential setters. Lacks comments for a method of this length. A major readability issue is the two `if` conditions for `CustomPersisterClassName`: they check the same property with different conditions (`isNotEmpty` vs `!= null`) to set the same target, likely overwriting the first call or indicating unclear/buggy logic. This significantly harms clarity and increases cognitive load. Numerous chained calls also add density.",
-  "groundtruth_score": 2.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

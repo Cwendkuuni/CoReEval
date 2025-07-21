@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code has poor readability due to several CUDA-specific issues: (1) Kernel structure is obscured by macro usage with unclear purpose; (2) Excessive parameter passing with 16+ variables in functions; (3) Poor thread/block organization visibility; (4) Extremely long lines with multiple GPU operations; (5) Unclear data flow between host/device memory. The macro-generated kernels (CUDA_SSHA_KERNEL_CREATE) hide critical implementation details.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

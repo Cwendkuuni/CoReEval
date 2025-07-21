@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Step 1: Naming is poor for state variables (b0-b15, a,b,c,d); constants are verbose but clear. Step 2: Logical flow for a kernel, but ubiquitous line-continuation backslashes create a misleading structure (resembling a large macro) and function calls suffer from excessive parameters. Step 3: Block indentation is present, but backslashes are detrimental, and continued line indentation is inconsistent. Step 4: No comments are present, which is critical for complex CUDA/MD5 logic. Step 5: Complexity is high due to the algorithm, CUDA specifics, and especially the massive, repetitive parameter lists (b0-b15), severely impacting readability. Overall clarity is very low.",
-  "groundtruth_score": 1.962962985,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

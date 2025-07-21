@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Host function `copyMD5DataToConstant` is mostly clear, well-formatted, uses `CUDA_SAFE_CALL`. However, `MD5_CUDA_KERNEL_CREATE_LONG` macros, using magic numbers (47, 48), obscure kernel definitions. This prevents assessing kernel organization, memory access, indexing, complexity, or sync. Visible names are okay. One comment slightly imprecise. Unused `threadId` parameter. Overall readability severely impacted by hidden kernel logic.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

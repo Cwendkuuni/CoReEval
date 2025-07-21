@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Kernel structure and understandable goal are somewhat clear, with an apparent linear search implemented on GPU. However, deeply nested logic ('if' statements within 'if' and 'while' loops) and disorganized indexing (magical offsets like 'search_index + 1' or '(search_index - 1) * 2') impede readability. Inline actions could be improved by breaking up compound operations (e.g., multiple bitwise AND/OR shifts). Furthermore, the presence of unnecessary variables and goto labels contribute to code verbosity and POV nastiness, significantly lowering overall readability.",
-  "groundtruth_score": 3.0655736923,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical. Initializes optimistic locking state, determines SQL strings based on conditions, then executes deletes in a loop. Clear progression.\n2. Nesting: Flat. Maximum nesting is 2 levels (if within an if). The main loop is at the top level. This avoids deep indentation and improves readability.\n3. Understandable Goal: Clear. The method name `delete` and Javadoc \"Delete an object\" are explicit. The internal logic aligns with ORM entity deletion, including optimistic locking concerns.\n4. Code Length: Concise. Approximately 25 lines of code effectively handle a complex scenario (deletion with conditional optimistic locking and dynamic SQL). It's not unnecessarily long.\n5. Inline Actions: Mostly one distinct action per line. The boolean assignment `isImpliedOptimisticLocking` combines conditions, which is standard for flags. Method calls are on separate lines.\n6. Reading Flow: Natural. The code reads top-down. Conditional logic for `deleteStrings` is straightforward (if/else). The final loop for executing deletes is easy to follow. Comments clarify complex parts.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

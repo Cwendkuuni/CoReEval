@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Structure: Logical; distinct getters & standard `hashCode`/`equals` methods are well-organized. 2. Nesting: Flat; getters are non-nested, `equals` uses shallow, sequential `if` statements, avoiding deep nesting. 3. Goal: Clear; getters retrieve data, `hashCode`/`equals` fulfill standard object contracts, aided by Javadoc. 4. Length: Concise; all methods are short and to the point, avoiding verbosity. 5. Inline Actions: Mostly one action/line. Guard clauses in `equals` (e.g., `if (this == obj) return true;`) and the ternary in `hashCode` are standard, compact, and readable idioms. 6. Flow: Natural; logic is sequential and easy to follow, with early returns in `equals` enhancing clarity.",
-  "groundtruth_score": 3.1012146473,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

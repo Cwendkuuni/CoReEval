@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical; an `if` block handles the `isEarlyInsert` case, followed by a general post-save action. This separation is clear. Nesting: Flat; only one level of nesting for the `if` statement. Goal: Clear; the method name `handleNaturalIdPostSaveNotifications`, Javadoc, and inline comments effectively explain the purpose of handling natural ID notifications after saving. Length: The method's logic is concise. However, the chained method calls (e.g., `getSession().getPersistenceContext().getNaturalIdHelper().manageLocalNaturalIdCrossReference`) are very long, making individual lines dense, though this is common in frameworks. Inline Actions: Good; each main action (method call) is distinct and effectively on its own logical line. Flow: Natural; execution is top-down, with a clear conditional branch, and comments aid understanding.",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

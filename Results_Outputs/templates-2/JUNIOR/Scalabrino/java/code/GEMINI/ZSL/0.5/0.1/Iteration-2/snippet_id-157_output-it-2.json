@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code structure is tangled due to deep nesting (effectively 4-5 levels of conditional logic), which significantly impairs readability. This deep nesting makes the reading flow disorganized and hard to follow. The goal of setting an aggregation type is somewhat clear but obscured by verbose, repetitive static calls (e.g., `Model.getAggregationKind().get...`) and the generic method name `buildModel`. Code length is unnecessarily increased by this verbosity and the vertical spread from nesting. Inline actions are generally fine (one per line). Flattening with `else if` and reducing verbosity would greatly improve clarity.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

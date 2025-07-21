@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "A malformed initial comment (`*/`) is confusing. The core issue is the custom polling wait: its `Thread.sleep()` is inefficient, and the empty `catch(Exception e)` dangerously hides errors, severely impacting debuggability and clarity. Use of magic numbers/strings (e.g., 90, 'link=...') without constants or comments, and a general lack of explanation for this wait logic, further obscure intent. Naming is mostly adequate; indentation is good.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure uses logical blocks (try-catch, if-else) and moderate nesting (max 3 levels), promoting some clarity. Code length is concise and inline actions are generally one per line. However, the overall goal's understandability and reading flow are significantly impacted by ambiguous sorting logic: `ORDER_BY_JPQL` is always concatenated to the SQL, but then `Collections.sort()` is also conditionally applied if `orderByComparator` is null, while a different `QueryUtil.list()` variant is used otherwise. This makes the precise sorting behavior unclear and the logic feel disorganized.",
-  "groundtruth_score": 3.0753769875,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Unconventional naming (`_variable`). The return statement is an extremely long, dense chain of conditions, severely harming readability and maintainability. Commented-out code adds clutter. Critically, the object comparison logic `(a == b) || a.equals(b)` is flawed, leading to NullPointerExceptions if `a` is null and `b` is not. This, plus unsafe array access for `custom` and direct `equals` calls on potentially null fields (`key`, `theLocale`), makes the code highly complex and unreliable. Overall clarity is very low.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

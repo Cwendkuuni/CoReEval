@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code uses clear naming (d_Src, s_Data) & good kernel structure. Sync is clear. Thread/block indexing & shared memory use are standard for tiled convolution but dense due to many macros (definitions absent), making precise logic flow harder to trace. Halo loading is complex but typical. Major readability issue: `c_Kernel` indexing `(2*kernelRadius+1) + kernelRadius - j` is highly obscure without context on `c_Kernel`'s layout.",
-  "groundtruth_score": 3.3333332539,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

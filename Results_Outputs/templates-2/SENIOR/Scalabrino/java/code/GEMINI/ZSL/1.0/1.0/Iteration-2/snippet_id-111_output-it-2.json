@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Logical structure with early returns, flat nesting. Method name's goal is clear. However, the first `if`'s logic\u2014returning `hasDirtyAttributes` for `isNonDirty`\u2014is ambiguous/confusing without precise knowledge of `$$_hibernate_hasDirtyAttributes`'s semantics (potentially contradictory). Code length is reasonable; some lines are long due to necessary framework chaining. Multiple inline actions exist (chained calls, complex arguments). Flow is mostly natural via guards, but long lines, repeated arguments (`getPersister()`, session access), and the confusing first `if` slightly impede it.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

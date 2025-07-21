@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical `if-else if` chain for dispatching based on `propertyName`; not tangled, as each branch handles a distinct case. 2. Nesting: Mostly flat. Inner `if` statements for guard clauses result in a maximum of 2 nesting levels, which is not deeply nested and maintains clarity. 3. Understandable Goal: Clear. The method aims to convert `propertyName` (related to collections) into corresponding column names or SQL function strings, which is evident. 4. Code Length: Acceptable. While the method is somewhat long due to many `if-else if` conditions, each individual block is concise. A switch statement or a map-based strategy could potentially make it shorter overall. 5. Inline Actions: Mostly one action per line. Compact guard clauses like `if (...) throw ...` are acceptable and common. 6. Reading Flow: Natural. The logic proceeds via a sequential, top-down evaluation of conditions, making it easy to follow, not disorganized.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

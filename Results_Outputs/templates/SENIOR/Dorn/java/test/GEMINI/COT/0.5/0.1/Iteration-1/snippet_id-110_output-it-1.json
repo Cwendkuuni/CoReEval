@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Low readability. Key issues: 1. Hardcoded string locators (e.g., \"link=Site Name\", XPaths) and magic numbers (e.g., 90, 30000) reduce clarity and maintainability. 2. Significant code duplication in the polling loops for element presence. 3. Empty `catch (Exception e) {}` blocks dangerously swallow exceptions, obscuring errors. 4. Complete absence of comments, especially for complex locators or test logic. 5. Repetitive `loadRequiredJavaScriptModules` calls. Indentation is good, but these structural and robustness issues dominate.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

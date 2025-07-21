@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code readability is severely hampered by functions with numerous poorly named integer parameters (e.g., `b0`-`b15`, `p0`-`p15`), making data flow and state management obscure. Heavy macro usage (`CUDA_SSHA_KERNEL_CREATE`, `SHA_TRANSFORM`) conceals crucial kernel logic. GPU-specific comments are sparse, offering little insight into complex operations or the purpose of the many `bX` variables. Formatting is consistent. Some higher-level names are clear, but this is insufficient to overcome the core readability challenges. Thread indexing and synchronization mechanisms are not evident in the snippet.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

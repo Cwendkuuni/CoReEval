@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Primarily host-side C code using CUDA types (`float_N`) and `iDivUp` utility. No GPU kernels, limiting evaluation of kernel organization, thread indexing, and sync. `set_inViewMatrix` name and `invViewMatrix` data setup are reasonably clear. Formatting is inconsistent; `cutil_inline.h` is deprecated. GPU-specific comments are sparse. A dangling `#endif` is a critical structural flaw impacting overall quality.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

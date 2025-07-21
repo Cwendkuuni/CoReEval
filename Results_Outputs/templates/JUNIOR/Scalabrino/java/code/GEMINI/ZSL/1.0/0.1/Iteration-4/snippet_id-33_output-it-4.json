@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Good structure, indentation, and Javadoc. Naming is mostly clear (e.g., `getResultSet`, `limitHandler`), with minor use of abbreviations (`st`, `rs`). However, the long method chain `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` significantly impacts readability. It increases cognitive load by exposing deep internal object structure (a Law of Demeter violation), making the core data retrieval step less direct and harder to understand, despite otherwise clear logic and low cyclomatic complexity.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

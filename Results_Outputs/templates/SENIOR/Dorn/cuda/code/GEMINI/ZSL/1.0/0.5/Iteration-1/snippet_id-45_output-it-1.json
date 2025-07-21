@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The code relies entirely on a macro, `MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE`, which completely obscures the underlying CUDA kernel implementation. While the macro name is descriptive, the lack of visible kernel code, comments, or context for the integer arguments (8-16) makes it impossible to assess critical CUDA factors like memory access patterns, thread indexing, or synchronization. Readability is extremely low as all complexity is hidden.",
-  "groundtruth_score": 3.0044248104,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

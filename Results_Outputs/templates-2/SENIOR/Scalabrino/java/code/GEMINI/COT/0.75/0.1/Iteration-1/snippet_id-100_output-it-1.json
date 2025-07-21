@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical high-level flow (open session, do work, close session), but internal JDBC operations are tangled due to deep, direct access to Hibernate internals. Nesting: Moderate, with an anonymous inner class for `Work` and a `try-catch` block. Goal: Clear; the method aims to drop and then create a 'Point' table after the session factory is built. Length: Unnecessarily long lines due to extensive method chaining, making the code dense. Inline Actions: Each line performs one primary action, but these actions are expressed via very long and complex chains. Reading Flow: Severely disrupted by the repetitive, verbose, and low-level chained calls, making it difficult to quickly grasp the JDBC operations being performed.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

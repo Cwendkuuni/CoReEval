@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code is highly unreadable due to severe anti-patterns. It uses extremely long, brittle XPath locators as magic strings. The waiting logic is a custom loop with `Thread.sleep` and a swallowed exception, which is inefficient and hides potential errors. The code lacks comments, contains magic numbers (90), and shows signs of duplication. This structure makes the test fragile, hard to understand, and difficult to maintain.",
-  "groundtruth_score": 3.7459676266,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

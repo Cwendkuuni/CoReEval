@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Method name is clear; `$$_hibernate_hasDirtyAttributes` is obscure. Structure uses sequential `if`s with early returns, but features excessively long call chains (e.g., `persistenceContext...`), reducing scan-ability. Indentation is correct. Absence of comments for complex logic paths and framework-specific interactions is a key drawback. Overall cognitive load to understand all conditions is high, impacting clarity despite clear intent.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

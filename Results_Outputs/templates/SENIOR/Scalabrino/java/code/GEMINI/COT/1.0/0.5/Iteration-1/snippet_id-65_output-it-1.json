@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Step 1 (Naming): `value` is generic; `processEntity` is misleading given its `Object` return type but unconditional `return null;`. Step 2 (Structure): Simple `if`, but the `return null;` creates significant ambiguity regarding the method's contract and purpose, which is a major readability flaw. Step 3 (Indentation): Consistent and good. Step 4 (Comments): One relevant comment explains Hibernate behavior. Step 5 (Length/Complexity): Excellent (short, low). Primary issue: unclear method contract.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

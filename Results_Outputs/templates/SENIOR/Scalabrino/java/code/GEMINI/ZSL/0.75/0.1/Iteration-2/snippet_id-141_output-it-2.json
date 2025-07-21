@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Naming is clear, indentation correct. Syntactically simple. However, the `hashCode` combination logic is highly unconventional and asymmetric: `name` and `num` contributions are scaled by `PRIME` differently depending on nullability and order. This makes the logic harder to trust and understand semantically compared to standard patterns, and may yield suboptimal hash distribution. Lack of comments explaining this unusual approach further reduces clarity.",
-  "groundtruth_score": 4.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

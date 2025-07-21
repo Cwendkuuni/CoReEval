@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical; it obtains a type, attempts to derive an SQL code within a try-catch, validates it against a presumed existing code (if `getSqlTypeCode()` in the `if` is a field accessor), and then returns or throws an exception. 2. Nesting: Flat; maximum nesting is 2 levels (try -> if), which is very readable. 3. Understandable Goal: Clear; the method name `getSqlTypeCode` and its logic clearly indicate the purpose of retrieving and validating an SQL type code. 4. Code Length: Concise; the method is short and focused on its task. 5. Inline Actions: Mostly one action per line, but `type.sqlTypes(mapping)[getTypeIndex()]` is dense, combining multiple operations. The `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` calls `getSqlTypeCode()` twice; storing its result in a local variable would be clearer and safer. 6. Reading Flow: Natural top-down flow. The repeated `getSqlTypeCode()` call in the `if` condition is a minor interruption; a local variable would improve this.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

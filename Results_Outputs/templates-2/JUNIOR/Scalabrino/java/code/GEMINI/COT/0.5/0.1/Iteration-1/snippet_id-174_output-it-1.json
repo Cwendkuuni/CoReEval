@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical. The method overrides a superclass method, uses a builder pattern, and defines an anonymous inner class to implement the `Integrator` interface. This is a standard and organized approach.\n2. Nesting: Moderate. The anonymous class and its methods create up to 4 levels of nesting within `prepareBootstrapRegistryBuilder`, which is not perfectly flat.\n3. Understandable Goal: Clear. The names (`Integrator`, `EventListenerRegistry`, `CustomLoadListener`, `EventType.LOAD`) clearly indicate the purpose: registering a custom event listener during bootstrap.\n4. Code Length: Concise. For implementing a multi-method interface inline, the code is reasonably compact. The core logic is minimal and well-encapsulated.\n5. Inline Actions: Mostly one action per line. The chained method call `serviceRegistry.getService(...).prependListeners(...)` is a single logical operation and is readable due to fluent API style.\n6. Reading Flow: Natural for this configuration pattern. The logic progresses clearly, though the anonymous class definition forms a substantial inline block within the method.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

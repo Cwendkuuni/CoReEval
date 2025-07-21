@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical with a clear purpose (returns a vector of database URIs). However, it is slightly tangled due to the use of nested loops or functions which could be refactored for better readability. The code length is concise but could be made more concise by reducing the number of variables (e.g., using databaseIDMap.values().stream().map(Database::getURI).collect(Collectors.toList) instead of iterating over the values and creating a new vector. Inline actions are minimal, but the reading flow could be improved by using more descriptive variable names and adding comments to explain the purpose of the code.",
-  "groundtruth_score": 4.132231405,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

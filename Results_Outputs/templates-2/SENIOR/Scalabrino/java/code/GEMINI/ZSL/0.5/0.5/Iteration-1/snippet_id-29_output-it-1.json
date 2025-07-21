@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code Structure: Logical with early returns, but the first `if` tangles multiple distinct cases (ignore, log, embeddable) leading to the same `return false` outcome. Nesting: One nested `if` for a specific logging side-effect; could be flatter by handling the `NONE` case separately. Understandable Goal: Clear from method name (`isEntityClassType`) and explicit checks against `AnnotatedClassType`. Code Length: Concise and appropriate for its logic. Inline Actions: Good; conditions and actions are generally on separate lines, aiding readability. Reading Flow: Mostly natural, but the first `if`'s complex OR-condition combined with nested conditional logic for the `NONE` type slightly hinders an otherwise smooth top-down flow.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

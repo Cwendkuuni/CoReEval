@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Poor naming (e.g., `_loop119`, `_tokenSet_6`, `LA(1)`) and absence of comments significantly reduce clarity. The `do-while(true)` with internal break is unnecessarily complex for a loop where the condition is checked upfront; a simple `while` loop would be clearer. An unnecessary outer block exists. While indentation is good, constructs like `_tokenSet_6.member(LA(1))` are cryptic without specific parser generator context, impacting overall readability.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

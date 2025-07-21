@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The code structure is tangled and the reading flow is disorganized due to a brittle polling loop using Thread.sleep and an empty catch block that dangerously swallows exceptions. This makes the logic untrustworthy and hard to debug. While the immediate goal within the 'if' statement is understandable, the overall implementation is a clear anti-pattern, resulting in a very low readability score.",
-  "groundtruth_score": 3.383620739,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

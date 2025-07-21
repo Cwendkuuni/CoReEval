@@ -1,7 +1,0 @@
-{
-  "score": "1",
-  "reasoning": "Test Structure is nonexistent; `if/continue` and `case` create a confusing, `goto`-like control flow instead of a clear Arrange-Act-Assert pattern. Test Purpose Clarity is extremely low. Assertions are poor, with `fail(\"timeout\")` buried deep inside a loop. The code is verbose and brittle, using a manual `Thread.sleep` loop with an empty `catch` block, which is an anti-pattern. The intent is almost completely indecipherable.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.2,
-  "likert_category": "unreadable"
-}

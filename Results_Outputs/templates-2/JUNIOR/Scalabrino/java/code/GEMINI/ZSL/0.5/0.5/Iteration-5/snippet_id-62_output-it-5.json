@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code Structure is logical (lock, try-finally) and Nesting is flat. Understandable Goal is clear from Javadoc/name. Code Length is concise. These are strong positives. However, the 'Inline Actions' criterion is impacted: `for` loop headers for min/max updates pack multiple operations (get, compare, conditional set, re-get) into one line's control logic with an empty body. This density, an idiomatic CAS pattern, also makes the 'Reading Flow' less natural for readers unfamiliar with it, requiring careful parsing.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

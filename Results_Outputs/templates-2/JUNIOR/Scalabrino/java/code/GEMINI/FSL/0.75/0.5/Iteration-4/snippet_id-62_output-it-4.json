@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear (Javadoc, naming) & structure logical (try-finally). Concise & flat nesting. However, `for` loops for CAS are unconventional, packing multiple complex actions per line (get, compare, CAS, re-get). This significantly hurts inline action clarity & natural reading flow, making those specific lines hard to parse quickly despite comments.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

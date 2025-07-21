@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Test Structure is poor; Arrange-Act-Assert is not followed, with actions, assertions, and setup (the wait loop) chaotically mixed. Assertions are unreadable, using indirect values (`RuntimeVariables`) and complex regex. The code is verbose due to a manual `Thread.sleep` polling loop with a swallowed exception. Test Purpose is very unclear; the `case 3:` implies a large, fragile, state-driven test, which also points to a highly complex fixture setup.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good kernel naming (e.g., ComputeStatusHiddenUnitsRBM) and organization with conditional kernel launches (e.g., SmallRBM variant) based on `MAX_THREADS_PER_BLOCK`. Consistent formatting. Dynamic shared memory in kernel calls is positive. However, readability is significantly reduced by a complete lack of GPU-specific comments, making the `rnd` pointer arithmetic (for GPU random number buffer) and overall RBM kernel logic harder to follow. Some variable names (v, h, a, b) are terse.",
-  "groundtruth_score": 2.3828125,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

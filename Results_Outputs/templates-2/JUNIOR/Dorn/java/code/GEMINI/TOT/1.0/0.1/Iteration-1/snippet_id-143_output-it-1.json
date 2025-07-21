@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Consensus reasoning: The code has a severely tangled structure due to the empty catch block, which swallows all exceptions and makes debugging impossible. This creates a disorganized and unnatural reading flow. The goal, likely waiting for a UI element, is ambiguous because of the poor polling implementation using Thread.sleep. While not deeply nested or unnecessarily long, the fundamental logical flaws make the code nearly unreadable and unreliable.",
-  "groundtruth_score": 3.383620739,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Naming follows CUDA conventions (d_, s_). Kernel/host separation is good. Comments mark sections. However, readability is challenged by highly complex shared memory indexing (s_Data), pointer arithmetic (d_Src, d_Dst), and dense halo logic with ternaries. Heavy use of undefined macros (COLUMNS_*) obscures dimensions. Pragma indentation is inconsistent. Optimization prioritizes performance over clarity.",
-  "groundtruth_score": 3.3333332539,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

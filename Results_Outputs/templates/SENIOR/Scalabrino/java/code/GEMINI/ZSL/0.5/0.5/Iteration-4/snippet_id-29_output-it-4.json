@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Naming, indentation, and comments are strong. However, the initial `if` block groups several distinct cases (EMBEDDABLE_SUPERCLASS, NONE, EMBEDDABLE) that all lead to `return false`. A nested conditional log for the `NONE` case within this block adds complexity and makes the main logic paths less immediately discernible. While functional, this structure slightly impacts overall readability.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

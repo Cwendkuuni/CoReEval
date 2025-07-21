@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The primary CUDA kernel, defined as a C macro, exhibits very low readability. This stems from extensive use of poorly named, indexed variables (e.g., b0-b15, p0-p15), a critical lack of comments explaining the complex logic and variable roles, and obscure preprocessor token pasting (##length##). Numerous parameters in function calls also reduce clarity. While indentation is adequate and a secondary utility function is clearer, the core kernel logic is exceptionally difficult to decipher and maintain.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

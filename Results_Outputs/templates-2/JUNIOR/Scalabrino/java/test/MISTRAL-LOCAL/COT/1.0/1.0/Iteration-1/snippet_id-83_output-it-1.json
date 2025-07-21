@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Test structure is not ideal as it combines multiple tests in a single method, making it difficult to understand each individual test. Test names are not descriptive due to generic name 'testSelectExpressions'. Assertions are not clear in some places as the test relies on the results of SQL queries, which can be difficult to verify without knowing the database schema. Test code size is large and could be broken down into smaller, more manageable methods. Test purpose is unclear in some places as there are queries that do not seem to have a specific test purpose (e.g.,'select lower(upper('foo')) from Animal','select sum(abs(bodyWeight - 1.0) * abs(length('ffobar')-3)) from Animal'). Fixture simplicity is moderate as there is some setup code, but the code could be further simplified with better organization and abstraction.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

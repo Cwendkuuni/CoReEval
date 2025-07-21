@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Understandable Goal (clear Javadoc/names). Code Structure is logical (try-finally for lock, sequential updates). Nesting is flat. Code Length is concise. However, the `for` loops for CAS operations violate 'one action per line' as their control flow (condition, update) contains multiple complex actions. This makes Inline Actions poor for these lines and negatively impacts Reading Flow, requiring careful parsing of this dense, albeit known, concurrency idiom.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

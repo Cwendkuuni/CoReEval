@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure is sequential but suffers from repetitive, complex polling loops (infinite `for`, manual timeout, swallowed exceptions). Readability is hindered by magic strings (e.g., \"link=Site Name\", XPath locators) and magic numbers (90, 30000). Lack of comments obscures intent. Naming is acceptable but not descriptive enough. Could be improved by extracting polling logic and using constants/variables for locators and timeouts.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

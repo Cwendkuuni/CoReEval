@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code Structure: Logical outer `if/else if` but tangled by repetitive blocks within the `Runnable`. Nesting: Deep (5 levels including anonymous class/method and inner ifs), significantly harming readability. Understandable Goal: Ambiguous; a comment clarifies intent, but `TODOs` and a critical string comparison error (`eName == \"incoming\"` should be `.equals()`) obscure actual behavior. Code Length: Unnecessarily long due to repetition. Inline Actions: Mostly good, with one main action per line. Reading Flow: Disorganized by `invokeLater`, deep nesting, repetition, and the potential comparison bug.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

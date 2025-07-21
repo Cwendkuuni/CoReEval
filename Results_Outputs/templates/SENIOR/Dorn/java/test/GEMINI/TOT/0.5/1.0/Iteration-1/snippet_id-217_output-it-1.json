@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Readability is severely hindered by multiple anti-patterns. The control flow is obscured by a `goto`-like structure (`label = 3`, `case 3:`). An empty `catch` block dangerously swallows exceptions, making debugging difficult. The code relies on 'magic strings' for locators and an inefficient `Thread.sleep` for waiting, which are poor practices. The variable 'label' is meaningless without external context, and indentation is inconsistent.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

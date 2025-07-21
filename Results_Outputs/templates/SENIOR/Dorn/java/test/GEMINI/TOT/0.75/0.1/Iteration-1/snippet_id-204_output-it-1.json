@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code benefits from descriptive method names and a clear structure that often follows the Arrange-Act-Assert pattern. However, readability is significantly impacted by major code smells. The `testResetOriginalValues` method's reliance on a global configuration flag makes it conditional and less reliable. Furthermore, casting to a concrete implementation (`RatingsEntryModelImpl`) breaks abstraction and creates tight coupling, obscuring the test's intent.",
-  "groundtruth_score": 3.5159573555,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

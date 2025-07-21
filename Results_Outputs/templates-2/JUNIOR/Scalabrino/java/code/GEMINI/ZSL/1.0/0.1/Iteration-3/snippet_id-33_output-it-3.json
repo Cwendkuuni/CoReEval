@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "The code scores well on structure (logical try-catch), nesting (max 2 levels), and clear goal (good Javadoc/name). Length is concise. Reading flow is natural. The primary slight detractor is 'Inline Actions': lines like `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` chain multiple method calls. While one statement, this density of conceptual sub-actions on a single line can reduce immediate clarity compared to breaking them down.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

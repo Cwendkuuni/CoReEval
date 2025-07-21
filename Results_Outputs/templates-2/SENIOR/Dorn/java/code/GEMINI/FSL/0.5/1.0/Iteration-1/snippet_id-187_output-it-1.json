@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Flat nesting and one action per line are good. However, the `tableTypes` initialization is confusing: passing combined types to the constructor, then immediately resetting `schemaLoadInfo.tableTypes` to empty, before conditionally adding original types. This makes the code structure tangled for this part, the goal for `tableTypes` ambiguous, and disrupts reading flow. The boolean assignment `loadProcedures = true/false` is verbose.",
-  "groundtruth_score": 2.7909605503,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code suffers from extremely long and repeated chained method calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`), indicating deep coupling with framework internals and violating the Law of Demeter. This significantly harms understanding and maintainability. The variable `st` is terse. No comments explain the direct DDL operations or the purpose of ignoring an exception. Indentation is consistent. Overall complexity is high despite the method's short line count.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

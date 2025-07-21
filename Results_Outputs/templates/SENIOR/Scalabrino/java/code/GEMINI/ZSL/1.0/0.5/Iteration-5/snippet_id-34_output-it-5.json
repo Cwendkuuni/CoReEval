@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code has good Javadoc, mostly clear variable names (e.g., `entityAliasCount`), and consistent indentation. The structure is logical with an early exit. However, readability suffers significantly from dense ternary operators used for `entitySuffix`/`collectionSuffix` calculation and particularly the complex `selectFragment` method call, which has many arguments including several conditional ones. The loop body is busy. Casting `(OuterJoinableAssociation)` suggests `associations` may lack generics, impacting type safety and modern readability.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

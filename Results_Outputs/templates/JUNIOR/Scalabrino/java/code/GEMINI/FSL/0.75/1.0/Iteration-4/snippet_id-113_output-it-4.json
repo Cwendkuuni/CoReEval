@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Strong Javadoc, clear naming (`fromLong`, `longValue`), and good indentation. The byte extraction logic, while consistent, uses a `(val << X) >> 56` bitwise pattern that is slightly less direct than alternative right-shifts (e.g., `val >> Y`), marginally impacting immediate clarity. Repetitive assignments are explicit but could be more concise, though unrolling is acceptable for a fixed small number of operations.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

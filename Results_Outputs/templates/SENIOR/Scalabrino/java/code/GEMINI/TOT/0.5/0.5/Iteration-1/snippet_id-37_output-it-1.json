@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The method's readability is severely impacted by the `if ( getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode )` condition. The repeated, un-argumented recursive call to `getSqlTypeCode()` is highly confusing, likely a bug (potential StackOverflowError or incorrect logic if a field access was intended), and lacks explanatory comments. This central piece of logic obscures the method's behavior, despite other aspects like naming and basic structure being adequate.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

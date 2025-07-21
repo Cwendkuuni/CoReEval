@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; listeners are initialized, then the registry is fetched, and finally, listeners are registered. Grouped registrations (e.g., pre/post pairs) enhance clarity. Not tangled.\n2. Nesting: Flat; the code is within a constructor with no further block nesting, making it easy to follow.\n3. Goal: Clear; the constructor name `CollectionListeners` and the actions (initializing various specific listeners and registering them with an `EventListenerRegistry` for specific `EventType`s) clearly indicate the purpose of setting up collection event listeners.\n4. Length: Concise for its task. While there's repetition in listener instantiation and registration, each line performs a distinct, necessary step for this number of listeners. Not unnecessarily long.\n5. Inline Actions: Mostly one primary action per line (instantiation or method call). The registry retrieval line is denser with chained calls and a cast, but it's a common and understandable idiom for service lookup.\n6. Flow: Natural; the logic proceeds top-down from listener creation to registry acquisition to listener registration, which is intuitive.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

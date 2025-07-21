@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "While indentation is correct, readability is poor. Extremely long method chains (e.g., `session.getTransactionCoordinator()...`) violate the Law of Demeter, making the code hard to follow and understand. Casting to `SessionImplementor` indicates reliance on internal APIs. The complete absence of comments, especially for raw DDL operations and the dangerously ignored exception, significantly hinders understanding and maintainability.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

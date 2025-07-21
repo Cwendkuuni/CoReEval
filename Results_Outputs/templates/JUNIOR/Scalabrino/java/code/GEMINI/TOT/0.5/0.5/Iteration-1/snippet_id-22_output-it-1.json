@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code has good indentation and a clear switch structure. Naming is generally acceptable. However, readability suffers due to: 1) Use of magic numbers for SQL states (comments help, but constants are preferred). 2) The `NumberFormatException` catch is suspicious, potentially hiding issues with `JdbcExceptionHelper.extractSqlState`. 3) Multiple distinct conditions returning `null` (TODO, default, format error) reduce clarity for the caller.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

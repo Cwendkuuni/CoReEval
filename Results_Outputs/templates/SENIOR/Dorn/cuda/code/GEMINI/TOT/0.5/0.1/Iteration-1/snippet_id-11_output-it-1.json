@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "The score is extremely low due to severe obfuscation. Naming is cryptic (W, H, n, m, r). The use of macros (SH, SVW) to declare shared memory is a major anti-pattern, hiding the actual variable names. Critically, the SH macro dangerously and non-obviously swaps indices (SH(_R, _C) -> sh[_C][_R]), creating a huge potential for bugs. Commented-out alternative macro definitions add to the confusion, making the code untrustworthy and unmaintainable.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

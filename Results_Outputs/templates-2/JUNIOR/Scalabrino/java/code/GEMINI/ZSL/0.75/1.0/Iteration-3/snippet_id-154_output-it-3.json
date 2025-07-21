@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Goal is clear via comment, but readability is severely hampered by the `eName == \"string\"` bug, making the core logic likely non-functional and misleading. Structure uses `if/else if` within `invokeLater`, adding some complexity. Nesting is moderate (3 levels). Code is slightly verbose due to repeated `tr` extraction logic. Some lines have multiple inline actions (e.g., casting and chained calls). Reading flow is broken by the bug, `TODO`s, and async nature.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

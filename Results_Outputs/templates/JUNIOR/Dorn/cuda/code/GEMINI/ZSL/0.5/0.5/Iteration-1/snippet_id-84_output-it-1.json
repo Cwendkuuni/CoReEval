@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Kernel/launcher names (`CREATE_SHA1_CH_KERNEL`, `LaunchSHA1CandidateHashKernel`) are adequate and formatting is consistent. However, readability is severely impacted by a complete lack of comments and very dense logic within the kernel macro. While SHA1 context makes some terse variable names (`a`-`e`, `b0`-`b15`) understandable, overall complexity is high. Memory access patterns seem standard for GPU (SoA-like), but `chain_index` definition is missing. This makes the code hard to maintain or debug.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

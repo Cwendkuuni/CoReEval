@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code structure is tangled due to the anonymous inner class and deep Hibernate internal API access. Nesting is moderate. The understandable goal (dropping/creating 'Point' table) is obscured by low-level JDBC operations via complex, chained calls like `((SessionImplementor)session).getTransactionCoordinator()...`. These lines are unnecessarily long, performing multiple inline actions, which severely disrupts the reading flow and makes understanding difficult.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

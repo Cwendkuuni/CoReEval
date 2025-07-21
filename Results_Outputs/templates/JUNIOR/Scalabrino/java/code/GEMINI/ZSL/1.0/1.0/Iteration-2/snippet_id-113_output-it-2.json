@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code has excellent naming (`fromLong`, `longValue`), structure, indentation, and Javadoc. It converts a long to bytes using unrolled bitwise operations. The pattern `(val << K) >> 56` used for byte extraction is correct and consistently applied. However, a more direct series of right shifts (e.g., `(byte)(val >> M)` where M progressively decreases, like 56, 48, etc.) is often more common and potentially more intuitive for this specific task. This specific choice of bit manipulation, while functional, slightly impacts immediate cognitive grasp for some developers compared to the most standard idiom. Overall, readability is high, but not perfect.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

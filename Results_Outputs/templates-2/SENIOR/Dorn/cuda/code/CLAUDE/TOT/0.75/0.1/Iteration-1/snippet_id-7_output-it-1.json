@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "The kernel has significant readability issues: 1) Confusing macro definitions with commented alternatives create ambiguity, 2) Deep nesting in shared memory loading logic, 3) Purpose isn't self-evident (matrix factorization?), 4) Unclear thread/block indexing with magic numbers (16, 32), 5) Dense code with multiple operations per line, 6) Poor variable naming (sum1/sum2, x/y vs meaningful GPU grid coordinates)",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

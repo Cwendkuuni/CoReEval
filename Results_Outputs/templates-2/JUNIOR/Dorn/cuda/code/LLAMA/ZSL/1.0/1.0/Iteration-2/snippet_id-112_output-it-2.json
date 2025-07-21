@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Reasons for low score: unclear and multifaceted kernel goals (plotting and autocorrelation), numerous conditionals causing tangled logic within the kernel body. Dates and non-CUDA supplementary libraries ('cpgplot.h' etc) producing understandable difficulty in determining what the main function of the kernel is. Excessive variable declaration (static float *xvals, nx, ny, swappped, n_chan etc) increases the complexity of tracing through logic flow. Function def with large list of args 6 producing difficulty in extracting use cases from impacting porting to the GPU",
-  "groundtruth_score": 3.4120602608,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

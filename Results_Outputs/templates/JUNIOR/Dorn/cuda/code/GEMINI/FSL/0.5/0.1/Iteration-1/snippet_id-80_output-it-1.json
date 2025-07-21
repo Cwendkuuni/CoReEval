@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Assumed to be kernel body. Lacks explicit kernel name and thread/block indexing, making parallel execution strategy unclear. The nested loops are serial as written, which is poor for GPU utilization. Formatting is good. Lacks comments to clarify 'ppc', indexing logic (e.g., `ppc/2`), or intended GPU mapping. Memory access patterns depend on unshown thread mapping.",
-  "groundtruth_score": 2.4678361416,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

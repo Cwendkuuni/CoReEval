@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code's goal is clear due to good naming (`runTest`), and its length is concise. The structure is logical for running a test asynchronously. However, readability is reduced by deep nesting (method > anonymous class > method > try/finally block). This nesting disrupts the top-to-bottom reading flow, requiring the reader to jump into the anonymous class definition to find the core logic (`test.run`). The anonymous class pattern is verbose compared to a modern lambda.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

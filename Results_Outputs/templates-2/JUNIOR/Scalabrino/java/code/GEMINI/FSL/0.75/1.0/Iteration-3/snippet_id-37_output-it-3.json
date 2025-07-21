@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical with a try-catch. Nesting is flat (max 2 levels). The goal of getting and validating an SQL type code is reasonably clear, assuming `getSqlTypeCode()` in the `if` refers to a field's getter. Code length is concise. However, the line `type.sqlTypes(mapping)[getTypeIndex()]` combines multiple operations, and `getSqlTypeCode()` is called twice in the `if` condition, violating 'one action per line' and slightly disrupting reading flow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

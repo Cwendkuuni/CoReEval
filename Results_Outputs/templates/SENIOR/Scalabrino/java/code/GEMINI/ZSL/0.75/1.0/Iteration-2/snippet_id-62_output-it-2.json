@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code exhibits good naming clarity (e.g., `executionMinTime`) and a standard try-finally structure for lock management. Javadoc effectively explains the method's purpose, and inline comments clarify the locking strategy. The core logic uses `AtomicLong`s for concurrent updates, which is appropriate. The `for` loops with `compareAndSet` for min/max updates are an efficient, albeit dense, concurrency pattern. While recognizable to experienced developers, they are the main complexity point impacting immediate glance-value readability. Overall, a well-structured and mostly clear piece of concurrent code.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

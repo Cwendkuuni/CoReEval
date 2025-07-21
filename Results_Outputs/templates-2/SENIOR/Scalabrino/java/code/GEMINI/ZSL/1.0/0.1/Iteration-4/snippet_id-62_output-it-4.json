@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure: Logical (`try-finally` for locks, `AtomicLong` for stats). Nesting: Flat (1 level `try` block). Goal: Clear (Javadoc, names). Length: Concise. Inline Actions: `for` loop conditions are dense, combining checks (`time < old`) with a significant action (`compareAndSet`) and its negation, not 'one action per line'. Reading Flow: Overall natural, but idiomatic CAS `for` loops (empty body) require careful parsing, less intuitive than verbose loops.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

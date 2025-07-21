@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "While using shared memory and standard thread indexing, readability is poor. The primary issue is the use of numerous individual variables (p0-p15, b0-b15) instead of arrays, leading to verbose code and extremely long/unwieldy argument lists for internal functions. This severely impacts complexity and maintainability. Complete lack of comments, inconsistent formatting, and macro-generated names (##length) further degrade readability. DEVICE_ var names are clear.",
-  "groundtruth_score": 2.4959015846,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

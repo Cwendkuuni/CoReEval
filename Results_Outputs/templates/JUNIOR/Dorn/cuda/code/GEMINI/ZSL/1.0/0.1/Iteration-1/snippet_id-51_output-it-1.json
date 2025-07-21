@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code uses good CUDA patterns (shared memory, grid-stride, `__syncthreads()`) with generally clear naming and formatting. Memory access is efficient. However, readability is significantly impacted by a total lack of comments, obscuring reduction strategy details (e.g., `SumBeforeWarp`). The host-side launch `switch` is very verbose and repetitive, detracting from overall clarity and maintainability.",
-  "groundtruth_score": 1.7327935696,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

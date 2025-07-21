@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "1. Test Structure: Arrange-Act-Assert usage is not clearly visible, but the test is structured around preparing a query, executing it, and checking for an expected exception. (7/10)\n2. Test Names: The test name 'testBadGrammar' is descriptive but could be more specific to the SQL table and the expected error. (8/10)\n3. Assertions: The assertion is clear and easy to follow, as it checks for the expected SQLGrammarException. (10/10)\n4. Test Code Size: The test is compact and concise, but the use of anonymous inner classes and long lines of code could be refactored for better readability. (7/10)\n5. Test Purpose Clarity: The test purpose is clear, as it checks if SQL compilation fails when a non-existent table is queried. (10/10)\n6. Fixture Simplicity: The setup code is simple, as it only opens a session, begins a transaction, and prepares a query against a non-existent table. (10/10)",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

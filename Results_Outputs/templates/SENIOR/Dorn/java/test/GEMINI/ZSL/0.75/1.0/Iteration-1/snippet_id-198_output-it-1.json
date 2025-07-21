@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code lacks readability due to hardcoded XPath locators and magic numbers (e.g., '30000', '90'). Structure is poor with repetitive calls (`waitForPageToLoad`, `loadRequiredJavaScriptModules`) and a custom wait loop using `Thread.sleep` and a swallowed exception, which are anti-patterns. No comments explain the test flow or complex locators. Use of `RuntimeVariables.replace` for static strings adds noise. Overall clarity is low.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Good use of CUDA idioms (threadIdx, __syncthreads) & indentation. However, readability is low due to: 1. Cryptic variable names (iw, i_w, n, M). 2. Heavy reliance on undefined external macros/constants (NEURON, PATTERN) obscuring logic. 3. Complete lack of comments. 4. Dense calculations in the final conditional block. The purpose of `SumBeforeWarp` and `SumWarp` is also unclear from this snippet.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

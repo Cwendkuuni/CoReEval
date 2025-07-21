@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Method names are descriptive but long (e.g., `isUnequivocallyNonDirty`). Structure uses clear sequential checks with early returns. Indentation is good. However, readability is impacted by dense, chained framework calls (e.g., `persistenceContext.getSession().getFactory()...`) and repeated calls like `getPersister()`, which could be extracted to local variables. Lack of comments for complex logic paths reduces clarity for those less familiar with Hibernate internals. One mangled name (`$$_hibernate_hasDirtyAttributes`) is present.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

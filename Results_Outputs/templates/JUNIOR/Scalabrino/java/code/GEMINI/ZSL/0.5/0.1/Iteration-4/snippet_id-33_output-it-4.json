@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "The code benefits from clear structure, good indentation, and a helpful Javadoc. Naming is generally good, though some abbreviations (st, rs) and unconventional parameter casing (autodiscovertypes) are present. The primary factor reducing readability is the deeply chained method call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`, which obscures the origin of `rs` and increases cognitive load due to Law of Demeter violation.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

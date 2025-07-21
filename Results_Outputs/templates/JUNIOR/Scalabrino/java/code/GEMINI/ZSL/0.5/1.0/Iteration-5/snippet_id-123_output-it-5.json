@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Method name is clear; `parent`/`set` are generic. Major readability issue: indentation is highly inconsistent, mixing spaces, tabs, and varying levels (e.g., 8 spaces for `if`, 'tab+4 spaces' for its block, 'tab' for `return null`, 4 spaces for method's '`}`'). No comments for a public method is a significant omission. Returning `null` for a collection is an anti-pattern. Repetitive `Model.getFacade()` calls add minor verbosity. Core logic is simple, but these flaws severely impact readability.",
-  "groundtruth_score": 4.6666666667,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

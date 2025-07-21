@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code readability is low due to critical issues: empty catch blocks swallow exceptions, hindering debugging. `Thread.sleep` causes brittle/slow tests; explicit waits are better. Magic numbers (e.g., 90, 1000, 30000) and string locators reduce clarity and maintainability; constants are preferred. The first loop structure appears incomplete. Absence of comments for polling logic or magic values further degrades understanding.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

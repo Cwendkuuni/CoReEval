@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; a dedicated thread is created to execute the test, followed by starting it. \n2. Nesting: Moderately deep (5 levels) due to the anonymous `Thread` inner class and the `try` block. Flatter alternatives exist in modern Java.\n3. Goal: Clear; the method aims to run a `test` asynchronously and ensures `runFinished` is called via a `finally` block for cleanup.\n4. Length: Concise for the functionality of creating and managing a thread with cleanup. The anonymous class adds some inherent boilerplate.\n5. Inline Actions: Good; actions like thread creation, test execution, cleanup, and thread start are mostly on separate, clear lines.\n6. Reading Flow: Natural for asynchronous operations. The `try-finally` block clearly delineates the core action and cleanup. The anonymous class is a standard Java idiom, though it introduces a block of code mid-flow.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

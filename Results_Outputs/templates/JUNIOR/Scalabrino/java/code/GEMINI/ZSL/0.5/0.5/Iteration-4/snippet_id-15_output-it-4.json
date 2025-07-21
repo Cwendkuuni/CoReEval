@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Good naming and indentation. Readability suffers from deep conditional nesting (up to 5 levels) for argument parsing, especially '--filter'. Lack of comments for complex logic, side effects (`++i` in loop, modifying external vars), and multiple exit points make it hard to trace. High cyclomatic complexity. Refactoring would improve clarity.",
-  "groundtruth_score": 2.6666666667,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. **Structure:** Logical; methods use effective guard clauses (e.g., `if (name == null)`), preventing tangled code.\n2. **Nesting:** Flat; `if` statements are sequential, not deeply nested. The `try` block is shallow (1 level).\n3. **Goal:** Clear; method names (`setEvent`, `setPortletMode`) and straightforward logic make the purpose of each code block evident.\n4. **Length:** Concise; methods are short and focused. Long method calls like `PortalUtil.updatePortletMode` are well-formatted across lines for readability.\n5. **Inline Actions:** Mostly one primary action per line. Lines like `_events.add(new EventImpl(...))` combine object creation and method call, a common Java idiom but technically multiple actions.\n6. **Flow:** Natural; guard clauses ensure a top-down reading flow for preconditions, followed by clear, sequential logic.",
-  "groundtruth_score": 4.171875,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Naming and indentation are generally good. However, readability suffers due to a primitive polling loop using `Thread.sleep` and a problematic empty `catch` block, which obscures error handling and impacts robustness. The use of magic numbers (e.g., 90 for timeout) and strings (e.g., 'link=Wiki Test Page') without named constants or comments reduces clarity. The initial '*/' suggests a malformed comment or incomplete code.",
-  "groundtruth_score": 3.5699481964,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

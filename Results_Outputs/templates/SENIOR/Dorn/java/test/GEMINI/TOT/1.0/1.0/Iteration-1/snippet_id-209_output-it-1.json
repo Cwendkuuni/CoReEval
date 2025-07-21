@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Low readability due to a custom busy-wait loop using `Thread.sleep()` and, critically, an empty `catch` block that dangerously swallows exceptions, making failures opaque. Verbose naming, an initial malformed comment (`*/`), and absence of comments explaining the complex wait logic further hinder understanding. Basic structure is present.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

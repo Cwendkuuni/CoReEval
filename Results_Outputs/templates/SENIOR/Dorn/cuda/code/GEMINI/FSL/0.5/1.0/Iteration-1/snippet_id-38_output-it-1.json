@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Macro-generated kernel (`MakeSHA1ChainLen##length`) hinders direct readability despite somewhat descriptive name. Standard thread indexing & shared memory use are positives. However, very high complexity due to numerous cryptographic state variables (b0-b15) and many opaque external function calls (e.g., `SHA_TRANSFORM`). The function `LoadMD5RegistersFromGlobalMemory` is confusing in a SHA1 context. Complete lack of GPU-specific comments makes understanding design choices difficult.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

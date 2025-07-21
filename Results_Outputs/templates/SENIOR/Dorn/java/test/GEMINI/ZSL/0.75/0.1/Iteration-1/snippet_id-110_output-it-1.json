@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code suffers from hardcoded locators ('link=Site Name', XPath expressions) and magic strings/numbers ('30000', 'Site Name'), reducing maintainability. Custom wait loops (`for (int second = 0;; second++)`) with empty `catch` blocks are verbose, hide potential errors, and are less readable than standard explicit waits. Lack of comments obscures intent. Repetitive calls exist. Indentation is acceptable, but overall structure and clarity are low.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

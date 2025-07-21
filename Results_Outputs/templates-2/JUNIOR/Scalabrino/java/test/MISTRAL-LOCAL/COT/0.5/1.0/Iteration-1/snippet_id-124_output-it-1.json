@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Test Structure: The Arrange-Act-Assert pattern is followed, but the Act and Assert steps are combined, which could be improved for better readability. (8/20)\n2. Test Names: The test name is descriptive but could be more specific to the functionality being tested, such as 'listenersAreCalledCorrectlyInTheFaceOfFailuresForTwoTests'. (4/20)\n3. Assertions: The assertion is clear, but the test is testing multiple things (number of failures and their type), which could be broken down into separate tests for better focus. (4/20)\n4. Test Code Size: The test is compact, but the setup code could be simplified by using TestNG's built-in listeners or Mockito's verifyNoMoreInteractions to check if the listeners were called correctly. (4/20)\n5. Test Purpose Clarity: The purpose of the test is clear, but the test could be more specific about what it is testing (e.g., testing that the correct listener is called in the face of failures for a specific class). (6/20)\n6. Fixture Simplicity: The setup code is simple, but it could be simplified as mentioned in Test Code Size. (4/20)",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

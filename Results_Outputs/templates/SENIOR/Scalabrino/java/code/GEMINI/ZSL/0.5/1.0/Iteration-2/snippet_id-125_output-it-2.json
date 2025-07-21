@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Good naming (e.g., `currThreadException`) and generally clear structure. Indentation is correct. Readability is reduced by: 1) Lack of comments for context like `fLookForStuckThread` or `MultipleFailureException` conditions. 2) The significant side effect `thread.interrupt()` in a `create...Exception` method is unexpected, violating the principle of least astonishment. 3) The `if (stackTrace != null)` check is likely redundant as `getStackTrace()` typically returns an array.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

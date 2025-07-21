@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Step 1: Naming is largely clear (e.g., `getResultSet`), though `st` is terse for `PreparedStatement`. `autodiscovertypes` is understandable. Step 2: The primary readability issue is the deeply nested call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`, which harms structural clarity by obscuring data origin and implying tight coupling. Other structures (try-catch, ifs) are clear. Step 3: Indentation and formatting are consistent and good. Step 4: A relevant Javadoc comment clearly explains the method's purpose. Step 5: Method length is appropriate and internal complexity is low, but the chained call increases cognitive load.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Clarity severely impacted by the `getSqlTypeCode()` call within `getSqlTypeCode(Mapping)`. If this is a recursive call, it's a bug; if it's an overloaded method accessing a field, the identical naming is highly confusing. This significantly harms naming clarity and overall understanding. Lack of comments for a public method and verbose string concatenation in exceptions also detract. Structure and indentation are standard.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

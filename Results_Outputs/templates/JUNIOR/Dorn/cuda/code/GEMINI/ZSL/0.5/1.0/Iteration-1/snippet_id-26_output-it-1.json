@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Good naming, formatting, & Doxygen comments. However, readability is severely impacted by a commented-out `__syncthreads()`, implying incorrect shared memory usage and making correctness dubious. Shared memory indexing is convoluted, further obscuring logic. Use of `s_addends` (undefined here) for shared memory and undefined `IMUL` macro also detract. The kernel appears incomplete, missing the final update to `g_localBestIDs`.",
-  "groundtruth_score": 1.8345865011,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

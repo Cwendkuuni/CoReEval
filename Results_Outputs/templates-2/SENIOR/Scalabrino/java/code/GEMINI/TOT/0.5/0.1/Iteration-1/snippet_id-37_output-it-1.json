@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Consensus: Understandable goal is highly ambiguous and code structure tangled due to recursive `getSqlTypeCode()` calls within its own `if` condition; this also creates problematic inline actions and disrupts reading flow, suggesting a bug (potential StackOverflowError). Nesting is flat and code length concise, but this core logical issue severely impacts overall readability.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

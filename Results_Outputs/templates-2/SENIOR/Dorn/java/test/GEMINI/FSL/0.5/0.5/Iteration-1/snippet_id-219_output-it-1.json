@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Lacks clear Arrange-Act-Assert structure. Test purpose is obscured by a verbose, fragile wait loop using `Thread.sleep`. Assertion is indirect, relying on a `fail()` for timeouts instead of a clear check. Test name is generic. The empty `catch` block swallows exceptions, hiding potential failures and making the test's behavior unclear. Fixture logic is complex and hard to follow.",
-  "groundtruth_score": 3.3535354137,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

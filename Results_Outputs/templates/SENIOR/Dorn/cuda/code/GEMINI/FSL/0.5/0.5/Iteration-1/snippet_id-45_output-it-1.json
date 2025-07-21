@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Clear macro name (`MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE`) and consistent macro call formatting offer some high-level clarity on intent (generating multiple related kernels). However, the macro entirely hides all kernel-internal details. This makes crucial CUDA-specific factors like memory access patterns, thread/block indexing, internal complexity, and synchronization mechanisms completely unassessable from the provided snippet, severely impacting overall GPU code readability. No comments are present.",
-  "groundtruth_score": 3.0044248104,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

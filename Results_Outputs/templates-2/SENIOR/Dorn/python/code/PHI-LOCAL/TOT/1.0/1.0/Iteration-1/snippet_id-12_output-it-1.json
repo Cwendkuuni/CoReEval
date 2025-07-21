@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The source code uses InvokeEvent, allowing separation of event dispatching (GUI thread) and event handling (worker thread). Inline actions are clear ('func(*args, **kwargs)' for immediate application of arguments). Code structure is logical with synchronized methods for cross-thread operations. Readability is low due to nesting within the decorator and somewhat opaque naming, but the goal and the coding style make the purpose readily understood.",
-  "groundtruth_score": 4.1483049393,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

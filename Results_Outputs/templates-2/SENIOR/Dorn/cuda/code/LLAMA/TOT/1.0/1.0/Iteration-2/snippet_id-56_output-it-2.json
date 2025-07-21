@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Tangled logic due to CUDA_SAFE_CALL within kernel lunch. Lack of natural kernel structure, as kernel launch is followed by other actions (synchronization, verbose printing). Verbose printing obfuscates kernel's goal. Disorganized appearance with conditional compilation directive, increasing nesting. Single GPU action is compromised as CUDA_SAFE_CALL is within kernel launch block.",
-  "groundtruth_score": 2.0920503139,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

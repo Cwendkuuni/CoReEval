@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is clear (e.g., `sqlTypeCode`, `mapping`) and structure (try-catch) is standard. Indentation is correct. Major drawbacks: lack of comments, especially for the `if` condition's intent, and the repeated `getSqlTypeCode()` call in that `if`. This repeated call harms readability and efficiency; a local variable would be better. Exception messages use verbose string concatenation. These factors reduce overall clarity.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

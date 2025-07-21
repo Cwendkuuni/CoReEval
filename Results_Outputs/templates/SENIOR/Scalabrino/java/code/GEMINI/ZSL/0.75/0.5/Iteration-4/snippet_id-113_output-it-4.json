@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Clear naming (`fromLong`). However, the Javadoc is critically misleading ('binary form' instead of byte array, and omits endianness), severely hampering correct interpretation of the function's output. The bitwise logic `(val << X) >> 56`, while functional, is a less common pattern for byte extraction. The entire snippet also exhibits non-standard leading indentation. These factors significantly reduce overall readability despite the code's brevity.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

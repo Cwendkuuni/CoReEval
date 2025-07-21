@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Structure: Logical if `getSqlTypeCode()` in `if` is field getter; else potentially tangled. \n2. Nesting: Flat (max 2 levels), good. \n3. Goal: Get SQL type; name omits validation. `getSqlTypeCode()` in `if` is very ambiguous (recursive/field?), harms clarity. \n4. Length: Concise. \n5. Inline Actions: Mostly 1/line; redundant `getSqlTypeCode()` call in `if`. \n6. Flow: Impeded by `if` condition's ambiguity and redundancy.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

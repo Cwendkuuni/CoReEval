@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Uses macros (MD5_CUDA_KERNEL_CREATE_LONG) to generate kernels. Formatting of calls is consistent & macro name hints at purpose. However, essential CUDA details (kernel logic, memory patterns, thread indexing, actual names, comments) are hidden within the macro. This abstraction severely limits readability of the underlying GPU code, as it's not directly visible for assessment of CUDA-specific factors.",
-  "groundtruth_score": 2.4043715,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

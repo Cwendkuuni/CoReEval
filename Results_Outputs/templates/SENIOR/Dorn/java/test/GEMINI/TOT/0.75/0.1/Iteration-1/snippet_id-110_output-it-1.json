@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is poor due to significant code duplication; the polling logic should be in a reusable helper method. The use of empty `catch` blocks is a critical flaw, hiding potential errors and making the test unreliable. The code also suffers from magic numbers for timeouts, hardcoded `Thread.sleep` calls instead of modern explicit waits, and brittle locators. These anti-patterns make the code difficult to understand, debug, and maintain.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

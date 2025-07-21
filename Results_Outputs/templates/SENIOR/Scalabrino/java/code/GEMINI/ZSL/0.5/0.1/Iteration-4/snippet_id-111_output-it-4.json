@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Good naming (e.g., `isUnequivocallyNonDirty`) and a clear sequential check structure with early returns aid understanding. Indentation appears consistent. However, readability is hampered by very long method chains (e.g., `persistenceContext.getSession().getFactory().getCustomEntityDirtinessStrategy()`) and repetition of complex arguments in calls to `customEntityDirtinessStrategy`. The Hibernate internal name `$$_hibernate_...` is specific but less generally readable.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

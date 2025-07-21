@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "Structure: Logical (vars defined, then local listener operations, then remote listener operations, finally logging). Nesting: Flat (no nested control structures). Goal: Clear, indicated by method name `resetRegionUsageState` and confirmed by the log message. Length: Mostly concise; there's slight repetition in invoking `getSawRegionModification` and `getSawRegionAccess` for `stdName` and `acctName` across both listeners, but for only two items, this explicitness is acceptable and not 'unnecessarily long'. Inline Actions: One distinct action per line. Flow: Natural and easy to follow top-down. Overall, very high readability.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

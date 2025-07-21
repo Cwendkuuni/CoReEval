@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Naming is mostly clear (e.g., `password_index`) but some constants are verbose (`MD5_Generate_Device_...`) and `b0-b15` rely on MD5 context. Structure has logical flow but suffers from passing 16 individual variables instead of a struct. Formatting has consistent indentation but very long lines; backslashes suggest macro usage. Critically, there are zero comments for complex crypto/GPU code. Function length is moderate; complexity is high.",
-  "groundtruth_score": 1.962962985,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

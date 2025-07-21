@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Code Structure: Logical; `prepareBootstrapRegistryBuilder` clearly delegates to super and then configures the builder with an `Integrator`. The `Integrator`'s methods are well-defined. 2. Nesting: Moderately deep (4-5 levels) due to the anonymous inner class and its method bodies. 3. Understandable Goal: Clear; the code prepares a builder and integrates a custom event listener. 4. Code Length: Concise for its purpose; methods within the `Integrator` are short and focused. 5. Inline Actions: Mostly one action per line, but the `serviceRegistry.getService(...).prependListeners(...)` chain involves multiple distinct actions on a single line, though it's a common fluent API pattern. 6. Reading Flow: Generally natural and top-down; delegation in `integrate` methods is clear. The anonymous class is a standard Java construct.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

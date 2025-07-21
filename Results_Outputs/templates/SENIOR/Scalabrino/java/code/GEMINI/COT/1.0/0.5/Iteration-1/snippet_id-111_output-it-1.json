@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is descriptive but verbose (e.g., `isUnequivocallyNonDirty`). A major readability concern is the first `if`: `$$_hibernate_hasDirtyAttributes()` likely indicates 'is dirty', but its result is directly returned for a 'non-dirty' check, creating logical confusion. The structure using early returns is otherwise clear. Formatting is good. A helpful line comment is present, but a method Javadoc is missing. Complexity is increased by chained calls and the aforementioned ambiguity.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

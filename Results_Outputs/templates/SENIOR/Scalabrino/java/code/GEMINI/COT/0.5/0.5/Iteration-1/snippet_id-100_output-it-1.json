@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Step 1: Naming is mostly clear (e.g., `afterSessionFactoryBuilt`, `session`), though `st` is short. Step 2: Structure suffers significantly from excessive method chaining (Law of Demeter violation) and direct use of internal `SessionImplementor` APIs, leading to high coupling and brittleness. Step 3: Indentation is consistent, but the extremely long lines resulting from chained calls severely impair readability. Step 4: Code lacks comments. The `catch (Exception ignored)` is a poor practice without justification. Step 5: While method line counts are not excessive, the cognitive complexity of each chained call is very high, making the code difficult to understand, debug, and maintain due to reliance on deep internal framework details.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

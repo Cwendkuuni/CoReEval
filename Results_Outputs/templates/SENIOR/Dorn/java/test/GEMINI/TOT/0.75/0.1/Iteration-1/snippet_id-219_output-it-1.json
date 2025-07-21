@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The score is low due to multiple anti-patterns. The wait logic is implemented with an unconventional `for` loop and `Thread.sleep`, which is inefficient and brittle. A critical `try-catch` block is empty, dangerously swallowing exceptions and hiding potential errors. Naming is poor; the test name is non-descriptive, and the selector `_58_login` is a magic string, severely harming clarity and maintainability. The Javadoc comment is unhelpful.",
-  "groundtruth_score": 3.3535354137,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

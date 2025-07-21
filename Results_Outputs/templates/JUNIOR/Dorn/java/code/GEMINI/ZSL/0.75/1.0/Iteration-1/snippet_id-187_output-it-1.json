@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Naming (e.g., `SchemaLoadInfo`) is mostly adequate, and indentation is good. However, readability is significantly hampered by the `tableTypes` logic: it appears to be initialized via the constructor argument `addStringArrays(tableTypes, viewTypes)`, then `schemaLoadInfo.tableTypes` is immediately reset to `new String[0]`. This makes the data flow unclear and the constructor argument's purpose for `tableTypes` seem redundant. The boolean assignment to `loadProcedures` can be simplified (e.g., `loadProcedures = (condition);`). Lack of comments for the unusual `tableTypes` handling further reduces clarity. The constant `SQLAliasSchemaDetailProperties.SCHEMA_LOADING_ID_DONT_LOAD` is verbose but explicit.",
-  "groundtruth_score": 2.7909605503,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

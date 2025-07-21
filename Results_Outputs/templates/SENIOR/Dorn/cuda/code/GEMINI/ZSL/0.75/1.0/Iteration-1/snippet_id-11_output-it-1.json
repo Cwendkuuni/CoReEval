@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Score reflects very incomplete code. Positives: use of shared memory, macros `SH`/`SVW` potentially for optimized access (e.g., `sh[C][R]` for `SH(R,C)` via `SH` macro). Negatives: `KERNEL`/`cudafloat` non-standard, `AD` in kernel name unclear, no comments explaining logic/macros/parameters, distracting commented-out macro definitions, hardcoded `32` for shared memory, missing thread indexing/synchronization/kernel body, all crucial for full CUDA readability assessment.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

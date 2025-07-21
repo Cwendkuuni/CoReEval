@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure is logical (try-finally for lock, sequential atomic updates). Goal is clear from Javadoc/name. Length is concise. Nesting is flat. These aspects are positive. However, readability suffers due to inline actions: the CAS `for` loops pack multiple operations (get, compare, CAS, re-get) into single lines. This significantly disrupts the reading flow, making these critical lines hard to parse quickly, despite being a common optimization pattern.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

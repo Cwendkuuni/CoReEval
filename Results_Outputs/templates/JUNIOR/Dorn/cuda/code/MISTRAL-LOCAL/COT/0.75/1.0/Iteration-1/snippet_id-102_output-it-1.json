@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code demonstrates decent naming conventions, with descriptive variable names such as `sock_fd`, `client_fd`, `caddr`, `client_ip`, `client_port`, `net_data`, and `rbytes`. However, the function names `net_accept` and `net_recv` could be more descriptive.  The structure and organization of the code is clear, with each function having a single responsibility. The functions are grouped logically, with error handling and regular flow separated.  Indentation and formatting are consistent, making the code easy to read.  There are some comments, but they could be more extensive to explain the purpose of the functions and complex sections of the code. For example, the purpose of the `for` loop in `net_recv` is not immediately clear without reading the comments or the CUDA documentation.  Function length and overall complexity are acceptable, but the `net_recv` function could be refactored to make it easier to understand, for example, by moving the `for` loop condition into a separate variable.  Overall, the code is readable but could benefit from more comprehensive comments and potential refactoring to improve function length and complexity.",
-  "groundtruth_score": 2.9943501949,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

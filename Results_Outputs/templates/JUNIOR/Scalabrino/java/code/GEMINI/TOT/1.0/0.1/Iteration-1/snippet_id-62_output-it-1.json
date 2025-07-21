@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Positive: Clear naming (e.g., `executionMinTime`, `rows`), good Javadoc explaining purpose and params, correct indentation, and standard `try-finally` block for lock management. Negative: Readability is severely hindered by the extremely dense and unconventional `for` loops used for `compareAndSet` (CAS) operations to update min/max times. This idiomatic but complex syntax obscures the underlying logic, making it hard to parse quickly without prior familiarity with this specific CAS pattern. Comments help but don't fully mitigate this syntactic complexity.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

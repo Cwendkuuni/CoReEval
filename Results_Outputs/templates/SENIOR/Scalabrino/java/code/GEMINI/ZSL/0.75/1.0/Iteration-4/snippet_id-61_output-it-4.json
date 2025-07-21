@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code has severe readability and correctness issues. Major code repetition (clearing address and unlinking from old address logic repeated thrice) obscures logic and complicates maintenance. An empty `else if` block is confusing. No comments explain special input handling or the complex bidirectional relationship management, which contains a bug: if the new address is identical to the old, the person is incorrectly removed from the address's list. Naming and indentation are mostly adequate.",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

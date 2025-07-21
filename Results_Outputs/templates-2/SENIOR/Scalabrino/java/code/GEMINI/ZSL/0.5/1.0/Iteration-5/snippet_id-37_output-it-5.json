@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Structure: Tangled; the recursive `getSqlTypeCode()` call within the `if` condition is illogical and indicates a likely fatal bug (StackOverflowError), making the structure flawed. Nesting: Flat; maximum 2 levels of nesting (try, then if), which is good. Goal: Ambiguous; while the method name is clear, the `if` condition's specific purpose is rendered unintelligible and broken by the recursive calls. Length: Concise in line count, but the critical flaw in the `if` adds significant cognitive load. Inline Actions: The `if` condition crams multiple actions, including two problematic recursive calls, making it dense and confusing. Reading Flow: Broken; the unexpected and flawed recursion within the `if` statement severely disrupts any natural reading flow, forcing a halt to diagnose a critical error.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

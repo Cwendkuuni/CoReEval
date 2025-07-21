@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Structure: `_bytes` logic is separate, but the main return is a monolithic block. Critical structural flaws include unsafe `custom` array access and potential NPEs (e.g., `key.equals()`). Nesting: Acceptable. Goal: Clear (equals method), but commented code & ambiguous field names (`_null`) reduce clarity. Length: Unnecessarily long/verbose due to manual null checks (vs `Objects.equals`). Inline Actions: Acceptable. Flow: Poor due to repetition, verbosity, inconsistencies, and critical safety issues.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

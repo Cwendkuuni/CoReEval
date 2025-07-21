@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical. It first translates the mouse event, sets global/local states, then handles tooltip logic based on conditions, and finally delegates the event. This flow is coherent.\n2. Nesting: The tooltip display logic involves three nested `if` statements (`if { if { if {}}} `). This depth makes that specific section harder to follow quickly.\n3. Understandable Goal: Clear. The method `mouseMoved` and its actions (setting current figure, managing tooltips, delegating to selection/mode managers) clearly indicate its purpose is to handle UI updates on mouse movement.\n4. Code Length: Concise. The method is of reasonable length for an event handler dealing with multiple aspects of mouse movement.\n5. Inline Actions: Mostly one action per line. Assignments and method calls are distinct. Compound conditions in `if` statements are standard.\n6. Reading Flow: Generally natural. However, the deeply nested `if` block for tooltip logic creates a point of friction, requiring more effort to trace all conditions.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

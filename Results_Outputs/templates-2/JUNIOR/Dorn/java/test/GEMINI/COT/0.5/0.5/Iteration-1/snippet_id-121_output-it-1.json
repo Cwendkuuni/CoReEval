@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Structure: No Arrange-Act-Assert. Code is a procedural script mixing waits, actions, and assertions inside a `for` loop and `switch` statement. 2. Names: Test name is not provided. 3. Assertions: `assertTrue` with a regex is less clear than a simple string comparison. 4. Size: Verbose. The `for` loop with `Thread.sleep` is an anti-pattern. 5. Purpose: Unclear due to complex control flow (`switch`, `continue`). 6. Fixture: Complex setup using a brittle `Thread.sleep` loop.",
-  "groundtruth_score": 3.2231404781,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code is well-structured with clear naming (e.g., `fromLong`, `longValue`) and correct indentation. Javadoc comments are good, accurately describing purpose, params, and return. The main readability concern is the bit manipulation logic `( ( longValue << X ) >> 56 )`. While functional for extracting bytes, this pattern is less common and less immediately understandable than alternatives like `(longValue >> (56 - X*8))` or a simple loop. This slightly increases cognitive load for that part, preventing a perfect score.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

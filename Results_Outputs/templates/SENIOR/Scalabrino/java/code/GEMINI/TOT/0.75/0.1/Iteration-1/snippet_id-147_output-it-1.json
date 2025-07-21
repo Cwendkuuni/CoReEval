@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code is largely readable due to descriptive (though long) names and effective use of guard clauses. Indentation is standard. However, the expression `resolvedHibernateType.sqlTypes(metadata)[0]` significantly impacts the score as it's potentially unsafe (NPE/AIOOBE risk) and its logic isn't immediately clear without further context or checks. Additionally, the `Datatype` instantiation is verbose, and one comment ('~~~') is distracting. The `TODO` is appropriate.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

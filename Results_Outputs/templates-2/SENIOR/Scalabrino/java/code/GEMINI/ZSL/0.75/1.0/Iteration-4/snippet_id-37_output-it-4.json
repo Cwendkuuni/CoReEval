@@ -1,7 +1,0 @@
-{
-  "score": "14/20",
-  "reasoning": "Code structure is logical and nesting is flat. Code length is concise. Readability is reduced by: \n1. Understandable Goal: The `getSqlTypeCode()` call within the `if` statement is ambiguous (is it a recursive call or a field getter?), obscuring the precise logic and intent.\n2. Inline Actions: `type.sqlTypes(mapping)[getTypeIndex()]` is dense with multiple operations. The `if` condition calls `getSqlTypeCode()` twice, which could be clarified and made more efficient using a local variable.\n3. Reading Flow: The ambiguity in the `if` condition disrupts a natural reading flow, forcing the reader to make assumptions.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": "N/A",
-  "likert_category": "invalid"
-}

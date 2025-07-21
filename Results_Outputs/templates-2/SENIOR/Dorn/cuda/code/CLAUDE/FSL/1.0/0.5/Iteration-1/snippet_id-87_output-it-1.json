@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The kernel has a clear purpose (calculating local gradient for neural network) but suffers from undefined macros (NEURON, OUTPUT_NEURON) that obscure readability. Thread/block indexing is non-standard (using PATTERN macro). Shared memory usage is clear, but the control flow with early return and synchronization points could be better documented. The function has reasonable nesting depth.",
-  "groundtruth_score": 2.8010752201,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

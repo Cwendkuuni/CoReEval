@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code has good formatting and mostly clear names (e.g., `copyMD5DataToConstant`). Function structure is simple. Readability is significantly impacted by: 1) The only comment being inaccurate about data flow and memory type ('shared variables' to host vs. data to device constant memory). 2) Use of a magic number (8192) for memory size. 3) Opaque `MD5_CUDA_KERNEL_CREATE_LONG` macros with unexplained numeric arguments. 4) An unused `threadId` parameter. More accurate comments and named constants are essential.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

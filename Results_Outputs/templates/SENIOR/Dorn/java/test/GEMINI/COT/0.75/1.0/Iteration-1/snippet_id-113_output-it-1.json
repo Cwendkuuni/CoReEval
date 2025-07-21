@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is poor. Naming is hampered by extremely long, ID-based XPath locators (e.g., 'cke_contents__15__15_structure_el_TextAreaField_content') making them hard to decipher and brittle. The structure relies on custom 'for' loops with 'Thread.sleep()' for waits, which is inefficient and less robust than Selenium's explicit waits. A critical flaw is the empty 'catch (Exception e) {}' block, which dangerously swallows all exceptions, hiding potential issues and complicating debugging. No comments are present to clarify the complex locators or the wait logic. Repetitive timeout code further degrades maintainability. Formatting is acceptable.",
-  "groundtruth_score": 3.7459676266,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

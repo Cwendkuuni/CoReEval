@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code has clear kernel and device naming, such as `cudaBindTexture`, which indicates GPU-specific operations. Memory access patterns are well-defined with proper usage of `cudaMemcpyToSymbol`. However, there's a lack of comments explaining the purpose of constants like `Block_reg_getVoxelBasedNMIGradientUsingPW` and `Grid_reg_getVoxelBasedNMIGradientUsingPW`, which would aid readability. Formatting appears consistent, though thread/block indexing could be more descriptive. The code is moderately complex but provides synchronization clarity with `CUDA_SAFE_CALL`.",
-  "groundtruth_score": 3.9411764145,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

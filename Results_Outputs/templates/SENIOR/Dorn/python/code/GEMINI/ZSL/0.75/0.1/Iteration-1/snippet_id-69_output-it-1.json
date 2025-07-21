@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code has clear function names and good use of docstrings. However, its readability is severely hampered by the initialization logic of the 'codes' dictionary. The pattern `codes[key1] = codes[key2]` suggests the code is either incomplete or functionally incorrect, as it would cause KeyErrors. This central piece of confusing logic, along with semantically odd reassignments like `codes['white'] = codes['bold']`, makes the code's behavior difficult to understand.",
-  "groundtruth_score": 3.6263735294,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

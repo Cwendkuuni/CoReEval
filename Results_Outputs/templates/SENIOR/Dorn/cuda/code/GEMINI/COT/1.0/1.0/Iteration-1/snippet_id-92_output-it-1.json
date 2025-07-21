@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Step 1 (Naming): `b0-b15`/`p0-p15` and `a,b,c,d` are generic and require specific (MD4) context; `CUDA_MD4` is okay. Macro naming (`##length##Multi`) adds indirection. Step 2 (Structure): Snippet is sequential; its embedding within a macro (implied by `\\`) makes full judgment difficult. Step 3 (Indentation): Consistent and clear. Step 4 (Comments): Completely absent, a major issue for understanding cryptographic operations and numerous opaque parameters. Step 5 (Complexity): High. While the snippet is short, function calls to `CUDA_MD4` and `checkHashMulti` use an extremely large number of arguments (20 and 26 respectively), severely impacting readability and maintainability.",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

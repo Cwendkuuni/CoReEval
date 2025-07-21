@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical (get listeners, iterate, check type, lazy init event, notify). Nesting is moderate (3 levels: for->if->if), not perfectly flat but manageable. Goal is very clear due to descriptive method name & Javadoc. Length is concise for the functionality. Inline actions are mostly single; one line combines a cast and method call, a common idiom. Reading flow is natural for event dispatch; the `EventListenerList` iteration (i-=2, listeners[i]/[i+1]) is standard for that API but specific.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

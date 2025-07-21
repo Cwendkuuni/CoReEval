@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Consensus score is low due to critically flawed Code Structure. An empty catch block swallows all exceptions, a dangerous anti-pattern. The Reading Flow is disorganized by this and the use of a brittle `Thread.sleep` for polling. The Understandable Goal (waiting for an element) is ambiguous and implemented poorly, making the code untrustworthy and hard to maintain.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

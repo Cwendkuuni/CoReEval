@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The code has poor kernel structure with excessive parameters (16 b-variables, 16 p-variables). Extremely verbose function calls with many parameters make it hard to follow GPU execution flow. Unclear kernel purpose due to macro-based generation (CUDA_SSHA_KERNEL_CREATE). Deeply nested logic is implied by the macro expansion. Lacks clear thread indexing and GPU-specific organization.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

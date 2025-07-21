@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Lacks any clear Arrange-Act-Assert structure. The core check is inside a try-catch block where the empty catch dangerously swallows exceptions, obscuring behavior and hiding failures. This makes the test's purpose and assertions fundamentally unclear and unreliable. The manual polling loop is a verbose and fragile anti-pattern compared to standard explicit wait mechanisms, harming readability and maintainability.",
-  "groundtruth_score": 3.7096774578,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

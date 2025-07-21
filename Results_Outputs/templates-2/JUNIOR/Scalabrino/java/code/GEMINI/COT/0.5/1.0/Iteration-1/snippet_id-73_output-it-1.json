@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical; uses a standard pattern (new thread for task, `finally` for cleanup).\n2. Nesting: Not flat; 4-5 levels (method > anonymous class > run method > try block > statement) reduce readability.\n3. Understandable Goal: Clear; `runTest` executes a test asynchronously, ensuring `runFinished` is called.\n4. Code Length: Concise for the anonymous class pattern used.\n5. Inline Actions: Good; mostly one distinct action per line.\n6. Reading Flow: Natural; thread creation, task definition, and start sequence is clear.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

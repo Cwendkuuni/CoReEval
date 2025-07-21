@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code Structure: Logical session use, but `execute` is tangled by deep Hibernate internal access. Nesting: Moderate (anonymous class, try-catch). Understandable Goal: Clear (DB table setup via SQL). Code Length: Poor due to excessively long lines. Inline Actions: Very poor; multiple chained calls per line (e.g., `session.getTransactionCoordinator()...`) are prevalent. Reading Flow: Disorganized and difficult, hindered by these complex, repetitive chains.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

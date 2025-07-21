@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code structure is logical: a new thread handles test execution, with a `finally` block ensuring cleanup. Nesting reaches 3 levels (anonymous class, `run` method, `try` block), which is moderate but not perfectly flat. The goal to run a test asynchronously and ensure `runFinished` is called is very clear. The code is concise and focused. Actions are generally one per line; the anonymous class is a standard construct. Reading flow is natural: define task, start thread, execute task with guaranteed cleanup.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code Structure is logical: main execution loop, per-item finalization (registering processes), and overall finalization (cache invalidation, batch execution). Nesting is moderate due to a `try-finally` within the loop and an `if` in an outer `finally`. Understandable Goal is clear from the method name 'executeActions' and Javadoc. Code Length is concise for its tasks, including error handling and multiple responsibilities. Inline Actions are mostly one per line, with acceptable method chaining. Reading Flow is generally top-down, though nested `try-finally` blocks require careful tracing of execution paths.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

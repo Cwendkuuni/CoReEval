@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Code Structure: Logical (cache check, default load attempt, then custom loader iteration).\n2. Nesting: Deep (4 levels) due to nested error handling (try-catch within loop within catch), which reduces clarity.\n3. Understandable Goal: Clear, thanks to explicit Javadoc and descriptive method name (`loadBundle`).\n4. Code Length: Concise and appropriate for its functionality (resource loading with fallback mechanisms).\n5. Inline Actions: Good; mostly one distinct action per line. String concatenations for logging are standard.\n6. Reading Flow: The main path is clear, but the fallback logic involving nested try-catch structures within the initial catch block makes that part of the flow convoluted.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

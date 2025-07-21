@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Poor structure (switch/case, implied goto via `label`), inconsistent indentation, and lack of comments severely impact readability. Brittle XPath locators and magic strings (\"30000\") reduce maintainability. The custom wait loop (`for`, `Thread.sleep`) with a silent `catch (Exception e)` is an anti-pattern; explicit waits are preferred. Overall clarity is very low due to complex control flow and unclear intent.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

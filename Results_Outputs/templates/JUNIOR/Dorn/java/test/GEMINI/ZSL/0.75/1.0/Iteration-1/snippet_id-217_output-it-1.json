@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code readability is low. It uses confusing control flow (implied switch/goto via 'label=3', 'continue', 'case 3:'). Magic strings are used for locators ('link=Advanced...', '//select...') instead of constants or Page Objects. An explicit wait loop with 'Thread.sleep' and a generic, empty catch block are poor practices. Lack of comments and unclear variable names like 'label' hinder understanding. Indentation seems okay, but overall structure is convoluted.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

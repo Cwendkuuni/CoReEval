@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code has a clear goal and logical structure. However, action at the each line, same task is performed at each byte index but with different shift value, no loop is used, so readability score degraded. Lack of comments for each line action slightly impact understanding. Still, it is easy to understand each action from the given code. Line `bytes[1] = (byte) ( ( longValue << 8 ) >> 56 );` has multiple actions which makes it less readable, however, same action pattern in a repeated manner improve readability here.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

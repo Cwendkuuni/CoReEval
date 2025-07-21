@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code Structure is tangled by direct, repetitive access to Hibernate internals instead of higher-level APIs. Nesting is increased by the anonymous `Work` class for core logic. The Understandable Goal of DDL (drop/create Point table) is clear, but the implementation via internals is obscure. Code Length is unnecessarily long due to verbose, extremely long, and repeated method call chains. Inline Actions are mostly one per line, but these lines are too complex. Reading Flow is poor and disorganized, as these lengthy chains make it hard to parse and follow the core DDL operations.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

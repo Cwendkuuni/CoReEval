@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "Excellent Javadoc, clear naming (`getPropertyAccessor`, `EntityMode`), and simple, well-indented structure. Logic is straightforward: returns an accessor based on `EntityMode` or throws `MappingException`. A TODO comment provides context. The combined null check and `POJO` mode condition (`null == mode || EntityMode.POJO.equals(mode)`) is clear but implies null defaults to POJO, which is a specific design choice. Overall, highly readable.",
-  "groundtruth_score": 4.3333333333,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

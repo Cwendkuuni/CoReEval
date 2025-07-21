@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Kernel readability is very low due to apparent macro usage (`\\`, `##length##Multi`), numerous cryptic variables (e.g., `b0-b15`, `p0-p15`), and massive function parameter lists. Lack of GPU-specific comments exacerbates this. Shared memory use (`__shared__`, `__align__`) and standard thread indexing are positives. The host-side `copyDCCDataToConstant` function using `cudaMemcpyToSymbol` is clearer, but the kernel's obscurity heavily impacts overall CUDA code readability.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

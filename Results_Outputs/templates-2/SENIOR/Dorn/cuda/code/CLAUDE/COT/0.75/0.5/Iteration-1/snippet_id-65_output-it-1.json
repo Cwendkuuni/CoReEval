@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "This is a fragment without clear CUDA context. No kernel structure visible. No GPU-specific code present - missing thread/block indexing, no __global__ functions. Contains CPU-side file I/O (fprintf) which doesn't belong in GPU code. The fragment shows sequential logic that appears to be host code, not device code. Cannot properly evaluate as CUDA code since it lacks essential CUDA elements.",
-  "groundtruth_score": 2.1025640965,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

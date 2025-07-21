@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Critically flawed or highly obscure shared memory declaration. Kernel name `UpdateW_AD` is fair; parameters (W,H,V,n,m,r) and macro names (SH,SVW) are too terse. The line `__shared__ cudafloat SH(32,32);` appears syntactically incorrect for its likely intent (declaring shared array `sh`), making this core CUDA feature exceptionally unreadable. Commented-out macros add clutter. No explanatory comments.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

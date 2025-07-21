@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Step 1: Naming is generally clear (e.g., `toColumns`, `propertyName`, `memberPersister`). Constants like `CollectionPropertyNames.COLLECTION_ELEMENTS` are verbose but descriptive. Step 2: Structure is a long `if-else if` chain, which handles distinct cases but becomes less readable and maintainable as it grows. Repetitive checks (e.g., `!memberPersister.hasIndex()`, `cols.length!=1`) are present. Step 3: Indentation and formatting are consistent and follow standard Java conventions. Step 4: Comments are minimal, with only one commented-out line of code, offering no explanation of logic. Step 5: Method length is moderate, but cyclomatic complexity is high due to numerous branches, impacting readability and testability. The repetitive structure contributes to this.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

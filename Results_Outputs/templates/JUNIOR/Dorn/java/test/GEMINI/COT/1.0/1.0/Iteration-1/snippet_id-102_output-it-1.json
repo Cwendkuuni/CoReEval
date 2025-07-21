@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code suffers from extremely poor structure, using a `while/switch` with a meaningless 'label' variable to emulate `goto`, making the control flow highly complex and unreadable. An empty `catch` block dangerously swallows exceptions. The manual timeout loop is verbose and would be better replaced by a dedicated wait utility. Critical parts lack explanatory comments, further reducing clarity.",
-  "groundtruth_score": 3.5418326855,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

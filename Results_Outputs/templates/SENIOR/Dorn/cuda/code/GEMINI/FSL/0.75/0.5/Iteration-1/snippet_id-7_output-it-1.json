@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Kernel uses tiling and shared memory. Readability is low due to: 1. Index-swapping macros (SH, SVW) obscuring shared memory access. 2. Absence of comments for complex `tx` variable logic, assumed block dimensions (e.g., blockDim.x=16 for 32-wide tiles), or the `_MD` suffix. 3. Complex memory loading made opaque. Formatting and sync are good, but insufficient.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

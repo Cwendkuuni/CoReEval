@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Good naming (`fromLong`, `longValue`) and simple structure. Indentation is mostly fine, with a minor Javadoc formatting quirk. Javadoc is present but its description ('interpret to binary', 'The binary') is imprecise; 'converts to big-endian byte array' would be clearer. The core bitwise logic, while correct, uses a `(val << K) >> 56` pattern for byte extraction. This is less direct and harder to immediately grasp than the simpler `val >> M` alternative, slightly obscuring the operation.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Extremely complex signature with 11 parameters severely harms readability. The initialization of shared memory from global memory lacks any synchronization (e.g., __syncthreads()) or thread-ID checks, creating a critical race condition. This fundamental error, combined with a complete absence of comments and a non-standard `KERNEL` macro, makes the code's intent and correctness very difficult to decipher.",
-  "groundtruth_score": 3.5288889408,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

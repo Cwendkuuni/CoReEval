@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical with a clear try-catch. Nesting is flat (max 2 levels: try -> if). The goal is well-defined by method name and Javadoc. Code length is concise in terms of lines. Reading flow is generally natural. However, long chained method calls (e.g., `session.getTransactionCoordinator()...extract(st)`) consolidate multiple conceptual actions onto a single line. This impacts the 'one action per line' ideal, making those specific lines dense and slightly hindering immediate parsing, despite being single statements.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

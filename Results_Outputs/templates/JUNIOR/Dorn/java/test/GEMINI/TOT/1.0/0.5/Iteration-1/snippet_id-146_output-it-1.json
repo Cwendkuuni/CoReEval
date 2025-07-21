@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The code suffers from major anti-patterns. Empty catch blocks dangerously swallow exceptions, hiding potential errors. The use of infinite loops with `Thread.sleep` for manual waits is inefficient, brittle, and obscures intent. Magic numbers for timeouts (e.g., 90, 30000) and hardcoded string locators further reduce clarity and make the code difficult to maintain. While some method names are clear, the overall structure is poor.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

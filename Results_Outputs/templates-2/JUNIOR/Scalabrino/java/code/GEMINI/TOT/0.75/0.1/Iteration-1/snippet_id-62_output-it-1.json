@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code structure is logical (lock, try-finally) and nesting is flat. Goal is very clear from Javadoc/names, and code length is concise. However, readability is significantly impacted by criterion 5 (Inline Actions): the `for` loops used for atomic min/max updates are very dense, with complex conditions and `compareAndSet` in the header and an empty body, violating 'one action per line'. This also negatively affects criterion 6 (Reading Flow), as these loops present a specialized, non-obvious logic flow, making them feel disorganized and unnatural to read for those unfamiliar with this CAS spin-lock pattern.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

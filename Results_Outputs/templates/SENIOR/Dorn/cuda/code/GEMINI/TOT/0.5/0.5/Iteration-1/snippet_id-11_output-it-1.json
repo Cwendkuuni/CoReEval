@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Readability is very low. The primary issue is the highly unconventional use of access macros (SH, SVW) within shared memory declarations (e.g., `__shared__ cudafloat SH(32,32);`). This obfuscates the actual array names (sh, svw) and their dimensions at the point of declaration. Cryptic macro and variable names (W,H,V), index-swapping in macros without clear rationale, and a general lack of explanatory comments further degrade clarity and maintainability.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

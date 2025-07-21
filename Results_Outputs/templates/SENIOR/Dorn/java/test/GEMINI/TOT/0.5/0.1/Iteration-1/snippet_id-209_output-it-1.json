@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is low due to multiple anti-patterns and poor naming. The class and method names ending in '3' are uninformative. The core logic uses a non-standard 'for' loop for a wait mechanism instead of a clearer 'while' loop or a dedicated utility. The use of 'Thread.sleep' is inefficient and can lead to flaky tests. Most critically, the empty 'catch' block dangerously swallows all exceptions, hiding potential errors and making debugging extremely difficult.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

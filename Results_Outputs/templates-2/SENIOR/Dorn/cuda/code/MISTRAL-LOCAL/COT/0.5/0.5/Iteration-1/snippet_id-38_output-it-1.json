@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The provided CUDA code demonstrates a moderately readable structure. Here's the breakdown:  1. Kernel Structure: The code organizes multiple SHA1 generation kernels, each with a specific length, which is a logical GPU kernel organization. However, the macro creation style might make it less clear for some readers. Score: 8/10  2. Nesting: The code uses a single level of nested loops, which is relatively flat. However, the macro definition and its usage lead to a more complex structure. Score: 7/10  3. Understandable Goal: The purpose of the kernels is clear, as they generate SHA1 hashes for passwords of a specific length. However, the presence of multiple macros and global variables might make the goal less obvious for some readers. Score: 7/10  4. Code Length: The code is concise for its purpose, but the use of macros and multiple global variables increases the overall length. Score: 7/10  5. Inline Actions: Each line generally contains a single action, which is good for readability. Score: 10/10  6. Reading Flow: The thread/block indexing is straightforward, and the logic flow is generally natural. However, the presence of multiple macros and global variables might disrupt the reading flow for some readers. Score: 6/10  Overall, the code is moderately readable, with a score of 16 out of 20.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

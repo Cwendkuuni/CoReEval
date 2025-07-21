@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The snippet is mostly C-style host code, not a CUDA kernel. A critical syntax error (dangling #endif) severely impacts readability and makes it uncompilable. Key CUDA-specific factors like kernel organization, thread indexing, and device memory patterns cannot be assessed. It uses the deprecated cutil_inline.h. Formatting is inconsistent, and GPU-specific comments are minimal. The `iDivUp` utility is present. Overall, low readability.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

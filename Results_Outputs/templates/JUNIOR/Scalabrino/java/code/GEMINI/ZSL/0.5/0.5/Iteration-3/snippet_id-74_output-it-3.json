@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Severe indentation errors throughout. The long return statement uses a verbose and unsafe pattern `(X == Y || X.equals(Y))` for object comparisons, risking NullPointerExceptions; `Objects.equals()` should be used. Commented-out code reduces clarity. The `custom` array comparison is partial and unsafe. Overall structure is difficult to follow and error-prone.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

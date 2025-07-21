@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low readability. Naming clarity is poor for locators (magic strings like `xPath=(//input[@name='_125_allRowIds'])[2]`) and control variables (e.g., 'label'). Structure is problematic: a custom busy-wait loop uses `Thread.sleep` and dangerously swallows all exceptions (`catch (Exception e) {}`). Control flow using `switch/case` with `continue` and potential fall-through is confusing and error-prone. Magic strings are prevalent for UI interaction values. No comments are provided to clarify complex logic or locators. Indentation is mostly consistent.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

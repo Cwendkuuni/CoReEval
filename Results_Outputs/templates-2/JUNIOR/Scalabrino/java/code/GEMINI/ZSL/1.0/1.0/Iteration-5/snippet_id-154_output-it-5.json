@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Structure: Logical for event types, but `invokeLater` tangles flow and `tr` extraction is repeated. Nesting: Moderate (up to 5 levels in `Runnable`). Understandable Goal: Comment states intent, but a `TODO` and critical string comparison error (`eName == \"incoming\"`) make actual behavior highly ambiguous and likely incorrect. Length: Fair, `Runnable` dense. Inline Actions: Multiple (casting, chained calls). Reading Flow: Disorganized by `invokeLater`, `TODO`, the string `==` error, and repeated `tr` logic.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

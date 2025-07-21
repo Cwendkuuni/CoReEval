@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Naming is largely clear (e.g., `entityAliasCount`, `selectFragment`). Structure is okay; an initial `if/else` (an early return would be slightly cleaner) is followed by a loop. This loop contains dense ternary operators for suffixes and arguments to `selectFragment`, impacting comprehension. Indentation is mostly consistent; minor spacing variations and single-line 'if's without braces exist. A good Javadoc describes the method's purpose; inline comments for complex logic sections are absent. Method length is acceptable, but overall complexity is moderate due to multiple conditions and nested logic. Casts like `(OuterJoinableAssociation)` suggest a raw list; generics would improve this.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

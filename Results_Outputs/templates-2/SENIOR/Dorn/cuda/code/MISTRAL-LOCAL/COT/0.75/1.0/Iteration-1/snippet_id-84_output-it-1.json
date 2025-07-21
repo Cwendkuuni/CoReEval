@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The code follows a logical GPU kernel organization with separate functions for SHA1 transformation and charset operations (CREATE_SHA1_CH_KERNEL). However, the main kernel is deeply nested (6 layers of if-else and for loops), making it challenging to follow the logic flow. The purpose of each GPU kernel/device operation is clear, but the code could be made more concise by reducing nesting and separating complex operations into separate functions. The code length is relatively long due to the nested structure, and while it is not unnecessarily verbose, it could be more compact. Multiple actions are performed per line, but the line length is manageable. The reading flow is somewhat disorganized due to the deep nesting, which makes it difficult to trace the thread/block indexing and follow the overall logic.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code is mostly readable: clear naming (e.g., `stuckThread`), logical structure for timeout scenarios, standard indentation. 'f' prefix for fields (`fTimeout`) is dated. Main issue: `thread.interrupt()` side effect in an exception *creation* method (`createTimeoutException`) is unexpected and reduces predictability. Lack of comments, especially for this side effect or the `fLookForStuckThread` logic, is a minor drawback. Complexity is manageable.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

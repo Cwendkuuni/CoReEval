@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is very low due to severe anti-patterns. The custom wait logic, implemented with an unconventional infinite `for` loop and `Thread.sleep`, is confusing and brittle. A critical flaw is the empty `catch` block, which dangerously swallows exceptions, hiding potential errors. The numeric suffix in the class and method names (`...3Test`) is poor practice, obscuring the specific test's purpose and hindering maintainability.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

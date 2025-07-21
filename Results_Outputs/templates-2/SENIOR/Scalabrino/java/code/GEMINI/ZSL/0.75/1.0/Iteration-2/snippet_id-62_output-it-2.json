@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure is logical (lock-update-unlock) and nesting is flat. Goal is clear from Javadoc/name. Code is concise. However, readability suffers from the `for(...);` loops used for CAS updates. These loops violate 'one action per line' by packing multiple operations (get, compare, CAS, re-get) into the loop header, making them dense. This also disrupts 'Reading Flow' as this specialized idiom requires careful parsing, though comments help.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

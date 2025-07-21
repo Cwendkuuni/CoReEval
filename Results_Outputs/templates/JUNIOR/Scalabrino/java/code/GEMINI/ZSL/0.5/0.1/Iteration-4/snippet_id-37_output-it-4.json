@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code has good indentation and a standard try-catch structure. However, readability is severely hampered by the `getSqlTypeCode()` call within itself. If this is a recursive call, it's a bug causing StackOverflow. If it's a poorly named field accessor, it's confusing and inefficiently called twice. This ambiguity, coupled with no comments for this critical logic or `getTypeIndex()`, makes the code complex and very unclear. Exception messages are verbose.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

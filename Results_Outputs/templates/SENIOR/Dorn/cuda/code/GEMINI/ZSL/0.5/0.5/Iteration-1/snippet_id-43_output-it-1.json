@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The score is low due to extreme obfuscation. The core GPU kernels are entirely hidden behind a macro (`MD5_CUDA_KERNEL_CREATE_LONG`), making it impossible to evaluate their structure, memory access, or indexing logic. Furthermore, the primary comment is factually incorrect, stating data is copied 'to the host' when `cudaMemcpyToSymbol` copies from host to device constant memory. This, combined with magic numbers, makes the code very difficult to read and maintain.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

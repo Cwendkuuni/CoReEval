@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code suffers from extremely long method chains and heavy reliance on internal framework APIs (SessionImplementor, TransactionCoordinator), violating the Law of Demeter and reducing clarity. Casting and mixing raw JDBC DDL within Hibernate context is confusing. Lack of comments explaining the purpose, the ignored exception, or the unusual approach significantly hinders understanding. Indentation is good, but overall readability is very low due to complexity and obscurity.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

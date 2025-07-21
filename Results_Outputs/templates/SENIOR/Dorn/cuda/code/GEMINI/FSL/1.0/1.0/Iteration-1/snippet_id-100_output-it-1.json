@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Function `set_inViewMatrix` clearly prepares a matrix for GPU use, with descriptive names. Includes common CUDA utils (`iDivUp`, `vector_types`). Logic stages (rotate, scale, etc.) are commented. Formatting is mostly consistent. Readability slightly reduced by dense multi-assignment lines for `invViewMatrix` and C-style heap use (`calloc`/`free`) for small temporary matrices (stack allocation would be cleaner). Lacks actual kernels, so many CUDA-specific factors (indexing, sync, GPU memory patterns) are not assessable.",
-  "groundtruth_score": 3.2063491344,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

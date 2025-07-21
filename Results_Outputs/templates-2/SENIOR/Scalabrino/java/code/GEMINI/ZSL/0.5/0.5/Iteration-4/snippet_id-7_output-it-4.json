@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear & structure logical (cache check, default load, then custom loaders). Inline actions are good (mostly one per line), and code length is concise for its functionality. The main readability issue is deep nesting: the error handling path reaches 4-5 levels with a loop containing a try-catch block inside an outer catch block. This significantly impacts reading flow, making that section complex to follow. Raw iterator usage is a minor detractor.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

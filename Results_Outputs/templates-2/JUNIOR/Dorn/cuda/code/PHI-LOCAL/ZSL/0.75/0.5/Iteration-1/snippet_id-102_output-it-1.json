@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code demonstrates a clear kernel/device purpose with concise kernels. It has a flat structure with no deeply nested blocks, and actions are mostly single per line, which aids in readability. However, the use of 'perror' and 'exit' within the kernel function 'listen()' could be considered tangled logic as they disrupt the natural GPU logic flow. Additionally, the inline actions within 'net_recv' could be optimized for better readability.",
-  "groundtruth_score": 2.9943501949,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

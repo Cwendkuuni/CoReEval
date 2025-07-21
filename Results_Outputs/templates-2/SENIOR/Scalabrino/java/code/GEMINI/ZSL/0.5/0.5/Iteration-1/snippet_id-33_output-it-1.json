@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: Logical (try-catch). Nesting: Flat (max 1 level). Goal: Clear (good Javadoc & method name). Length: Method body is concise; however, some individual lines are long due to deep chained calls (e.g., `session.getTransactionCoordinator()...extract(st)`). Inline Actions: These chained calls involve multiple 'get' operations before the final action, not strictly one action per line. Flow: Mostly natural and sequential, but the long chains can momentarily disrupt smooth reading. Overall readable, with the primary minor drawback being the dense, deeply-chained calls.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

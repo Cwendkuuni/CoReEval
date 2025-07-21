@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Uses polling loops with `Thread.sleep` and manual timeouts instead of explicit waits, making it inefficient and brittle. Magic strings ('link=Sign Out', '30000', '//input[@value=\\'Sign In\\']') reduce clarity/maintainability. Empty `catch` blocks dangerously swallow exceptions. Lack of comments hinders understanding. While indentation is consistent, the structure and reliance on poor practices lower readability.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

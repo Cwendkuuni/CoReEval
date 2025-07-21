@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical: event setup, tooltip logic, delegation. Goal is clear: update UI/tooltips on mouse move. Length is concise. Inline actions are mostly one per line. However, nesting reaches 3 levels in the tooltip section with compound conditions (e.g., `if (tip != null && (getJComponent() != null))`). This deep nesting, along with repeated `getJComponent()` calls, makes the reading flow for the tooltip logic less natural and somewhat disorganized.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

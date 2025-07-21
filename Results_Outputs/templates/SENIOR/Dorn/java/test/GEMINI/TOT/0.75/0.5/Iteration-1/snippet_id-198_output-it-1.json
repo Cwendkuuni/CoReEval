@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The score is low due to excessive use of magic strings for XPath locators and test data, making the code brittle and hard to read. The structure is a long, procedural script lacking abstractions like the Page Object Model. A custom wait loop with a silent, empty catch block is a major anti-pattern that hides potential errors. Repetitive calls and obscure constructs like `RuntimeVariables.replace` further reduce clarity and maintainability.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is very low. The code uses brittle, hardcoded XPath locators and magic strings. A custom 'for' loop for waiting, which includes an empty catch block that swallows all exceptions, is a major anti-pattern. The control flow is highly confusing, using 'case' statements and 'continue' to simulate a 'goto', making the logic extremely difficult to follow and maintain. Lack of comments for this complex structure further hurts clarity.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

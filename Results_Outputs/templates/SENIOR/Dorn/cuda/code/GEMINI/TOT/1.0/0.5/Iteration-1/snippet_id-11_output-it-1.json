@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low score due to: 1. Cryptic macros (SH, SVW) that obscure memory access patterns; SH uses `sh[col_idx][row_idx]` (transposed if `_R`=row, `_C`=col) while SVW uses `svw[row_idx][col_idx]` (direct), creating inconsistency and potential confusion. 2. Extremely terse variable names (W, H, V, n, m, r) require significant domain knowledge. 3. Complete absence of comments explaining macro logic, parameter roles, or the function's purpose. 4. Commented-out alternative macro definitions add noise. Overall, the code is very difficult to understand without substantial external context.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

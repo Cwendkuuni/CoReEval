@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure uses an anonymous Runnable via `invokeLater`, adding indirection. Nesting is deep (up to 5 levels within `run`). The goal is somewhat clear from the name/comment, but `TODOs` and a `String == \"literal\"` comparison bug obscure specific logic and correctness. Code length is moderate but inflated by significant duplication between 'incoming' and 'outgoing' blocks. Some lines combine multiple actions (e.g., casting with chained calls). Reading flow is disorganized by deep nesting, the string comparison bug, `TODOs`, and code repetition.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

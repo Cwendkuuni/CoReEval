@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code structure is logical: listener init, then registry retrieval, then registration. Nesting is flat. Goal is clear: setting up collection listeners. Code length is acceptable but repetitive in listener setup, reducing conciseness. One line for registry retrieval (`EventListenerRegistry registry = ...`) performs multiple inline actions (cast, two method calls, assignment), impacting readability per criterion 5. Reading flow is natural due to logical grouping.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

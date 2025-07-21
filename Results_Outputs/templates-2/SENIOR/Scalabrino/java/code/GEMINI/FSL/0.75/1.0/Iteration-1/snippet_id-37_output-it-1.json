@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure is severely tangled by a recursive self-call in an `if` condition, making the goal of this check highly ambiguous and disrupting reading flow. Nesting is good (flat). Code length is concise. `type.sqlTypes()[getTypeIndex()]` and the `if`'s double method call to `getSqlTypeCode()` constitute multiple inline actions. The primary readability issue is this `if` condition, rendering the logic hard to understand or trust.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

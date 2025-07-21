@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The kernel has clear thread indexing and early exit for out-of-bounds threads. Structure follows logical flow of password processing. Nesting is reasonable with only one main loop. Function names clearly indicate purpose (LoadMD5, CUDA_MD5, etc.). However, readability suffers from very long parameter lists and backslash continuations. The code would benefit from using structs to group related parameters and better variable naming.",
-  "groundtruth_score": 1.962962985,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

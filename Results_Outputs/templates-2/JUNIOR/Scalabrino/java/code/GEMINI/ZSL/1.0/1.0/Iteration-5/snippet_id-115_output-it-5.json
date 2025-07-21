@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code structure is somewhat tangled by an unnecessary outer block and a `do-while(true)` loop where a `while` would be more direct, impacting reading flow as the exit condition is buried. Nesting is moderate (4 levels), but one level is superfluous due to the extra block. The goal (processing a statement list) is inferable, but parser-specific terms like `_tokenSet_6.member(LA(1))` reduce general understandability. Code length is concise, though the loop construct is verbose for its function. Inline actions are good (one per line).",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

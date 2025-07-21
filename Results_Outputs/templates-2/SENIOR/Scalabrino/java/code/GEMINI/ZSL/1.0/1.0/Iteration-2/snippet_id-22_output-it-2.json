@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical (try-catch for parsing SQL state, switch for different states). 2. Nesting: Flat (try block contains a switch; max 2 levels is good). 3. Understandable Goal: Clear (method name, SQLException param, and case logic with comments explicitly state the goal of extracting constraint names). 4. Code Length: Concise (efficiently uses a switch for multiple cases without verbosity). 5. Inline Actions: Mostly single; `sqlState` initialization combines calls and assignment. Case lines are single return actions with function calls, which is acceptable. 6. Reading Flow: Natural (top-down, error handling then specific case dispatch).",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

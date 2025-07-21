@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Consensus: Code Structure is logical with two distinct loops. Nesting (max 3 levels), Code Length (concise for its task), and Inline Actions (mostly one per line) are good. However, Understandable Goal is muddled and Reading Flow is disorganized. This is primarily because recursive calls to `resolveEntityKey` pass `EntityReferenceInitializer` objects where this method's signature expects a `FetchSource` for its `fetchSource` parameter. This creates significant ambiguity and makes the logic difficult to trace in isolation without knowledge of (assumed) overloaded methods.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

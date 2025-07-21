@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "The code exhibits a logical structure using a try-catch block and a switch statement for SQL states. Nesting is shallow (2 levels: try -> switch), aiding readability. The goal of extracting a constraint name from an SQLException is clear from the method name and case logic. The code is concise and to the point. While most lines perform a single conceptual action, the `sqlState` initialization notably chains two method calls (`extractSqlState`, `Integer.valueOf`). The reading flow is natural, progressing from state extraction to specific case handling and error catching. Comments clarify the SQL state magic numbers.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

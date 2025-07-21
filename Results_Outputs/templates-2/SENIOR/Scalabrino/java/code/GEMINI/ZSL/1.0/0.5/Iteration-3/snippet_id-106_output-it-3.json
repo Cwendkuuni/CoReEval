@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Structure: Logical: optimistic lock setup -> SQL selection -> deletion loop. 2. Nesting: Flat: `if` blocks max 2 levels deep. 3. Goal: Clear: method name `delete` & Javadoc state purpose. 4. Length: Concise: appropriate for optimistic lock complexity. 5. Inline Actions: Mostly 1 action/line; boolean init is multi-step but clear. 6. Flow: Natural: top-to-bottom with clear decisions & final action.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

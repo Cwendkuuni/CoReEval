@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code structure is tangled by deeply nested 'if' statements (up to 4 levels), severely hampering reading flow. While the goal (setting a state based on aggregation kind) is somewhat understandable and inline actions are mostly singular, the deep nesting and verbose, repetitive calls like 'Model.getAggregationKind().get...' make the logic disorganized and hard to trace. A flatter 'else if' structure would be far more readable.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

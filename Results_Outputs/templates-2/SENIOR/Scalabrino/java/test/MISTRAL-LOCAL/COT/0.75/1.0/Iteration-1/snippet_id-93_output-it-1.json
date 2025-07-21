@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The test follows the Arrange-Act-Assert pattern, with the arrangement of opening a session and starting a transaction, the action being the insertion of data that should result in a constraint violation, and the assertion being the expectation of a ConstraintViolationException. The test name 'testIntegrityViolation' is descriptive but could be more specific. Assertions are clear and properly positioned. Test code size is compact but could be more concise by removing the comment block and moving the SQL statement into a variable. Test purpose clarity is good as it tests for the correct handling of foreign key violations. Fixture simplicity is reasonable, but the use of the 'doWork' method and anonymous inner class makes the setup code slightly less understandable.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

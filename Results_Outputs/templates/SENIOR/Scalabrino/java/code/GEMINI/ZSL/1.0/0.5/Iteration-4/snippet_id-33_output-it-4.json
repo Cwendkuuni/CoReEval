@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code benefits from clear Javadoc, good indentation, and mostly descriptive naming. However, readability is notably impacted by long chained method calls (e.g., `session.getTransactionCoordinator()...extract(st)`). These violate the Law of Demeter, increase cognitive load by exposing deep internal structure, and obscure the core operation of fetching the ResultSet. While logical complexity is low, these chains make the code harder to follow without deep framework knowledge.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

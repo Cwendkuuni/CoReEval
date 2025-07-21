@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Poor readability due to hardcoded XPath locators & magic numbers (90, 6, 30000), hindering understanding & maintenance. `Thread.sleep` and a polling loop with an empty catch block (`catch (Exception e) {}`) obfuscate logic, hide errors, and are inferior to explicit waits. Use of `RuntimeVariables.replace` without context adds confusion. Lack of comments compounds clarity issues. The action sequence is hard to follow. Incomplete snippet.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

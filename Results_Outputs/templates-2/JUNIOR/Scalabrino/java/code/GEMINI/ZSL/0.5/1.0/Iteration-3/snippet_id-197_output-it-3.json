@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code structure is logical, processing distinct fetch types (bidirectional, entity, composite) in separate loops/conditions. Nesting is shallow (max 3 levels: for->if->if), aiding readability. The goal of resolving entity keys is somewhat clear from method/variable names ('resolveEntityKey', 'hydrateEntityState'), though domain-specific terms ('FetchSource', 'EntityReferenceInitializer') require context. Code length is acceptable for its operations; the method body is concise. Inline actions are good, mostly one distinct action per line. Reading flow is generally natural and sequential, though the recursive calls to 'resolveEntityKey' add cognitive load, which is common for processing hierarchical data structures.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

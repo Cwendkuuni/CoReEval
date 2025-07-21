@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Test Structure: Fails completely. There is no separation of Arrange, Act, and Assert. Actions, waits, and assertions are interwoven, making the flow very hard to follow.\n2. Test Names: Not provided, but the code is a long, procedural script, not a focused test, making a descriptive name difficult.\n3. Assertions: A single `assertTrue` uses an obscure XPath. The custom `fail(\"timeout\")` logic is complex and unclear.\n4. Test Code Size: Very verbose due to custom polling loops using `Thread.sleep`.\n5. Test Purpose Clarity: Extremely low. It's a sequence of UI interactions with no clear business rule or user story being verified.\n6. Fixture Simplicity: Setup is complex and brittle, relying on custom-built, fragile wait loops instead of modern, explicit waits.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

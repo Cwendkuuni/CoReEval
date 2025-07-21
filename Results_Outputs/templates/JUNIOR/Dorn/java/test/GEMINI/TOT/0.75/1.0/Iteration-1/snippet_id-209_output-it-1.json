@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Primary readability issue: the polling loop's `try-catch` block swallows all `Exception`s, hiding errors and complicating debugging. `Thread.sleep(1000)` causes inefficiency and potential flakiness. Lack of comments for this wait mechanism and exception handling reduces clarity. The '3' suffix in names is a minor concern. While basic structure is simple, these choices significantly impair trust and maintainability of the test code.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

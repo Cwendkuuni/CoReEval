@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Kernel structure is somewhat logical, but the number of block and shared memory variables (b0-b15, p0-p15) is high, suggesting potential tangled logic. Nesting is moderate but not excessively deep. The purpose of the kernels isn't entirely clear due to the ambiguous function names (SHA_TRANSFORM_SMALL, checkHashMultiSHA1). Code length seems concise but could be improved with more descriptive variable names. The inline actions are relatively manageable with one to two GPU actions per line. Reading flow appears natural due to linear indexing but can be improved by breaking down complex operations into smaller, more readable functions.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

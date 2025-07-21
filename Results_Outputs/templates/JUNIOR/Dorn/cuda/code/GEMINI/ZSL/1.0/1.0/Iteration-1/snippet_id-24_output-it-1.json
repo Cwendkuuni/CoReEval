@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Heavy macro usage (`##length`, line-continuation `\\`) obscures kernel structure and makes it unreadable as a standalone unit. Absence of any comments is a major flaw. Numerous generic variable names (e.g., p0-p15, b0-b15) and excessive parameters in internal function calls severely impact clarity. Formatting is inconsistent. Positives: standard thread indexing (`blockIdx.x*blockDim.x + threadIdx.x`) and explicit use of `__shared__` memory are clear.",
-  "groundtruth_score": 2.4959015846,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

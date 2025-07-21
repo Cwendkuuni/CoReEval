@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is severely hampered by exceptionally long, repeated method chains delving into Hibernate internals (e.g., `...getJdbcCoordinator()...`), making the logic obscure and hard to follow. The frequent casting to `SessionImplementor` adds clutter. Crucially, comments are absent, failing to justify these complex, low-level calls. An ignored exception also raises concerns. While indentation is correct, overall clarity is poor due to high cognitive load and tight coupling.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

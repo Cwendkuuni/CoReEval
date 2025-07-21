@@ -1,7 +1,0 @@
-{
-  "score": "20",
-  "reasoning": "1. Code Structure: Logical; sequential checks for `\\n` then `\\r`, followed by a default return. Not tangled.\n2. Nesting: Flat; `if` blocks are only one level deep, maintaining simplicity.\n3. Understandable Goal: Clear; Javadoc (\"find...line-end\") and code (checks `\\n`, `\\r`, sets flags `hasLf`, `hasCr`) explicitly define its purpose of detecting line-end characters.\n4. Code Length: Concise; achieves its function in minimal lines without unnecessary verbosity.\n5. Inline Actions: One distinct action per line (e.g., `hasLf = true;` or `return true;`), making each step easy to parse.\n6. Reading Flow: Natural; logic flows top-down with simple, direct conditional checks.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 5.0,
-  "likert_category": "readable"
-}

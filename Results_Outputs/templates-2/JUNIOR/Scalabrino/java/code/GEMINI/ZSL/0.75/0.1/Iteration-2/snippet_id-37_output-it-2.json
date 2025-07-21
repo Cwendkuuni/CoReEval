@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Good structure, flat nesting, and conciseness are present. However, readability is critically impaired by `getSqlTypeCode` calling itself recursively (e.g., in the `if` condition) without a clear base case. This makes the goal highly ambiguous and the reading flow disorganized, suggesting an infinite loop. The multiple recursive calls in the `if` also make that line hard to follow. These issues severely hinder understanding the intended logic.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

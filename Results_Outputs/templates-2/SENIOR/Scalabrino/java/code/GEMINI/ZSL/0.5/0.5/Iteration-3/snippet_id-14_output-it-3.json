@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; super.validate, conditional check, then two-pass validation (index check & usage count). 2. Nesting: Flat; max 3 levels, easy to follow. 3. Goal: Clear; validates `@Parameter` annotation indices and ensures each is used exactly once. 4. Length: Concise; appropriate for the scope of validation. Error messages are descriptive. 5. Inline Actions: Mostly one per line. `getAnnotation().value()` chain is common. 6. Flow: Natural; sequential processing of fields and then usage array. Overall, very readable.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

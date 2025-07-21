@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low readability due to: 1. Unclear XPath locators and magic strings (e.g., '_125_keywords'). 2. A problematic custom wait loop using `Thread.sleep` implicitly via repeated checks, and a dangerous empty `catch (Exception e)` block that swallows errors. 3. Repetitive calls to `waitForPageToLoad` and `loadRequiredJavaScriptModules`. 4. Inconsistent leading indentation in the provided snippet. 5. Complete absence of comments, making magic numbers (e.g., '30000', '90') and logic harder to grasp. These issues severely hinder understanding, debugging, and maintainability.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

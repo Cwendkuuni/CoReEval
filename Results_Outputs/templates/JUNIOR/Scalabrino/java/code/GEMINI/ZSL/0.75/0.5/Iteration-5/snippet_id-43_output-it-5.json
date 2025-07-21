@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Naming is largely clear. Structure suffers from deep nesting, repetition (e.g., module/notation event handling), and risky casting in `ANY_EVENT` logic. This implies hidden assumptions about event's runtime type, potentially causing `ClassCastException` and obscuring true behavior. Indentation of wrapped parameters is inconsistent. Lack of comments for complex branching and `ANY_EVENT` semantics. High cyclomatic complexity further reduces overall clarity.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

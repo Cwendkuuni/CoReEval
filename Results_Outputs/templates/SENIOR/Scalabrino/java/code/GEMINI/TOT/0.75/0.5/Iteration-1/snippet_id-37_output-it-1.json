@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Highly confusing recursive call `getSqlTypeCode()` within its own `if` condition, likely a bug causing `StackOverflowError` or incorrect logic, severely impacting clarity and predictability. Lack of comments for this complex part and other non-obvious calls (`getTypeIndex`, `getValue`). Use of undeclared variable `name` (likely a field) and dense expressions reduce local readability. The core logic in the `if` is exceptionally hard to understand.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

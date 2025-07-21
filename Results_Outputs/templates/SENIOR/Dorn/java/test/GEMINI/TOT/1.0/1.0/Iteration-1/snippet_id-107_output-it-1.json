@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Very low readability. Primary concerns: highly confusing control flow using `switch` with `label` and `continue` to jump between cases (GOTO-like), severely obscuring logic. Also, empty `catch` blocks, `Thread.sleep()` instead of robust waits, magic strings/numbers for locators and timeouts (e.g., '30000', '90', XPaths), and absence of comments. These factors significantly hinder comprehension, debuggability, and maintainability of the test code.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

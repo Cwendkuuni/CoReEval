@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Code Structure: Logical `do-while` loop for statement processing. Unnecessary outer `{}` block slightly tangles it, reducing clarity.\n2. Nesting: Moderately nested (4 levels for `statement()` call including method, outer block, loop, if); not flat for its simple task.\n3. Understandable Goal: `caseSList` method name hints at purpose. However, the core condition `_tokenSet_6.member(LA(1))` is ambiguous without parser-specific context, obscuring the precise goal.\n4. Code Length: Concise; it achieves its purpose in a minimal number of lines.\n5. Inline Actions: Clear; each line performs one main logical action (e.g., condition check, method call, break).\n6. Reading Flow: The `do-while(true)/break` is a standard control flow pattern. However, cryptic names (`_tokenSet_6`, `LA(1)`, `_loop119`) and the extra outer block disrupt natural reading.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

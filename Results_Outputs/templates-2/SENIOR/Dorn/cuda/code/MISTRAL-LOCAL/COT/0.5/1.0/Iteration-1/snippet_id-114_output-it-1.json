@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The provided CUDA code has a clear kernel purpose (password hashing), but it is not highly readable due to several factors:  1. Kernel Structure: The code is organized around a single loop, but the multiple kernel calls (CUDA_SSHA_KERNEL_CREATE) make the structure tangled. 2. Nesting: The code is moderately nested, with several nested function calls and assignments within the main loop. 3. Understandable Goal: The goal of each kernel is not explicitly clear, as the functionality is defined in separate functions. 4. Code Length: The code is concise, but the use of multiple kernel functions makes it less readable. 5. Inline Actions: Single GPU action per line is not strictly followed, as multiple actions are often combined on a single line. 6. Reading Flow: The thread/block indexing is not disorganized, but the flow is affected by the tangled kernel structure and multiple function calls.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

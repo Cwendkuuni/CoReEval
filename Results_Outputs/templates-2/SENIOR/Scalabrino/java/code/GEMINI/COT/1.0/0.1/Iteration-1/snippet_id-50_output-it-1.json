@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure: Logical outer guard; inner loops for target matching are somewhat tangled by casting and the `updatingSelectionViaTreeSelection` flag. Nesting: Reaches 4 levels (if -> for -> for -> if), slightly reducing clarity in the core selection logic. Understandable Goal: Clear; method `targetAdded` aims to update UI selection upon new target additions. Code Length: Generally appropriate, though `rowItem` retrieval is verbose and could be broken down. Inline Actions: Mostly one action per line, but the `rowItem` assignment line (`((DefaultMutableTreeNode) getPathForRow(j).getLastPathComponent()).getUserObject()`) chains too many operations, harming clarity. Reading Flow: Primarily top-down, but hindered by the deep nesting, the complex `rowItem` line, and boolean flag toggling which adds mental overhead.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

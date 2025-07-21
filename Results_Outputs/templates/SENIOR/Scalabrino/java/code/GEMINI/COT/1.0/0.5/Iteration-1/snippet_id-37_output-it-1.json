@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Naming is mostly clear, but `getSqlTypeCode()` called within `getSqlTypeCode(Mapping)` (assumed getter for a class field) is slightly confusing; a distinct getter name would be better. Structure is logical with a try-catch block and a conditional for validation (dynamic vs. pre-set type). Formatting is excellent. The lack of comments, especially for the conditional's intent and Hibernate API usage, is a key drawback, reducing clarity. Method is concise; moderate complexity stems from API specifics and the nuanced check.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The CUDA kernel macro scores low due to: 1. Cryptic variable names (e.g., `b0`-`b15`, `p0`-`p15`) obscuring data flow. 2. A dense, monolithic structure with functions taking excessive, similar-looking parameters. 3. Inconsistent indentation and overly long lines. 4. A critical lack of comments for complex logic. 5. High intrinsic complexity exacerbated by points 1-4. The dynamic function name `incrementCounters##length##Multi` and the macro-based kernel also reduce direct readability. The small host function is clearer but doesn't offset these issues.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Logical structure with `try-finally`. Nesting is shallow. Goal is clear from Javadoc and names. Code is concise. However, the `for` loops for atomic updates pack multiple complex actions and a side-effecting condition inline. This specialized CAS loop pattern disrupts natural reading flow, reducing readability.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

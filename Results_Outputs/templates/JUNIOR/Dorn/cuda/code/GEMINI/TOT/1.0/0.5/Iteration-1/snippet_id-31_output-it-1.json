@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code has clear variable names (hostPtr, devPtr) & TRANSFER_SIZE macro. Basic error handling for allocations is present. Core CUDA operations (malloc, memcpy) are straightforward. However, readability is notably reduced by large, unexplained commented-out code blocks (mlock/munlock) that add clutter. Absence of explanatory comments for logic or purpose. Significant memory leaks (devPtr, backPtr not freed) make the example incomplete and harder to trust.",
-  "groundtruth_score": 2.3011581898,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

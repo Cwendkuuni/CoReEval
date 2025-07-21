@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Code Structure: Tangled due to the `do-while(true)` with an internal `break` and an unnecessary outer block, obscuring the loop's primary condition which would be clearer in a direct `while` loop. Nesting: Flat (2 effective levels: loop, if). Understandable Goal: `caseSList` and `statement()` hint at parsing, but the crucial condition `_tokenSet_6.member(LA(1))` and label `_loop119` are highly ambiguous without specific tool (e.g., ANTLR) knowledge. Code Length: Concise. Inline Actions: Good, one action per line. Reading Flow: Disorganized; the `do-while(true)/break` logic requires searching for the actual exit condition, unlike a more natural top-tested `while` loop.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

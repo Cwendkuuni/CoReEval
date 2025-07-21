@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low due to poor practices: polling loops with `Thread.sleep` instead of explicit waits, empty catch blocks swallowing exceptions, and use of magic strings/numbers for locators ('link=Sign Out', '30000') and timeouts (90). Lack of comments explaining the waits or swallowed exceptions further obscures intent. While indentation seems standard within blocks, the overall structure and reliance on fragile techniques make the code hard to understand and maintain.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code Structure: Logical due to clear try-catch. Nesting: Flat with max 2 levels. Understandable Goal: Mostly clear (get/validate SQL type code), but the no-arg `getSqlTypeCode()` call within a method of the same name (likely an overloaded version or class member getter) creates slight ambiguity. Code Length: Concise. Inline Actions: `type.sqlTypes(mapping)[getTypeIndex()]` is dense, and `getSqlTypeCode()` is called twice in the `if`. Reading Flow: Generally natural, but the dense line and repeated method call slightly disrupt it; exception message construction is verbose.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

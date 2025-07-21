@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Kernel uses standard CUDA tiling but readability is low. Macros (`KERNEL`, `SH`, `SVW`) obscure logic. `SH`'s index transposition, inconsistent with `SVW`'s direct mapping, is confusing. Critical lack of comments for shared memory strategy, `tx` optimization, and algorithm. Magic numbers (32,16) used. Unused `sumH` and no apparent write to output `W` (if kernel is complete) reduce clarity of purpose.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

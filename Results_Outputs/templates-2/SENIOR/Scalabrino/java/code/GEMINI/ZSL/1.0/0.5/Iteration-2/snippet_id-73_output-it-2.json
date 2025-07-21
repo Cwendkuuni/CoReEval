@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical; the method correctly sets up a new thread for test execution and uses a `finally` block for cleanup (`runFinished`).\n2. Nesting: Moderately deep (4 levels: method -> anonymous `Thread` class -> `run` method -> `try` block), which is not flat.\n3. Understandable Goal: Clear; the goal is to run a test asynchronously (`test.run(result)`) and ensure `runFinished()` is called afterward.\n4. Code Length: Concise; the method is short and to the point for its task.\n5. Inline Actions: Good; generally one distinct action per line. The anonymous class definition is a standard multi-line structure for a single conceptual action (thread definition).\n6. Reading Flow: Natural for Java's anonymous inner class pattern for threading, though the nested block definition interrupts the immediate top-level flow.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

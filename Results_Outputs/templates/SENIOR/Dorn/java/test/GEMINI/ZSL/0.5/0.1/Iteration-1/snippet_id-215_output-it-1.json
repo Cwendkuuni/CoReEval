@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is low. The code snippet lacks context (starts mid-statement, ends with 'case 3:'). It heavily relies on magic strings (XPath, \"Actions\", \"Delete\") and numbers (90, 1000, 30000, 6). Complex, brittle XPath locators are used directly. The polling loop uses `Thread.sleep` and swallows exceptions, which is poor practice compared to explicit waits. No comments explain the logic or magic values. Indentation seems okay within the snippet.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

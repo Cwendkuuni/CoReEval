@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The initial `{ continue; }` block severely impacts readability. Code structure is tangled: assuming a loop context for `continue;`, this statement likely renders all subsequent code dead for that iteration. This makes the understandable goal ambiguous, as the primary logic for `SchemaLoadInfo` seems unreachable. While the (likely dead) subsequent code exhibits flat nesting and generally one inline action per line, its code length is unnecessarily long due to a verbose boolean assignment and repeated constants. The reading flow is disorganized by the leading `continue;` which abruptly alters control.",
-  "groundtruth_score": 2.7909605503,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

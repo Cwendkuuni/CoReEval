@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low readability due to: 1. Complex and brittle XPath locators (e.g., '//td[4]/span/ul/li/strong/a'). 2. Use of magic numbers (e.g., '30000' for timeouts). 3. Significant code repetition (sequences of selenium.click, waitForPageToLoad, loadRequiredJavaScriptModules). 4. Complete absence of comments, making intent unclear. 5. Obscured control flow due to 'label' variable and partial 'case' structure without full context. 6. Poor abstraction; lacks helper methods or Page Object patterns, making it verbose and hard to maintain.",
-  "groundtruth_score": 2.7991967201,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

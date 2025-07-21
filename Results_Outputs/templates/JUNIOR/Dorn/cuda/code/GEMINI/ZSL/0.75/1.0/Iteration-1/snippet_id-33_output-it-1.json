@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Kernel names (e.g., `KernelComputeStatusHiddenUnitsRBM`) and GPU kernel organization (conditional launches based on `MAX_THREADS_PER_BLOCK`) are clear. Formatting is consistent. Kernel launch structure including shared memory is explicit. Major drawback: zero comments, obscuring GPU-specific logic, the dense `rnd` pointer arithmetic, and full meaning of some launch parameters (`dimIJ`). This makes memory access patterns (via `rnd`) harder to grasp.",
-  "groundtruth_score": 2.3828125,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

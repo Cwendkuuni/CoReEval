@@ -1,7 +1,0 @@
-{
-  "score": 12,
-  "reasoning": "The code has some CUDA-specific factors that contribute to its readability, such as the use of meaningful variable names (e.g., `sharedCharset`, `constantSalts`, `constantSaltLengths`) and clear function names (e.g., `LoadPasswordAtPosition`, `SHA_TRANSFORM`). However, the code also has some issues that detract from its readability, such as the use of very long lines, complex function calls with many arguments, and a lack of comments explaining the purpose of each section of code. Additionally, the use of macros (e.g., `CUDA_SSHA_KERNEL_CREATE`) can make the code harder to understand. The organization of the code is also not ideal, with multiple kernel launches and memory copies in a single block of code. Overall, the code could benefit from some refactoring to improve its readability and maintainability.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical: a new thread runs the test, with `try-finally` ensuring `runFinished`. Nesting is moderate (3 levels due to anonymous `Thread` and `try` block), not perfectly flat. Goal to run a test asynchronously is clear from method/param names and threading. Length is reasonable for an anonymous `Thread`, though more verbose than alternatives like lambdas. Inline actions are well-managed. Reading flow is standard for Java anonymous classes, defining behavior inline.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

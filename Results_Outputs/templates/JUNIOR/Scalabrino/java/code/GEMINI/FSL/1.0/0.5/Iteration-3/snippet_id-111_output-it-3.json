@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Method name is descriptive and indentation is good. However, readability suffers due to multiple complex conditional checks without explanatory comments, making the specific logic for 'non-dirty' status hard to follow. Long call chains (e.g., `persistenceContext.getSession().getFactory()`) and reliance on Hibernate-specific internals (e.g., `$$_hibernate_hasDirtyAttributes`) obscure immediate understanding for those unfamiliar with the framework.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

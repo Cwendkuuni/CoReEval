@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical. It initializes necessary data (stackTrace, stuckThread), creates a primary exception for the current thread, then conditionally handles a potential stuck thread by creating a secondary exception and combining them, before returning the appropriate exception. \n2. Nesting: Flat. The `if` statements for `stackTrace` and `stuckThread` are not deeply nested, maintaining a maximum nesting depth of one level from the method body.\n3. Understandable Goal: Clear. The method name `createTimeoutException` and its logic clearly convey its purpose of generating a detailed timeout exception, possibly including information about another stuck thread.\n4. Code Length: Concise. The method achieves its functionality without unnecessary verbosity. Lines are information-dense but not excessively long for their purpose.\n5. Inline Actions: Mixed. While some lines perform single actions (e.g., `thread.interrupt();`), lines instantiating exceptions (e.g., `new Exception(String.format(...))` or `new Exception (\"...\" + stuckThread.getName()))` combine multiple operations like string formatting, method calls, and object instantiation on a single line. This deviates from a strict \"one action per line\" guideline.\n6. Reading Flow: Natural. The code flows logically from top to bottom. Conditional logic for handling the `stuckThread` creates clear, alternative paths leading to the return statement.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

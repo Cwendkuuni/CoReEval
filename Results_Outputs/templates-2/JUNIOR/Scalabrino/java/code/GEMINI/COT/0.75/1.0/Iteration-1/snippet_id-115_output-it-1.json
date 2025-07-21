@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical loop for statement processing, but an unnecessary outer block slightly tangles it, reducing clarity.\n2. Nesting: Moderately deep (4 levels: method -> block -> do-while -> if) due to the redundant block, making it less flat than ideal for its small size.\n3. Understandable Goal: Clear in a parsing context (loop statements on token match); less clear for a general audience due to specific names like `_tokenSet_6`, `LA(1)`.\n4. Code Length: Concise; achieves its purpose in few lines.\n5. Inline Actions: Adheres well to one action per line (e.g., `statement();`, `break _loop119;`).\n6. Reading Flow: Mostly natural due to the standard `do-while(true)/break` pattern; the redundant block and generated label `_loop119` are minor disruptions.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

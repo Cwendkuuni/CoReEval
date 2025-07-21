@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical: gets listeners, iterates, checks type, lazily creates event, then notifies. Nesting is moderate: a for-loop contains an if, which contains another if (3 levels). Goal is clear from method name/Javadoc. Length is concise; multi-line event creation aids readability. Mostly one action/line; the cast+method call is a standard Java idiom. Flow is natural for event dispatch, though `EventListenerList` iteration (i-=2, type/instance access) is specialized. Lazy event creation is clear.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

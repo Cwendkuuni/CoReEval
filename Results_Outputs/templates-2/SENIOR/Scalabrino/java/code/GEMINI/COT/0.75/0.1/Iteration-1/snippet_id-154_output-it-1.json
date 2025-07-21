@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical `if-else if` for `eName`. `invokeLater` defers logic, a common UI pattern. Repetition in `tr` extraction. Nesting: Acceptable (max 3 levels within `Runnable`). Goal: Comment clarifies high-level intent, but `eName == \"incoming\"` (string `==` comparison, likely a bug) and the `TODO` create severe ambiguity and correctness concerns. Length: Moderate; repetition of `tr` extraction adds to it. Inline Actions: Mostly one action per line. Reading Flow: `invokeLater` introduces asynchronicity. The string `==` comparison and `TODO` are major disruptions, making the code hard to trust and follow confidently.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

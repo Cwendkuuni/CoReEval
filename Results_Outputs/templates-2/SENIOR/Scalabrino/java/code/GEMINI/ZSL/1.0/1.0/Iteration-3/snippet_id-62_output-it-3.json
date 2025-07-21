@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure: Logical (try-finally for locks, grouped stat updates). Nesting: Flat (single try-finally). Goal: Clear (Javadoc, method/var names). Length: Concise (short method, atomic ops). Inline Actions: Poor; `for` loops for min/max update pack init, complex `compareAndSet` logic, and update into single dense lines. Reading Flow: Disrupted; dense `for` CAS loops are hard to parse quickly, breaking flow despite standard surrounding code.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "While naming and formatting are adequate, readability is poor due to significant structural issues. The test implements a custom wait loop using `for(;;)` and `Thread.sleep()`, which is inefficient and unreliable. Critically, it swallows all exceptions within a blank `catch` block, a severe anti-pattern that hides errors. Comments are minimal, and the test's name, `ViewCouponTest`, is misleading as the code only waits for a 'Communities' link.",
-  "groundtruth_score": 3.4795918465,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

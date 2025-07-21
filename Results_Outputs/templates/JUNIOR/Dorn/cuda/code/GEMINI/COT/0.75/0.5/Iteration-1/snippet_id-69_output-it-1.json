@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Naming clarity is mixed; some variables are descriptive (e.g., `pass_len`), while many macros and variables are cryptic (`MD4HH`, `MFN`, `bN`) or excessively long. The structure heavily relies on C preprocessor macros for generating specialized CUDA kernels, including token pasting, which increases complexity. Indentation is generally consistent. A major deficiency is the complete absence of comments, making the specialized cryptographic operations and CUDA-specific logic difficult to understand without significant domain expertise. The code snippet is dense, with numerous operations and nested conditional logic, contributing to high overall complexity.",
-  "groundtruth_score": 3.3846154213,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

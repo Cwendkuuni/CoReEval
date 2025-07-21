@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Host-side setup code is logically structured (texture binding, symbol mem copy, mallocs, grid calc). Uses `CUDA_SAFE_CALL` for robustness. GPU-specific comments aid understanding of texture use and grid dimensioning. Texture/symbol memory implies efficient access. Minor issues: some dense lines (call on decl line), `t_m_a_h`-style names are slightly terse but contextually okay. Overall, good readability for CUDA setup.",
-  "groundtruth_score": 2.0051021576,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

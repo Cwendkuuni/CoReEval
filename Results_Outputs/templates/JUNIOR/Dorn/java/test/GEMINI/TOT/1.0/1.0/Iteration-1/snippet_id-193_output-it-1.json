@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Readability is severely impacted by magic strings for locators (e.g., `_15_rowIds`) and wait times (`30000`), making the code brittle and hard to understand. The control flow is convoluted, using a `case` and `continue` structure that obscures the test's logic. Code is not DRY, with repeated calls to `waitForPageToLoad` and `loadRequiredJavaScriptModules`. Poor naming and lack of abstraction or comments make it difficult to maintain.",
-  "groundtruth_score": 3.4400000572,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

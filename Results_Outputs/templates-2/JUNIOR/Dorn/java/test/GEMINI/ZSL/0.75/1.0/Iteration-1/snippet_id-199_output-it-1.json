@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Uses an outdated JUnit 3 `TestSuite`, not modern test methods. 1. Test Structure: Lacks Arrange-Act-Assert. 2. Test Names: The sequence of added classes (`Add...`, `View...`, `TearDown...`) reveals a fragile, ordered execution anti-pattern. 3. Assertions: No assertions are present. 4. Test Purpose Clarity: Purpose is obscured by tight coupling between test classes. 5. Fixture Simplicity: The setup creates a complex, brittle dependency chain, not a simple fixture.",
-  "groundtruth_score": 2.4468085766,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

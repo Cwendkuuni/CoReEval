@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The score is low due to severe structural flaws. The use of `for(;;)` with `Thread.sleep` for waiting is a brittle and inefficient anti-pattern. A critical issue is the empty `catch` block, which dangerously swallows exceptions, hiding potential errors and making debugging difficult. The code is littered with 'magic strings' for locators and values, harming clarity and maintainability. The logic appears duplicated and is incomplete.",
-  "groundtruth_score": 3.3457446098,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

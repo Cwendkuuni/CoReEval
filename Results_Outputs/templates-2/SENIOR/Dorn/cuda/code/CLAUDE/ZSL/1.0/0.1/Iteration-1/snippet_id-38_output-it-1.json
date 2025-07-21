@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The kernel has a clear purpose (SHA1 chain generation) but uses a macro for multiple length variants which complicates readability. Variable declarations are grouped logically, but there's excessive register usage (b0-b15, a-e). The flow follows GPU patterns with thread indexing and early exit. The nesting is reasonable (2 levels), but some lines perform multiple actions. Helper functions improve organization but their implementation is hidden.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

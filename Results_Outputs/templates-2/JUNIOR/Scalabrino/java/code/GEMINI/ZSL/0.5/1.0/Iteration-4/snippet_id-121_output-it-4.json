@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear (Javadoc/name). Nesting is flat. Inline actions are mostly singular. However, structure is tangled by two near-identical `for` loops. This duplication, processing items for `getOwner()` then `this`, makes the code unnecessarily long and the reading flow less natural, as the core logic within loops is repeated instead of refactored. The Javadoc hints at distinct item lists but not why the processing logic is duplicated.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure: logical (array init, sequential population). Nesting: flat. Goal: clear (long to big-endian bytes), Javadoc/name support this. Length: concise (direct 8-byte unroll is fine). Inline Actions: one assignment/line. Flow: natural, sequential; the consistent bitwise pattern `(val << N) >> 56` for byte extraction is clear to experienced devs. Minor Javadoc imprecision ('binary form') but return type clarifies.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

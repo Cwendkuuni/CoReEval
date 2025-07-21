@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure is tangled; the first if-else block modifies state (`trialFitness`, `bias`, flags) that the second block depends on, creating a confusing dependency. The goal is ambiguous due to magic numbers (0.2f, 0.4f) and the `BETTER_THAN` placeholder. The reading flow is disorganized because `trialFitness` is reassigned mid-flow. On the positive side, nesting is shallow, code length is concise, and it correctly uses one action per line.",
-  "groundtruth_score": 3.4639999866,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

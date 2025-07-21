@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code exhibits major readability flaws. It relies on anti-patterns like `Thread.sleep` in a loop and an empty `catch` block, which hides errors. The heavy use of magic numbers (e.g., 90) and string locators (e.g., `//a[@id='_145_addApplication']`) without constants makes it brittle and hard to decipher. The complete absence of comments for this complex, non-obvious logic further degrades clarity. While indentation is fine, the structure is poor.",
-  "groundtruth_score": 3.3457446098,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

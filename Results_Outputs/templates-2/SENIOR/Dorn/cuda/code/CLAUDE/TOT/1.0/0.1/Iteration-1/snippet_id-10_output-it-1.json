@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The kernel has a logical structure with clear sections for loading data, handling halos, and computing results. However, the code suffers from unclear variable naming (COLUMNS_* constants undefined) and complex shared memory indexing. The thread/block organization is reasonably clear, but the kernel's purpose (column convolution) could be better documented. The code avoids excessive nesting but uses multiple pragmas that improve readability by showing loop unrolling intent.",
-  "groundtruth_score": 3.3333332539,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Code is critically flawed by a stray `#endif` at the end, rendering it uncompilable and its intended structure unclear. This severely impacts readability. Additionally, unnecessary dynamic memory allocations (`calloc`/`free`) for temporary matrices (`rotation`, `scale`, `m`) indicate poor memory management practices, adding complexity and risk. Naming is mostly adequate (e.g., `invViewMatrix`) but poor for temporary variables (e.g., `m`). Comments are sparse and provide minimal insight. Matrix element assignments are cramped. While some logic within `set_inViewMatrix` is discernible, the fundamental syntax error and suboptimal memory strategy make the code difficult to read, understand, and maintain.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

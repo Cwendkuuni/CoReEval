@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The experts agree this code is poorly readable. It shows a partial exception-swallowing loop with Thread.sleep, suggesting polling behavior. Issues: 1) Missing context of what loop checks 2) Empty catch block silently ignores errors 3) Hard-coded sleep time 4) XPath selector makes goal unclear 5) Structure suggests waiting for element visibility but implementation is error-prone. The flat nesting is positive, but overall the code represents an anti-pattern in test automation.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

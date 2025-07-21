@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The provided CUDA code demonstrates a clear kernel purpose (copying data from host to GPU), a relatively flat structure, and concise code length. However, it could be improved by reducing deeply nested functions (e.g., `cudasw->swMemcpyParameters` and `cudasw->swCreateChannelFormatDesc`), and by avoiding multiple actions per line (e.g., `cudasw->swMallocArray` and `pMemcpyToArray` are combined into a single function call). Additionally, the reading flow could be improved by using more descriptive variable names and organizing the code to follow a logical sequence of operations.",
-  "groundtruth_score": 2.9460580349,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

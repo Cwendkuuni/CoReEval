@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The score is very low due to critical anti-patterns. The use of infinite loops with `Thread.sleep` for waiting is inefficient, flaky, and hard to read. Standard explicit waits should be used instead. The empty `catch` blocks are a major flaw, as they swallow exceptions and hide potential errors, making debugging nearly impossible. The overall structure is convoluted, with inconsistent indentation and a lack of clarity.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

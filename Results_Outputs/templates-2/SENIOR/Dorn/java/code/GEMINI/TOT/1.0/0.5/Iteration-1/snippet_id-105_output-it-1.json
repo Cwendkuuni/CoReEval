@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Consensus: The goal is highly ambiguous; the empty catch block swallows all exceptions, obscuring the actual behavior. The code structure is illogical, employing a brittle `Thread.sleep` for polling where an explicit wait is expected. This creates a disorganized reading flow, as the reader must stop to question the intent of the empty catch, which completely hides potential errors. The code is dangerously unreadable despite its brevity.",
-  "groundtruth_score": 3.632478714,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

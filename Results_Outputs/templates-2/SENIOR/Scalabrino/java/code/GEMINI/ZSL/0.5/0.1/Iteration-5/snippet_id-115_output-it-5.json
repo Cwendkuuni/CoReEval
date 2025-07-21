@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "The code's structure is suboptimal due to a redundant outer block and a verbose `do-while(true)/if/break` for what could be a simple `while` loop, making it unnecessarily long. Nesting is moderately deep at 4 levels (method, block, do-while, if). The goal (process statements while a token condition holds) is fairly clear in a parser context. Inline actions are fine. Reading flow is hampered by the indirect loop logic, the `_loop119` label, and the extra block, making it less natural.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

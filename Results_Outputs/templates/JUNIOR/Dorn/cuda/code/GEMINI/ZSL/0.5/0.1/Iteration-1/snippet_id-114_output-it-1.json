@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability severely impacted by excessive individual variables (b0-b15, p0-p15) instead of arrays, leading to extremely long argument lists and obscuring data flow within the kernel. This likely impacts register pressure analysis. Kernel structure is macro-generated (CUDA_SSHA_KERNEL_CREATE), reducing direct clarity. GPU-specific comments on memory access strategy (e.g., for sharedCharset, constantSalts) or threading are absent. Thread/block indexing and synchronization are not visible.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

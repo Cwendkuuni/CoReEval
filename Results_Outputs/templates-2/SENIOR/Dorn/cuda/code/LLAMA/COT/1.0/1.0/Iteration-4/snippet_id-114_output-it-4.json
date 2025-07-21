@@ -1,7 +1,0 @@
-{
-  "score": 6,
-  "reasoning": "The provided CUDA code has tangled logic with multiple large functions (e.g. SHA_TRANSFORM, LoadPasswordAtPosition) within the main kernel (1 point for Kernel Structure). Deeply nested blocks exist, especially within concatenated macro invocations (2 points deducted for Nesting). The purpose of the kernel is somewhat clear, but the numerous variables and nested function calls obscure the purpose (3 points for Understandable Goal). Excessive code length and verbosity exist, especially in function parameters (2 points deducted for Code Length). Multiple actions occur per line in areas like SHA_TRANSFORM and LoadPasswordAtPosition (1 point deducted for Inline Actions). natural logic flow exists within concatenated macro calls, but is broken by nested function calls (2 points for Reading Flow).",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

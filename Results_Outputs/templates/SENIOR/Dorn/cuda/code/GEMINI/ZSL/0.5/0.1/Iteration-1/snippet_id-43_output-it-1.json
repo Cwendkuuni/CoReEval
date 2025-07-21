@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The code heavily relies on macros (MD5_CUDA_KERNEL_CREATE_LONG), completely obscuring the kernel implementation, which is critical for readability. A prominent comment is factually incorrect, stating data is copied 'to the host' when it's copied to the device's constant memory. The function also contains an unused parameter and a magic number (8192), further reducing clarity. The core GPU logic is entirely hidden, making a proper assessment impossible.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

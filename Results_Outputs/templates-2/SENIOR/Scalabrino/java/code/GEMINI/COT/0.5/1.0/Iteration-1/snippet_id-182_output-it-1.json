@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical (base fragment, conditional fragment, super call). Nesting: Low block nesting (one `if`), but very deep method call chains (e.g., `a.b().c().d()`) make lines dense and hard to parse. Goal: Clear in an ORM context (appending select fragments). Length: Method is short, but individual lines are excessively long due to chaining. Inline Actions: Multiple getter calls are heavily chained inline to form arguments, reducing clarity. Flow: Top-down flow is good, but horizontal reading is severely hampered by the dense chains.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

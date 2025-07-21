@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is significantly hampered by cryptic short variable names (e.g., b, c, d, a, bN, MD4S**), unclear acronyms (MFN), and heavy C preprocessor macro usage (MD4HH, ##pass_len, MAKE_MFN_...) which obscures the underlying logic and control flow. The complete absence of comments for complex cryptographic operations is a major drawback. The `checkHash128LENTLM` function's excessive parameter list and the misleading name of the `MAKE_MFN_NTLM_KERNEL1_8LENGTH` macro further reduce clarity. While indentation is generally adequate and some longer variable names (e.g., deviceGlobal...) offer minor context, the code remains difficult to understand and maintain without significant effort and external knowledge of the macros and algorithms involved.",
-  "groundtruth_score": 3.3846154213,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

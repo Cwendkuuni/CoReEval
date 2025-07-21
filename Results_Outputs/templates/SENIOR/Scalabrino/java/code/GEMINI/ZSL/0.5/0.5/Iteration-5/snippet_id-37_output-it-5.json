@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Readability is significantly hampered by the ambiguous use of `getSqlTypeCode`. The method being evaluated, `getSqlTypeCode(Mapping mapping)`, calls `getSqlTypeCode()` (presumably a no-arg getter for a field, or a problematic recursive call) within its conditional and exception message. This identical/similar naming for distinct purposes is highly confusing. Lack of comments to clarify this intent, plus the dense `type.sqlTypes(mapping)[getTypeIndex()]` expression, further reduces clarity. Indentation is correct, but overall structure and naming choices create comprehension difficulties.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

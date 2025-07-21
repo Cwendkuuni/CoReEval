@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Naming is poor: cryptic macros (SH, SVW) are used confusingly in shared memory declarations (e.g., `__shared__ cudafloat SH(32,32)` likely declares `sh[32][32]`). Indexing via `SH` (transposed) vs `SVW` (direct) is inconsistent. Structure has apparent shared memory sizing/access issues (e.g. `SH(tx,...)` potentially out-of-bounds), obscuring tiling logic. Formatting is good. Comments are absent. High cognitive complexity due to macros, unclear operations, and probable errors.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

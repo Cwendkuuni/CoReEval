@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Step 1: Naming is clear (e.g., `fireTreeStructureChanged`, `childIndices`, `listeners`). `e` for event is acceptable. Step 2: Structure is good, following a standard event notification pattern with lazy initialization of the event object. The logic is organized and single-purpose. Step 3: Indentation has issues; the method signature and `TreeModelEvent` instantiation use an excessively vertical style. More critically, the inner `if (e == null)` lacks braces, which is a discouraged practice. Step 4: Javadoc overview is good, and inline comments are helpful. However, crucial `@param` tags are missing in the Javadoc for a public method. Step 5: Method length is short and complexity is low, which is good. Overall: Strong clarity in names and core logic, but Javadoc incompleteness and minor formatting/style choices reduce readability and maintainability.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

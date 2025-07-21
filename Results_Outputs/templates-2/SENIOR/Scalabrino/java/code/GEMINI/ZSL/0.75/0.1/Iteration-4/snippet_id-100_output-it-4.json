@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code structure is tangled within the `Work` implementation due to deep, repeated calls into Hibernate internals (e.g., `getTransactionCoordinator().getJdbcCoordinator()`). Nesting is moderate due to the anonymous `Work` class. The overall goal (DB setup) is somewhat clear from SQL, but the *method* of achieving it is ambiguous, relying on obscure internal APIs. Code length is poor; lines accessing Hibernate internals are excessively long. These long lines also perform multiple inline actions (many chained getters). Consequently, the reading flow is disorganized and difficult to follow, especially the repeated, verbose chains.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

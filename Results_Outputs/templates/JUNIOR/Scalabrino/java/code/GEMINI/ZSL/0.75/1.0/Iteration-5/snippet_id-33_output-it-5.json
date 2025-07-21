@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Good Javadoc, mostly clear names (short 'st', 'rs' are contextually common), logical structure, and proper indentation. Exception handling is clear. The primary readability issue stems from long chained method calls (e.g., `session.getTransactionCoordinator()...`), a Law of Demeter violation. These chains increase cognitive load, obscure object interactions and dependencies, making it harder to understand data retrieval/release without deep framework insight.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

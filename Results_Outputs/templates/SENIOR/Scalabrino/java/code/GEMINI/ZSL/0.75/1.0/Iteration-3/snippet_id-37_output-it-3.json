@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code has good structure and indentation. Key variable names like `sqlTypeCode` are clear. However, readability is impacted by the `getSqlTypeCode()` call within the `if` condition. This likely refers to an overloaded getter `Integer getSqlTypeCode()` (implied by the `!= null` check), but its name being a variant of the current method `int getSqlTypeCode(Mapping mapping)` causes confusion. Lack of comments for this logic and for `getTypeIndex()` hinders understanding. Exception messages are verbose.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Excellent naming, Javadoc, indentation, and structure (try-finally for lock). Insightful comments explain the concurrency model and lock rationale. The primary complexity stems from the dense `compareAndSet` loops used for atomic min/max updates; while idiomatic for concurrent programming, they reduce immediate clarity for readers unfamiliar with this pattern. Overall, very readable for specialized concurrent code.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

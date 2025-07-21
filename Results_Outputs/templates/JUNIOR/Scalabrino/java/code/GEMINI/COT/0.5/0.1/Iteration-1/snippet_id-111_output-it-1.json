@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is mostly clear (e.g., `isUnequivocallyNonDirty`) but includes long and framework-specific names (e.g., `$$_hibernate_hasDirtyAttributes`). Structure uses sequential guard clauses, which is generally good for readability, though some method call chains are long. Indentation and formatting are consistent. Crucially, comments explaining the complex Hibernate-specific dirtiness checks and their rationale are absent, significantly impacting understandability. Method complexity is moderate (Cyclomatic Complexity = 5) due to multiple conditional paths and deep framework calls.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

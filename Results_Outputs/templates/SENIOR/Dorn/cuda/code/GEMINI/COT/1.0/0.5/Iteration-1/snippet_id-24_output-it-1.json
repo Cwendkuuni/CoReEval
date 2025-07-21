@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Naming is mixed: some clear (e.g., `OutputPassword`), others cryptic (e.g., `b0-b15`, `p0-p15`) without context. Structure is severely impacted by its macro-based definition (implied by `##length` and line continuations) and extremely poor parameter handling (e.g., 16 `pX` vars passed individually instead of an array/struct). Indentation is mostly consistent, but macro formatting with backslashes reduces clarity. The complete absence of comments is a critical flaw for complex CUDA/crypto code. High overall complexity due to these issues.",
-  "groundtruth_score": 2.4959015846,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

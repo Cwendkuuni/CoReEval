@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Code Structure: High-level logic (session open/work/close) is clear, but internal DB operations are tangled by deep, repetitive calls to Hibernate internals (e.g., `getTransactionCoordinator().getJdbcCoordinator()`). Nesting: Moderate due to an anonymous `Work` class and a `try-catch` block. Understandable Goal: The goal of dropping and creating the 'Point' table is clear from SQL. Code Length: Critical lines are very long and dense due to excessive method chaining. Inline Actions: Multiple 'get' operations are chained inline, making lines hard to parse. Reading Flow: Disrupted by complex, repeated chains for DB access, despite a natural high-level sequence.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

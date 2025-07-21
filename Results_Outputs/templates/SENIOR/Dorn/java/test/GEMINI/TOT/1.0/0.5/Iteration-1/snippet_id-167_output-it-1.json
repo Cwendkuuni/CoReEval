@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code suffers from significant repetition (wait/load JS calls). Readability is low due to magic strings for UI elements, cryptic/brittle XPath locators (e.g., '//td[2]/a', '_125_keywords'), and a complete absence of comments. A polling loop with an empty, overly broad 'catch (Exception e)' severely hinders debugging and clarity by masking potential errors. These factors make the code hard to understand and maintain.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

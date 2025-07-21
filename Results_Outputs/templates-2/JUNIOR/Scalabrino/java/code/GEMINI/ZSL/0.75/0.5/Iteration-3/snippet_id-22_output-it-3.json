@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure is logical (try-catch, switch). Nesting is moderate (2 levels). Goal (extract constraint name from SQLException) is clear. Length is concise. However, multiple inline actions occur in variable assignment (`sqlState = Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`) and within switch cases (`case X: return method(...)`), violating the 'one action per line' criterion. Reading flow is mostly natural, but these inline actions make lines dense.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

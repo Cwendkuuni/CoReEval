@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Clear goal (Javadoc/names), logical structure (lock/try-finally), minimal nesting, concise length. Score reduced due to `for` loops: they violate 'one action per line' by packing complex conditions & CAS logic into the header, making them dense. This specific atomic update pattern can also disrupt 'reading flow' for those unfamiliar, despite being efficient.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

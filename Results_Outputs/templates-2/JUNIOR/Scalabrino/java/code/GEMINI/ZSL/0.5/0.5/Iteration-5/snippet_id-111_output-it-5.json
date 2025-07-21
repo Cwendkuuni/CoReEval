@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical with sequential `if` checks and flat nesting (good). Method name `isUnequivocallyNonDirty` clearly states the goal. However, the first `if` block's logic (`return entity.$$...hasDirtyAttributes()`) is ambiguous: if `$$_hibernate_hasDirtyAttributes()` means 'is dirty', this branch contradicts the method's purpose, significantly harming understandability and reading flow. Some lines are long due to chained calls (e.g., `persistenceContext...`), making conditions dense and impacting conciseness.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

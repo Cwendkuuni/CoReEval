@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical: method creates a thread for a test, ensuring cleanup via `finally`. Nesting is moderate (3 levels: method -> anonymous class -> `try` block), common for this pre-lambda pattern but not perfectly flat. Goal (async test with cleanup) is clear. Length is concise for the anonymous class approach. Inline actions are good (one per line). Reading flow is natural for Java devs familiar with threading and anonymous classes.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

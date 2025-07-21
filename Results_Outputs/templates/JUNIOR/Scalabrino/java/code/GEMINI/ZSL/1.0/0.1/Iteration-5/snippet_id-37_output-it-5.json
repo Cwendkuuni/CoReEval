@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Good indentation and standard structure (try-catch, if). However, overall clarity is low. Naming is confusing: `getSqlTypeCode(Mapping mapping)` calculates a code but also validates it against `getSqlTypeCode()` (a presumed no-arg getter), making its role unclear. The `if` condition inefficiently calls `getSqlTypeCode()` twice, obscuring intent. Critical lack of comments for this validation logic and for `getTypeIndex()`. Exception messages are verbose.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

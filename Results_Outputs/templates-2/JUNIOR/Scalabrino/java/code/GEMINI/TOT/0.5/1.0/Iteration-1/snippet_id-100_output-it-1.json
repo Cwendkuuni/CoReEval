@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The method's purpose (post-setup DDL) and high-level session management (open/work/close) are understandable. Nesting is moderate due to the anonymous `Work` class. However, readability is low. Key issues: 1. Code Structure: Severely tangled by direct, deep access to Hibernate internals (e.g., `SessionImplementor`, `TransactionCoordinator`), bypassing cleaner, intended APIs. 2. Code Length: Lines are excessively long and dense due to this deep chaining. 3. Inline Actions: Multiple object traversals and functional actions are packed into single, hard-to-parse lines. 4. Reading Flow: Greatly hindered by these long, complex lines, making the detailed logic difficult to follow despite a clear overall goal.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

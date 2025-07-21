@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Step 1: Naming (e.g., `parseOptions`, `arg`, `filterSpec`) is clear and conventional. Step 2: The structure suffers from deep conditional nesting, particularly for `--filter` option logic. Side effects (modifying `filter` and `parserErrors` fields) and an abrupt `break` on error reduce clarity. Step 3: Indentation and formatting are consistent and follow common Java conventions. Step 4: No comments are present; complex sections like filter parsing would greatly benefit from them. Step 5: The method has high cyclomatic complexity and significant nesting depth, making it hard to follow and maintain. Overall, while naming and formatting are good, the complex, uncommented, deeply nested logic severely impacts readability.",
-  "groundtruth_score": 2.6666666667,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

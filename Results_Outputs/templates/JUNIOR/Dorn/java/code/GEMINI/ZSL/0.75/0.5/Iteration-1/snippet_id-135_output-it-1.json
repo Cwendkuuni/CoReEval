@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code has mostly clear variable names (e.g., `userId`, `title`) and good indentation. Structure is simple. The primary readability flaw is the `updateFileEntry` method call with 14 parameters. This sheer number of arguments, including an opaque `null`, makes the call very difficult to parse, understand, and maintain. It strongly suggests a need for refactoring the method (e.g., using a Parameter Object). Minor: `-1L` could be a named constant.",
-  "groundtruth_score": 3.8793773651,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

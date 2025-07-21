@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is poor. Uses `Thread.sleep` in polling loops instead of explicit waits, making tests brittle and slow. Empty `catch` blocks dangerously swallow exceptions. Magic strings/numbers (locators, timeouts like '30000', 90) hinder maintainability and understanding. The `for (;;)` wait structure is less clear than alternatives. Lacks comments explaining the purpose or magic values. Indentation within the snippet is okay, but overall structure is questionable.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

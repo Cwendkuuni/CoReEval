@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical; uses a builder pattern and an anonymous inner class `Integrator` for specific, localized logic. Method overriding is clear.\n2. Nesting: Moderate (4 levels deep within the anonymous class methods). While a common Java pattern, it slightly reduces flatness compared to a separate named class.\n3. Understandable Goal: Clear; method names (`prepareBootstrapRegistryBuilder`, `integrate`) and the action (`prependListeners` with `CustomLoadListener`) clearly indicate the purpose of adding a custom event listener during bootstrap.\n4. Code Length: Concise for defining and registering an `Integrator`. The anonymous class structure is compact for this single use; empty `disintegrate` method is efficient.\n5. Inline Actions: Mostly one distinct action per line. The chained call `serviceRegistry.getService(...).prependListeners(...)` forms a single logical operation, which is acceptable.\n6. Reading Flow: Natural for experienced Java developers. The anonymous class is a standard idiom, and the delegation from public `integrate` methods to a private helper is a good, readable pattern.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

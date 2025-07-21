@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code has good structure, indentation, and a clear Javadoc comment explaining its purpose. Naming is mostly clear but uses common abbreviations (st, rs, sqle) where full names would be slightly better. The primary readability detractor is the long chained method call (`session.getTransactionCoordinator().getJdbcCoordinator()...extract(st)`), which violates the Law of Demeter, increases coupling, and obscures dependencies. The internal logic flow is otherwise clear.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

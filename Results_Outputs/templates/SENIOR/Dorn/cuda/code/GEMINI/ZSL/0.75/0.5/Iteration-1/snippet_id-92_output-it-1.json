@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code density is high, heavily relying on macros (`CUDA_MD4`, `checkHashMulti`, `incrementCounters##length##Multi`) obscuring logic. `checkHashMulti`'s 26 arguments severely hinder readability and maintainability. Absence of comments is a major drawback. While `DEVICE_` naming is good and formatting is consistent, crucial CUDA aspects like thread indexing, memory access details, and synchronization are not visible or are abstracted away, making full assessment difficult.",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

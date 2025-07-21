@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Kernel structure has some nested blocks, but with synchronization calls, which may hinder readability. There's also some nested if conditions depending on threadIdx.x. However, the aim is to find the minimum in the data array (minvalue), which is decently clear. The code is medium in length and uses a mix of inline actions. Flow can be improved with better use of shared memory.",
-  "groundtruth_score": 2.2301886082,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

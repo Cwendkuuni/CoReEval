@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code structure is logical for list processing, but the do-while(true)/break is less direct than a simple 'while' and an outer block is redundant. Nesting is flat (depth 2). Goal of parsing statements is clear from names (`caseSList`, `statement()`) and context (exceptions, `LA(1)`). Code length is concise. Inline actions are one per line. Reading flow is somewhat unnatural due to the verbose loop construct for this simple case, the `_loop119` label, and the redundant block, though the logic itself is organized.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Kernel name uses a macro (`##length`), slightly reducing direct clarity. Logical structure and standard thread indexing are positives. Utilizes shared memory (`__shared__`, `__align__`). However, readability is significantly impacted by a severe lack of comments for its complex MD4 search logic, a high number of local variables (e.g., b0-b15, p0-p15), and very long function parameter lists. Formatting of these long lists could also be improved. Synchronization points are implicit.",
-  "groundtruth_score": 2.4959015846,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

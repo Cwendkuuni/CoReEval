@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The kernel structure is tangled with multiple function calls and deeply nested GPU blocks (2). The goal of the kernel is clear (3), but the code length is unnecessarily verbose (1). Multiple GPU actions are performed per line, disrupting the reading flow (1). The use of macros (e.g., DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG) adds to the complexity and makes the code harder to follow. The excessive number of function parameters and variables (e.g., p0-p47, a-d, b0-b15) also decreases readability. Overall, the code requires significant effort to understand due to its complexity and verbosity.",
-  "groundtruth_score": 3.0562770367,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

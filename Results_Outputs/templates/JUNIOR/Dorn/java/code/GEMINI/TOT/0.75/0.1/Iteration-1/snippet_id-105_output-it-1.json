@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "The code's intent (polling for element visibility) is somewhat discernible. However, readability is significantly hampered by an empty catch block that swallows all exceptions, hiding potential errors and making debugging difficult. The use of Thread.sleep(1000) with a magic number introduces brittleness and lacks explanation. No comments clarify these choices, the XPath selector, or the overall polling strategy. Catches generic Exception.",
-  "groundtruth_score": 3.632478714,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

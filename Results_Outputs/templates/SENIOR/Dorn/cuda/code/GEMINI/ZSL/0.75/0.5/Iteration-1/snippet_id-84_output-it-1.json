@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Lacks CUDA-specific comments, obscuring thread roles (`chain_index`) and memory strategies. Kernel naming is verbose (e.g., `SHA1_Candidate_Device_Chain_Length`). Kernel organization is via macros; the snippet shows repetitive load/store for state (a-e) and many loose vars (b0-b15) passed to functions. Memory access to `OutputArray32` appears GPU-friendly (SoA). Cryptographic logic and dense code contribute to high complexity. No synchronization is visible.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

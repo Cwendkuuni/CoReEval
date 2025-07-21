@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The provided code has a clear function and purpose, which is to build a metamodel using Hibernate's PersistentClass models and SessionFactory. The code structure is logical and organized, with functions like `locateOrBuildEntityType` and `handleUnusedMappedSuperclasses` that help achieve the main goal. The code length is concise, and each function is well-defined. The code uses a while loop for iterating through persistentClasses, which is a common and understandable approach. However, the code could be improved by reducing the nesting level, particularly in the `locateOrBuildEntityType` function, which is called within the while loop. Additionally, the inline actions could be reduced by separating the assignment of `MetadataContext` and its subsequent use in the while loop to separate lines.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

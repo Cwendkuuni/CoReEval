@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Test Structure: No clear Arrange-Act-Assert. It's a long procedural script mixing setup, actions, and an assertion, then starting another setup phase. 2. Test Names: `testViewDeleteDLDocumentType` is generic and fails to describe the specific outcome being tested. 3. Assertions: Very unclear. The XPath selector contains a magic number (`li[10]`), making the check's purpose cryptic. 4. Test Code Size: Not concise due to a large, duplicated wait loop and `Thread.sleep` calls. 5. Test Purpose Clarity: Extremely low. The reason for the assertion is not evident, and the test appears incomplete. 6. Fixture Simplicity: The setup is complex, using brittle, custom-coded wait loops instead of standard, simpler wait utilities.",
-  "groundtruth_score": 1.9914163351,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

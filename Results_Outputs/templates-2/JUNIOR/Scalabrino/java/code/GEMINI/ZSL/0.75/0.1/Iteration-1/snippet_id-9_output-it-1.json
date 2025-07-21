@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "The code is highly readable. Its **Code Structure** is logical for event dispatch, using a standard (though specific) `EventListenerList` iteration. **Nesting** is commendably flat with only two levels (for > if > if). The **Understandable Goal** is very clear, thanks to the descriptive method name `fireTreeStructureChanged` and excellent Javadoc. **Code Length** is concise, efficiently using lazy initialization for the event object. **Inline Actions** are generally one per line, with the listener notification `((TreeModelListener)listeners[i+1]).treeStructureChanged(e)` being a minor exception (cast and call on one line). The **Reading Flow** is natural, aided by comments explaining the reverse iteration and lazy creation, making the logic easy to follow despite the framework-specific listener handling.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

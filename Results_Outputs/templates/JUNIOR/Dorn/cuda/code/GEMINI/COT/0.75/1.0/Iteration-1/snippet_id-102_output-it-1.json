@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Step 1 (Naming): Mostly clear (e.g., `net_listen_socket`, `client_fd`, `rbytes`); `bptr` is acceptable but could be more descriptive. Step 2 (Structure): Modular with distinct functions. Error handling is present. However, `net_recv` is incomplete; its `for(;;)` loop lacks a clear success termination condition for accumulating `nbytes` as presented, which is a structural issue in the snippet. Step 3 (Formatting): Indentation and spacing are consistent and clean. Step 4 (Comments): Complete absence of comments severely impacts readability and maintainability. Step 5 (Complexity): Functions are generally short and simple, but the unclear loop logic in `net_recv` adds confusion. (Note: Provided code is C, not CUDA-specific.)",
-  "groundtruth_score": 2.9943501949,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

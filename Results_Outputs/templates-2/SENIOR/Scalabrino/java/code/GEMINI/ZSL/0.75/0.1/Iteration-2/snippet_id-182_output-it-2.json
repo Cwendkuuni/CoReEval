@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical, with clear sequential steps (append fragment, conditional append, super call). 2. Nesting: Flat, with only one level of `if` statement nesting. 3. Understandable Goal: Clear (appending select fragments to a builder), especially given method naming and typical ORM patterns. 4. Code Length: Concise for the functionality. 5. Inline Actions: Weak point. Multiple method calls are densely chained on single lines (e.g., `getQueryableCollection().selectFragment(...)` and its arguments), reducing clarity of individual sub-operations within a line. 6. Reading Flow: Overall sequence is natural, but the dense lines with chained calls require more effort to parse, slightly hindering a smooth reading flow.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is very low due to severe structural issues. The code violates the DRY principle with repetitive `waitForPageToLoad` and `loadRequiredJavaScriptModules` calls. It uses magic numbers (e.g., '30000') for timeouts instead of named constants. Locators are brittle and non-semantic (e.g., '//td[2]/a'). The custom wait loop is poorly implemented and dangerously swallows exceptions in an empty catch block, hiding potential failures.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

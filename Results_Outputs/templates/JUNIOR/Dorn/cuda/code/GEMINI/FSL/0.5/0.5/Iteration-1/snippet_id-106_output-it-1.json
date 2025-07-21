@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Kernel name (`CenterAttribution`) is clear and formatting is consistent. Standard 2D thread indexing is used, but `idnx` is unused and `blockIdx.x`'s role is unclear given host setup (`wBlocks=1`), reducing indexing clarity. Lacks GPU-specific functional comments beyond the license header. Memory access is a simple per-thread row scan. The provided host wrapper `KernelCenterAttribution` is incomplete. Kernel logic is simple and synchronization is clear (none needed).",
-  "groundtruth_score": 2.8670520782,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

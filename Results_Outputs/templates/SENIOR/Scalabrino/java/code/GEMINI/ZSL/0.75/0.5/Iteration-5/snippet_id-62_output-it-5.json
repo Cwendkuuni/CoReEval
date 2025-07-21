@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code has clear names (e.g., `executionMinTime`), good Javadoc, and robust `try-finally` lock handling. `AtomicLongs` are used appropriately for concurrent updates. The main readability challenge lies in the compact `for` loops for CAS updates (min/max time). While a known pattern for atomic spin-waits, they are less declarative than alternatives (e.g., Java 8's `accumulateAndGet`) and can be dense for broader audiences. The 'context switch' comment is a minor, low-level detail.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

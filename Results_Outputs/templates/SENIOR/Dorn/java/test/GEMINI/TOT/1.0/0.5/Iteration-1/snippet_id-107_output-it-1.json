@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Score reflects severe structural issues, particularly confusing control flow within the switch statement involving 'label = 3; continue;' which obfuscates logic and mimics 'goto' behavior. A custom timeout loop with Thread.sleep and an empty try-catch block is poor practice, swallowing exceptions. Lack of comments for unconventional logic and magic numbers, coupled with embedded string locators, further reduces readability and maintainability. Naming is mostly adequate; indentation fine.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

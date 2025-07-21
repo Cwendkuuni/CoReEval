@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Naming is generally clear (e.g., `SchemaLoadInfo`), and indentation is standard. However, readability suffers due to: confusing `schemaLoadInfo.tableTypes` initialization (set in constructor, immediately reset, then conditionally rebuilt); repetitive conditional blocks using a very long constant name (`SQLAliasSchemaDetailProperties...`); and a verbose if/else for boolean assignment (`loadProcedures`). Lack of comments exacerbates these issues, especially for the `tableTypes` logic.",
-  "groundtruth_score": 2.7909605503,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

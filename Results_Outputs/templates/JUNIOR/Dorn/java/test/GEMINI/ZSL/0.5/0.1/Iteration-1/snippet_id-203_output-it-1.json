@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Clear naming and good indentation. Readability is reduced by a `for(;;)` polling loop using `Thread.sleep()`, and critically, an empty `catch (Exception e)` block that silently swallows errors, obscuring behavior. An initial malformed comment `*/` and lack of explanatory comments for the wait mechanism also detract.",
-  "groundtruth_score": 3.4795918465,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

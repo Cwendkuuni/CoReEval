@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical. The code first checks `bufferReader` for existing events, then reads from `getParent()`, and finally manages the `eventBuffer`. This sequence is clear and purposeful.\n2. Nesting: Flat. Maximum nesting depth is 2 (one `if` inside another), which is shallow and maintains readability.\n3. Understandable Goal: Clear. The method name `internalNextEvent()` and associated comments clearly convey its purpose: to retrieve the next XML event, incorporating buffer management.\n4. Code Length: Concise. The method is appropriately short, addressing its specific responsibilities without unnecessary lines or complexity.\n5. Inline Actions: Good. Lines generally perform a single action or a single logical check. For example, `final XMLEvent event = this.bufferReader.next();` is one action.\n6. Reading Flow: Natural. The logic flows top-down, with an early return simplifying the path for the buffered case. Conditional logic is straightforward.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

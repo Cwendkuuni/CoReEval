@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "The code has a logical overall structure and a clear goal (DB setup). However, readability is severely impacted by excessively long lines due to deep method chaining (e.g., `session.getTransactionCoordinator()...`). These lines perform multiple inline actions (casting, many gets, final execution), disrupting the reading flow. Nesting from the anonymous `Work` class and `try-catch` is moderate but acceptable.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

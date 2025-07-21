@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Unconventional naming (e.g., `_bytes`). Extremely dense boolean expression is hard to read/debug. Critical NPE risk in `(x==y)||x.equals(y)` pattern for objects (use `Objects.equals`). Manual byte array loop instead of `Arrays.equals`. Fragile `custom` array access without checks. No comments for complex logic. Commented-out code. Overall low clarity and high maintenance risk.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Code Structure: Logical with a clear try-catch block. (Good)\n2. Nesting: Flat, max 2 levels (try -> if), promoting easy comprehension. (Excellent)\n3. Understandable Goal: Method name suggests goal, but `if (getSqlTypeCode()...)` is highly ambiguous (recursive call? getter with clashing name?). This makes the precise logic hard to grasp. (Poor)\n4. Code Length: Concise and appropriate for its task. (Excellent)\n5. Inline Actions: Mostly one distinct action per line. `type.sqlTypes()[getTypeIndex()]` is dense but a common pattern. (Good)\n6. Reading Flow: Generally top-down but significantly hindered by the ambiguous `if` condition, forcing speculation. (Fair)\nThe ambiguity of `getSqlTypeCode()` in the `if` is the main readability issue.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

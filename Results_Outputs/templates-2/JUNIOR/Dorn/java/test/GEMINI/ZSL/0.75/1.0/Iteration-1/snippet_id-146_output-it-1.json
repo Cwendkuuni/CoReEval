@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Lacks a clear Arrange-Act-Assert structure. The purpose (signing out) is obscured by verbose, fragile custom wait loops using `Thread.sleep` and magic numbers. Assertions are implicit (`isVisible`) or buried (`fail` in a loop), and empty `catch` blocks swallow exceptions, making failures hard to diagnose. The code is not compact and its intent is very difficult to understand. No test name or fixture code was provided.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

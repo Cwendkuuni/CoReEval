@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure is logical: get listeners, iterate, check type, lazily create event, notify. Nesting is shallow (max 2 levels inside the loop). Goal is very clear from Javadoc and method name. Code length is concise for its functionality. Inline actions are mostly one per line; the event dispatch line is slightly dense but idiomatic. Reading flow is natural for event dispatch, though the `EventListenerList` iteration (`i-=2`, `listeners[i]`/`listeners[i+1]`) is specific and might briefly pause readers unfamiliar with it.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

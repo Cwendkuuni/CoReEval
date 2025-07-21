@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is poor due to multiple anti-patterns. The waiting logic is duplicated, using an unconventional `for(;;)` loop with `Thread.sleep` instead of a proper explicit wait. This is inefficient and brittle. A critical flaw is the empty `catch` block, which dangerously swallows exceptions. The code is also littered with hardcoded locators (\"magic strings\") and timeout values, severely hindering maintainability and clarity.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

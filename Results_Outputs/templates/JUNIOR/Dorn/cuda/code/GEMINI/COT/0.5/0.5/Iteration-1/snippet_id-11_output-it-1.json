@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Score reflects very unclear macro names (SH, SVW) and a highly confusing shared memory declaration (`__shared__ cudafloat SH(32, 32);`) which appears to misuse an access macro for the declaration of the underlying array (`sh`, `svw`). Sparse comments and transposed indexing hidden in macros further reduce clarity. Indentation is acceptable for the snippet. Overall, the unconventional shared memory setup and terse macros make the code difficult to understand quickly and correctly.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

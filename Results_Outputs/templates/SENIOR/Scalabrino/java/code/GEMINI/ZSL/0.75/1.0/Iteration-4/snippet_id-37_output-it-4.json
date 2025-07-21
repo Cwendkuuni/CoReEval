@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "The primary readability issue is the ambiguous parameterless `getSqlTypeCode()` call within the `getSqlTypeCode(Mapping mapping)` method. This likely refers to a field getter with a confusingly similar name, making the `if` condition's intent (comparing a new value to an existing one) obscure. Lack of comments exacerbates this. While indentation and basic structure are adequate, this critical naming flaw significantly degrades overall clarity.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

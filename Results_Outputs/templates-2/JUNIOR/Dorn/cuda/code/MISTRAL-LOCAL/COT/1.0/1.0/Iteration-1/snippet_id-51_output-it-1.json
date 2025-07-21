@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Kernel Structure: Kernel is organized logically, with different block sizes handled in a switch case. However, there is repeated syntax for each case, which could be refactored for conciseness.\nNesting: The code has moderate nesting levels with if statement inside the loop. While this isn't deep, it could still make the code harder to read.\nUnderstandable Goal: The kernel's purpose is clear \u2013 to perform a summation on an array, given specific block sizes and other parameters. However, the presence of multiple helper functions (SumBeforeWarp, SumWarp) adds complexity.\nCode Length: The code is concise overall, but the duplicated switch case structure for each block size contributes to its length.\nInline Actions: There is a single action per line, which helps readability.\nReading Flow: The indexing and control flow is natural to follow.",
-  "groundtruth_score": 1.7327935696,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

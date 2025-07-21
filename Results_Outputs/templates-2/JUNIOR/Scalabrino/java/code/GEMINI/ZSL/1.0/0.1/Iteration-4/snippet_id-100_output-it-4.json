@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The goal (DB table setup) is clear. However, Code Structure is tangled by verbose, repeated deep object navigation (e.g., `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()`). Nesting is moderate (4 levels). Code Length is poor due to these excessively long lines. Inline Actions are dense, as single logical operations are achieved via complex chains on one line. This severely disrupts Reading Flow, making the logic hard to follow despite a high-level natural sequence.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

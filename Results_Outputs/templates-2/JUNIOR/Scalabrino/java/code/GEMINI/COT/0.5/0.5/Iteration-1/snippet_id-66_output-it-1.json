@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical overall (initialization, loop, conditional processing). However, the initial 3-step comment slightly misaligns with the actual code structure (step 3 is absent, steps 1 & 2 are intertwined within the loop), creating a minor tangle for high-level understanding.\n2. Nesting: Flat. The code uses a single `for` loop with one `if-else` block inside, resulting in a maximum nesting depth of 2, which is very readable.\n3. Understandable Goal: Clear. The method name `postFlush` and use of ORM-specific terms (e.g., `PersistenceContext`, `CollectionEntry`) clearly indicate its purpose in a persistence lifecycle. Inline comments further clarify the logic within conditional branches.\n4. Code Length: Concise. The method is appropriately sized for its specific task of managing collection states post-flush, without unnecessary verbosity.\n5. Inline Actions: Mostly one distinct action per line. Chained method calls like `persistenceContext.getCollectionsByKey().clear()` are standard for fluent APIs and remain clear.\n6. Reading Flow: Natural. The logic progresses sequentially from setup, through iteration over entries, to conditional handling of each entry. Descriptive variable names aid comprehension.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

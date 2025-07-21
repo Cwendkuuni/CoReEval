@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear, structure logical (try-finally for lock), nesting flat, and length concise. Javadoc helps. However, readability is significantly impacted by the `for` loops used for CAS operations. These loops cram multiple actions (init, complex condition with side-effect `compareAndSet`, update) into the loop header for an empty body (`;`). This violates 'one action per line' and makes the 'Reading Flow' unnatural and hard to follow for these critical lines.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

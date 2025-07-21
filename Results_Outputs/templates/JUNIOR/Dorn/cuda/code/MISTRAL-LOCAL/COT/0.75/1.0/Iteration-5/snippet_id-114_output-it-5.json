@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The code is organized around a main loop, with each iteration processing a different password hash. However, the naming of variables like `hash_to_check`, `pass_length`, `b0-b15`, `p0-p15`, and `a-e` could be more descriptive. The function `checkHashMultiSHA1` has a long name but lacks specificity about its purpose.     The structure of the code is clear, with each operation performed on the same set of registers (b0-b15) for each iteration. The use of `CUDA_SSHA_KERNEL_CREATE` for multiple kernels indicates parallel processing, which helps understand the overall flow.     Indentation is consistent, and the formatting style is mostly adhered to, but there are some irregularities such as the lack of a newline after the comment block at the end.     Comments are present, but they could be more descriptive and comprehensive, especially for less obvious functions like `LoadPasswordAtPosition` and `SetCharacterAtPosition`.     Function length and complexity are moderate, but the long list of arguments in some functions could be broken down into smaller functions for better readability.     The use of `b15 = (pass_length + constantSaltLengths[hash_to_check]) * 8 << 24;` could be moved to a separate function for better readability and reusability.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

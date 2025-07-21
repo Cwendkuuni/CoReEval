@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Good indentation and method name. However, readability is severely impacted by a recursive call to `getSqlTypeCode()` within its `if` statement. This construct is highly confusing, significantly increases complexity, and obscures the logic (potential StackOverflowError). Lack of comments for this critical section and clunky string concatenation in the catch block further reduce clarity. Assumed class member `name` is used.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

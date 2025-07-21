@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical for specified sources, but `sel` could be null if `src` is unrecognized, impacting `setTarget(sel)`. Nesting is flat (max depth 2), which is good. Goal of handling a double-click to set a target is clear for known sources. Code length is concise, with minor repetition in table selection logic. Inline actions are generally one per line and clear. Reading flow is natural for handled sources, but the fall-through behavior for an unknown `src` leading to `setTarget(null)` is less obvious.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

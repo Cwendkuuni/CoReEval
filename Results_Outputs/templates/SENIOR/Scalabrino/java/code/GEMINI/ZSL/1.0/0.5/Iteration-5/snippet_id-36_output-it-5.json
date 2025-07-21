@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Naming is clear, initial checks standard. Indentation of the method is fine, but cannot salvage the core logic: a single, extremely dense return statement. It uses deeply nested, chained ternaries for name, schema, and catalog comparisons, making it very hard to parse, debug, and verify (e.g., potential NPE with equalsIgnoreCase). Lack of comments for this complex logic further reduces clarity.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

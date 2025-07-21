@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Consensus: The code's goal is obscured by severe anti-patterns. The empty catch block is a critical flaw, swallowing all exceptions and making behavior unpredictable and difficult to debug. The code structure is illogical, relying on an inefficient and brittle `Thread.sleep` for waiting. This creates a disorganized reading flow and makes the code unnecessarily long for its purpose. While nesting is shallow, the fundamental structural problems make it unreadable.",
-  "groundtruth_score": 3.1020407677,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

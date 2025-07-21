@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Excellent naming and Javadoc. Structure is sound with proper lock handling. Comments clarify the locking strategy. The primary readability challenge lies in the dense `for` loops implementing compare-and-set logic for min/max times; while efficient and a known pattern, they require careful parsing. Using `AtomicLong.updateAndGet` (if Java 8+ available) could enhance clarity here. Overall, good, clear code for experienced developers.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Kernel Structure: While the kernel has a purpose (password MD5 generation), it's split into several functions such as clearB0toB15, LoadMD5RegistersFromGlobalMemory, CUDA_MD5, reduceSingleCharsetNormal, padMDHash, and SaveMD5RegistersIntoGlobalMemory, making the structure somewhat complex. (2/20)\nNesting: The code uses multiple levels of nested loops (for, if), reducing readability. (4/20)\nUnderstandable Goal: The kernel's goal, password MD5 generation, is clear, but the code is split into multiple functions making the overall picture less clear. (3/20)\nCode Length: Despite being long, the code doesn't seem excessively verbose considering the complexity of the task\u2014it's a balance between concise and unnecessarily verbose kernels. (7/20)\nInline Actions: Multiple actions per line make the code harder to read and understand. (3/20)\nReading Flow: The thread/block indexing is somewhat organized, but the code's structure and multiple functions make the flow disorganized to some extent. (3/20)",
-  "groundtruth_score": 1.962962985,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

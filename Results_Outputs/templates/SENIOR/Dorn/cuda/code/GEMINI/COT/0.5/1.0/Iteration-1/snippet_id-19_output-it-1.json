@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is mostly clear (e.g., `search_low`), though `a` is generic. Formatting is consistent. Comments are present, notably justifying the `goto` for a 15% performance gain, which is good practice for such deviations. However, this `goto` significantly degrades structural clarity and readability by breaking sequential flow. The endian swap line (`hash_order_a = ...`) is dense and complex; a helper function would improve it. The array access `DEVICE_Hashes_32[... * 2]` hints at an unclear data layout without more context, adding cognitive load. Commented-out code is present.",
-  "groundtruth_score": 3.0655736923,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

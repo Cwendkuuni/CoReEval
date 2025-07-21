@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical. `try-catch` & `if-else` are used well for cache logic and error handling, avoiding tangled code.\n2. Nesting: Good. `if-else` blocks are 1-level deep within `try`/`catch` (max 2 overall), avoiding excessive nesting.\n3. Goal: Clear. Javadoc & method name `get(key)` clearly define the purpose: fetch a cached value or return null.\n4. Length: Concise. Approximately 15 lines of code are appropriate for the functionality, including null checks and exception handling.\n5. Inline Actions: Mostly one action per line. The chained call for `handleNonstopCacheException` represents a single logical step.\n6. Flow: Natural. The logic follows a standard sequence: attempt operation, check for null, return value, or handle specific/general exceptions.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

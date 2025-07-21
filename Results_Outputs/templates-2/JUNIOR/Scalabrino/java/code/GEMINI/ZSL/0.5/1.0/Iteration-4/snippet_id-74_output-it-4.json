@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Code structure is poor: while the `_bytes` logic is okay, the main return is a massive boolean expression riddled with NPE-prone object comparisons (e.g., `A.equals(B)` without `A!=null` check, or direct `A.field.equals()` when `A` could be null). Nesting is fine. Goal is clear. Code length is excessive. Inline actions (early returns) are used. Reading flow is very difficult due to length, density, and the numerous, inconsistent, and unsafe field comparison patterns.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

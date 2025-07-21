@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "The code benefits from a descriptive Javadoc and generally clear variable naming. Indentation is standard. However, readability is severely compromised by the direct duplication of a significant code block responsible for processing and painting icons. This repetition for different 'offenders' (`getOwner()` vs. `this`) without abstraction into a helper method creates redundancy, obscures intent, and poses a maintenance risk. Use of raw `Vector` is also a dated practice.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

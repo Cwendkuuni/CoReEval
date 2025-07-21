@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Structure: Logical overall (setup, DDL, teardown), but tangled internals due to deep framework calls. Nesting: Moderate (anonymous class, try-catch). Goal: Clear (table DDL). Length: Unnecessarily long; lines dominated by verbose, repetitive chained calls like `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()...`. Inline Actions: One main action per line, but each is complex due to chaining. Flow: Disorganized; long chains & casts obscure DB operations, hindering comprehension.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

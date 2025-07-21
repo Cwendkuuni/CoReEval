@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The consensus is that readability is extremely low. The primary issue is a flawed Code Structure and an Ambiguous Goal caused by a recursive call (`getSqlTypeCode()`) within the conditional check, which would lead to a StackOverflowError. This critical bug completely breaks the Reading Flow. While Nesting is flat and Code Length is concise, multiple Inline Actions and an undeclared variable (`name`) further obscure the logic, making the code tangled and hard to follow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

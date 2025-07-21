@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical (sequential appends, conditional logic). Nesting: Flat (single 'if' block). Goal: Clear from descriptive (though long) names, implying query building. Length: Concise method body; however, individual lines are long due to deep chaining. Flow: Natural and top-down. Main weakness is 'Inline Actions': `appendSelectClauseFragment` calls involve deeply chained method calls as arguments (e.g., `getQueryableCollection().selectFragment(...)` and its own arguments), packing multiple conceptual actions onto single logical lines. While formatted for readability, this deviates from strict 'one action per line' and contributes to long lines.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

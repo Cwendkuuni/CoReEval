@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "Code Structure: Logical (try-catch with switch for SQL states). Nesting: Flat (2 levels max), promoting easy comprehension. Understandable Goal: Very clear from method name (`extractConstraintName`), `SQLException` parameter, and SQL state mapping in the switch. Code Length: Concise and appropriate for its function. Inline Actions: Uses single statements per line. Nested calls (`Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`) and `case X: return Y;` are common, readable idioms, not multiple unrelated actions. Reading Flow: Natural and well-organized logic from input to output.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

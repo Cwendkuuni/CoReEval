@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code Structure: Tangled. The `ANY_EVENT` logic duplicates checks for `Module` and `Notation` listeners, which are then re-checked in the `else` block for specific event types, creating redundancy. Nesting: Reaches 3 levels (e.g., `else -> if event_type_range -> if listener_instanceof`), not flat. Understandable Goal: The method's purpose (event dispatching) is clear from names; however, the specific conditional logic for *how* events are mapped is complex. Code Length: Unnecessarily long due to repeated `handleFireModuleEvent` and `handleFireNotationEvent` call patterns. Inline Actions: Good, mostly one action per line. Reading Flow: Disorganized. The reader must track separate paths for `ANY_EVENT` versus specific events, which then converge on similar actions, making it hard to follow.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

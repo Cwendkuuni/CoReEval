@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical (clear try-catch, sequential operations). Nesting is flat (max 2 levels). Goal is very clear (Javadoc, method name). Length is concise for the operations performed. Inline actions are a key weakness: lines like `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` chain multiple 'gets' before the final action, violating one-action-per-line clarity and increasing cognitive load for those specific lines. Reading flow is mostly natural and sequential.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

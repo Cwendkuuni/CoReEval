@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code's core logic is a significant anti-pattern: a custom-built wait loop using `Thread.sleep()` and an empty `catch (Exception e)` block. This structure is brittle, inefficient, and hides potential errors, making debugging extremely difficult. While naming is descriptive, the poor structure, useless comments, and the fact that the snippet is syntactically incomplete (missing closing braces) severely harm its readability and quality.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

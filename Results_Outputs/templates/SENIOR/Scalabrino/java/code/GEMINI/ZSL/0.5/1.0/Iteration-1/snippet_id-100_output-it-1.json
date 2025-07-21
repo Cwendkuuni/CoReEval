@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code heavily relies on deeply nested calls to internal Hibernate APIs (e.g., `getTransactionCoordinator().getJdbcCoordinator()`), violating the Law of Demeter and significantly hindering readability. Understanding requires intricate knowledge of framework internals. Lack of comments explaining these complex chains or the SQL operations adds to the obscurity. Catching and ignoring generic `Exception` is poor practice.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code structure is logical for event types but tangled by repetitive logic in if/else blocks. Nesting is deep (5 levels within the Runnable). The goal, despite a clarifying comment, becomes ambiguous due to `TODO`s and a critical error (`eName == \"string\"` instead of `.equals()`). Code length is unnecessarily long due to this repetition. Multiple lines perform several inline actions (e.g., collection iteration, chained model calls). Reading flow is disorganized by `invokeLater`, `TODO`s, the string comparison error, and repetition.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

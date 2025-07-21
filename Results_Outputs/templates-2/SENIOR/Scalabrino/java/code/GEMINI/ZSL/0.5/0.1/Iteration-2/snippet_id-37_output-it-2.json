@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Structure: The try-catch is logical, but the `if` condition's recursive `getSqlTypeCode()` call makes the internal logic tangled. Nesting: Good, flat with only two levels. Goal: The method's overall goal is suggested by its name, but the `if` check's specific goal is ambiguous due to the confusing self-call. Length: Concise. Inline Actions: Mostly one action per line, though `type.sqlTypes(mapping)[getTypeIndex()]` is dense. Flow: Reading flow is severely disrupted by the recursive call in the `if`, making the logic unnatural and hard to follow.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

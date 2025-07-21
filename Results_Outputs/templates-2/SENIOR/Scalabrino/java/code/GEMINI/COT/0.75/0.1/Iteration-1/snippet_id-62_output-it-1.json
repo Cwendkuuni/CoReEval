@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Structure: Logical; uses try-finally for lock management, atomic updates are sequential and well-grouped. The comment clarifies the readLock's purpose effectively.\n2. Nesting: Flat; only one level of nesting for the try-finally block. The CAS loops are sequential, not nested within each other.\n3. Goal: Clear; Javadoc, method name ('executed'), parameters ('rows', 'time'), and internal variable names (e.g., 'executionMinTime') unambiguously indicate the purpose of collecting DB query statistics.\n4. Length: Concise; the method is short and achieves its goal efficiently using AtomicLongs and compact CAS loops for min/max updates.\n5. Inline Actions: The primary concern is the CAS `for` loops (e.g., `for(...; (time < old) && !executionMinTime.compareAndSet(...); ...);`). These are dense, packing get, comparison, conditional set, and re-get logic into single, complex statements. Other lines correctly follow one action per line.\n6. Reading Flow: Mostly natural (lock, try, operations, finally, unlock). The CAS loops, while an idiomatic and efficient pattern for concurrent programming, are complex and can briefly disrupt the reading flow or require deeper focus for engineers less frequently working with such atomic operations.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

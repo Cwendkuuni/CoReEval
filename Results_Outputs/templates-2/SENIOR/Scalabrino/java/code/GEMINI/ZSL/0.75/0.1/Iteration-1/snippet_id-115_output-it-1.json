@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure is suboptimal due to an unnecessary outer block and a `do-while(true)/break` pattern instead of a simpler `while`. Nesting reaches 4 levels, which is moderately deep for the simple logic. The goal (looping through statements) is fairly clear, though cryptic names like `_loop119` (typical of generated code) reduce general clarity. It's unnecessarily long; a `while` loop would be more concise. Inline actions are good (one per line). Reading flow is somewhat unnatural due to the loop structure and extra block.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

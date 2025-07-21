@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "The code's readability is extremely low. It uses a convoluted 'goto'-like structure with a case label and 'continue', making the control flow very hard to follow. It employs severe anti-patterns: an empty catch block swallows all exceptions, and `Thread.sleep` is used instead of explicit waits. Magic strings for locators and poor variable names like 'label' further obscure the intent. The lack of comments makes this brittle code nearly indecipherable.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

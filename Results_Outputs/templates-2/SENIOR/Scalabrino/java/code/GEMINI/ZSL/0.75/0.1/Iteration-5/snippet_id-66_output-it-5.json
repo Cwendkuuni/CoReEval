@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code Structure: Logical; it performs setup (getting context, clearing collections), then iterates through entries to process them conditionally. Nesting: Flat; a single 'for' loop contains one 'if-else' block, keeping nesting to a maximum of two levels, which is very readable. Understandable Goal: Clear; the method name 'postFlush' and Hibernate-specific terms, aided by comments, clearly indicate the goal of updating session state after a database flush. Code Length: Concise; the method is focused and achieves its purpose without unnecessary lines or verbosity. Inline Actions: Mostly one logical action per line; method chaining (e.g., `persistenceContext.getCollectionsByKey().clear()`) is used but is standard Java practice and maintains readability. Reading Flow: Natural; execution flows top-to-bottom, with the loop and its internal conditional logic being straightforward to follow.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

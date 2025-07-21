@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The code suffers from critically confusing variable naming, most notably swapping the conventional roles of Grid and Block dimension variables (e.g., `dim3 G1(Block_...); dim3 B1(Grid_...);`). This severely hinders readability and maintainability. While it uses error-checking macros and textures, the extremely long function/variable names and the use of deprecated `cudaThreadSynchronize` further reduce its quality. The core logic is obscured by these poor choices.",
-  "groundtruth_score": 4.1565656662,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

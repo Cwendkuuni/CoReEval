@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Nesting flat, length concise, flow natural. Javadoc aids goal understanding. However, structure is weakened: `release(st)` in `catch(SQLException)` not `finally` obscures resource safety if other `HibernateException`s occur, making the complete goal less clear. Long method chains (`session...extract()`) are dense, impacting inline action clarity.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

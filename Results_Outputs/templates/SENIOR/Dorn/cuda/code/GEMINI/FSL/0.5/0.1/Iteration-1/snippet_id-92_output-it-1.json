@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Macro has consistent formatting and some descriptive function names (`CUDA_MD4`). However, readability is severely impacted by extremely long parameter lists (20-30+ args) in function calls, making them hard to parse and verify. Lack of comments, use of many generic parameter names, and token pasting (`##length##Multi`) further reduce clarity. Key CUDA aspects (indexing, memory patterns, sync) are hidden within called functions.",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

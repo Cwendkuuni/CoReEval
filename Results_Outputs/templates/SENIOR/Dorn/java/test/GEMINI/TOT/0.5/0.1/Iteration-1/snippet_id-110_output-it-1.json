@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code suffers from significant readability and maintenance issues. The polling logic is duplicated, violating the DRY principle. It uses anti-patterns like `Thread.sleep()` instead of explicit waits, and empty catch blocks that dangerously swallow exceptions. The use of hardcoded strings and XPath locators instead of constants or a Page Object Model makes the test brittle and difficult to understand or modify.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

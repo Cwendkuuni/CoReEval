@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Method intent is clear, but readability and robustness are severely hampered by: 1. A recurrent object comparison pattern `(X==Y) || X.equals(Y)` that causes NullPointerExceptions if X is null and Y is not. 2. Unsafe direct `equals` calls (e.g., `this.key.equals`) and array access for `custom` without proper null/bounds checks. 3. Non-standard naming (`_bytes`), commented-out code, and minor indentation flaws. Verbosity is also an issue; `Objects.equals` would be better.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

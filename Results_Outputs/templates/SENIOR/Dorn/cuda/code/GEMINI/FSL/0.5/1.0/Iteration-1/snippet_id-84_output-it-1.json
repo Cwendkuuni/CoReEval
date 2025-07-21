@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Dense SHA1 logic, likely from a macro. Lacks comments. Verbose function calls due to many individual variables (e.g. b0-b15). Critical CUDA context like `chain_index` (thread mapping) origin is missing. Some descriptive names (constants, launcher func) and consistent formatting exist, but the high intrinsic complexity combined with these omissions makes it challenging to quickly understand GPU-specific behavior and performance implications.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

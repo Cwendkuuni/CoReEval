@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Step 1: Naming (e.g., `sqlTypeCode`, `mapping`) is mostly clear. Step 2: Structure is severely flawed by the recursive call to `getSqlTypeCode()` within its own body, making the logic confusing and likely to cause a StackOverflowError. This significantly impacts readability. Step 3: Indentation and formatting are consistent and good. Step 4: No comments are present to clarify intent, especially for the problematic conditional logic. Step 5: Method length is short, but the flawed recursion introduces high effective complexity and makes the intended behavior very difficult to understand.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

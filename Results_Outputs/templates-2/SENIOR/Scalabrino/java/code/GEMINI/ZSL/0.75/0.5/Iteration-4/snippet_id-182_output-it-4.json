@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical: append base fragment, conditionally append another, then call super. Nesting is shallow for control flow (one `if`), but argument construction involves deep method chaining (e.g., `getCollectionReferenceAliases().getCollectionColumnAliases().getSuffix()`). The goal of building SQL select fragments is clear. Method length is concise, though individual lines are long due to chaining. Inline actions are dense as arguments are built via multiple chained calls on single lines. Reading flow is sequential but hindered by this density, making it less smooth to parse.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

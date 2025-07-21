@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "1. Code Structure: Logical `try-catch`, but the `if` condition's recursive `getSqlTypeCode()` calls tangle the execution logic. (Score: 1/3)\n2. Nesting: Flat (max 2 levels: `try` -> `if`), which is good. (Score: 3/3)\n3. Understandable Goal: Method name is clear, but recursive self-calls in the `if` make its actual purpose ambiguous. (Score: 1/4)\n4. Code Length: Concise. (Score: 3/3)\n5. Inline Actions: `type.sqlTypes()[getTypeIndex()]` is dense; the `if` line has multiple confusing recursive calls. (Score: 1/3)\n6. Reading Flow: Disorganized by unexpected recursion in the `if`, hindering understanding and suggesting a bug. (Score: 1/4)",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

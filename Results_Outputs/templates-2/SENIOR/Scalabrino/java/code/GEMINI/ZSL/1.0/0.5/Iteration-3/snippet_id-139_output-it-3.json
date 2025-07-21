@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure: Logical; listeners are instantiated, then the registry is acquired, followed by listener registration. Nesting: Flat; no nested control structures, promoting easy linear reading. Understandable Goal: Clear; class name `CollectionListeners` and descriptive listener/event names (e.g., `PreCollectionRecreateListener`, `EventType.INIT_COLLECTION`) make the purpose of setting up event handlers obvious. Code Length: Explicit but somewhat repetitive in listener instantiation and registration; concise for the direct approach taken. Inline Actions: Mostly one distinct action per line. The registry retrieval line involves a cast and chained calls, a common, understandable pattern. Reading Flow: Natural; follows a clear sequence of initialization then registration, with logical grouping of related calls.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

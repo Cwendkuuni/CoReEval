@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good: clear thread indexing, sync comments. CUDA-specific issues: global memory write `C[hC*idnx + idny]` is non-coalesced (major issue). Less critical: unclear params (`uiWA`), verbose unrolling, `pow(x,2)`. `AS`/`BS` access pattern is unusual but plausible for shared memory; snippet incompleteness limits its assessment.",
-  "groundtruth_score": 3.0051813126,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

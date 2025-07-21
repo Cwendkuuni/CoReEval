@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: Logical; overwrite check then save, `try-finally` for resources. Nesting: Shallow; distinct logic blocks (overwrite, save) have max 2 internal levels each, which is good. Goal: Clear from method/param names. Length: Method line count is concise, but some lines are very wide/dense due to long API calls (JOptionPane, Configuration), slightly impacting readability. Inline Actions: Mostly one statement per line. Flow: Natural; precondition, action, cleanup, early exit.",
-  "groundtruth_score": 2.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

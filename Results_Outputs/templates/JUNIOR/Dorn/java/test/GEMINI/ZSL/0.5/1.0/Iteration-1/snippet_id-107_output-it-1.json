@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low readability due to hardcoded XPath locators (e.g., `//input[@name='_125_allRowIds'])[2]`) and magic numbers (e.g., 30000, 90). The `switch`/`case`/`continue` structure creates confusing control flow. Indentation is inconsistent. The timeout loop uses `Thread.sleep` and an empty `catch` block, which are poor practices. Lack of comments explaining test steps or complex logic further hinders comprehension. Overall clarity is significantly impacted.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

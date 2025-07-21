@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low due to heavy reliance on complex, brittle XPath locators and magic values (strings, timeouts, paths) instead of constants or page objects. The explicit wait loop using `Thread.sleep` and swallowed exceptions is poor practice. Repetitive code blocks (`waitForPageToLoad`, `loadRequiredJavaScriptModules`) add noise. Lack of comments explaining test steps or locators hinders comprehension. Indentation is good, but doesn't compensate for structural issues.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

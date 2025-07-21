@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code has a clear goal of performing SHA1 transformations on a set of passwords and salts. However, the kernel structure is tangled with multiple function calls and operations within a single loop. The nesting is relatively flat, but the code length is verbose due to the repetition of CUDA_SSHA_KERNEL_CREATE macros. The inline actions are mostly single, but the reading flow is disrupted by the complex logic and numerous function calls. The code could be improved by breaking down the kernel into smaller, more manageable functions and reducing the repetition of macros.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

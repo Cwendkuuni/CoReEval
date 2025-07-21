@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical with a clear try-catch, and nesting is flat (max 2 levels). Code length is concise. However, readability suffers from multiple inline actions in the dense line `type.sqlTypes(mapping)[getTypeIndex()]`. The understandable goal and reading flow are impacted by the `if` condition calling `getSqlTypeCode()`; its name, identical to the method being defined, creates ambiguity (potential recursion vs. field getter), hindering comprehension.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

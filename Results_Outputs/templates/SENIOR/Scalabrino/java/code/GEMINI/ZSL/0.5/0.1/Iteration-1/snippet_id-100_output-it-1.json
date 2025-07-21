@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code heavily relies on deeply chained calls to internal Hibernate APIs (e.g., `getTransactionCoordinator().getJdbcCoordinator()`), violating the Law of Demeter and making it extremely hard to follow and brittle. Lack of comments explaining the complex logic or the ignored exception further hinders readability. While indentation is correct, the high complexity and obscure implementation details significantly reduce clarity.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

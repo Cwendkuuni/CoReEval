@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code scores well on structure (logical guard clauses) and nesting (flat). Its goal is clear from the method name (`isUnequivocallyNonDirty`). Length is concise for its purpose of handling multiple dirtiness check scenarios. Reading flow is natural due to early returns. However, 'Inline Actions' could be improved: some lines feature long method chains (e.g., `persistenceContext.getSession().getFactory()...`) and argument repetition, making those specific lines dense and slightly reducing immediate parsing ease. This density is the primary factor preventing a higher score.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

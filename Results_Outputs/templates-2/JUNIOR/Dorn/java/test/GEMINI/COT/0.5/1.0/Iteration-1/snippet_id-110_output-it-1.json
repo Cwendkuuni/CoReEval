@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Test Structure: Fails completely. There is no clear Arrange-Act-Assert pattern; setup, actions, and assertions are mixed, making the test flow difficult to decipher.\n2. Test Names: A test name is not provided, which is a critical failure for readability.\n3. Assertions: Poor. The `assertTrue` uses an unreadable XPath. Most logic is hidden in complex wait loops with `fail`, which obscure the actual verification points.\n4. Test Code Size: Not concise. The code is verbose due to duplicated, long wait loops.\n5. Test Purpose Clarity: Very low. Without a name or clear assertions, the reason for this sequence of clicks is unknown.\n6. Fixture Simplicity: Poor. Setup is complex and brittle, relying on `Thread.sleep` and custom polling loops instead of proper, reliable wait mechanisms.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

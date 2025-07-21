@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Snippet is likely host code. Good: `cuda`/`host` var prefixes, `pMemcpy2DToArray` usage, consistent formatting. Fair: `int4` struct for GPU data (though `x,y,w,z` assignment order is unusual), wrapper naming (`pMemcpy...`). Weak: generic var names (`p`, `matrix`), critical lack of GPU-specific comments on CUDA array purpose or `pMemcpy2DToArray` params (e.g., height `32`). Thread/block indexing N/A for host code. Sync clear. Moderately readable.",
-  "groundtruth_score": 1.9523808956,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

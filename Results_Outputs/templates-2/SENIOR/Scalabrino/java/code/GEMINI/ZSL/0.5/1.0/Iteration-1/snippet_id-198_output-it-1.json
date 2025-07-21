@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure is logical with clear if/else. Nesting is flat (max 2 levels), which is good. Goal is clear from method name, but the `if (entityPersister.isInstance...)` condition is complex and its specific logic ambiguous without deep domain context. This condition forms an unnecessarily long line, hurting conciseness. It also packs multiple inline actions (method calls, checks), reducing clarity. Reading flow is mostly top-down but significantly hindered by this dense, multi-part condition.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

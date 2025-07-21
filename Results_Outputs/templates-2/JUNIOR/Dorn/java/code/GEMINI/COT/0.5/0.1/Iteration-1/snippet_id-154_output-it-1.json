@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical. `get` method follows clear steps: input guard (key null check), context/locale setup (with fallback for locale), data retrieval using `LanguageUtil`, and conditional logging. The `isEmpty` and `keySet` methods are straightforward stubs. 2. Nesting: Flat. The `get` method uses a maximum of two nesting levels for its core logic (one for `key != null`, another for `locale == null` or `_log.isDebugEnabled()`), which is very good for readability. Other methods are non-nested. 3. Understandable Goal: Clear. The `get` method's purpose to retrieve a localized string is evident from its name, parameters, and use of `FacesContext`, `Locale`, and `LanguageUtil`. The stub methods clearly indicate unsupported operations. 4. Code Length: Concise. The `get` method is appropriately sized for its functionality. Intermediate variables like `facesContext` and `locale` enhance clarity by naming steps, rather than making it unnecessarily long. Stub methods are minimal. 5. Inline Actions: Mostly one action per line. Method chaining, like `facesContext.getViewRoot().getLocale()`, is limited and standard, not harming readability. The debug message construction is clear. 6. Reading Flow: Natural. The logic in `get` proceeds top-down. Conditional branches (`if` statements) are easy to follow, and the variable `value`'s lifecycle is clear.",
-  "groundtruth_score": 3.3958332539,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

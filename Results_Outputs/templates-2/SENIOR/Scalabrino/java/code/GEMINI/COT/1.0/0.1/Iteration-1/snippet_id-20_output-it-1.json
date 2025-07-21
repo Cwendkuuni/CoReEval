@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Structure: Logical; super init, then grouped type registrations, function registrations, and finally property settings. Not tangled.\n2. Nesting: Flat; all registration and property setting calls are at the same level within the constructor, no deep nesting.\n3. Goal: Clear; Javadoc and constructor name explicitly state it's for constructing/configuring an InterbaseDialect. Actions (type/function mapping) confirm this.\n4. Length: Appropriate; while many lines, each represents a distinct and necessary type or function registration. Not unnecessarily long for its purpose.\n5. Inline Actions: One primary action per line (e.g., `registerColumnType`). Instantiating arguments (`new VarArgsSQLFunction`) on the same line is acceptable and common.\n6. Flow: Natural; reads top-down with clear visual grouping of similar operations (all type registrations together, then functions).",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is low due to complex, brittle XPath locators and magic numbers (90, 30000). Custom wait loops with `Thread.sleep` and swallowed exceptions are anti-patterns, hiding errors and increasing complexity. Lack of comments, unclear variable names (e.g., `_20_file`), inconsistent indentation (as presented), and repeated code blocks further hinder understanding. Use of explicit waits and Page Object Model would significantly improve clarity.",
-  "groundtruth_score": 3.492307663,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Readability is poor. Extremely long method chains into Hibernate internals (e.g., `...getTransactionCoordinator().getJdbcCoordinator()...`) violate the Law of Demeter, creating high cognitive load and tight coupling. These chains are repeated. Casting to `SessionImplementor` and an un-commented ignored `Exception` are major concerns. While indentation is good, the overall structure and complexity obscure the execution flow and make maintenance difficult.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

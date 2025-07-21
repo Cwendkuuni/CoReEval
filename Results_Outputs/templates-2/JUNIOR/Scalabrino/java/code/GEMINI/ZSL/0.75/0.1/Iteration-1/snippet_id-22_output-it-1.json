@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure: Logical (try-catch, switch). Nesting: Shallow (2 levels). Goal: Clear (extract constraint name from SQLException). Length: Concise. Inline Actions: Several lines combine multiple calls (e.g., `sqlState` init: `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`; `return` statements: `extractUsingTemplate(..., sqle.getMessage())`). While these are common idioms, they deviate from a strict 'one action per line' principle, a minor readability hit by this criterion. Flow: Natural, with clear case distinctions. Comments aid understanding. Overall very readable.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

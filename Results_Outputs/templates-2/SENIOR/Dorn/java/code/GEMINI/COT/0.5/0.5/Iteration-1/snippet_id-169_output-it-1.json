@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Structure: Tangled; snippet starts with '}' before method definitions.\n2. Nesting: Flat; `encode` is abstract, `toString` body isn't deeply nested.\n3. Goal: Clear; `encode` for DER, `toString` for hex string.\n4. Length: Concise.\n5. Inline Actions: `toString` chains multiple actions (`Hex.encode`, `new String`, concat) on one line.\n6. Flow: Disorganized by initial '}' disrupting top-down reading; methods then follow.",
-  "groundtruth_score": 3.8306877613,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

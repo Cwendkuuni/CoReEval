@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Logical structure (init, get registry, register). Flat nesting (constructor only). Clear goal (setup collection listeners). Code length is moderate; repetition of listener init/registration makes it longer than a more abstract approach but remains explicit. One line `((SessionFactoryImplementor) sf).getServiceRegistry().getService(...)` has multiple inline actions, slightly reducing clarity. Reading flow is natural due to sequential setup.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

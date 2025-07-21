@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Goal is clear (Javadoc, naming). Structure is logical (try-finally for lock). Nesting is flat. Code is concise. However, the CAS `for` loops violate 'one action per line' by packing multiple operations (get, compare, set, re-get) into their headers, making them dense. This specialized spin-wait pattern also makes the 'Reading Flow' less natural for those unfamiliar, despite sound overall logic and helpful comments.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

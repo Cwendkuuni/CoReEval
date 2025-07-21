@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code suffers from poor readability due to extensive use of magic strings (locators) and numbers (timeouts, sleeps). Naming is unclear (e.g., `_126_keywords`). Structure is weak with duplicated polling wait logic and swallowed exceptions (`catch(Exception e){}`). Lack of comments and abstraction (like Page Objects) hinders understanding. Relies on brittle `Thread.sleep`. Overall clarity is low, making maintenance difficult.",
-  "groundtruth_score": 3.5026738644,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

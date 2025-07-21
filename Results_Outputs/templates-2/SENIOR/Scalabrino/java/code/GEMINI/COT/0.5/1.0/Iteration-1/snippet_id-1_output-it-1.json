@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical (new thread for test, try-finally for cleanup). Nesting: Deep (4 levels: method > anonymous class > run method > try block), reducing flatness. Goal: Clear (`runTest` method name and parameters clearly indicate intent to run a test asynchronously). Length: Verbose due to anonymous class boilerplate; a lambda expression would be more concise. Inline Actions: Good (generally one distinct action per line). Reading Flow: Natural for asynchronous task setup, but the anonymous class definition is a large inline block that slightly interrupts the main method's flow.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code structure has a logical core (decision tree for 'kind') but is tangled by deep nesting (4 levels), which is the primary readability issue. The goal of setting a selected command based on 'kind' is discernible, yet obscured by verbose, repetitive static calls (e.g., `Model.getAggregationKind().get...()`) that contribute to unnecessary length and a disorganized reading flow. Inline actions are mostly fine (one per line).",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

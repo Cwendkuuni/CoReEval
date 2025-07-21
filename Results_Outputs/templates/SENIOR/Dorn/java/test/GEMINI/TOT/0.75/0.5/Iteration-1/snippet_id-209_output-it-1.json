@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code uses severe anti-patterns. The infinite `for` loop is a confusing, non-standard implementation for a polling wait. A `try-catch` block with an empty `catch` swallows exceptions, hiding errors and making debugging difficult. The use of `Thread.sleep` makes the test brittle and inefficient. The code's intent is obscured by this poor structure, reducing clarity and maintainability.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

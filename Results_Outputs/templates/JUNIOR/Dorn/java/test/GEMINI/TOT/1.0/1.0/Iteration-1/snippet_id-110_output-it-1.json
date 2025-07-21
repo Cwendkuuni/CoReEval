@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is low due to severe code duplication; the polling `for` loop logic is repeated verbatim. This should be a helper method. The use of an empty `catch` block is a major flaw, as it silently swallows exceptions. The code also suffers from magic numbers for timeouts (90, 1000, 30000) and hardcoded string locators (XPath, link text), making it brittle and difficult to maintain or understand without deep inspection.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Excellent structure and indentation. Method/variable names like `getSqlTypeCode`, `sqlTypeCode` are clear. However, `getValue()` is generic. A key readability issue is the ambiguous internal call to `getSqlTypeCode()` in the `if` statement (is it a field accessor? recursion?) and its inefficient repetition. The complete lack of comments for this potentially complex validation and for Hibernate-specific calls significantly hinders understanding. Exception messages are informative.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

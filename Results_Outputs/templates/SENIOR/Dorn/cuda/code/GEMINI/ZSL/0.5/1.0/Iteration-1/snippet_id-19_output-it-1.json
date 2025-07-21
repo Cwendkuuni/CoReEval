@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The use of 'goto' significantly impairs control flow readability, despite performance justifications. Variable 'a' lacks clarity. Comments address GPU-specifics like endianness and memory optimization, which is good. The byte-swap logic is dense. Overall structure is hard to follow due to 'goto', impacting maintainability. The memory access `DEVICE_Hashes_32[...*2]` raises some questions about data structure if it's meant to be an array of 32-bit hashes.",
-  "groundtruth_score": 3.0655736923,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

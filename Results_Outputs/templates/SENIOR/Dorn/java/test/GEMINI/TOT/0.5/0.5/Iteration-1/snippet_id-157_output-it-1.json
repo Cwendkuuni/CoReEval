@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The score is low due to multiple readability issues. The code relies on brittle, hardcoded XPath locators and magic numbers (e.g., `30000`, `label = 2`), making it difficult to understand and maintain. Repetitive calls to `waitForPageToLoad` and `loadRequiredJavaScriptModules` obscure the core test logic. The control flow is confusing, featuring an obscure `label = 2; continue;` statement and a crude infinite loop for a timeout.",
-  "groundtruth_score": 3.4016394615,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

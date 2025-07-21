@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Clear naming (`executionMinTime`), good structure with `try-finally` for lock management, and helpful Javadoc. Readability is moderately impacted by the compact CAS (Compare-And-Set) loops for min/max updates (e.g., `for(...; (cond) && !compareAndSet(...); ...)`). While a standard pattern for concurrent code and efficient, this form is less immediately obvious than simpler conditional updates. The comment about context switches for these loops adds a layer of advanced optimization rationale.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Code structure is linear but highly repetitive (waitForPageToLoad, loadRequiredJavaScriptModules). Readability suffers from hardcoded string locators (XPath), magic numbers/strings (\"30000\", \"selen01\"), and a complete lack of comments. The custom polling loop with an empty catch block is poor practice and obscures intent. While method names are clear, the lack of abstraction (e.g., Page Objects) hinders overall clarity and maintainability.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

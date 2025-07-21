@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Kernel uses shared memory and clear thread indexing, positive for CUDA. However, readability is severely hampered by an excessive number of individually named local variables (e.g., p0-p15, b0-b15) instead of arrays, leading to extremely long parameter lists in function calls. Lack of comments for complex logic and macro usage further reduce clarity. The host-side `copyDCCDataToConstant` function is more readable.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

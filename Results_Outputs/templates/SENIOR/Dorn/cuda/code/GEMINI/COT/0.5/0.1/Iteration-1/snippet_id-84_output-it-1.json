@@ -1,7 +1,0 @@
-{
-  "score": "9/20",
-  "reasoning": "The code, likely a macro body for a SHA1 kernel, suffers from several readability issues. Naming is mixed: `a-e` are terse (SHA conventional), constants like `SHA1_Candidate_Device_...` are verbose. `b0-b15` are acceptable for internal buffers. Structure is a dense block; array indexing `X*C+i` is less clear than 2D. Indentation is mostly good, but one line has multiple statements. The complete absence of comments is a major flaw for complex crypto code. The block is long, and functions like `clearB0toB15` taking many arguments reduce call-site readability.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": "N/A",
-  "likert_category": "invalid"
-}

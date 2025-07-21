@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code structure is logical with a standard try-catch, and nesting is flat (2 levels). Code length is concise. However, 'Understandable Goal' and 'Reading Flow' are significantly hampered by the ambiguous `getSqlTypeCode()` call within the `if` statement; its target (recursion, field getter?) is unclear, causing confusion and requiring external context. 'Inline Actions': the line `type.sqlTypes(mapping)[getTypeIndex()]` is dense with multiple operations.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

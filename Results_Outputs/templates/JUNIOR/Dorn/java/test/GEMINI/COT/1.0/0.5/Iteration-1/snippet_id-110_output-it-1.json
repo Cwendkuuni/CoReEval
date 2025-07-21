@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code suffers from poor structure due to significant repetition; the wait logic is duplicated and should be in a helper method. It uses brittle string locators and 'magic numbers' instead of constants. A major flaw is the empty catch block, which swallows exceptions, making debugging difficult. The explicit `Thread.sleep` is an anti-pattern. Lack of comments and inconsistent formatting further reduce readability. Naming is the only acceptable aspect.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

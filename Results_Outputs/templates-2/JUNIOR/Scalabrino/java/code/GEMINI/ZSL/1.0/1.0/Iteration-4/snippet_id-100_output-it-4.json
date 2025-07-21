@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "High-level code structure is logical (session work), but internal logic within `execute` is tangled by verbose, repeated calls. Nesting is moderate due to an anonymous class and a try-catch block. The goal (DDL: drop/create table) is clear. Code length is poor as lines in `execute` are excessively long. Inline actions criterion is heavily violated; multiple complex actions (deep method chaining, casting) occur per line, e.g., `((SessionImplementor)session).getTransactionCoordinator()...`. This disorganizes reading flow, making database operations difficult to follow quickly.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

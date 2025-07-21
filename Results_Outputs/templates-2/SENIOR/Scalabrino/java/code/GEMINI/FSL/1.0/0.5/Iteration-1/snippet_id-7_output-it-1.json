@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The goal is very clear from the name and Javadoc. The code has a logical structure: check cache, attempt primary load, then iterate through fallbacks. The main readability issue is the nesting, which goes 3 levels deep inside the fallback `catch` block. This complicates the reading flow. Code length is acceptable for robust error handling. Actions are cleanly separated on individual lines.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

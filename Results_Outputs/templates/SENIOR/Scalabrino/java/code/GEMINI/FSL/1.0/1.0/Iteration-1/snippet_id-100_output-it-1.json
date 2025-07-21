@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Good method name and indentation. However, readability is extremely low due to massive, repetitive chained method calls (e.g., `...getJdbcCoordinator()...`) accessing deep framework internals. This creates high cognitive load, violates the Law of Demeter, and makes the code fragile. Lack of comments for such complex, low-level database operations compounds the issue.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

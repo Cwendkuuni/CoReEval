@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code structure is logical with a clear goal (finding an expected exception for a test method), but it could be more concise (less nested) and more readable (one action per line). For example, the code could be refactored like below:  ``` Test annotation = method.getAnnotation(Test.class); Class<? extends Throwable> expectedException = null;  if (annotation!= null) {     if (annotation.expected()!= None.class) {         expectedException = annotation.expected();     } }  return expectedException; ``` This code has a clearer reading flow and the actions are separated into individual lines, making it easier to understand. However, it remains score 15 due to still having some nesting.",
-  "groundtruth_score": 2.7768595041,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

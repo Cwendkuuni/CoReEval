@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Readability is severely hampered by a confusing control flow, indicated by a disconnected `case` label and an obscure `continue`, suggesting a fragile, `goto`-like pattern. The code is littered with magic values (e.g., `_125_status`, `90`). A critical flaw is the empty `catch` block, which completely hides errors. The use of `Thread.sleep` instead of explicit waits is an unreliable anti-pattern, making the test brittle.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

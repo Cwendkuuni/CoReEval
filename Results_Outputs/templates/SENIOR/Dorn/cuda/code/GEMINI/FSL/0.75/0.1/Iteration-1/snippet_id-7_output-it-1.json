@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Extremely confusing macros: 'SH' used for shared memory declaration and as an access macro referring to 'sh' (potential name collision/typo). The declaration `__shared__ cudafloat SH(32,32)` is syntactically ambiguous. Probable out-of-bounds shared memory access via 'tx' if blockDim.x=32 (implied by 'blockIdx.x*32'). No comments for complex logic. Undefined external macros ('KERNEL', 'HMATRIX') and terse names ('MD') further reduce clarity.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

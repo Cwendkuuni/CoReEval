@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Primarily host code, so kernel-specific factors (organization, indexing, sync) are N/A. Naming is clear (e.g., `set_inViewMatrix`). However, readability suffers from dense matrix assignments, inconsistent formatting, and use of deprecated `cutil_inline.h`. C-style memory management for temporaries is verbose. Lacks GPU-specific comments for data intended for device use. `iDivUp` is a useful utility.",
-  "groundtruth_score": 3.2063491344,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

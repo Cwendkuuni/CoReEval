@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Naming is excellent (e.g., `executionMinTime`). Structure with `try-finally` for `readLock` is sound. Indentation is consistent. Javadoc and lock comments are very good; one inline comment (`// Less chances for a context switch`) is slightly vague. Method is short. The main readability challenge is the dense `compareAndSet` loop pattern for atomic min/max updates; it's efficient but requires familiarity with concurrency primitives for quick comprehension.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

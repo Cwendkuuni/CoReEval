@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure: Logical for polling (try-check, break, sleep). Nesting: Flat (if within try). Goal: Waiting for element is clear. However, the empty `catch (Exception e)` makes robust error handling ambiguous by silently ignoring all exceptions from the check, obscuring failure reasons and thus impacting full goal clarity. Length: Concise. Inline Actions: One main action per line. Flow: Natural for a polling step. The empty catch is the primary readability detractor.",
-  "groundtruth_score": 3.1020407677,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

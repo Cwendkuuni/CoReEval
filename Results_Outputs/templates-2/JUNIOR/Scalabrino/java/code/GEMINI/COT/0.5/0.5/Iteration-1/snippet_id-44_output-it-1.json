@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Structure: Logical (lookup, search, cache). `contains(cls)` then `get(cls)` is confusing for Map key logic, tangling 1st check.\n2. Nesting: Acceptable at 3 levels, not excessively nested.\n3. Goal: Javadoc clarifies (class/interface lookup, caching). `contains` creates ambiguity for Map key check in 1st `if`.\n4. Length: Concise, fitting functionality.\n5. Actions: Mostly one clear action/line.\n6. Flow: Mostly natural. `contains` for Map key check in 1st `if` disrupts, requiring inference.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

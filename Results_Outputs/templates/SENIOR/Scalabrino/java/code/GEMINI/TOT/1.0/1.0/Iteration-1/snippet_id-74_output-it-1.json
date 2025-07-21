@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low readability due to: 1. Naming: Non-standard leading underscores. 2. Structure: A single, excessively long boolean expression for all comparisons. 3. Indentation: Inconsistent, especially early. 4. Comments: Absent for complex logic. 5. Complexity: High, with many conjoined checks. 6. Clarity: Very poor; difficult to verify correctness. Specific risks include potential NullPointerExceptions (e.g., `_foo.getKey()`, `custom[0]`, object `.equals` calls without robust null safety) and unsafe array access.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

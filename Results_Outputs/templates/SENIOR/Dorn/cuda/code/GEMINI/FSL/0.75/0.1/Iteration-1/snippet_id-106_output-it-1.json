@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Kernel name `CenterAttribution` is clear, formatting good, core logic simple. However, readability is severely impacted by: no in-kernel comments; an incomplete host wrapper; and critically, thread indexing (`idnx`, `wBlocks=1` from host) that implies massive redundant computation (`blockDim.x` threads doing identical work per row `idny`). This suggests a flawed parallel strategy, confusing the reader.",
-  "groundtruth_score": 2.8670520782,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "1. Structure: Logical (guard clause, then loop for string building).\n2. Nesting: Flat main flow; however, complex ternary operators (especially as arguments to `selectFragment`) create dense, implicit nesting, reducing clarity.\n3. Goal: Clear, thanks to an explicit Javadoc comment and descriptive method name (`selectString`).\n4. Length: Moderate line count. Density from complex ternary expressions makes some lines feel long and hard to parse.\n5. Inline Actions: High. Ternary operators pack multiple conditions, assignments, method calls, and casts into single lines, significantly hurting readability (e.g., `next` assignment, `selectFragment` arguments).\n6. Flow: Overall top-down and logical, but severely disrupted by dense lines with complex inline ternaries, which require careful, non-linear parsing.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

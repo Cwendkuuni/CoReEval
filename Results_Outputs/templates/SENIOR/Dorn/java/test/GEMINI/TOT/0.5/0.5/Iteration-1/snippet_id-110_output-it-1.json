@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is poor due to significant code duplication in the wait loops; this logic should be in a reusable helper method. The code is littered with magic strings for locators and timeouts, making it brittle and hard to maintain. A critical flaw is the empty catch block, which dangerously swallows exceptions and hides potential failures, severely hindering debugging and reliability. The structure lacks abstraction.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

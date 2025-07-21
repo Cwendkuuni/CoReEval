@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code structure is tangled: two near-identical loops have confusing internal logic. When a property's explicit access type matches the map it's sourced from, it's added to the *other* map. Nesting is good (flat). The goal, suggested by name/comments (handle explicit JPA Access), becomes ambiguous due to the implementation's obscure map operations and mismatched log messages. Code is unnecessarily long due to this duplication. Inline actions are fine (one per line). Reading flow is disorganized by the counter-intuitive logic, making it hard to follow the intended data transformation.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

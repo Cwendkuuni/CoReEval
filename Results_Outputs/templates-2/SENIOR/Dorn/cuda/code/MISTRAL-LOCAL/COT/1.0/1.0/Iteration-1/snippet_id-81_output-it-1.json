@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Kernel structure: Logical partitioning of GPU tasks but with nested If-statements for condition checks (partially mitigated by the reuse of common variables).\nNesting: Deeply nested loops with no clear pattern for readability (multiple nested sub-expressions on both threads and blocks).\nUnderstandable Goal: Kernel purpose is somewhat clear but needs clearer comments or function naming to fully understand its role within the larger system.\nCode Length: Kernel length is manageable but could benefit from better function decomposition to improve maintainability.\nInline Actions: Multiple GPU actions are performed per line, making the code harder to reason about.\nReading Flow: The flow of the code is tangled due to the nested structures and unclear thread/block indexing.",
-  "groundtruth_score": 3.0114941597,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Kernel organization is unclear due to the repetitive use of CUDA_SSHA_KERNEL_CREATE, lack of descriptive names for kernels. The code could benefit from better formatting, especially around the for loop and kernel creations. The use of shared variables could be clarified with relevant comments. Memory access patterns are not explicitly shown, but the code seems to be accessing shared memory for passwords, salts, and bitmaps. Thread/block indexing is not used, which could be improved for better parallelism. Synchronization is not clear, as there are no explicit synchronization points shown.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

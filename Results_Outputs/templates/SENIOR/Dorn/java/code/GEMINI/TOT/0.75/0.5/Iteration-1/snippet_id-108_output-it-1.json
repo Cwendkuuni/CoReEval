@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Score reflects moderate readability. While most getters/setters are clear, `lSequenceNo` uses an outdated prefix. The `toString()` method is the main concern: the literal 'cn' is cryptic, string concatenation is difficult to parse, and it contains a magic number (32767) for parameter truncation. Additionally, the Javadoc for `sendAZID()` has an unhelpful empty @return tag. These issues reduce clarity and maintainability.",
-  "groundtruth_score": 3.0398230553,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

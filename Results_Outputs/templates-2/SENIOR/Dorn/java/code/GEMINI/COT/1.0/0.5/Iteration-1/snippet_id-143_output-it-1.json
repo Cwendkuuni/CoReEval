@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "1. Structure: Tangled. The empty `catch (Exception e)` is a severe anti-pattern that swallows all errors, making the code's behavior unpredictable and hard to debug. 2. Nesting: Moderately deep for a simple polling action (if inside try inside a loop). 3. Goal: The goal to wait for an element is understandable, but the implementation is fragile. 4. Length: The poll-sleep pattern is verbose. 5. Inline Actions: Fine. 6. Flow: Disorganized. The empty catch breaks the flow.",
-  "groundtruth_score": 3.383620739,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

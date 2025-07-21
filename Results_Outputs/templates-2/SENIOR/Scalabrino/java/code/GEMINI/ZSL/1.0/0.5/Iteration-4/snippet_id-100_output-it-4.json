@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Understandable goal (drop/create 'Point' table). Nesting is moderate (anonymous class, try-catch) and acceptable. However, code structure within `execute` is tangled by extremely long, repetitive method chains (e.g., `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()`). These chains result in unnecessarily long lines with multiple inline actions, severely disrupting reading flow and making core DB operations hard to follow.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

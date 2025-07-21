@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low readability due to hardcoded, brittle XPath locators and magic strings instead of constants or Page Objects. Custom wait loops (`for ;;`) with empty `catch` blocks obscure intent and hide errors; Selenium's Explicit Waits are clearer. Lack of comments and the unclear purpose of `RuntimeVariables.replace` hinder understanding. The structure is linear and repetitive, lacking clear separation of test steps or actions.",
-  "groundtruth_score": 2.9604520798,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

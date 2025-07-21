@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Most of the code consists of clear, sequential setter calls with minimal nesting and good inline actions. However, readability is significantly impacted by two consecutive `if` statements for `customPersisterClassName`. The first (using `StringHelper.isNotEmpty` and `currentBindingContext`) is effectively overwritten by the second (using `!= null` and `metadata`) when the class name is non-empty. This makes the structure tangled, the goal of this section highly ambiguous, disrupts reading flow, and adds confusing length.",
-  "groundtruth_score": 2.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

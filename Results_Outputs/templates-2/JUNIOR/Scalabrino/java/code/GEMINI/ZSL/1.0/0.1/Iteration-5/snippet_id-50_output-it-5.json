@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code structure is logical with a re-entrancy guard. However, readability suffers from deep nesting (4 levels for core logic). The goal of updating UI selection is fairly clear. Code length is moderate. A major issue is the `rowItem` assignment, which crams multiple actions (method calls, casting) onto one line. This, deep nesting, and state flags like `updatingSelectionViaTreeSelection` disrupt reading flow, making it disorganized.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

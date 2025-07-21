@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure is logical (try-get-validate-return). Nesting is flat (max 2 levels), which is good. Goal (get SQL code, validate) is discernible but initially obscured by ambiguous naming: `getSqlTypeCode()` called within `getSqlTypeCode(Mapping mapping)` implies an overloaded method (likely a getter for an `Integer` field, given the null check), confusing the reader. Length is concise. Inline actions are mostly fine; `getValue().getType()` is acceptable, but `getSqlTypeCode()` is called twice in the `if`. Reading flow is hampered by this name collision, requiring deduction.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming and indentation are good. The primary readability issue is the long `if-else if` chain, which increases cyclomatic complexity and makes the code verbose; a switch or map dispatch would be preferable. String concatenations for SQL fragments are less ideal than alternatives. Some conditional checks are repeated across branches. A commented-out line of code is present. Despite these, the method's purpose is fairly clear due to descriptive names.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

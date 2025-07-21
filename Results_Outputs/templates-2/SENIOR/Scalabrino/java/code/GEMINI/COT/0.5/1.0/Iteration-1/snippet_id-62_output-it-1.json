@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical (lock, atomic updates, unlock). 2. Nesting: Flat. 3. Understandable Goal: Clear (Javadoc/name). 4. Code Length: Concise (atomic ops, CAS). 5. Inline Actions: CAS `for` loops are dense, packing multiple ops (get, compare, set, re-get) in their header, not strictly one action/line. 6. Reading Flow: Mostly natural; CAS loops need careful parsing but are idiomatic for experts. Comments clarify lock strategy.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

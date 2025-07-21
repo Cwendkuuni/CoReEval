@@ -1,7 +1,0 @@
-{
-  "score": 15,
-  "reasoning": "The test method name indicates high readability and is clear about its intent to verify fetch join allowed in subqueries. The use of variables is explicit, and the comment justifies the expected behavior when a `QueryException` is thrown. However, there is a minor issue with 'a1' being re-used in the from clause which could confuse readers into mistakenly thinking that 'a1' might be a different 'Animal'. Also, using 'openSession()' and 'closeSession()' implies these are generic methods which might not be the case. Improved indentation would further enhance readability.",
-  "groundtruth_score": 4.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

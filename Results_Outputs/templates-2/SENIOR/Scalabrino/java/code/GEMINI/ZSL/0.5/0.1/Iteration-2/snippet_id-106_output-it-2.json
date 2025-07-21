@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code Structure: Logical; it first determines locking strategy and fetches prior state if needed (isImpliedOptimisticLocking block), then selects appropriate SQL (if-else for deleteStrings), and finally executes deletes in a loop. Nesting: Flat; maximum nesting depth is 2 (an 'if' within an 'if'). Understandable Goal: Clear; the method name 'delete' and Javadoc, along with Hibernate-specific types, indicate entity deletion with optimistic locking handling. Code Length: Concise; the length is justified by the conditional logic for locking and SQL generation. Inline Actions: Good; mostly one action per line. The boolean assignment for 'isImpliedOptimisticLocking' is compact and readable. Reading Flow: Natural; progresses from setup, to decision-making for SQL strings, to execution. Comments clarify complex sections.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

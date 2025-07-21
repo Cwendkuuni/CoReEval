@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "1. Code Structure: Starts logical for argument iteration, but the handling of `--filter` options becomes tangled within nested conditions.\n2. Nesting: Severe; reaches up to 6 levels deep (e.g., inside `--filter` logic), which is the primary impediment to readability.\n3. Understandable Goal: Clear; the method `parseOptions` aims to parse command-line arguments, which is evident.\n4. Code Length: The line count is acceptable for its purpose, but the logic becomes dense due to deep nesting, making it feel longer.\n5. Inline Actions: Good; most lines perform a single, clear action.\n6. Reading Flow: Disorganized; the deep nesting, multiple conditional branches, early returns, and a `break` statement make the logic flow difficult to trace.",
-  "groundtruth_score": 2.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is mostly clear (e.g., `attrib_center`, `output_width`), though `idnx` is calculated but unused in the kernel. Structure: kernel/host separation is standard, but the host wrapper `KernelCenterAttribution` is critically incomplete as it lacks the kernel launch call, severely impacting its utility and understandability. Indentation is consistent. A good license header is present, but functional comments explaining kernel/host logic are absent. Functions are short and their inherent complexity is low. The incompleteness of the host function is the main detractor from a higher score.",
-  "groundtruth_score": 2.8670520782,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code readability is low due to repetitive polling loops with silent exception handling, unclear naming (magic strings/locators like `_126_keywords`, `//strong/a`), and a complete lack of comments. Hardcoded waits (`Thread.sleep`, `waitForPageToLoad`) and brittle XPath locators hinder maintainability and understanding. The purpose of `RuntimeVariables.replace(\"\")` is obscure. Structure is flat, lacking clear separation of test steps.",
-  "groundtruth_score": 3.5026738644,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Code shows some good CUDA practices: `DEVICE_` prefix for device memory, use of shared memory, `__align__`, `cudaMemcpyToSymbol`, and clear 1D thread indexing. The `copyDCCDataToConstant` host function is clear. However, the kernel's readability is very low due to a massive number of individual variables (p0-p15, b0-b15) instead of arrays/structs. This leads to extremely verbose and error-prone function calls. Lack of comments and kernel logic within a macro also detract.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

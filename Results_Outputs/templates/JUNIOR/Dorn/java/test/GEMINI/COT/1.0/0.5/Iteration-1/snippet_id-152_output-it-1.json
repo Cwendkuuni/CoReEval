@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Step 1: Naming is poor. While some variables are clear (`suborganization2Present`), the use of a generic `label` variable for flow control is confusing. The code is filled with 'magic strings' for brittle XPath locators and 'magic numbers' for timeouts, which should be named constants.\nStep 2: The structure is extremely problematic. The presence of `case 3:` and `label` assignments suggests a `switch` inside a loop, a `goto`-like pattern that is very difficult to follow and maintain. There is also significant code repetition (`waitForPageToLoad`, `loadRequiredJavaScriptModules`).\nStep 3: Indentation is consistent within the snippet, but the deep initial indent suggests heavy nesting. Formatting is otherwise acceptable.\nStep 4: There are no comments. The complex logic, obscure XPath locators, and unconventional control flow desperately require explanation.\nStep 5: The snippet points to a very long and complex method. The convoluted control flow (`if`/`case`/`label`) creates extremely high cognitive complexity, making the code hard to read, debug, or modify.",
-  "groundtruth_score": 2.7991967201,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

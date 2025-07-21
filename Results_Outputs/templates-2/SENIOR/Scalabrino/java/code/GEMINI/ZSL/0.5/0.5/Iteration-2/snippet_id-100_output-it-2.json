@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code Structure: Logical overall (session management, DB work), but the `Work` implementation is tangled by verbose, repeated internal API access. Nesting: Moderately deep (method > anonymous class > method > try), adding some complexity. Understandable Goal: Clear; method name and SQL \"drop/create table Point\" make the purpose evident. Code Length: Unnecessarily long; lines are dominated by repeated, verbose chains like `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()...`. Inline Actions: Lines are dense, with many chained calls to achieve one main action, reducing clarity. Reading Flow: Disorganized; severely disrupted by the extremely long and repetitive method call chains, making it hard to parse.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

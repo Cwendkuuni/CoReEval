@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Step 1: Naming is largely clear (e.g., `afterSessionFactoryBuilt`, `session`), though `st` is terse. Step 2: Structure is severely impacted by long, deeply chained calls to Hibernate internals (e.g., `...getTransactionCoordinator().getJdbcCoordinator()...`), violating the Law of Demeter and creating high coupling. Step 3: Indentation is consistent, but these chains result in excessively long lines, harming readability. Step 4: Crucially, no comments explain the complex, low-level database operations or the ignored exception. Step 5: Overall complexity is high due to this direct use of internal APIs and dense logic within the anonymous class.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical loop/conditional. `oldAction` use for its key is slightly tangled if `newActions[i].getKey()` suffices, adding indirection. Nesting: Good, relatively flat (1 loop, 1 if-else level). Goal: Clear from Javadoc and method name (save shortcuts). Length: Verbose; conditions are long, and `Configuration.makeKey(...)` is called repeatedly with the same argument. Inline Actions: Mostly 1 action/line, which is fine. Flow: Natural loop structure, but complex boolean conditions impede smooth reading without relying on comments.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

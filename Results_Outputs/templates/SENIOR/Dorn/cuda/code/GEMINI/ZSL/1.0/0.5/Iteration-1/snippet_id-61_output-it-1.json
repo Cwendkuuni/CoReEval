@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code employs recognizable CUDA patterns (shared memory reduction, `__syncthreads`, grid-stride loop) and consistent formatting. However, the complete absence of comments severely hinders understanding of the complex indexing (e.g., for `weights`, `nSelAct`), the role of variables like `iw`, `m`, and the overall algorithm. Opaque macros (`NEURON`, `PATTERN`) and external functions (`SumBeforeWarp`, `CUDA_SIGMOID`) further reduce clarity. Memory access patterns are non-trivial.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

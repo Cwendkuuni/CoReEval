@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; method override uses a builder with an anonymous `Integrator`. 2. Nesting: Moderate but clear; `builder.with(new Integrator() { methods })` creates acceptable depth for the pattern. 3. Goal: Clear; integrates a `CustomLoadListener` for `EventType.LOAD`. 4. Length: Concise for the functionality; anonymous class adds some boilerplate but core logic is short. 5. Inline Actions: Good; mostly one action/line, `getService().prependListeners()` is a clear single logical step. 6. Flow: Natural; follows standard Java/framework patterns for extension. Overall very readable.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

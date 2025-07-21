@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "This code lacks clear GPU kernel structure - it's actually CPU code (write_data/trim_spectrum functions) with no CUDA kernels present. While it has reasonable nesting and line organization, it completely fails as CUDA code since it contains no device functions, no kernel launches, no thread/block organization, and no GPU memory management. The code appears to be sequential CPU operations.",
-  "groundtruth_score": 2.3854749203,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

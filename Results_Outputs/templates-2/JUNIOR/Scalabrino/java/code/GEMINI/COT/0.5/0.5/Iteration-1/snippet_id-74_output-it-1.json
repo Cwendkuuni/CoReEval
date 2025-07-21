@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "1. Structure: Logical `equals` intent; `_bytes` check separate. Bugs impact clarity.\n2. Nesting: `_bytes` part 3 levels; main return flat. Moderate.\n3. Goal: Clear `equals` intent, but severe NPE bugs in impl.\n4. Length: Very long. Verbose, NPE-prone null-checks (e.g. `A==B||A.equals(B)`) over `Objects.equals()`. Comments.\n5. Inline Actions: Guard clauses (`if(...)return;`) & dense return lines.\n6. Flow: Sequential, but massive, repetitive, buggy return hard to verify.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

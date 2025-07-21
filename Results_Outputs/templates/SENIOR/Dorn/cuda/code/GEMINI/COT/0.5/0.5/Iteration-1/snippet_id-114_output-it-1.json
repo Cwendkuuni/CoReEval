@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Naming is mostly clear (e.g., `LoadPasswordAtPosition`), but generic `b0-b15`, `p0-p15` reduce clarity despite potential crypto context. Structure relies on macros (e.g., `CUDA_SSHA_KERNEL_CREATE`) obscuring the full picture; function calls are modular but suffer from extremely long argument lists, hindering readability. Indentation is largely consistent. Comments are sparse, critically lacking in the main processing loop to explain SHA-1 steps and `bX` variable usage. `copySSHADataToConstant` is well-structured. Complexity is moderate, amplified by opaque macros and verbose parameter lists.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

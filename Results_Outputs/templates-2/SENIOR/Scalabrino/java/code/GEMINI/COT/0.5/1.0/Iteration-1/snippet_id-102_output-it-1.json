@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical `if-else` structure; `if` handles the success case, `else` handles the error case by gathering details and throwing an exception. 2. Nesting: Flat, with only a single `if-else` block, avoiding deep nesting. 3. Understandable Goal: Very clear, thanks to the comprehensive Javadoc explaining the purpose and the method name `checkNoUnresolvedActionsAfterOperation`. 4. Code Length: Concise. The `else` block has several lines, but they are dedicated to extracting specific information needed for a detailed exception, which is justified. 5. Inline Actions: Mostly one distinct action or assignment per line. Chained calls like `.iterator().next()` are used for data retrieval but are assigned to well-named variables, maintaining clarity. 6. Reading Flow: Natural and top-down. The logic progresses from a general check (`isEmpty`) to specific data retrieval for error reporting.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

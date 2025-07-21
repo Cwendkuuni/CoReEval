@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Low score due to: 1. Complex, brittle XPath locators (e.g., `//span[@title='Actions']/...`) and magic element IDs (`_134_name`). 2. Complete lack of comments, making intent obscure. 3. Confusing control flow: `label = 2; continue;` (undeclared `label`, unclear loop context) and an empty infinite loop for timeout. 4. Repetitive calls to `waitForPageToLoad` and `loadRequiredJavaScriptModules`. 5. Unclear `RuntimeVariables.replace` usage with static strings. Overall, code is hard to understand and maintain.",
-  "groundtruth_score": 3.4016394615,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

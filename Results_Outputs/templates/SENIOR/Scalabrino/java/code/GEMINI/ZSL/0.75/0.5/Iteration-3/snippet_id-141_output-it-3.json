@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code is easy to read with clear naming (`PRIME`, `result`), simple control flow, and correct indentation. Logic is not complex. However, the chosen algorithm for combining hash codes (`result += ...; result *= PRIME; ...`) is non-standard for a `hashCode` method (deviating from the common `result = PRIME * result + c` pattern). This unusual approach, lacking explanatory comments, reduces overall clarity as it raises questions about its effectiveness and intent compared to idiomatic patterns.",
-  "groundtruth_score": 4.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

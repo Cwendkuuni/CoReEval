@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Host code exhibits good CUDA practices. Kernel/device naming is descriptive (e.g., `_gpu`, `_d`, `c_` prefixes) but some names are excessively long, slightly reducing scannability. GPU kernel organization (host-side) is clear: setup, symbol/texture binding, launch, sync. Formatting is consistent. GPU-specific comments for bindings are good; more on parameters/logic would help. Memory setup (symbols, textures) is appropriate. Thread/block indexing and synchronization are clear.",
-  "groundtruth_score": 2.4000000954,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

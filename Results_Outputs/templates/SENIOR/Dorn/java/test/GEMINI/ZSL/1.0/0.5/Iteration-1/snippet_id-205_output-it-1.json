@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Code suffers from extremely poor structure using a `while/switch/label` mimicking `goto`, making control flow very hard to follow. Naming includes magic numbers/strings (e.g., `_15_`, `30000`) and brittle XPath locators, obscuring intent. Repetitive code blocks (`waitForPageToLoad`, `loadRequiredJavaScriptModules`) indicate lack of abstraction. An empty exception catch block is bad practice. Absence of comments further reduces clarity. Overall readability is very low.",
-  "groundtruth_score": 2.8064515591,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

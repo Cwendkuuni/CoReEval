@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Kernel name OK. Uses shared memory tiling. Severely lacks comments for complex logic (e.g., `tx` variable, `SH`/`SVW` macros, `SH`'s transposed indexing). Shared memory access `SH(tx, ...)` with `tx=threadIdx.x+16` appears out-of-bounds for `SH(32,32)` if `blockDim.x=32` (derived from `blockIdx.x*32`), or implies an unstated `blockDim.x=16`. This ambiguity, dense code, and macro usage critically reduce readability. Magic numbers (`32`, `16`) also detract.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

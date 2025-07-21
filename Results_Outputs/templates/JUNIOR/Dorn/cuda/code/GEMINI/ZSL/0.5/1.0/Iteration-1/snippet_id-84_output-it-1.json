@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Uses macros (`CREATE_SHA1_CH_KERNEL`) for kernel generation, making direct kernel logic dense and less accessible. Naming is mostly descriptive but some parts are verbose/opaque. Formatting is consistent. Critically, zero comments make complex SHA1 steps, numerous variables (b0-b15), and `chain_index`'s CUDA thread mapping (unclear) very hard to follow. Memory access patterns are explicit. High internal complexity within the macro.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

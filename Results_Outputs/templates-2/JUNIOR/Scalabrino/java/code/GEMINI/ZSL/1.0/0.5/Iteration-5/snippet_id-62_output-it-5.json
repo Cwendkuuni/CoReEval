@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear (Javadoc, name), structure logical (try-finally), length concise, nesting minimal. These are strong positives. However, the `for` loops used for CAS operations are extremely dense. They violate 'One action per line' by packing initialization, multiple comparisons, `compareAndSet` (an action with side-effects), and update logic into single lines with empty bodies. This significantly hurts 'Reading Flow', making the core loop logic convoluted and unnatural to parse.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

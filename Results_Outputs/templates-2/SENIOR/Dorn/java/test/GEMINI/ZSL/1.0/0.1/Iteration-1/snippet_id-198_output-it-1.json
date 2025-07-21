@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Fails Arrange-Act-Assert; it's a monolithic script mixing actions and assertions. The purpose is unclear, testing multiple concerns like navigation and document upload. Assertions are scattered and their expected values are obscured by `RuntimeVariables.replace()`. The code is verbose, using a fragile custom `for` loop with `Thread.sleep` for waiting instead of a proper explicit wait. Fixture/setup logic is complex and embedded.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

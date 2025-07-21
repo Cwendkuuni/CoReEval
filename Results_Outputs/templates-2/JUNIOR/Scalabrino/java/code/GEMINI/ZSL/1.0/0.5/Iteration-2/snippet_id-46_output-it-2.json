@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code structure is somewhat logical for event handling but tangled by repeated `Designer.theDesigner()` calls. Nesting is 2-3 levels deep (`while` > `for` > `if`), reducing flatness and impacting flow. The goal `toDoItemsRemoved` is partially clear, but the `//source?` comment and specific `Poster` logic introduce ambiguity. Code length is moderate. Inline actions are good (mostly one per line). Reading flow is not entirely natural due to nested loops, the `anyInPoster` flag, and the `continue` statement.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

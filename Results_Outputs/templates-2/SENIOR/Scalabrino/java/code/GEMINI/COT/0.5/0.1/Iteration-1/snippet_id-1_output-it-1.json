@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical; a new thread is created to run the test, with a `try-finally` block ensuring `runFinished` is always called. Nesting: Moderately nested (4 levels: method -> anonymous class -> run method -> try block), which is common for this pattern but not perfectly flat. Goal: Clear; the method `runTest` aims to execute a `test` asynchronously and perform cleanup. Length: Concise for the task of creating/starting a thread with error handling; anonymous class adds some boilerplate. Inline Actions: Good, generally one distinct action per line. Reading Flow: Natural for asynchronous execution; the anonymous class definition is a standard Java idiom, though slightly interrupts the top-level flow.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "1. Structure: Logical (sequential ifs, early returns). 2. Nesting: Flat (single-level ifs). 3. Goal: Method name `isUnequivocallyNonDirty` is clear, but the first `if`'s action (`return entity.$$_hibernate_hasDirtyAttributes()`) likely conflicts if `$$_hibernate_hasDirtyAttributes` means 'is dirty', making its purpose ambiguous. 4. Length: Moderate. Several lines are very long due to deep method chaining (e.g., `customEntityDirtinessStrategy` init and usage), impacting conciseness. 5. Inline Actions: Lines with deep chaining pack multiple calls, reducing clarity slightly. 6. Flow: Disrupted by the first `if`'s potentially contradictory logic; otherwise, sequential and clear.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

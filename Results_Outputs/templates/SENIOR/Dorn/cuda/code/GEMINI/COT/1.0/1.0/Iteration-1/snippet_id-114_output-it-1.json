@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Step 1: Naming clarity is mixed; 'numberOfPasswords' is clear, but 'b0'-'b15', 'p0'-'p15' are obscure without deep context, hindering understanding. Step 2: Code structure is severely impacted by functions with extremely long parameter lists (e.g., passing 'b0' through 'b15' individually instead of as an array/struct). Macro usage (implied by '##length##' and '\\') creates indirection. Step 3: Indentation is mostly consistent within blocks, but long lines due to excessive parameters reduce clarity. Step 4: Comments are sparse, especially in the complex SHA1 processing loop, failing to explain the logic or cryptic variable roles. Step 5: The core loop exhibits high complexity due to cryptographic operations and verbose, low-level data manipulation passed via numerous individual parameters. Overall, readability is poor.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

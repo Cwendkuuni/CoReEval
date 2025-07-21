@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Good kernel name, but uses non-standard 'KERNEL' macro. Heavy reliance on numerous undefined critical macros (NEURON, OUTPUT_NEURON, NUM_OUTPUTS, etc.) makes thread/block indexing, memory access patterns, and overall parallelism strategy largely unintelligible. Lacks GPU-specific comments. Shared memory initialization for rms/bRMS is inefficient. Synchronization points are present but context is obscured.",
-  "groundtruth_score": 2.8010752201,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

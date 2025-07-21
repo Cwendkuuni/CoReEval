@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical: initial fragment append, conditional append for many-to-many, then super call. Nesting is flat with only one 'if'. Goal is clear from method name and ORM context. Code length is concise. However, 'Inline Actions' criterion is impacted: lines like `selectStatementBuilder.appendSelectClauseFragment(getQueryableCollection().selectFragment(...))` chain multiple method calls (actions) to build arguments, reducing clarity per action. This density also slightly affects 'Reading Flow', making lines harder to parse smoothly despite overall natural sequence. Score reflects this trade-off between conciseness and per-action clarity.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

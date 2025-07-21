@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Function and variable names (e.g., `set_inViewMatrix`) are clear. The overall logic for matrix construction is broken into understandable steps (rotate, scale, etc.) with guiding comments. However, readability is significantly reduced by the extremely dense formatting of `invViewMatrix` element assignments, making them hard to verify. The use of `calloc`/`free` for small temporary matrices is somewhat verbose. While host code, its CUDA context is clear from includes and helpers like `iDivUp`.",
-  "groundtruth_score": 3.2063491344,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

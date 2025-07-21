@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Uses fragile `Thread.sleep` instead of explicit waits. Employs infinite loops (`for ;;`) with manual timeouts, increasing complexity. Empty `catch` blocks dangerously swallow exceptions, hiding potential errors. Lacks comments explaining logic or magic numbers (1000, 30000, 90). Code structure is repetitive. String locators could be improved with constants/POM. Overall clarity and maintainability are low due to these anti-patterns.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

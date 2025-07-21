@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code has clear GPU kernel naming, organization, and relevant GPU-specific comments. Memory access patterns are somewhat readable, but the use of multiple arrays (DEVICE_Hashes, DEVICE_HashTable, sharedCharset, sharedBitmap, sharedLengths, constantSalts, constantSaltLengths) for different data types could be consolidated for better clarity. Thread/block indexing is clear. The formatting is consistent, but the use of abbreviations (e.g., CUDA_GENERIC_MD5, CUDA_SAFE_CALL) could be replaced with more descriptive names for improved readability. Synchronization is handled within the kernel, but it could be more explicit. Complexity is relatively high due to the nested loops and multiple functions calls.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

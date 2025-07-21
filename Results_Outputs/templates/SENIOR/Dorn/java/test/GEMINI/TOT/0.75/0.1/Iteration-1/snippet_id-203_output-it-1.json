@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "While naming is adequate, readability is severely impacted by multiple anti-patterns. The custom polling logic uses a non-idiomatic infinite `for` loop, a brittle `Thread.sleep`, and a magic number for the timeout. Most critically, the empty `catch` block dangerously swallows exceptions, hiding potential failures and making the test's behavior unpredictable and hard to debug. Modern explicit wait mechanisms would be far clearer.",
-  "groundtruth_score": 3.4795918465,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

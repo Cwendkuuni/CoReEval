@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical. Outer 'if' filters events based on source and property name; inner 'if' statements then handle specific event types (AddAssociationEvent, RemoveAssociationEvent) for stereotypes. This separation is clear. 2. Nesting: Moderately nested. The core logic is within two levels of 'if' statements, which is manageable but not perfectly flat. 3. Understandable Goal: Clear. The method aims to update a listener when a 'stereotype' property changes on a specific model element, by adding or removing listeners to the stereotype itself. 4. Code Length: Concise. The method is short and focused on its specific task without unnecessary lines. 5. Inline Actions: Mostly one logical action or condition check per line. Compound boolean expressions and chained calls like `Model.getFacade().isAStereotype()` are present, which is common but adds slight complexity to a single line. 6. Reading Flow: Natural. The code reads top-down, with an initial check followed by specific case handling. Comments aid understanding.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

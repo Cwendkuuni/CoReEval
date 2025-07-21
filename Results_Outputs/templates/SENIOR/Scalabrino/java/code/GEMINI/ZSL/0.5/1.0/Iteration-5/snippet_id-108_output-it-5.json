@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good naming (e.g., `CollectionPropertyNames`) and correct indentation. The main readability issue is the long `if-else if` chain, which increases cyclomatic complexity and makes the code harder to maintain; a Map of handlers or a switch statement could be a better structure. Some redundant checks (e.g., `!memberPersister.hasIndex()`, `cols.length!=1`) and a commented-out line are present. String concatenation for SQL-like syntax is functional but less ideal than alternatives.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

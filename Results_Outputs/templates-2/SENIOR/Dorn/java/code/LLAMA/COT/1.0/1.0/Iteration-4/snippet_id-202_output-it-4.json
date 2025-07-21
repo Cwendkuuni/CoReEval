@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The code structure is mixed with a clear separation between the SQL query construction and the database interaction, but the null checks and session handling can be considered as tangled. The nesting is relatively flat, which improves readability. The goal of the code is understandable as it aims to retrieve a list of SCProductVersion entities. However, the code length could be reduced by removing unnecessary else clauses. Inline actions are mostly one action per line, but some lines can be broken down further. The reading flow is mostly natural, but the null check in the finally block disrupts it. The users has to jump up to the line where 'list' was declared. Removing the unnecessary else clause and breaking down long lines can further improve the readability.",
-  "groundtruth_score": 3.0753769875,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

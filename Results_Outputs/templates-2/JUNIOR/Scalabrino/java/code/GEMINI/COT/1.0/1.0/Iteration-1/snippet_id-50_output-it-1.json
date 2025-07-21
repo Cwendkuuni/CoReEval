@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Structure: Logical (guard, loops for target/row iteration, UI update). `updatingSelection` flag for re-entrancy aids clarity.\n2. Nesting: Deep (4 levels), impacting clarity of the inner conditional logic checking `rowItem == target`.\n3. Goal: Clear; method `targetAdded` updates UI selection based on event. Swing context (Fig, TreeNode) implied.\n4. Length: Concise; appropriate for an event handler method of this nature.\n5. Inline Actions: Problematic; `rowItem` assignment involves multiple chained calls and casting on one line, significantly hurting readability. Other lines are mostly fine.\n6. Flow: Mostly natural top-down logic. The complex `rowItem` retrieval and the `updatingSelectionViaTreeSelection` local flag toggle slightly disrupt the reading flow.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

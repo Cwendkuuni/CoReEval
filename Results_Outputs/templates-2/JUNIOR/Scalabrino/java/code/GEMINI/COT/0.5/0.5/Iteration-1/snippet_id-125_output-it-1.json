@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical: initializes variables, checks conditions (stackTrace, stuckThread), then creates the appropriate exception. Not tangled.\n2. Nesting: Flat; maximum nesting depth is 1 (inside `if` statements), which is easy to follow.\n3. Understandable Goal: Clear from method name `createTimeoutException`. It generates a timeout exception, optionally including details about a stuck thread.\n4. Code Length: Concise for its functionality of creating potentially composite exceptions based on thread states. Not unnecessarily long.\n5. Inline Actions: Mostly one distinct action per line. The ternary operator and `String.format` are compact and acceptable as single logical steps in their context.\n6. Reading Flow: Natural top-down progression with clear conditional branches for different exception scenarios. The `thread.interrupt()` is a related side-effect, slightly impacting pure creation flow but contextually understandable.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

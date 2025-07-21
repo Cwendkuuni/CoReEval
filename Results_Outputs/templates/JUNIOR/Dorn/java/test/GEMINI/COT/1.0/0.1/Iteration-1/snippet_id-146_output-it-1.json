@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The structure is critically flawed, using brittle `Thread.sleep()` loops and empty `catch` blocks that swallow exceptions, making debugging extremely difficult. This fragile waiting logic is duplicated, indicating poor abstraction. The complete lack of comments fails to clarify the non-obvious implementation. While naming is mostly clear, the use of magic strings and numbers for locators and timeouts reduces maintainability and overall readability.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Step 1: Naming is mixed; `pass_length` is clear, but `b0-b15`, `p0-p15`, `a,b,c,d` are generic (though common in crypto). `incrementCounters##length##Multi` uses preprocessor concatenation, reducing direct readability. Step 2: Structure appears to be a macro body with a logical sequence (hash, check, increment). However, the numerous parameters to `CUDA_MD4` and `checkHashMulti` suggest high coupling and complexity. Step 3: Indentation is generally consistent, with multi-line argument lists reasonably formatted. Step 4: Complete absence of comments, which is critical for such specialized and parameterized code. Step 5: Snippet is short, but implies complex called functions due to many arguments. Preprocessor usage adds another layer of complexity. Overall, lack of comments and very long argument lists are major detractors.",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

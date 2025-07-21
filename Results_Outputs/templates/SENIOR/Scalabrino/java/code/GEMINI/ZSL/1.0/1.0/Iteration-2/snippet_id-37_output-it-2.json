@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code has good indentation and standard try-catch structure. Naming is mostly clear, but `getSqlTypeCode()` being the method name and also (presumably) a getter called within itself can be confusing. The `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` calls this getter twice, which is inefficient and less clear than using a local variable. Absence of comments (e.g., Javadoc) for a public method further reduces clarity regarding its contract and assumptions.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Uses non-standard naming (`_fields`) & inconsistent indentation. Commented-out code clutters. The main issue is flawed logic: object comparisons like `(a==b) || a.equals(b)` and direct `.equals()` on fields (e.g. `key`, `_foo.getKey()`) risk NPEs. `custom` array logic is unsafe. While some parts are clear (e.g., primitive comparisons), these critical bugs & the sheer length of the boolean expression severely impair overall readability & reliability.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

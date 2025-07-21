@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The consensus is that the code's **goal** of running a test asynchronously with cleanup is clear. Its **code structure** is logical for this task, employing an anonymous inner class and a robust `try-finally` block, though the anonymous class makes it less direct than modern alternatives. This contributes to **nesting** of 4 levels, which is moderate. **Code length** is concise for this specific pattern. **Inline actions** are good, with generally one distinct action per line. The **reading flow** is natural for an asynchronous operation followed by cleanup, with only a minor detour for the anonymous class definition.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

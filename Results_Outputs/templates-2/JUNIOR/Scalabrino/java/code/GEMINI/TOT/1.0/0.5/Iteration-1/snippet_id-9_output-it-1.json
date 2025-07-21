@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Consensus: Good readability. \n1. Code Structure: Logical event firing mechanism with lazy initialization of the event object. \n2. Nesting: Moderate; a `for` loop contains two nested `if` statements, which is manageable. \n3. Understandable Goal: Very clear, thanks to comprehensive Javadoc and a descriptive method name. \n4. Code Length: Concise and to the point. \n5. Inline Actions: Mostly one action per line; `((TreeModelListener) listeners[i + 1]).treeStructureChanged(e);` combines casting and a method call. \n6. Reading Flow: Generally natural for event handling. The `for` loop decrement (`i-=2`) is specific to `EventListenerList` (type/listener pairs) but understandable given comments and context.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

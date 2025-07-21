@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code has a clear kernel structure, with separate functions for different computations (e.g., reg_convertNMIGradientFromVoxelToRealSpace, reg_initialiseConjugateGradient). However, some function calls are deeply nested, violating the 'Nesting' criterion. The 'Understandable Goal' and 'Reading Flow' criteria are satisfied, as the variable names and comments indicate what each function is supposed to do. The 'Code Length' criterion is somewhat satisfied, as the code is generally concise but has some redundant computations (e.g., redundant cudaMemcpy calls). The 'Inline Actions' criterion is satisfied, as there are no instances of multiple GPU actions per line.",
-  "groundtruth_score": 4.1565656662,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

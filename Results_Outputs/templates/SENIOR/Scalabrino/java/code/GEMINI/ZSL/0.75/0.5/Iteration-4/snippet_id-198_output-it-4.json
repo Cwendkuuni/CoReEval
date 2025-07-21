@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code benefits from clear naming (e.g., 'optional' prefix for parameters) and correct indentation. The overall structure is logical with distinct branches. However, readability is notably reduced by a long conditional statement: `entityPersister.isInstance(...) && !entityPersister.getEntityMetamodel()...isVirtual() && ...isEmbedded()`. This chain of calls increases cognitive load and makes the condition hard to parse quickly. Extracting this logic or adding targeted comments would improve clarity.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Clarity is low due to an obscure control flow (implied state machine with `label`, `continue`, and `case 3:`). Numerous magic strings/numbers (locators, timeouts, state values like `3`) hinder understanding and maintenance. Swallowing exceptions in an empty catch block is poor practice. Lack of comments for this non-obvious logic and magic values further degrades readability. Some names like `label` are too generic.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

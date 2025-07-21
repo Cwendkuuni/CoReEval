@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Clear goal (Javadoc, names), logical structure (try-finally, atomic updates), flat nesting, and concise length. However, the `for` loops used for CAS operations are very dense, packing multiple complex actions and conditions into single lines with empty bodies. This significantly impacts 'Inline Actions' and creates a 'Reading Flow' that is unnatural and potentially confusing for those unfamiliar with this advanced concurrency idiom, making the logic appear dense.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

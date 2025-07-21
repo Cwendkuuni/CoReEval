@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "**Structure**: Logical, sequential processing of discriminator-related configurations. Each annotation concern is addressed in a dedicated block.\n**Nesting**: Flat; `if` statements are shallow (max 1 level), significantly aiding readability.\n**Goal**: Clear; method name (`processDiscriminatorProperties`) and parameter types (e.g., `XClass`, `Mappings`, `EntityBinder`) clearly indicate its purpose in configuring JPA/Hibernate discriminator settings from annotations.\n**Length**: Concise for its function; it handles several distinct annotation properties without excessive verbosity.\n**Inline Actions**: Mostly one action per line. The ternary operator for `discrimValue` is a bit dense, calling `getAnnotation` twice, slightly impacting immediate grasp.\n**Flow**: Natural and top-down. The logic progresses through different aspects of discriminator configuration (Column, Formula, Value, Options) in an easy-to-follow manner.",
-  "groundtruth_score": 2.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

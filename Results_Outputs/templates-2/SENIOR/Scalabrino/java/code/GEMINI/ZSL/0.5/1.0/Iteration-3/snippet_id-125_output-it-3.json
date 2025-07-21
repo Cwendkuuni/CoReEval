@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; creates main exception, then optionally a secondary for a stuck thread, combining if necessary. 2. Nesting: Flat; maximum nesting depth is 1 (within if/else). 3. Goal: Clear; method name `createTimeoutException` and logic are understandable. 4. Length: Concise; appropriate for the functionality, no unnecessary lines. 5. Inline Actions: Good; mostly one distinct action per line. Ternary and constructor arguments (e.g., `String.format`, `Arrays.asList`) are acceptable single conceptual steps. 6. Flow: Natural; reads top-to-bottom with clear conditional paths. Minor deduction for the `thread.interrupt()` side-effect in a 'create' method, though contextually understandable.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

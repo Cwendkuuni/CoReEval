@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code's readability is significantly hampered by the first conditional block. Assuming `$$_hibernate_hasDirtyAttributes` conventionally means 'returns true if dirty', its direct return for `isUnequivocallyNonDirty` is logically inverted, causing major confusion. Lack of comments for this complex, framework-heavy logic further reduces clarity. While indentation is good, the core ambiguity and dense Hibernate calls make it hard to follow confidently.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Good indentation is offset by severe flaws: cryptic macros (SVH, SH, _MD), no explanatory comments, and confusing commented-out alternatives. The `__shared__ cudafloat SH(32, 32);` declaration is ambiguous; with `SH(tx, threadIdx.y)` (tx up to 47), it implies a critical out-of-bounds bug. Complex logic, unclear variable names, and the undefined HMATRIX macro make the code exceptionally hard to read and verify for correctness.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

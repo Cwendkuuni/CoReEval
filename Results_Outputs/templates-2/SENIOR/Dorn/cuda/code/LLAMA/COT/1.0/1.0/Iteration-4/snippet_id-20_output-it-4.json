@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code has a clear and logical structure with a well-defined goal of performing a convolution operation on image slices. The kernel organization and modularization of code into smaller functions are efficient. However, excessive use of bus-words (e.g., cutilSafeCall, cufftSafeCall) may deter readability. Code indentation seems proper and line wrapping could be further improved. GPU logic flows naturally but spacing between bus-words occasionally interrupts readability. This code follows 50% of bus-word readability rules and has a commensurate loss of readability. Furthermore, although unnecessary kernel recursions are avoided, the code has modular breakthrough adherence in some parts. But main parts of convolution that are bus-word are joined with space that defers loss of expressibility. Still for having harmonic controls, better conditions will be Brazed.",
-  "groundtruth_score": 3.6844263077,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

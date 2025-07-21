@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Test Structure: Fails to follow Arrange-Act-Assert; it is a long procedural script with interleaved actions, waits, and assertions. Assertions: A single `assertTrue` is buried mid-script. Brittle `fail(\"timeout\")` logic within custom wait loops serves as a poor implicit assertion. Test Code Size: Very verbose due to custom `for` loops with `Thread.sleep`, an anti-pattern. Test Purpose Clarity: The specific goal is obscured by the long sequence of UI interactions.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

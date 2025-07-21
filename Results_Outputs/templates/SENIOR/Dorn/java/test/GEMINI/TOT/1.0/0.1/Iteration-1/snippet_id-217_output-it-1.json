@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Unclear control flow (`label`, `continue`, `case 3:`) and a critical empty `catch` block severely impact readability. Manual polling with `Thread.sleep` is inefficient and error-prone. Magic strings (e.g., `//select[@id='_125_status']`, `link=Advanced \u00bb`) and missing comments further obscure intent, making the code hard to understand and maintain. Some variable names are clear (`advancedVisible`), but others are generic (`label`).",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical (1). Nesting is mostly flat, with a single try-catch block (3.5). Understandable goal of retrieving SQL type code is clear (4). However, the code is a bit long due to exception handling (3). Each line performs a single action (4), and reading flow is generally natural, aside from some nesting (3). Reduction in score due to a potential issue with 'getSqlTypeCode() != null', which can throw a NullPointerException if it returns null and also being compared with another value in the same if condition.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code suffers from unconventional naming (_ prefix), inconsistent indentation, and an excessively long/complex boolean expression chain. Redundant null checks mixed with `.equals()` calls (e.g., `x == y || x.equals(y)`) are confusing and error-prone; `Objects.equals` is better. Commented-out code adds noise. Mixing similarly named primitives/wrappers (`_int`/`_integer`) reduces clarity. Overall structure is hard to parse and maintain.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

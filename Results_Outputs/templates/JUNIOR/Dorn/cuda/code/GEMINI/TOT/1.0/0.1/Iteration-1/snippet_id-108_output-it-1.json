@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The primary kernel-like macro suffers from extremely cryptic single-letter/numbered variable names (e.g., b0-b15, p0-p15, a,b,c,d) and a complete lack of comments, rendering its complex logic opaque. Functions within are called with excessively long parameter lists composed of these obscure variables. The use of C preprocessor macros for defining core logic, including token pasting (##length##), further diminishes clarity and maintainability. While a secondary host function (`copyDCCDataToConstant`) exhibits better naming and structure, the severe readability deficiencies in the main computational code heavily pull down the overall score.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

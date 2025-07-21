@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low. Uses complex, brittle XPath locators (e.g., `li[4]`) and magic strings/numbers (paths, timeouts, text). Employs poor waiting strategy (`Thread.sleep` in polling loops) with empty catch blocks, hiding errors. Lacks comments and clear structure (e.g., Page Objects). Unclear variable names (`_20_title`). Repetitive wait logic increases complexity and reduces maintainability. Overall clarity is significantly hampered.",
-  "groundtruth_score": 3.492307663,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

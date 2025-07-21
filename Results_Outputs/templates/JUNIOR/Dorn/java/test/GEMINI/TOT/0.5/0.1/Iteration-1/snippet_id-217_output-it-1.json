@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code suffers from extremely poor, goto-like control flow (label/case interaction), making it very hard to follow. An empty catch block dangerously swallows all exceptions, hindering debugging. Use of Thread.sleep instead of explicit waits is suboptimal for test stability and speed. Lack of comments exacerbates confusion around the complex structure. While some variable names are clear, these critical structural and practice flaws severely impair overall readability.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

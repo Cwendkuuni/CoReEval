@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical (async test execution with cleanup). Goal is clear (run test, then finish). Inline actions are good (mostly one per line). Reading flow is natural for the anonymous class threading pattern. However, nesting reaches 4 levels (method > anonymous class > run > try), which slightly impacts flatness. Code length is acceptable for this pattern, though lambdas would be more concise. The inline comment and commented-out line add minor clutter but explain context.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

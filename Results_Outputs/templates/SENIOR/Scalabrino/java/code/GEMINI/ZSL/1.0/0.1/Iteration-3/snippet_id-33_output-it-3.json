@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code is generally well-structured with clear Javadoc and mostly good naming (e.g., `getResultSet`, `limitHandler`). Indentation is standard. However, readability is significantly impacted by a long chained method call (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`), which violates the Law of Demeter, obscures dependencies, and increases cognitive load. Minor issues include abbreviations (`st`, `rs`) and inconsistent parameter casing (`autodiscovertypes`).",
-  "groundtruth_score": 4.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

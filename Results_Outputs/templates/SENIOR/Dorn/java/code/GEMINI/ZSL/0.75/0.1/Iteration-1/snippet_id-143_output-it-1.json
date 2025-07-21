@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Major readability flaw: an empty `catch(Exception e)` block dangerously swallows all errors, obscuring behavior and making debugging very hard. `Thread.sleep(1000)` is an anti-pattern for Selenium waits (use explicit waits). No comments explain these choices. Naming is clear and snippet indentation consistent, but deep initial indent suggests high nesting. Incomplete snippet lacks full structural context.",
-  "groundtruth_score": 3.383620739,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

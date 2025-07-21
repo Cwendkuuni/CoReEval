@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is very low due to significant code duplication in the polling wait loops. The use of empty catch blocks is a poor practice that hides errors. The test relies on brittle `Thread.sleep` calls and magic numbers, obscuring its logic. The code also appears incomplete, ending abruptly in a loop, which makes its purpose and state confusing. Naming is descriptive but cannot compensate for these major structural flaws.",
-  "groundtruth_score": 1.9914163351,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

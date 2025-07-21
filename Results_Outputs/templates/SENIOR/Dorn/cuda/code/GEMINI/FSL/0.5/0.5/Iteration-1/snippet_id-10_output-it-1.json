@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Kernel/variable names are clear, organization is logical with helpful comments. Formatting is consistent. Synchronization is explicit. However, indexing for shared memory and global thread IDs is dense due to tiling/halo logic. The convolution filter `c_Kernel` access pattern is particularly obscure without context on its memory layout. Heavy reliance on external macros for dimensions impacts standalone readability, though macro names are descriptive.",
-  "groundtruth_score": 3.3333332539,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

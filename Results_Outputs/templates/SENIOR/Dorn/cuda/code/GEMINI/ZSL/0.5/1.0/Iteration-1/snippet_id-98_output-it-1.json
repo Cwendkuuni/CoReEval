@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Clarity is severely hampered by the `checkHashMultiSHA1` function's excessive argument count (~27 vars), making data flow hard to trace. Generic single-letter and indexed variable names (b0-b15, p0-p15, a-e), while common in crypto, reduce general readability. Complete lack of comments for complex GPU logic is a major issue. `DEVICE_` prefixes and `sharedBitmap` naming are positives. Macros obscure direct logic.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Heavy reliance on macros (e.g., `DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG`) obscures actual kernel logic. Numerous opaque variable names (e.g., `p0-p47`, `b0-b15`) and an extremely long parameter list for `checkDuplicatedHashMultiLong` severely hinder comprehension. Critical CUDA details like thread indexing, memory access patterns, and synchronization are not visible in this snippet. Complete lack of comments exacerbates these readability issues.",
-  "groundtruth_score": 3.0562770367,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

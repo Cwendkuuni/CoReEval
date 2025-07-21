@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical for a lexer, but initial multi-declaration `int _ttype;...` is tangled. Unused `_saveIndex`. Nesting: Flat; `switch` cases are one level deep. Goal: Clear; `mHEX_DIGIT` and `case`s target hex digits. Length: Verbose with separate `case` blocks for digit/upper/lower hex. Inline Actions: Poor; first line `int _ttype;...` has multiple actions. Flow: Disrupted by initial multi-action line & unused `_saveIndex`. Naming (`_var`) less natural.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

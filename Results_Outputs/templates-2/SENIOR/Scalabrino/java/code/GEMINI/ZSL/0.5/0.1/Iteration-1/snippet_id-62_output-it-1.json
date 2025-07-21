@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Structure: Logical (try-finally for lock). Nesting: Flat, but `for` loops have dense, multi-part conditions effectively hiding logic. Goal: Clear from Javadoc and name. Length: Concise. Inline Actions: Poor; `for` loops cram get, complex compare, CAS, and re-get into their headers, violating one action per line. Reading Flow: Disorganized by unconventional `for` loops for CAS retries; a `while` or `do-while` would be more natural and easier to parse.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

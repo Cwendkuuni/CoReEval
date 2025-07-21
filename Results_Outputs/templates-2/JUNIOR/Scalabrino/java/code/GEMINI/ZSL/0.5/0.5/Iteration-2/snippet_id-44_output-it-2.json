@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical (fast lookup attempt, then detailed search). Nesting is acceptable (max 3 levels). Goal is mostly clear from Javadoc and method name, but the initial `lists.contains(cls)` (likely intending `containsKey` for a Hashtable key check) introduces ambiguity and a potential bug, hindering clarity. Code length is concise for the logic. Actions are generally one per line. Reading flow is mostly natural but stumbles on the initial conditional check due to the API usage. Good Javadoc helps overall comprehension.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

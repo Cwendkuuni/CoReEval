@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The provided code has a clear structure with distinct models (Parrot, Link, Article) and their respective fields. However, it lacks conciseness as some lines could be combined (e.g., `def __unicode__(self): return self.state` and `def __unicode__(self): return self.name` could be `def __str__(self): return self.state` and `def __str__(self): return self.name` for Python 3+). The code is easy to follow due to the logical ordering of the classes and their Meta classes. Nesting is minimal, making the code easy to read. The purpose of each class is clear, but the'smelly' field in the first code snippet is ambiguous as it doesn't provide any immediate context.",
-  "groundtruth_score": 3.9409282207,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

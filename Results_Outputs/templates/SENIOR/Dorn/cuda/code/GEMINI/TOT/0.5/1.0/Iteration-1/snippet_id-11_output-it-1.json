@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Score reflects very low readability. Cryptic macro names (SH, SVW) are problematic. The use of an access macro (e.g., SH) within its own shared memory array declaration (`__shared__ cudafloat SH(32,32);` intending `sh[32][32]`) is extremely confusing and unconventional. Terse variable names (W, H, V) and lack of comments further obscure intent. Index-swapping in macros adds cognitive load.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure: Logical, comment aids `readLock` understanding. Nesting: Flat. Goal: Clear from Javadoc & names. Length: Concise. Inline Actions: The `for` loops for min/max are dense, packing multiple logical operations (get, compare, conditional CAS, re-get) into single lines with empty bodies, violating 'one action per line'. Reading Flow: The CAS `for` loops are not immediately natural, requiring careful parsing and disrupting a smooth top-down read.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

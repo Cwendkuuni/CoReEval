@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Score significantly lowered by massive individual variable declarations (e.g., b0-b15, p0-p15 instead of arrays), crippling core logic readability. Complex kernel part lacks comments, and macro usage (evidenced by `\\` and `##length##`) obscures structure. Long parameter lists for helper functions add to difficulty. Some good CUDA practices (thread indexing, shared memory usage with alignment) are present but overshadowed by these major readability issues.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

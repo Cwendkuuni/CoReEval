@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Readability is low due to hardcoded XPath locators and magic numbers (e.g., '30000', 90), making the code brittle and hard to understand without UI context. The polling loop uses Thread.sleep and an empty catch block, which are poor practices. Lack of comments, especially for the loop, hinders comprehension. Repetitive calls suggest refactoring opportunities. Using Page Object Model and explicit waits would significantly improve clarity and maintainability.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

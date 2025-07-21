@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code Structure: Logical, not tangled; it retrieves listeners, iterates, lazily creates an event, and notifies. Nesting: Moderately nested (3 levels: for->if->if for type check and lazy init), not perfectly flat but serves efficiency. Understandable Goal: Very clear and unambiguous purpose from descriptive method name (`fireTreeStructureChanged`) and Javadoc. Code Length: Concise for its functionality. Inline Actions: Mostly one action per line; complex object creation (`new TreeModelEvent`) is appropriately spread over multiple lines for clarity. Reading Flow: Natural logic; the reverse loop for `EventListenerList` (i-=2) is a standard pattern for this API and is commented, aiding comprehension.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

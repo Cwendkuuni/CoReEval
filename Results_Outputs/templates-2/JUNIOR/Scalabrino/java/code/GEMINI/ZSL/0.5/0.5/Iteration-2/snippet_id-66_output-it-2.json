@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; initial setup (logging, context retrieval), context clearing, then a focused processing loop for collection entries. 2. Nesting: Flat with a maximum of two levels (for-loop containing an if/else block). 3. Goal: Clear within an ORM context (synchronizing collection state post-database flush), well-supported by the method name and informative comments. 4. Length: Concise and appropriate for the specific task of managing collection states after a flush. 5. Inline Actions: Mostly one main action per line; chained method calls (e.g., `persistenceContext.getCollectionsByKey().clear()`) are idiomatic Java and remain readable. 6. Flow: Natural and sequential; logic progresses clearly from setup to iteration, with straightforward conditional paths inside the loop.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

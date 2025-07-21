@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Step 1: Naming is predominantly clear (e.g., `propertyName`, `memberPersister`, `CollectionPropertyNames.CONSTANTS`). Step 2: Structure uses a long `if-else if` chain, which is manageable for the current number of conditions but could be refactored for better extensibility (e.g., with a Map). A commented-out line (`//return memberPersister...`) adds minor confusion. Step 3: Indentation and formatting are consistent and adhere to common Java standards. Step 4: This is the weakest area. The public method lacks Javadoc, which is essential for explaining its purpose, parameters, return values, and especially the `QueryException` conditions given its varied behavior based on `propertyName`. The only comment is the aforementioned commented-out code. Step 5: Method length is acceptable. Cyclomatic complexity is moderate (8 distinct paths) but each path's logic is straightforward.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The code structure is tangled. An empty `catch (Exception)` block is a critical flaw that swallows all errors, making the goal ambiguous and severely disrupting the reading flow. This polling logic, which uses the brittle `Thread.sleep`, is unnecessarily long and verbose compared to modern explicit wait mechanisms. The logic is also deeply nested within an implied loop and try-catch structure, further harming readability.",
-  "groundtruth_score": 3.383620739,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

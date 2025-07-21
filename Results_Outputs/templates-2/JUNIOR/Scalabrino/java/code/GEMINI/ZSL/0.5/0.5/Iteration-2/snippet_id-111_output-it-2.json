@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code structure is formally logical with sequential `if`s and flat nesting (max 1 level). However, the primary readability issue is with 'Understandable Goal' and 'Reading Flow'. The first `if` returns `$$_hibernate_hasDirtyAttributes()`. If this means 'is dirty' (a common convention for such naming), it directly contradicts the `isUnequivocallyNonDirty` method's intent. This creates significant ambiguity for that crucial path, making the logic seem tangled with the purpose. Code length is acceptable, with some long chained calls and minor repetition. Inline actions are generally one per line and clear.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Structure: Logical with sequential 'if's. Nesting: Flat. Goal: Clear method name ('isUnequivocallyNonDirty'), but the first 'if' returning `$$_hibernate_hasDirtyAttributes()` directly causes ambiguity if that method means 'is dirty', undermining the stated goal. Length: Concise for its checks. Inline Actions: Some long chained calls (e.g., for `customEntityDirtinessStrategy`). Flow: Disrupted by the first condition's unclear implication for 'non-dirty'.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

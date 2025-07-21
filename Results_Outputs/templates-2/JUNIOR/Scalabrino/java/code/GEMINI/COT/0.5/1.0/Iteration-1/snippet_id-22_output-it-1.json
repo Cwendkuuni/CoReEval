@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical. Uses a `try-catch` block for exception handling and a `switch` statement for dispatching based on SQL states, which is a clear structure for this task. (Good)\n2. Nesting: Flat. The primary nesting is the `try` block (level 1) and the `switch` statement inside it (level 2). This is not deep and easy to follow. (Good)\n3. Understandable Goal: Clear. The method name `extractConstraintName` and parameter `SQLException` clearly state the purpose. The `switch` on SQL states directly supports this. (Excellent)\n4. Code Length: Concise. The method is short and focused, performing its specific task without unnecessary verbosity. (Good)\n5. Inline Actions: The `case` statements are fine (return with a method call). However, the line `final int sqlState = Integer.valueOf( JdbcExceptionHelper.extractSqlState( sqle ) );` combines multiple actions (method call, conversion, assignment), deviating from strict one-action-per-line. (Okay)\n6. Reading Flow: Natural. The logic flows sequentially: attempt to parse SQL state, switch on the state, handle known cases, and provide a default. The `catch` block is also straightforward. (Good)",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

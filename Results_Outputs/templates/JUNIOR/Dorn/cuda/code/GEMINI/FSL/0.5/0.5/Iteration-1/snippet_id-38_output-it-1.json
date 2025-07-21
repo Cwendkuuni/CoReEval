@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Clear kernel naming (MakeSHA1ChainLen##length). Thread indexing is standard & robust. Memory access is good: shared `charset` & apparently coalesced global I/O. However, the complete lack of GPU-specific comments for a complex SHA1 implementation is a major readability flaw. While b0-b15 vars are crypto-typical, they add density. Sync for shared mem init is externalized. Macro use for specialization is a C++ aspect.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

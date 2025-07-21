@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Goal is clear, structure logical, nesting flat. Code is concise. However, the `for` loops used for CAS updates are very dense: they combine initialization, complex multi-part conditions (including the `compareAndSet` side-effect), and re-fetching into their single-line definitions with empty bodies. This severely impacts 'Inline Actions' (multiple actions per line) and 'Reading Flow' (unnatural, requires deep parsing), making these critical lines hard to read despite the pattern's efficiency.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

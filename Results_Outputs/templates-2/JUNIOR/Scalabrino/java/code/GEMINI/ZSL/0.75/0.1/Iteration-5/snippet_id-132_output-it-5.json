@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "**Code Structure** is compromised by deeply **Nesting** anonymous inner classes (e.g., `HibernateTransactionManagerLookup` within `TestInfinispanRegionFactory`). This significantly hampers **Reading Flow**, as logic is embedded within multiple class definitions. While the overall **Understandable Goal** of creating a region factory is discernible and **Code Length** is acceptable, the nested anonymous classes make the code harder to follow than necessary. **Inline Actions** are mostly clear.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

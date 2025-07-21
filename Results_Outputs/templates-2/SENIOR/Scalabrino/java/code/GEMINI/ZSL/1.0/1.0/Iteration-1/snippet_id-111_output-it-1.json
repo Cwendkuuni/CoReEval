@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure is logical: sequential checks for dirtiness. Nesting is flat due to guard clauses, aiding flow. Goal from method name is clear. However, long chained calls (`persistenceContext...getCustomEntityDirtinessStrategy()`) reduce conciseness. Critically, the first `if` returns `$$_hibernate_hasDirtyAttributes()`. If this method implies \"is dirty\" (as its name suggests), returning its result directly contradicts the `isUnequivocallyNonDirty` goal and the `!isDirty` pattern in other checks, significantly harming logical clarity and readability.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

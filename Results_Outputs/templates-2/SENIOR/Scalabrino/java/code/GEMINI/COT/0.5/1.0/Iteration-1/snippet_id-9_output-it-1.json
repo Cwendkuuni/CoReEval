@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical: gets listeners, iterates (reverse, step 2 for EventListenerList), checks type, lazily creates event, then notifies. Nesting is moderate (3 levels: for->if->if for lazy init), acceptable. Goal is very clear from Javadoc & method name. Length is concise. Inline actions mostly single; listener cast+call is a common idiom. Reading flow is natural for event handling, with standard patterns like reverse iteration for listeners and lazy instantiation.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

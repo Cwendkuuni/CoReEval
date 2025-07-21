@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low. Key issues: - Brittle & unreadable XPaths (e.g., `//td[2]/a`). - High code repetition (waits, JS module loads). - Flawed custom wait loop: `Thread.sleep`, infinite structure, swallowed exceptions. - Magic numbers (e.g., `30000`, `90`) instead of constants. - No comments. - `RuntimeVariables.replace()` potentially adds noise. - Long hardcoded file path. These severely hinder understanding and maintainability.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

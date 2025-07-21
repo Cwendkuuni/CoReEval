@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Structure: Logical; methods are distinct, focused (constructor init, painting, component ops). Code is well-organized. 2. Nesting: Flat; max one `if` level in `remove`/`addImpl`, `paintComponent` and constructor none. Very clear. 3. Goal: Clear; constructor initializes `_app`. Methods are standard UI overrides (likely Swing) for custom component logic involving listeners. 4. Length: Concise; methods and constructor are short, direct, no verbosity. 5. Inline Actions: One action per line, e.g., `_app = app;` or `comp.addComponentListener(_listener);`. 6. Flow: Natural; top-down logic. `remove`'s unconditional `revalidate`/`repaint` is explicit and easy to follow.",
-  "groundtruth_score": 3.7277228832,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

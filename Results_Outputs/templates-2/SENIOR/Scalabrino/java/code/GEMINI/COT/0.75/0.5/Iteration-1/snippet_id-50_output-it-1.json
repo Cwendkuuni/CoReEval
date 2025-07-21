@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "1. Code Structure: Logical entry with a guard clause (`if (!updatingSelection)`), but the core logic becomes tangled due to nested loops for processing targets and rows.\n2. Nesting: Deeply nested (4 levels: outer if -> for targets -> for rows -> inner if), which significantly hurts readability and makes following the logic difficult.\n3. Understandable Goal: The goal of updating UI selection based on added targets is mostly clear from method names and actions; however, flags like `updatingSelection` and `updatingSelectionViaTreeSelection` add minor cognitive complexity.\n4. Code Length: The method's line count is moderate, but it feels dense due to the deep nesting and one particularly complex line of code.\n5. Inline Actions: The line `Object rowItem = ((DefaultMutableTreeNode) getPathForRow(j).getLastPathComponent()).getUserObject();` crams multiple method calls and a cast onto a single line, severely reducing clarity.\n6. Reading Flow: The flow is disorganized and unnatural. It's disrupted primarily by the deep nesting and the complex `rowItem` retrieval line, requiring careful parsing.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

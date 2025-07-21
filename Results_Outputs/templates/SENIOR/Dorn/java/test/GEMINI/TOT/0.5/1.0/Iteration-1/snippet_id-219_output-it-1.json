@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The score is low due to severe anti-patterns. The manual wait loop using `for` and `Thread.sleep` is inefficient and brittle. A critical flaw is the empty `catch` block, which dangerously swallows exceptions, hindering debugging. Naming is generic (`testAssertNodeTwo`), and the use of magic strings for the XPath selector and numbers for the timeout further degrades clarity and maintainability. The code's intent is barely discernible.",
-  "groundtruth_score": 3.3535354137,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

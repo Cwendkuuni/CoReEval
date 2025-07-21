@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "The method benefits from a clear Javadoc and generally adequate naming. However, readability is significantly hampered by high cyclomatic and cognitive complexity within its main loop. This loop contains dense logic, multiple ternary operators, and a call to `selectFragment` with many conditional arguments. Indentation exhibits several inconsistencies. A critical issue is a likely bug causing a leading comma in the generated string. The absence of inline comments for these complex sections further reduces clarity. Minor concerns include a magic number and type casting.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "The code is well-structured with use of if-else conditions for readability, clear variable naming (clazzToProcess, classType, AnnotatedClassType), and proper error handling (AnnotatedException). However, some redundancy exists in the checks for AnnotatedClassType. E.g. `AnnotatedClassType.NONE.equals(classType) && clazzToProcess.isAnnotationPresent(org.hibernate.annotations.Entity.class)` could be simplified to `clazzToProcess.isAnnotationPresent(org.hibernate.annotations.Entity.class)` since annotated classes should not be of type NONE. The comments are descriptive but could be improved for conciseness. To achieve a score of 20, improvements include reducing redundancy and using more concise comments.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

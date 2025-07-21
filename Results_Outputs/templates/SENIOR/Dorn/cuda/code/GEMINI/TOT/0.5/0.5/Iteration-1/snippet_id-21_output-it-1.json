@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code implements a common CUDA reduction. Naming is adequate (smem, tid). Readability is poor due to: 1) Dense, single-line conditional blocks. 2) Complete lack of comments, essential for `volatile`, `EMUSYNC` (undefined), and the reduction logic. 3) Obscured structure within ifs. While potentially functional for CUDA experts, it's difficult to parse, verify, and maintain.",
-  "groundtruth_score": 2.2896826267,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

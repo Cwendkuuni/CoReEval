@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical: method creates a thread for test execution. Nesting is moderate (method -> anonymous class -> run method -> try block), not flat but common for this pattern. Goal is clear: run test asynchronously with cleanup. Length is concise for the pre-lambda anonymous class idiom. Inline actions are good (one per line). Reading flow is natural for Java threading with a standard try-finally. The verbosity of the anonymous class is the main minor drawback.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

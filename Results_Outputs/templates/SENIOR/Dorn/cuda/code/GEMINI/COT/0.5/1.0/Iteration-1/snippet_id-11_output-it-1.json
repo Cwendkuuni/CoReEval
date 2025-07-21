@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Extremely poor naming for variables (sh, svw, W, H, V) and macros (SH, SVW). Macros obscure shared memory access with inconsistent indexing (SH uses sh[col_param][row_param] for SH(row_param,col_param), SVW uses svw[row_param][col_param] for SVW(row_param,col_param)), a major bug risk. Shared memory declaration via these macros is confusing. Lack of comments for critical logic, parameters, or purpose. Commented-out code adds noise. Overall, very difficult to understand and maintain.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

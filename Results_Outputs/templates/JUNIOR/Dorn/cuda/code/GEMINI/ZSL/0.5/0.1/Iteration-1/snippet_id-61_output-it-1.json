@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Good CUDA structure: shared memory usage, grid-stride loop, explicit sync (`__syncthreads()`), and staged reduction (`SumBeforeWarp`, `SumWarp`) are evident. Formatting is consistent. Memory access patterns appear efficient. However, a total lack of comments severely hinders understanding of domain-specific terms (NEURON, PATTERN, BIAS, m), complex indices (n, nSelAct), and opaque macros/functions (CUDA_*, Sum*). Variable 'm' is poorly named.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

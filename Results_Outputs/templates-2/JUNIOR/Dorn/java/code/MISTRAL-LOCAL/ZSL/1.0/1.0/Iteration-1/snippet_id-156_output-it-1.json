@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code has a clear goal (unregistering an MBean based on a cache), but the use of synchronization block (synchronized(_objectNameCache)) suggests that this method may be handling multiple threads, making the reading flow potentially complex. Additionally, the nested if-else block (if (objectName == null) {...} else {...}) and the absence of proper commenting or method naming hinders clarity. The length of the code is concise, however, and the action performed per line is mostly single-action, improving readability.",
-  "groundtruth_score": 3.531496048,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "1. Code Structure: Tangled. The logic is a crude polling loop. The empty `catch` block is a severe anti-pattern that swallows exceptions, making the code's behavior on failure unpredictable. 2. Nesting: Moderately deep (loop -> try -> if), which adds cognitive load. 3. Understandable Goal: Ambiguous. While it seems to wait for an element, ignoring all errors makes the goal unclear. 4. Code Length: Unnecessarily long. 5. Inline Actions: Fine. 6. Reading Flow: Disorganized.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

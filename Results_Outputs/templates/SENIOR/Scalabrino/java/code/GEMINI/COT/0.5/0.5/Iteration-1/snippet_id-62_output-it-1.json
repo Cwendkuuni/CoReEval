@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Step 1: Naming is mostly clear (method 'executed' a bit terse, variables like 'executionMinTime' are good). Step 2: Structure is sound with proper `readLock` usage in a `try-finally` block and appropriate use of `AtomicLong` for concurrent updates. Step 3: Major readability issue: the single-line `for` loops for `compareAndSet` operations are very dense and hard to parse, overshadowing otherwise consistent indentation. Step 4: Javadoc is present and describes purpose/params. Inline comments effectively explain locking strategy and `AtomicLong` usage. Step 5: Method is short. However, the `compareAndSet` loops, especially in their single-line format, significantly increase cognitive load and make the logic harder to verify quickly.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

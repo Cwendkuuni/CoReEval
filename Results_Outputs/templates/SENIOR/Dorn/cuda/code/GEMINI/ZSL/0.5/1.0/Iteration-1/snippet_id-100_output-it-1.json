@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Host-side code with clear function/variable names (e.g., `set_inViewMatrix`). Basic organization is fine. Readability suffers from: 1) Cramped formatting (multiple assignments per line). 2) Verbose C-style memory management (`calloc`/`free`) for temporary matrices. 3) Lack of GPU-specific comments (e.g., `invViewMatrix` layout for GPU). 4) Use of deprecated `cutil`. No kernels present to assess GPU-specific organization or parallelism aspects.",
-  "groundtruth_score": 3.2063491344,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code structure is logical (try-catch) and nesting is flat (max 2 levels), aiding readability. Code length is concise. However, the 'Understandable Goal' and 'Reading Flow' are significantly impaired by the `if (getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)` line. This creates critical ambiguity: `getSqlTypeCode()` could be a confusing recursive call (a bug) or a poorly named getter for an existing value. This ambiguity makes the validation logic unclear and disrupts the natural reading flow. 'Inline Actions' are mostly fine, but the repeated ambiguous call in the `if` condition makes it dense.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Clear naming (`extractConstraintName`) & structure (try-catch, switch). Good indentation. Comments explain magic number SQL states, aiding understanding. However, readability suffers from magic numbers (use constants), repeated string literals in `extractUsingTemplate` calls, and implicit reliance on the `SQLException` message format. Catching `NumberFormatException` adds complexity regarding `extractSqlState`'s potential return values. Overall functional but could be more self-documenting.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

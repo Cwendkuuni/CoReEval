@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Structure: Logical (get, calc, validate), but `getSqlTypeCode()` in `if` (likely getter) causes name ambiguity, risking perceived tangling. 2. Nesting: Flat (max depth 2), good. 3. Goal: Overall clear; `if`'s validation goal obscured by ambiguous `getSqlTypeCode()` name. 4. Length: Concise. 5. Inline Actions: Some dense lines (e.g., `sqlTypes()[idx]`); `if` calls `getSqlTypeCode()` twice. 6. Flow: Disrupted by ambiguous `getSqlTypeCode()` in `if`, hindering comprehension.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

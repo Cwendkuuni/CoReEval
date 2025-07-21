@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: Logical; method overrides, uses builder with an anonymous Integrator. Public `integrate` methods correctly delegate to a private helper. Nesting: Moderately nested (4 levels) due to the anonymous inner class structure, which is common in Java but not flat. Goal: Clear; the objective to add a `CustomLoadListener` during bootstrap is evident from names and the core action. Length: Concise for Java anonymous class usage; delegation within the integrator is brief. Inline Actions: Mostly one logical action per line; the chained call `getService(...).prependListeners(...)` is a standard readable fluent pattern. Flow: Natural top-down reading, employing standard Java patterns (override, builder, anonymous class).",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

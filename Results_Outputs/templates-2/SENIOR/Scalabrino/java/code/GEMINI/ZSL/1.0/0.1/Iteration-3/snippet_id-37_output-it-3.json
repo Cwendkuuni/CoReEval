@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical (calculate then validate). Nesting: Flat (max 2 levels). Goal: Ambiguous; the method name `getSqlTypeCode` is misleading for a function that calculates, then validates against another value fetched via a confusingly identically named getter (implied by `!=null` check vs. `int` return type of current method). Length: Concise. Inline Actions: `type.sqlTypes(...)[...]` is dense; `if` calls getter twice. Flow: Disorganized by the severe name collision, requiring deduction.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code is generally well-written with clear naming (e.g., `executionMinTime`), logical structure (including `try-finally` for locks), and good Javadoc. Comments explain the locking strategy. The main factor reducing readability for a general audience is the use of compact `for` loops with `compareAndSet` for min/max updates. While efficient for concurrency, this pattern is dense and requires familiarity with atomic operations to quickly understand. A more verbose CAS loop form might be slightly clearer for some.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

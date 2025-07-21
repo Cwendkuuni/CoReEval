@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "The code has clear structure but suffers from several issues: deep nesting (if-statements within a Runnable), questionable string comparison with == instead of equals(), unchecked collection casts, and duplicated logic for 'incoming'/'outgoing' cases. The comment explains purpose but code flow is disrupted by the SwingUtilities.invokeLater pattern. Method length is reasonable but could be refactored to extract duplicate logic and improve readability.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

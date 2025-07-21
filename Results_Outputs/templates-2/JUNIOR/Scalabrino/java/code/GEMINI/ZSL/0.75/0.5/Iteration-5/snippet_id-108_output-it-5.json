@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code structure is logical, using an `if-else if` chain for distinct property cases. Nesting is shallow (max 2 levels within branches), maintaining good readability. The goal is clear: converting property names to SQL column representations, aided by descriptive constants. Code length is moderate; while each case is handled, the overall method is lengthy and could be more concise using a Map/Strategy pattern. Multiple `if (condition) throw...` statements combine condition and action on one line, violating 'one action per line'. Reading flow is natural due to the sequential conditional checks.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Structure: Logical event handling, but `Runnable` has tangled, repetitive 'incoming'/'outgoing' logic. Nesting: Deep (3 levels within `Runnable`). Goal: Partially clear via comment, but `TODOs` and `eName == \"string\"` (should be `.equals()`) create ambiguity. Length: Unnecessarily long due to duplicated code for transition handling. Inline Actions: Some lines combine multiple operations (casting, iteration). Flow: Disrupted by `invokeLater`, `TODOs`, string comparison error, and repetition.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

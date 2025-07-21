@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Names like '...Item3Test' are not descriptive of the test's purpose. The core logic is a brittle polling loop using `Thread.sleep` and, critically, an empty `catch` block that dangerously swallows all exceptions. This structure is a major anti-pattern, making the code hard to understand, unreliable, and difficult to debug. Magic numbers (90) and a lack of explanatory comments further reduce clarity. The overall approach is outdated and hard to maintain.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

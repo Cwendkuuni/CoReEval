@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Step 1: Naming clarity is poor for many variables (e.g., b0-b15, p0-p15, a-e), hindering understanding. Some function/parameter names are descriptive (e.g., checkHashMultiSHA1, pass_length). Step 2: The macro structure is standard, but the 'checkHashMultiSHA1' call has an excessively long argument list (28 params), which is a major structural and readability flaw. Step 3: Indentation within the macro body is mostly consistent, but the long argument list is not broken down, harming readability. Step 4: There are no comments, which is critical for a complex macro with many opaque arguments. Step 5: Complexity is high due to the sheer number of arguments, cryptographic operations, token pasting ('##length##'), and lack of explanatory context, making the code hard to follow.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

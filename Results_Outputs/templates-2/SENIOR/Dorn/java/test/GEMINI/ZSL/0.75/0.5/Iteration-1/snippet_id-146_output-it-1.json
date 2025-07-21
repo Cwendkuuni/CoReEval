@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Lacks Arrange-Act-Assert structure; it's a procedural script. The test's purpose is obscured by extreme verbosity. Custom wait loops with `Thread.sleep` and empty `try-catch` blocks are used instead of modern, concise explicit waits. The actual assertion is a `fail()` call hidden within this complex, brittle, and unreadable logic, making the core check difficult to identify. The code is a classic anti-pattern.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

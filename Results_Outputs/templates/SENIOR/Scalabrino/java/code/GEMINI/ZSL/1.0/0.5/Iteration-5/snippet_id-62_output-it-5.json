@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Excellent naming, structure, and indentation. Javadoc and lock usage comments are clear. The compare-and-set (CAS) loops for min/max time, while an efficient concurrent pattern, are dense and can be less intuitive for those unfamiliar with `AtomicLong` CAS idioms. The comment on these loops (\"Less chances for a context switch\") is somewhat misleading, as the primary purpose is atomicity and retry on contention. Overall, very readable, especially for developers versed in Java concurrency.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

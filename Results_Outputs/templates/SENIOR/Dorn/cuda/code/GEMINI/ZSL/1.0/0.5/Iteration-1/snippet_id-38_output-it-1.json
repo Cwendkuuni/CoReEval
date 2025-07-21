@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The code is severely obfuscated by defining the entire kernel within a macro, a major anti-pattern. Function calls with an excessive number of individual integer arguments (e.g., b0-b15) instead of an array or struct are extremely unreadable. The complete lack of comments to explain the complex cryptographic logic, memory layout, and thread indexing makes the kernel's purpose and operation exceptionally difficult to comprehend, despite some efficient patterns.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

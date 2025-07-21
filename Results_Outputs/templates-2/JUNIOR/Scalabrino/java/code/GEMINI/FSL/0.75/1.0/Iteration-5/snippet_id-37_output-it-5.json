@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Structure: Try-catch is logical, but the `if` condition with recursive `getSqlTypeCode()` calls creates tangled logic. Nesting: Shallow (2 levels), which is good. Goal: Method name is clear, but the `if`'s purpose is ambiguous due to the recursion. Length: Concise. Inline Actions: `type.sqlTypes(...)[...]` and the `if` condition (two `getSqlTypeCode()` calls) have multiple actions per line. Flow: Disorganized and unnatural due to the confusing recursive logic in the `if`.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Code shows repetitive macro calls (`MD5_CUDA_KERNEL_CREATE_LONG(N)`). Formatting is consistent, and the macro name hints at CUDA MD5 kernel generation. However, all crucial CUDA-specific implementation details (kernel structure, memory patterns, thread indexing, synchronization) are hidden within the macro. Absence of comments explaining the numeric arguments (19-48) or the macro's behavior severely limits CUDA-specific readability assessment.",
-  "groundtruth_score": 2.4043715,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

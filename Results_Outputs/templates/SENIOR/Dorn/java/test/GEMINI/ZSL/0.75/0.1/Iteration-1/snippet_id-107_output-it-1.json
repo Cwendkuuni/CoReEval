@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code readability is low due to hardcoded XPath locators, inconsistent indentation, and an unconventional polling loop using `Thread.sleep` with an empty `catch` block. The potential use of `continue` with a label jump (`label = 3; continue;`) creates complex control flow. Lack of comments and unclear variable names like `label` further hinder understanding. `RuntimeVariables.replace` adds obscurity without context.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

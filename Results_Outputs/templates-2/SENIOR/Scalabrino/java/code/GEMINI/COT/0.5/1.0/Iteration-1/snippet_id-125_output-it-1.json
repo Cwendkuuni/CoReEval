@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Structure: Logical: current thread data, optional stuck thread data, then exception creation.\n2. Nesting: Flat (max 1 level), very readable.\n3. Goal: Clear: `createTimeoutException` accurately reflects creating a timeout error, potentially composite.\n4. Length: Concise and appropriate for its tasks.\n5. Inline Actions: Mostly 1/line; ternary ok, return slightly dense.\n6. Flow: Natural. `thread.interrupt()` is a clear side-effect.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

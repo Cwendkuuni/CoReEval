@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Kernel part of a macro, obscuring its signature. Extreme count of similar local vars (b0-b15, p0-p15) passed to functions via very long arg lists, severely hindering clarity. Uses shared memory & clear thread indexing, but complex logic is uncommented & uses opaque macros. Overall dense, very hard to follow. The `copyDCCDataToConstant` func is clearer but the kernel dominates the assessment.",
-  "groundtruth_score": 4.1581921577,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

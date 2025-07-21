@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Structure: Logical initial split by `ANY_EVENT`, but heavily repetitive `instanceof` checks and handler calls indicate a suboptimal, less maintainable structure.\n2. Nesting: Reaches 3 levels of `if` statements, which, combined with repetition, complicates tracing conditions.\n3. Goal: Clearly dispatches events to typed listeners based on event type; purpose is evident.\n4. Length: Inflated by duplicated conditional logic for event/listener pairs; not concise.\n5. Inline Actions: Good; lines generally perform one distinct action, aiding local clarity.\n6. Flow: Disrupted by nested conditions and the need to mentally process similar but separate logical blocks repeatedly.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

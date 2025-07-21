@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Readability is severely hampered by extremely long and repetitive method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`), violating the Law of Demeter. Casting to `SessionImplementor` adds fragility. Critical comments are missing, especially for the `catch (Exception ignored)` block and the rationale for low-level JDBC access. While indentation is good, these issues make the code difficult to understand and maintain.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

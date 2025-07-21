@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The code uses a confusing infinite for-loop with Thread.sleep for a timeout, which is inefficient and hard to read. A major flaw is the empty catch block that swallows exceptions, hiding potential errors and making debugging difficult. Hardcoded magic numbers (90, 1000) reduce maintainability. While class and method naming is clear, the core logic is a severe anti-pattern that obscures the test's behavior and state.",
-  "groundtruth_score": 3.5699481964,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

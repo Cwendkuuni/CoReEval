@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code suffers severely from unreadable, brittle XPath locators (e.g., //div[8]/...). Polling loops use Thread.sleep and empty catch blocks, obscuring issues and reducing clarity. Absence of comments and use of magic numbers (90, 1000) further hinder comprehension and maintainability. While RuntimeVariables.replace suggests parameterization, it doesn't compensate for these fundamental readability flaws.",
-  "groundtruth_score": 2.9604520798,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

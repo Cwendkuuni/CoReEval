@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical; `try-catch` effectively separates main logic from error handling. 2. Nesting: Flat (max 2 levels: `try`->`if`), which is good for readability. 3. Understandable Goal: Mostly clear from method name. The `getSqlTypeCode()` call within the `if` condition introduces slight ambiguity (is it a field access or a method call that might be expensive/recursive?), slightly impacting full clarity. 4. Code Length: Concise and appropriate for its functionality. 5. Inline Actions: Some lines have multiple chained actions (e.g., `type.sqlTypes(mapping)[getTypeIndex()]`), which are idiomatic but can be dense. The `if` condition calls `getSqlTypeCode()` twice; storing it in a variable could improve clarity if it's not a simple field access. 6. Reading Flow: Generally natural and top-down. The `if` condition is a bit dense due to repeated calls, slightly hindering the smoothest reading experience.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

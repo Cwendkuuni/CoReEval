@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code uses clear naming and standard formatting. However, its readability is severely hampered by major anti-patterns: a `for` loop with `Thread.sleep` for waiting, and an empty `catch` block that swallows all exceptions. This makes the test brittle, inefficient, and extremely difficult to debug. The comments are also minimal, lacking a description of the test's purpose. These structural flaws overshadow the otherwise clear naming and formatting.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

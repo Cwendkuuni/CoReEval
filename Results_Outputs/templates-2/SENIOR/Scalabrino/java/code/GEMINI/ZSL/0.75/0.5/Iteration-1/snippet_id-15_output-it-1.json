@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Structure: Tangled due to complex `--filter` logic within main arg parsing. Nesting: Deep (up to 6 levels), severely impacting readability. Goal: `parseOptions` is clear, but `--filter` specifics are ambiguous without careful tracing. Length: Moderate, but feels dense due to nested conditions, especially for filter handling. Inline Actions: Mostly one action per line, though `filter.intersect(...)` is a complex chained call. Flow: Disorganized by deep nesting and convoluted conditional paths for `--filter`.",
-  "groundtruth_score": 2.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

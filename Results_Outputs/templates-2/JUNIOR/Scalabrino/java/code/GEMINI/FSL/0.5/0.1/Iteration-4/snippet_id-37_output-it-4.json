@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Logical `try-catch` structure, but tangled by a confusing recursive call `getSqlTypeCode()` in its `if` block. Nesting is flat (good). Goal becomes ambiguous due to this recursion. Code length is moderate. Some lines have multiple actions (e.g., `sqlTypes()[getTypeIndex()]`). Reading flow is disorganized by the recursive check, making the intended validation logic hard to follow and likely erroneous.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

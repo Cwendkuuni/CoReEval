@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "This code exhibits a clear structure as it follows the class hierarchy and sets up instance variables for object creation. It has a flat nesting structure with only one level of indentation. The goal is understandable as it initializes a TestMethodRunner object. The code length is concise, as it only defines four variables and a single method call. However, it would be improved by putting each assignment on a separate line for easier reading flow, such as:     public TestMethodRunner(Object test, Method method, RunNotifier notifier, Description description) {        super(test.getClass(), Before.class, After.class, test);        setTest(test);        setMethod(method);        setNotifier(notifier);        setDescription(description);    }",
-  "groundtruth_score": 2.8595041322,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

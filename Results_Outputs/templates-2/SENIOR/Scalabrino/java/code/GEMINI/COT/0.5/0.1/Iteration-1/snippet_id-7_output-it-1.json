@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "1. Code Structure: Logical, with a clear guard clause, primary resource loading attempt, and a fallback mechanism iterating through class loaders. 2. Nesting: Moderately deep, reaching 3 levels within the first catch block's while-loop and its nested try-catch, which slightly impacts readability. 3. Understandable Goal: Clear; the method name `loadBundle` and Javadoc explicitly state the purpose of loading a bundle if not already loaded. 4. Code Length: Concise and appropriate for the logic, which includes a cache check, default loading, and a fallback loop with error handling. 5. Inline Actions: Mostly one distinct logical action per line; string concatenations for logging are acceptable. 6. Reading Flow: Natural for the primary success path and initial check; the flow becomes less direct within the nested error handling logic (catch -> while -> try-catch).",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

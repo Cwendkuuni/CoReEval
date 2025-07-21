@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical (try-catch). Nesting is flat (1 level within try). Goal is clear (method name, Javadoc). Length is concise. Critically, lines like `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` perform multiple chained actions, violating the 'one action per line' criterion. This makes the reading flow slightly less smooth on these specific lines, though the overall flow is natural and sequential.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

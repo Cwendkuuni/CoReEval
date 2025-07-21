@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code has a logical structure with a standard try-catch-finally block and shallow nesting. The reading flow is mostly natural. However, readability is reduced by several factors. The goal is obscured by an inefficient in-memory sort (`Collections.sort`) instead of a database sort. The flow is also disrupted by a confusing null check in the `finally` block, as query utilities typically return empty lists, not null. Catching a generic `Exception` makes error handling ambiguous.",
-  "groundtruth_score": 3.0753769875,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

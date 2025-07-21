@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "The score is low due to poor naming (`i`, `textobj`), high complexity, and unclear structure. The manual string iteration and in-place modification via external stateful functions (`selectText`, `deleteText`) are difficult to reason about and error-prone. The function mixes core logic with UI side effects (`messageBox`) and process termination (`sys.exit`), violating the single responsibility principle. The regex is inefficiently recompiled on each call.",
-  "groundtruth_score": 4.1128206253,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

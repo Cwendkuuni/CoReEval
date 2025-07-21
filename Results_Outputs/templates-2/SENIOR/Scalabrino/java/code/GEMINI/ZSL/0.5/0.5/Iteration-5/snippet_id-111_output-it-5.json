@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical (sequential checks with early exits) & nesting is flat, aiding clarity. Goal is very clear from method name `isUnequivocallyNonDirty`. Code length is generally acceptable; however, some lines are verbose due to long method chains (e.g., `persistenceContext...getCustomEntityDirtinessStrategy()`) and repeated calls (`getPersister()`, `(Session) persistenceContext.getSession()`), slightly reducing conciseness. Inline actions are good (mostly one per line). Reading flow is natural due to the early exit pattern, though slightly impeded by the density of some conditional expressions.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

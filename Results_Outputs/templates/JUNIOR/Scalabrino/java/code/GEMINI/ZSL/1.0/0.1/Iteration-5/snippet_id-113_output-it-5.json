@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Clear naming (fromLong, longValue) and consistent structure. Javadoc is present, explaining purpose, params, and return, though \"binary form\" could be more precise (e.g., \"big-endian byte array\"). Indentation is good. The core logic uses bitwise operations; the pattern `(val << N) >> 56` is less common than direct shifts for each byte but is consistently applied and correct for big-endian. Lack of inline comments for this specific bit-shifting pattern is a minor missed opportunity for clarity.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

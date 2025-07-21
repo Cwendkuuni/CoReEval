@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code uses macros to generate kernels. The macro name `MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE` and parameters (8-16) suggest purpose (MD5 password kernels). However, the actual CUDA kernel implementation (structure, memory access, indexing, synchronization, comments) is entirely hidden. This severely limits CUDA-specific readability as core logic is not visible. Formatting of macro calls is consistent.",
-  "groundtruth_score": 3.0044248104,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The method benefits from clear naming and initial null/identity checks. However, its readability is severely compromised by the main return statement. This single line crams comparisons for name, schema, and catalog into a highly complex structure of nested ternary operators. This density makes the logic exceptionally difficult to parse, verify, and maintain. The complete absence of comments for such intricate logic further degrades readability. Refactoring into smaller, well-named boolean variables or helper methods is essential.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

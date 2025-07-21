@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The score is low due to severe readability and maintenance issues. The test contains a duplicated manual wait loop, a major violation of the DRY principle. This loop includes a dangerous empty catch block that swallows exceptions, hiding potential errors. The code is further degraded by hardcoded `Thread.sleep()` calls, which make the test slow and unreliable. The overall structure is a brittle, procedural script lacking proper abstraction and clarity.",
-  "groundtruth_score": 1.9914163351,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

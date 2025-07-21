@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code readability is very low. It uses a non-standard `for(;;)` loop for waiting, a bad practice. A `try-catch` block is empty, hiding potential errors. A brittle XPath locator is repeated three times, violating the DRY principle. The use of `Thread.sleep` makes tests slow and flaky. There are no comments to explain the complex and unconventional logic. Indentation is also inconsistent, further hindering comprehension.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

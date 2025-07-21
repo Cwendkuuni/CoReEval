@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The method's goal is clear from its name and Javadoc, and nesting is minimal. However, readability is severely impacted by using empty `for` loops as a non-standard spin-lock for CAS operations. This creates a tangled code structure and an unnatural reading flow. The loops cram multiple complex logical actions inline, making the core logic ambiguous and difficult to parse at a glance. A more conventional loop structure would be vastly more readable.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

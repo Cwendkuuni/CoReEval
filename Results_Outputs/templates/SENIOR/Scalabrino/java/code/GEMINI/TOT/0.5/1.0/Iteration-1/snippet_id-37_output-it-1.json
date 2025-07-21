@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Readability is severely hampered by a self-referential call to `getSqlTypeCode()` within its `if` block. This makes the logic extremely confusing and hard to follow, significantly impacting clarity and perceived structure. The absence of comments for this obscure behavior, overly broad exception catching (`catch (Exception e)`), and a minor typo (\"code's\") further reduce readability. Naming and indentation are generally adequate. The 'name' variable is used without local declaration.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

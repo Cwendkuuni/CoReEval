@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Test Structure: No clear Arrange-Act-Assert; setup, actions, and waits are chaotically mixed. Test Purpose Clarity: Extremely low; intent is obscured by brittle, hand-rolled `for(;;)` loops for synchronization. Fixture Simplicity: The custom wait loops are a complex, verbose anti-pattern. Assertions: `fail()` inside a loop is poor practice; `assertTrue` with a raw XPath locator is hard to read. The empty catch block is a major red flag.",
-  "groundtruth_score": 3.3457446098,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

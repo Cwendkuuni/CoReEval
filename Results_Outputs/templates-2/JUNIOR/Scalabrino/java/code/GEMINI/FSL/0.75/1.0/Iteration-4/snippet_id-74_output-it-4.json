@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Goal is clear (equalsFoo), but structure is tangled with a monolithic return. Code is excessively long. The _bytes check has deep nesting. Crucially, the repetitive `(X==Y)||(X.equals(Y))` pattern for objects is verbose, error-prone (NPE risk), creates multiple actions per line, and severely harms reading flow, making logic disorganized and hard to verify. Commented code adds clutter.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

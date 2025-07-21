@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code's structure is mostly logical for an event handler, but the tooltip logic is somewhat intertwined rather than fully separated. Nesting reaches 3 levels for tooltips (e.g., `if (c.getToolTipText() == null ...)`), which is not flat and slightly deep. The overall goal (mouse event handling) is clear. Code length is concise. Inline actions are good, adhering to one action per line. Reading flow is generally natural but is affected by the nested tooltip conditions and repeated `getJComponent()` calls, making that section less smooth to parse.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

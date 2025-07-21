@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Naming is mostly clear (e.g., `table`, `schema`). Initial null/identity checks are standard and readable. However, the core comparison logic is packed into a single, extremely long return statement. This line uses deeply nested ternary operators and multiple `&&` conditions, making it very complex, difficult to parse, debug, and maintain. The absence of comments for this intricate logic further significantly reduces readability. Refactoring this statement is crucial.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code structure uses `invokeLater`, standard for Swing, with clear `if-else if` logic inside. Nesting is deep within the `Runnable` (3-4 levels). Goal is somewhat clear from comments, but `eName == \"incoming\"` (string identity bug) and `TODO` create ambiguity about correct behavior. Concise length, mostly singular inline actions. Reading flow is impacted by deferred execution and the string comparison error.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

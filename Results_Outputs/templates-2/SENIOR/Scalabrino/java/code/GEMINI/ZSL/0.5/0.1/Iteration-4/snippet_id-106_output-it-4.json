@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Structure: Logical; sets up optimistic locking, conditionally loads state, selects SQL strings, then executes deletes in a loop. Nesting: Shallow; max depth of 2 (e.g., `if (isImpliedOptimisticLocking) { if (entity != null) }`) maintains flatness. Goal: Clear; method `delete` and Javadoc state the intent. Optimistic locking logic supports this robustly. Length: Concise; appropriately sized for handling conditional optimistic locking and dynamic/static SQL choices. Inline Actions: Good; mostly one distinct action per line (e.g., `loadedState = entry.getLoadedState();`). Flow: Natural; progresses clearly from setup to conditional logic to final action. Comments clarify complex parts.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Clarity suffers from magic strings (e.g., \"Actions\") and complex, repeated XPath locators instead of named constants/variables. Structure is poor: a manual wait loop with `Thread.sleep` and a timeout (90s) is inefficient and less readable than explicit waits. A critical flaw is the empty `catch (Exception e) {}` block, which swallows exceptions, hiding potential issues. No comments explain the XPaths or magic numbers. Indentation is mostly consistent. Overall complexity is unnecessarily high due to these anti-patterns, hindering readability and maintainability.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

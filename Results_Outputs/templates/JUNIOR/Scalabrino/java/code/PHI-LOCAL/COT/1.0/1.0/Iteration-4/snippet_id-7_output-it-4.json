@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code is well-commented and appropriately split into logical parts with clear responsibility. Variables and methods names are clear and relevant. The use of meaningful constants, like BUNDLES_PATH, is appropriate. The method has a manageable length focused on a singular task. The method adheres to proper naming conventions with a leading lowercase. Indentation and formatting are consistent without complex formatting styles. However, the overall structure could be improved by extracting the inner block to increase modularity and testability. There is heavy nesting which might reduce readability slightly but is not objectionable for typical method sizes. The use of LOG in a try-catch block follows a consistent and clear pattern. The presence of both logging when the bundle can not be found immediately and iterating over class loaders when necessary showcases an understanding of searching through multiple resource sources which is good. However, some redundant logging when the resource is not found in the 'default' locale can be omitted for efficiency and slight clarity benefit.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

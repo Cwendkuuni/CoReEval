@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low score due to severe readability and maintainability issues. The code uses brittle 'magic string' locators and contains significant code duplication (e.g., custom wait loops). The use of Thread.sleep() and empty catch blocks are major anti-patterns that obscure intent, hide potential errors, and indicate poor structure. The lack of abstraction makes the test flow difficult to comprehend and fragile to UI changes.",
-  "groundtruth_score": 3.5026738644,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

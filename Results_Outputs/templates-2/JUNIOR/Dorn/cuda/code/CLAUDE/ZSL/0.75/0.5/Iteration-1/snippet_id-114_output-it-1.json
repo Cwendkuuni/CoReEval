@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "The code has poor kernel structure with tangled logic and excessive parameters. Extremely long parameter lists (16+ variables) make it unreadable. The macro CUDA_SSHA_KERNEL_CREATE creates 16 nearly identical kernels. Each line performs multiple GPU actions with excessive parameters. The purpose seems to be SHA1 password hashing, but implementation details are obscured by parameter overload.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

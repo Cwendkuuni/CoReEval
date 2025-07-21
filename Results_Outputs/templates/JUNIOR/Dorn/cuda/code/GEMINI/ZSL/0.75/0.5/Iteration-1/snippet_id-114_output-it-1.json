@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code readability is hampered by extremely long parameter lists (e.g., b0-b15) in kernel calls, making data flow hard to track. Macro-generated kernels (CUDA_SSHA_KERNEL_CREATE) obscure the underlying kernel structure and thread indexing. Formatting is inconsistent in the loop. While some function/variable names are clear and CUDA memory types (constant, shared) are hinted, GPU-specific comments are minimal, and critical thread indexing logic is not visible in the snippet.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

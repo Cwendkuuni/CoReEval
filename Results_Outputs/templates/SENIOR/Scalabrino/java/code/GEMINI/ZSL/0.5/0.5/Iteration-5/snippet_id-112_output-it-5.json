@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code has good structure, mostly clear naming (e.g., `keyColumnNames`, `dialect`), and helpful comments clarifying branches. Indentation is consistent. However, a significant readability issue exists: the `tuple` string construction `\"(\" + StringHelper.repeat( \"?\", keyColumnNames.length, \",\" )` is missing a closing parenthesis. This error makes the intended SQL generation in the composite key/row-value-constructor path confusing and hard to follow, detracting from overall clarity for that specific logic branch.",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

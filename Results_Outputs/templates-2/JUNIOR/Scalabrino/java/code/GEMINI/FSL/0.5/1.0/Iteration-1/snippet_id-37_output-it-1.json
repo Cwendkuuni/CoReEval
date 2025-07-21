@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The `if` condition with `getSqlTypeCode()` likely being a recursive call severely tangles logic, makes its goal ambiguous, and disrupts reading flow. This is a major readability issue. Nesting is good (2 levels). Code length is acceptable. Some lines have multiple inline actions (e.g., `type.sqlTypes(...)[...]` and the `if` condition itself), slightly reducing clarity. Overall structure (try-catch) is standard.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

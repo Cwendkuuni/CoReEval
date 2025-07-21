@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Clear naming (e.g., IStatisticsProvider), simple interface structure, and consistent indentation are positives, contributing to low complexity. Javadoc for `getStatistics` and `getUnit` is informative. However, overall readability and API quality are reduced by: 1) The `getName` method lacking Javadoc, crucial for a public API. 2) The `getStatistics` method returning a raw `Map`, which obscures type details and lacks compile-time safety; generics are strongly recommended. 3) Minimal class-level Javadoc.",
-  "groundtruth_score": 3.1449999809,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

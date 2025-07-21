@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure: logical (gets listeners, iterates, lazy-creates event, notifies). Nesting: moderate (3 levels: for > if > if), not tangled or overly deep. Goal: clear from method name and Javadoc. Length: concise for its purpose. Inline Actions: mostly one per line; event creation is well-formatted. The notification line combines casting and a method call, which is common but dense. Flow: largely natural for event handling, though `EventListenerList` iteration (`i-=2`, paired elements) requires specific knowledge, slightly impacting general readability.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

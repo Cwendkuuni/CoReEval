@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code has good indentation and mostly simple structure (getters/setters). Readability is reduced by: 1) Naming: 'lSequenceNo' prefix is unconventional; 'sendAZID()' is misleading for a boolean getter (consider 'isSendAZIDEnabled()' or 'shouldSendAZID()'). 2) Comments: The Javadoc for 'sendAZID' is uninformative, failing to explain 'AZID' or the method's purpose. 3) 'toString()': Contains a typo ('PlaformMessage'), an unclear 'cn' prefix for 'contentNetworkID', and a magic number (32767). Ambiguity around 'sendAZID' is a key concern.",
-  "groundtruth_score": 3.0398230553,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

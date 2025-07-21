@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "The code structure is logical, creating a new thread to execute a test asynchronously. Nesting is moderate due to the anonymous inner class and a try-finally block, which is acceptable for this pattern and not excessively deep. The goal is clear: run a test in a separate thread and ensure cleanup via `runFinished()`. The code length is concise for the functionality. Actions are generally one per line. The reading flow is natural, with a clear sequence of defining the threaded task, starting it, and handling completion/exceptions in the `finally` block.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is very low (7/20). Critical flaws: 1. A `catch (Exception e) {}` block silences all errors within a polling loop, potentially masking test failures or issues for up to 90s. 2. Obscure 'label' variable used with a while/switch creates a GOTO-like, hard-to-follow control flow. 3. Lack of comments explaining this complex logic. Good formatting and adequate class/method names do not compensate for these severe structural and error-handling deficiencies.",
-  "groundtruth_score": 3.5418326855,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

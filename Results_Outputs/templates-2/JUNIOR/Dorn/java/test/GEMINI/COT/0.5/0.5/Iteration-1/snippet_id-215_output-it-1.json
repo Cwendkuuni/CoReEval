@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "1. Structure: Fails Arrange-Act-Assert. The `case 3:` shows it's part of a large switch statement, a severe anti-pattern mixing multiple tests. 2. Names: The structure implies a generic, non-descriptive test name. 3. Assertions: Hard to read due to brittle XPaths and hidden values in `RuntimeVariables`. 4. Size: Verbose. The manual wait loop is much larger than a modern explicit wait. 5. Purpose: Very unclear. `case 3:` provides no context. 6. Fixture: Complex in-test setup with a manual polling loop.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

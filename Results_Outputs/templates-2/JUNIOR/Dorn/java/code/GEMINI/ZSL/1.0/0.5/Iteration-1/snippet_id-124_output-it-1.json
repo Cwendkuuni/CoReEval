@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code Structure is tangled; the empty catch block is illogical and dangerous, hiding errors. The Reading Flow is disorganized because the empty catch and `Thread.sleep` create a crude, hard-to-follow polling loop. The Understandable Goal is ambiguous; while it waits for an element, ignoring all exceptions and using a hardcoded sleep makes the intent unclear. This leads to deep Nesting within an inferred loop, creating verbose code.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

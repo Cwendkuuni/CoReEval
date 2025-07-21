@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is significantly impaired. The first wait logic appears incomplete, missing its surrounding loop structure and timeout, creating ambiguity. Both polling loops use empty `catch` blocks, dangerously masking errors, and rely on `Thread.sleep`, leading to inefficient and brittle tests. Prevalent magic numbers (e.g., 90, 30000, 1000) and a lack of comments further obscure the intent and behavior. While some Selenium method names offer surface-level clarity, the structural deficiencies and poor error handling are severe.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

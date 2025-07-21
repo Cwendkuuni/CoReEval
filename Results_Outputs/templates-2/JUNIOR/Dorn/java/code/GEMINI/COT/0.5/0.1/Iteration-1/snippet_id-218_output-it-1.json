@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical `try-if` sequence within an implied loop. The empty `catch` block represents a simple, explicit choice for error handling, not tangled logic. 2. Nesting: Flat (maximum 2 levels of nesting), which is excellent for readability. 3. Goal: The purpose is clear: poll for a 'Control Panel' link and break if found, explicitly ignoring any exceptions during the element check. 4. Length: The code snippet is very concise for its intended polling action. 5. Inline Actions: Each line performs a single, distinct action, enhancing clarity. 6. Flow: The reading flow is natural for a polling mechanism: attempt action, conditional exit, or proceed to wait (including after any ignored error). The empty `catch` makes the error path explicit and simple (continue to `Thread.sleep`).",
-  "groundtruth_score": 3.1020407677,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Step 1: Naming is poor for many critical variables (e.g., b0-b15, p0-p15, a-e), though some (e.g., pass_length) are clear. Step 2: The structure is a sequence of operations within a macro, which is standard, but token pasting (`##length##`) adds indirection. The double closing brace `} \\ }` suggests nested blocks. Step 3: Indentation is consistent. Step 4: There's a complete absence of comments, which is detrimental for such dense code. Step 5: The `checkHashMultiSHA1` call has an excessively long argument list (34 params), severely impacting readability and increasing complexity. Overall, cryptic names, no comments, and the massive argument list make it hard to parse despite consistent formatting.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

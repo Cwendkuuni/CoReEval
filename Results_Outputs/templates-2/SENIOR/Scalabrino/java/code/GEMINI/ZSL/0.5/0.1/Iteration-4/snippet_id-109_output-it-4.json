@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical with a main if/else. The primary 'if' block is dense, handling many sequential setup steps for index binding, but not tangled. (Good)\n2. Nesting: Flat, with a maximum nesting depth of 2 (one 'if' inside another), which is good for readability. (Excellent)\n3. Understandable Goal: The method name `bindIndex` and the operations within clearly indicate the purpose of configuring an index column, especially with ORM context. (Good)\n4. Code Length: The method is moderately long. The main 'if' block is dense due to numerous configuration steps; extracting the `IndexBackref` setup could improve conciseness. (Fair)\n5. Inline Actions: Mostly one distinct action per line (e.g., assignments, method calls), which aids clarity. Some lines have compound actions within arguments (e.g., `new Ejb3Column[]{...}`), but this is acceptable. (Excellent)\n6. Reading Flow: The flow is sequential and natural within the conditional blocks. However, the density of operations in the main 'if' block can make it slightly heavy to follow all details at once. (Good)",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

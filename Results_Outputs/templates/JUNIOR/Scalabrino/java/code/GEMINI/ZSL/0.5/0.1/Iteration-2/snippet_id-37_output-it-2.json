@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Naming is mostly clear. Structure and indentation are good. No comments. Critical readability issue: the `if` condition calls `getSqlTypeCode()` recursively. This makes the logic extremely hard to follow, suggests a bug (StackOverflowError), and obscures the check's purpose, severely impacting complexity and overall clarity. The repeated call is also inefficient.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

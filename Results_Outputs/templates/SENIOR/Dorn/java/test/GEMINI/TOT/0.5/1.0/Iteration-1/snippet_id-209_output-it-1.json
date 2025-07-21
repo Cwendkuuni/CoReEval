@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The score is low due to severe readability and maintenance issues. It uses a confusing infinite for-loop with `Thread.sleep` for polling, a pattern better handled by modern wait utilities. A critical flaw is the empty `catch` block, which dangerously swallows exceptions and hides potential test failures. Naming is verbose, comments are absent, and the code snippet is incomplete, making its full intent unclear.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

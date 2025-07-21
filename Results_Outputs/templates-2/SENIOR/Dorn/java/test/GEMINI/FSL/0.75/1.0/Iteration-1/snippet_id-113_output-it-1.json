@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Extremely poor readability. Test structure is absent, appearing as a procedural script, not AAA. Purpose is unclear due to brittle, auto-generated XPath locators and magic strings. The fixture setup is complex and fragile, using `Thread.sleep` in a polling loop and swallowing exceptions, which is a major anti-pattern. Assertions are missing, replaced by a manual timeout `fail()` call, indicating a brittle test.",
-  "groundtruth_score": 3.7459676266,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

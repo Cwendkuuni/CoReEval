@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical: runs a test in a new thread with a `finally` block for cleanup. Nesting is moderate (3 levels: method -> anonymous class -> `try`), not perfectly flat. Goal is mostly clear (run test, then `runFinished`), though the 'VA/Java' comment and commented code add slight ambiguity regarding design choices. Code length is concise for the task. Inline actions are good (one per line). Reading flow is natural, following standard Java patterns for threading.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

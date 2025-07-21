@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Good naming (e.g., `CollectionPropertyNames`) and indentation. The long `if-else if` chain for `propertyName` is a major structural weakness, increasing cyclomatic complexity and hindering maintainability. Comments are sparse. String concatenation for SQL parts is used. A potential `ArrayIndexOutOfBoundsException` in the `COLLECTION_SIZE` case (if `getKeyColumnNames` can return empty) is unhandled, impacting robustness and clarity. Refactoring the conditional logic is recommended.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

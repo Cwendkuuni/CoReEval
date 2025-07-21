@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good naming (e.g., `LaunchSHA1CandidateHashKernel`, `SHA1_Candidate_Device_Chain_Length`) & logical kernel flow. Memory access (`OutputArray32[OFFSET + chain_index]`) appears suitable for coalescing. However, the utter lack of comments for this dense, complex cryptographic code is a major detriment to readability and understanding GPU-specific optimizations or data mapping. Some lines are overly compact (e.g. multiple `reverse` calls).",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

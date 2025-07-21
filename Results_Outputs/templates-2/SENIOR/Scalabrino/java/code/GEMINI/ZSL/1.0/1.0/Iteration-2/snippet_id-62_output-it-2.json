@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Code Structure: Logical overall (lock, try-finally methods for atomics). However, the `for` loops for CAS min/max updates are a tangled, non-standard use of the loop construct for what is effectively a conditional spin-wait. 2. Nesting: Good; primarily flat with only one level for the `try` block. 3. Understandable Goal: The method's overall goal is clear from Javadoc and variable names. The specific goal and mechanism of the compact `for` loops are initially less clear without careful parsing. 4. Code Length: The method is concise. The `for` loops are extremely compact, potentially sacrificing clarity for brevity and a micro-optimization. 5. Inline Actions: The `for` loop headers are very dense, packing multiple conceptual actions (get, comparison, CAS, re-get) into a single statement with an empty body. 6. Reading Flow: Disrupted by the unconventional `for` loops; they are not a natural or common Java idiom for CAS retry logic, requiring readers to pause and decipher them. The rest of the method flows well.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

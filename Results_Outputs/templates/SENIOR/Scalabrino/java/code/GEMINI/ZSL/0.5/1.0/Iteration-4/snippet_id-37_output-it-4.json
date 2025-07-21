@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Key readability issue: ambiguous parameterless `getSqlTypeCode()` call within a method of the same name (but different signature). This makes the `if` condition's logic unclear. The `!= null` check on this inner `getSqlTypeCode()` (presumably returning `Integer`) contrasts with the main method's `int` return (cannot be null), causing confusion. No comments for this critical check or Hibernate specifics. Minor error message typo ('code's'). Indentation is good.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

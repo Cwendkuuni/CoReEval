@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code exhibits good naming conventions (e.g., `executionRowCount`, `totalExecutionTime`) and structure (try-finally for locking). Indentation is correct. Javadoc clearly explains the method's purpose and parameters, and inline comments clarify the locking strategy. However, the use of `compareAndSet` within complex `for` loop conditions for atomic min/max updates significantly increases complexity and reduces immediate readability for those unfamiliar with this pattern.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

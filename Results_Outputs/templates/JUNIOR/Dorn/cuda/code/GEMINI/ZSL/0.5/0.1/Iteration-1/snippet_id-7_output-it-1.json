@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Extensive use of macros (SH, SVW, KERNEL, HMATRIX, CUDA_VALUE) severely obscures logic, especially with commented-out alternatives for SH/SVW suggesting different memory layouts. Undefined macros (HMATRIX, CUDA_VALUE, SMALL_VALUE_TO_ADD_DENOMINATOR) prevent full comprehension. Kernel name 'UpdateW_MD' is partially cryptic. Absence of comments for the algorithm, shared memory tiling strategy (e.g., 'tx' variable), or complex conditions significantly hurts readability. Thread indexing is standard but dense conditions add cognitive load.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

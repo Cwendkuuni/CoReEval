@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Struct: Logical (sequential if-return guards). 2. Nesting: Flat (no deep blocks). 3. Goal: Clear (name & logic align). 4. Length: Concise. 5. Inline Actions: Problematic. First `if` merges condition/cast/call/return on 1 line. Lines with multiple chained calls like `customStrategy.isDirty(e, getP(), (Session)ctx.getSess())` are dense. 6. Flow: Natural (guards), but the 1-line `if` & dense calls disrupt reading.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

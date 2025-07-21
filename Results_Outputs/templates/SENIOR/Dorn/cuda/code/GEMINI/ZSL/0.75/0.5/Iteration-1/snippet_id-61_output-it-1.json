@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good CUDA foundation: uses shared memory for reduction (`iw`, `__syncthreads()`), a grid-stride loop for efficient memory access, clear thread indexing, and consistent formatting. Synchronization is explicit. However, the complete absence of comments is a major impediment to readability, obscuring the meaning of domain-specific constants (e.g., `BIAS`, `PATTERN`), the logic behind index calculations (`n`, `nSelAct`), and the dense final computations. Terse variable names (`iw`) also slightly detract.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

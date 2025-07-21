@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The code benefits from good Javadoc, mostly clear naming (e.g., `getResultSet`, `selection`), and proper indentation. Its local complexity is low. However, the very long chained call (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`) significantly harms readability and maintainability by violating the Law of Demeter. This obscures the core operation and creates tight coupling to deep internal structures, reducing overall clarity.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

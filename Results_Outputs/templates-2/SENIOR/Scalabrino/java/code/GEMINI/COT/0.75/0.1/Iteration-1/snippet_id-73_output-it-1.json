@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Structure: Logical; creates a new thread to execute the test, with a `finally` block ensuring `runFinished` is called. Nesting: Moderately deep (4 levels: method -> anonymous class -> run method -> try block), which is the main readability concern. Goal: Clear; the method aims to run a test asynchronously and perform a cleanup action. Length: Fair for the functionality; the anonymous inner class adds some verbosity compared to modern alternatives like lambdas. Inline Actions: Good; generally one distinct action per line (e.g., `test.run(result)`, `t.start()`). Reading Flow: Natural for thread creation and execution, though the anonymous class definition is a standard but verbose pattern requiring a slight context shift.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

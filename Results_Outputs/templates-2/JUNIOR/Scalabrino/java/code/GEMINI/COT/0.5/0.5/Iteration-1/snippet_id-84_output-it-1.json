@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; early exits (e.g., for synthetic properties) simplify the main control flow, avoiding tangled logic.\n2. Nesting: Flat; `if` statements are sequential and not deeply nested, making block scopes easy to follow.\n3. Goal: Clear; the method name `buildAttribute` and its Javadoc clearly define its purpose of constructing an attribute descriptor.\n4. Length: Concise; the method is appropriately sized for its task, handling several distinct cases (synthetic, null metadata, plural, singular) without unnecessary verbosity.\n5. Inline Actions: Mostly one action per line; the multi-line instantiation of `SingularAttributeImpl` aids readability of its arguments.\n6. Flow: Natural; logic proceeds top-down with clear conditional branches, making it easy to follow the attribute building process.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

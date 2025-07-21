@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code exhibits severe readability problems. The use of infinite `for` loops with `Thread.sleep` for waiting is a brittle and inefficient anti-pattern. Crucially, empty `catch` blocks swallow exceptions, hiding the root cause of potential failures and making the test extremely difficult to debug. The waiting logic is duplicated, and the code is littered with magic strings and numbers (e.g., \"30000\", 90), which harms maintainability. No comments are present to justify this complex structure.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

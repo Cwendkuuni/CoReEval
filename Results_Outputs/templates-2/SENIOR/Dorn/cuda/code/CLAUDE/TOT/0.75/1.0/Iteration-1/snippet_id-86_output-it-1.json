@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The kernel shows decent CUDA structure with clear thread/block indexing, but has repetitive code that could be refactored into a loop. The purpose is somewhat clear (computing distances between elements), but variable names like 'Csub' and 'AS/BS' macros lack context. The deeply repetitive conditionals harm readability, though the syncthreads usage is appropriate. The code has reasonable nesting depth but would benefit from better documentation explaining the algorithm.",
-  "groundtruth_score": 3.0051813126,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

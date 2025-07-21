@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Major readability issues: undeclared 'name' variable used in catch block. The 'if' condition contains 'getSqlTypeCode()', which, if recursive, is a bug; if it's a field accessor, its '!= null' check clashes with the method's 'int' return type and is confusingly named. No comments explain complex parts like 'getTypeIndex()' or the 'if' logic. A dense line 'type.sqlTypes(mapping)[getTypeIndex()]' also reduces clarity. Indentation is standard.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

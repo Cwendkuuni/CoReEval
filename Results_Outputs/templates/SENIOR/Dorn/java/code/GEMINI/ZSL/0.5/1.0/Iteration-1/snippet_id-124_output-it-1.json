@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Intent (polling visibility) is somewhat clear. Major issues: empty `catch(Exception e)` hides all errors, severely impacting debuggability & behavior understanding. `Thread.sleep` is an unreliable wait. XPath is a magic string, lacking context. No comments explain these choices. Indentation is consistent, but overall clarity is low due to these anti-patterns.",
-  "groundtruth_score": 3.8650794029,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

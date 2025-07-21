@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is generally clear (e.g., `numberOfPasswords`), though `b0-b15` style for data blocks is verbose. Code structure relies on macros for kernel generation (`CUDA_SSHA_KERNEL_CREATE`), a common CUDA optimization that adds indirection. Indentation is consistent. Comments are sparse, critically within the cryptographic loop, obscuring SHA1-specific operations. The primary readability issue is the excessive number of parameters in function calls (e.g., `b0-b15`, `p0-p15`).",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

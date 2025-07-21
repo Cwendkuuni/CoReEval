@@ -1,7 +1,0 @@
-{
-  "score": "14.5",
-  "reasoning": "1. Structure: Logical for event handling (guard, iterate targets, iterate rows, select, scroll). State flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) add some complexity by managing re-entrancy/side-effects. (2.5/3)\n2. Nesting: Reaches 4 levels (`if->for->if->for->if`), which is moderately deep and can reduce clarity in the inner loops. (1.5/3)\n3. Goal: Clear - `targetAdded` method updates UI selection based on newly added model targets and ensures the selection is visible. (3.5/4)\n4. Length: ~20 active lines of code, which is appropriate and concise for the described logic involving loops and UI updates. (2.5/3)\n5. Inline Actions: Mostly one action per line. However, the `rowItem` assignment (`((DefaultMutableTreeNode)getPathForRow(j).getLastPathComponent()).getUserObject()`) is a long chain of calls and a cast on a single line, hurting readability. (1.5/3)\n6. Flow: Generally top-down. The initial guard is good. Nested loops are standard but require mental stacking. The `updatingSelectionViaTreeSelection` flag toggle around `addSelectionRow` is a specific control point that requires attention. (3/4)",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.9,
-  "likert_category": "readable"
-}

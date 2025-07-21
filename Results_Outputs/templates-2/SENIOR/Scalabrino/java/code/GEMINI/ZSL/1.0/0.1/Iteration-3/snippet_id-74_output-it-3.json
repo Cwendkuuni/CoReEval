@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code Structure: `_bytes` logic is somewhat structured; main return is a tangled list of conditions. Nesting: Up to 3 levels in `_bytes` (acceptable); main return flat. Understandable Goal: Clear (equals method). Code Length: Excessive due to many fields and extremely verbose, error-prone null-safe equality checks (e.g., `(a==b)||a.equals(b)` for objects, which can cause NPEs if not careful, as seen with `_foo` and `custom`). Commented code adds clutter. Inline Actions: Dense lines with multiple ops. Reading Flow: Poor; large, repetitive, hard-to-verify block, buggy patterns, and commented code.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

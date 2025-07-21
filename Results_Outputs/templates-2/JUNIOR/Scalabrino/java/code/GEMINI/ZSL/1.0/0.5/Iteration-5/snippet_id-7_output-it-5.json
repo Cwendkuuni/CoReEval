@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code structure is logical, with an initial cache check and clear fallback steps. The goal is very clear from Javadoc and method name. Code length is concise for the functionality (resource loading with multiple attempts). Inline actions are mostly singular. Reading flow is generally natural, attempting default load then iterating class loaders. However, nesting is moderate, reaching 3 levels of control blocks (try-catch within a while loop, itself within a catch block), which slightly complicates the fallback logic comprehension.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

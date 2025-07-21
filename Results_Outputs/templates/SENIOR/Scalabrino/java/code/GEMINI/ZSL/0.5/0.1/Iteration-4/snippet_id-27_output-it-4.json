@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code has major clarity issues. The two loops are near-duplicates (poor structure). Core logic is counter-intuitive: checking an access type (e.g., FIELD) on items from `fieldAccessMap` leads to adding them to `propertyAccessMap`. This is very confusing. Crucially, `else` branch log messages are mismatched with the conditions triggering them, indicating potential bugs or severe lack of clarity. Naming and indentation are okay, but overall readability is very low.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

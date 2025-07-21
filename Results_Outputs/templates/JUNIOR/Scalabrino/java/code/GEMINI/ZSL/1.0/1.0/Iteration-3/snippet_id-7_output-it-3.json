@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Naming is clear and Javadoc is good. The overall logic for resource loading, including fallback classloaders, is sound. However, readability is severely compromised by critical indentation flaws: the `while` loop's body is not indented relative to the `while` statement, and parameter alignment for `ResourceBundle.getBundle` (second call) is erratic and excessively indented. These issues make the code structure very difficult to parse visually. Complexity is moderate due to nested error handling.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

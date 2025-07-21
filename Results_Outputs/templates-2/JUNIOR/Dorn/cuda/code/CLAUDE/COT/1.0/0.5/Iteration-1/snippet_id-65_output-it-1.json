@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "This isn't valid CUDA code. It contains file I/O (fprintf) which isn't supported on GPU. No kernel structure, device functions, or CUDA-specific syntax is present. There's no thread indexing, memory management, or synchronization primitives. This appears to be regular C/C++ code, not CUDA, making it inappropriate to evaluate against CUDA-specific readability criteria.",
-  "groundtruth_score": 2.1025640965,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

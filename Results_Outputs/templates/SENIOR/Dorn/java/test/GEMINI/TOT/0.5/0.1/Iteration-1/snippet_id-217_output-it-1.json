@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The score is extremely low due to severe anti-patterns. The use of a `case` statement and a variable to simulate a `goto` creates highly confusing control flow. The code employs a brittle `for` loop with `Thread.sleep` for waiting, instead of a proper explicit wait. A critical flaw is the empty `catch` block, which dangerously swallows exceptions. Inconsistent indentation and magic strings/numbers further degrade readability.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

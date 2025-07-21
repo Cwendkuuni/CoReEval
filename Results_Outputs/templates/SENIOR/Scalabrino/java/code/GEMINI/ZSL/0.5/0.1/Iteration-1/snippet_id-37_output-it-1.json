@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code has good indentation and structure. Naming is generally clear (e.g., `sqlTypeCode`). However, readability is significantly impacted by the confusing `if` condition which calls `getSqlTypeCode()` recursively/repeatedly without clear context or state change, potentially indicating a bug. Lack of comments doesn't help clarify this complex check. Exception handling is present but uses verbose string concatenation.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

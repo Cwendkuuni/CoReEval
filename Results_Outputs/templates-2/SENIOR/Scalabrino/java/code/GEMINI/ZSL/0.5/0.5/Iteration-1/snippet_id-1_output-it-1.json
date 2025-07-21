@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "The code structure is logical: a test is run in a new thread with a 'finally' block for cleanup. The goal is clear from method/parameter names. Code length is concise for an anonymous inner class construct. Inline actions are appropriate, with one main action per line. Reading flow is natural for this threading pattern. However, the anonymous inner class introduces 3 levels of nesting from the method body (class -> run() -> try), which is not flat and slightly impacts overall readability compared to flatter alternatives.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

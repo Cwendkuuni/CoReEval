@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Structure: Logical `if-else if` for event types, but `invokeLater` and repetitive logic within branches introduce some tangle. Nesting: 4 levels deep (e.g., `invokeLater` > `run` > `if` > `if`), moderately deep rather than flat. Goal: Ambiguous; a comment clarifies high-level intent, but a critical string comparison error (`eName == \"incoming\"` should be `.equals()`) and `TODO`s obscure the actual implemented purpose. Length: Concise. Inline Actions: Multiple actions per line are present (e.g., `((Collection) trCollection).iterator().next()`, chained `Model.get...` calls). Flow: Disorganized; the string comparison error misleads, `invokeLater` defers execution, and logic to extract `tr` is repeated, hindering natural reading.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code Structure: Tangled due to a critical recursive self-call (`getSqlTypeCode()`) within its own conditional and an undefined 'name' variable in the catch block, making the code not logical. Nesting: Flat, which is good. Understandable Goal: Ambiguous; the flawed logic (recursion, undefined variable) makes the method's purpose unclear despite its name. Code Length: Concise. Inline Actions: Multiple actions per line are present (e.g., `getValue().getType()`), reducing the one-action-per-line ideal. Reading Flow: Disorganized and not natural, primarily due to the flawed recursive logic and the undefined variable, hindering comprehension of the intended process.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

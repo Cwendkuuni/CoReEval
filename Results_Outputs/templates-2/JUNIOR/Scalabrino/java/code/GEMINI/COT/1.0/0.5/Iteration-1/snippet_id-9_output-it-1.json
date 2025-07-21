@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical flow (get listeners, loop, check type, lazy-init event, fire). Not tangled.\n2. Nesting: Max depth 3 (for->if->if); acceptable for the logic, not excessively deep.\n3. Understandable Goal: Very clear from excellent Javadoc, descriptive method name, and standard parameters.\n4. Code Length: Concise and focused, with no unnecessary code.\n5. Inline Actions: Mostly one/line. Listener call `((Type)listeners[i+1]).method()` is a dense but common, readable Java idiom.\n6. Reading Flow: Natural top-down logic. Reverse loop for listeners (commented) is standard for event handling; lazy initialization is clear.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

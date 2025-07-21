@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Naming is mixed: `DEVICE_` prefix is good, but `b0-b15`, `p0-p15` are terse. The structure suffers immensely from passing numerous individual variables (e.g., 16 `p` vars) to functions, harming readability and maintainability. Indentation is consistent, but formatting of long argument lists is poor. The complete absence of comments is a critical flaw for complex CUDA/crypto code. High intrinsic complexity is exacerbated by the unwieldy parameter passing.",
-  "groundtruth_score": 2.4959015846,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

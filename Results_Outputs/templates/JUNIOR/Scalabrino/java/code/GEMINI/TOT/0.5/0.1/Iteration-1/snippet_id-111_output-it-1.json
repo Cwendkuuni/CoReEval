@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The code's purpose is relatively clear due to descriptive naming (though 'isUnequivocallyNonDirty' is verbose) and a sequential check structure. However, readability is moderately impacted by very long chained method calls (e.g., `persistenceContext.getSession().getFactory()...`), which obscure dependencies and increase complexity. The Hibernate-specific `$$_hibernate_` name is not ideal for general readability. The first `if` lacks braces. More comments explaining the rationale for each check would improve clarity.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

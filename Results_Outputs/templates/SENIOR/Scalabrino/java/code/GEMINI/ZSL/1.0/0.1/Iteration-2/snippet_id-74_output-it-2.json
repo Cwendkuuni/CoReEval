@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Significant readability issues: inconsistent indentation in the byte array comparison, non-standard underscore prefix for field names, and commented-out code. Critically, the comparison logic for most object types (e.g., `_boolean.equals`, `_foo.getKey`, `custom[0].equals`) is flawed, leading to NullPointerExceptions if fields on `this` are null. This makes the code unreliable and hard to verify. Array comparison is inconsistent (`_bytes` manual vs `binary` using `Arrays.equals`) and `custom` array handling is unsafe.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

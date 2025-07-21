@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "This legacy JUnit 3 suite fails on modern readability criteria. Test Structure: No Arrange-Act-Assert pattern exists; it's a test runner, not a test case. Test Purpose Clarity: The ordered classes (`Add...`, `View...`, `TearDown...`) create a fragile, stateful script, obscuring the specific intent of any single test. Fixture Simplicity: The implicit state passed between test classes represents a complex, non-obvious, and brittle fixture.",
-  "groundtruth_score": 2.4468085766,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

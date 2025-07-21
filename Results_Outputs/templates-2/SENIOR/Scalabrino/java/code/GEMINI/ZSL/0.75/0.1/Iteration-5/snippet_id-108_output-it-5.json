@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code structure is logical, using an `if-else if` chain for different property cases. Nesting is mostly shallow (max depth 2), which is acceptable. The goal of mapping property names to SQL columns/functions is clear. Code length is concise for the number of distinct cases handled. However, the 'inline actions' criterion is violated, as several guard clauses like `if (condition) throw new QueryException(...)` combine condition and action on a single line. Reading flow is generally natural and sequential due to the `if-else if` structure, with the inline throws being compact.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

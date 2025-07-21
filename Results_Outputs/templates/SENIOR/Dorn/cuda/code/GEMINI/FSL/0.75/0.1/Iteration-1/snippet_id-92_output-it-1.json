@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Function names (CUDA_MD4) and formatting are decent. However, readability is severely compromised by extremely long parameter lists (e.g., ~32 for checkHashMulti), making data flow hard to trace. Preprocessor token pasting (##length##) and the macro closing two scope blocks (via '}}') add obscurity. Lack of comments and incomplete snippet hinder full CUDA-specific evaluation (e.g., memory access, indexing).",
-  "groundtruth_score": 3.4973261356,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

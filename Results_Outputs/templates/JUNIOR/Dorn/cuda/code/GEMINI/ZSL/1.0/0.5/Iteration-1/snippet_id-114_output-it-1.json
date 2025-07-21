@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low readability. Kernel naming (via CUDA_SSHA_KERNEL_CREATE macro) is generic. Kernel organization is hidden by undefined macros and preprocessor concatenation. Formatting has minor inconsistencies. GPU-specific comments are poor/misleading. Memory access patterns (e.g. `sharedCharset`) are hinted but details obscured. Thread/block indexing & sync are not visible. High complexity due to verbose `b0-b15` style variables and macros, making core logic very hard to parse.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

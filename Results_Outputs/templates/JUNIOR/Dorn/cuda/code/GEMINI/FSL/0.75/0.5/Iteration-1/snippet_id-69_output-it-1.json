@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Heavy macro usage (e.g., MD4HH, MAKE_MFN_NTLM_KERNEL) and token pasting obscure the underlying CUDA kernel structure. Cryptic internal variable names (b0-b14, MD4S*) and a complete lack of comments severely hinder readability. While some device memory names are descriptive and shared memory is indicated (sharedBitmap), the overall complexity and indirection make it very difficult to analyze memory access patterns or synchronization without deep domain/codebase knowledge.",
-  "groundtruth_score": 3.3846154213,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

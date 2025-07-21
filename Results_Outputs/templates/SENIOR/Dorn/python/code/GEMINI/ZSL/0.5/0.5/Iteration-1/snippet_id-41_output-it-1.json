@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The exclusive use of wildcard imports (`from module import *`) is a severe anti-pattern. It pollutes the current namespace, making it impossible to know the origin of functions or variables used later in the code without inspecting each imported module. This drastically reduces clarity and increases the risk of name collisions, making the code difficult to understand, debug, and maintain. While the module names are somewhat descriptive, this single practice is a critical flaw.",
-  "groundtruth_score": 3.5606694221,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

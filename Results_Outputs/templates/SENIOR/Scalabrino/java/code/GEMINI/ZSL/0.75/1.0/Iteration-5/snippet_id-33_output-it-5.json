@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code is well-structured with mostly clear naming (e.g., `getResultSet`, `selection`), perfect indentation, and a helpful Javadoc. Its primary readability challenge is a long chained method call (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`), which significantly increases cognitive load and obscures the `ResultSet`'s origin, violating the Law of Demeter. A compound boolean expression in an `if` statement also adds minor complexity. Otherwise, the core logic is straightforward and the method is concise.",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

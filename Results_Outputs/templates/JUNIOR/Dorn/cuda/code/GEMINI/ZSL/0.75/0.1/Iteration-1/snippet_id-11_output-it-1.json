@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Readability is extremely low. The kernel and variable names are cryptic (e.g., `UpdateW_AD`, `n`, `m`, `r`). The use of macros like `KERNEL` and `cudafloat` obscures standard CUDA syntax. Most critically, the `SH` and `SVW` macros swap row and column indices, a non-obvious optimization that severely harms code clarity and maintainability. The commented-out alternative macros add to the confusion without any explanation.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

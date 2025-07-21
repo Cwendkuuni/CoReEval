@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code benefits from excellent Javadoc and generally clear variable names. Its structure is logical, utilizing early returns for different cases (synthetic, plural, singular attributes). Readability is good overall. However, it is moderately impacted by the use of generics (X, Y), necessary type casting (e.g., to PluralAttributeMetadata, SingularAttributeMetadata), the presence of `@SuppressWarnings({\"unchecked\"})`, multiple conditional paths, and the `SingularAttributeImpl` constructor having numerous parameters. These complexities are somewhat inherent to JPA metamodel construction but slightly reduce immediate clarity for an unfamiliar reader.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

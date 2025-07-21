@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Readability is extremely low. The code uses brittle, unreadable XPath locators directly in the logic. The waiting mechanism, a `for` loop with `Thread.sleep`, is an inefficient and unreliable anti-pattern. A critical flaw is the empty `catch` block which dangerously swallows all exceptions, hiding potential errors and making debugging nearly impossible. The wait logic is also duplicated, indicating poor structure and low maintainability.",
-  "groundtruth_score": 3.7459676266,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

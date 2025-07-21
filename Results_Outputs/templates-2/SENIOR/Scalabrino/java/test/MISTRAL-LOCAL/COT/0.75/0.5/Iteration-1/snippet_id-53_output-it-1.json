@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Test Structure: The test follows the Arrange-Act-Assert pattern implicitly as it sets up the test environment (`new AbstractConcurrentFailuresTest() {...}.test()`), performs the action (test execution), and asserts the result (listeners are notified about test failures). However, the pattern is not explicitly stated. (0-5 points) \n\n2. Test Names: The test name is descriptive and standardized, providing a clear indication of the test's purpose. (5 points) \n\n3. Assertions: Although the assertion is not explicitly shown in the provided code, it can be inferred from the test's purpose. If the listeners are notified about test failures, the test has passed. If not, it has failed. The assertion is clear and properly positioned at the end of the test execution. (5 points) \n\n4. Test Code Size: The test code is compact and non-verbose, making it easy to read and understand. (5 points) \n\n5. Test Purpose Clarity: The test purpose is clear as it verifies a specific behavior related to the concurrent execution of tests and the notifications of test failures. (5 points) \n\n6. Fixture Simplicity: The setup code is lightweight and understandable, using an inner class to override the `addListener` method and calling `test()` to execute the test. (5 points)",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

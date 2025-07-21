@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Poor test structure; Arrange-Act-Assert is replaced by a complex polling loop. The test name is vague and uninformative. Assertions are implicit and unclear, with a `break` for success and a `try-catch` that swallows errors. The test's purpose (waiting for a UI element) is obscured by the verbose and fragile `Thread.sleep` loop. The polling logic serves as a complex, non-obvious fixture.",
-  "groundtruth_score": 3.3535354137,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

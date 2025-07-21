@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Extremely long, repetitive method chains accessing internal APIs (e.g., `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()...`) severely reduce readability and violate the Law of Demeter. Lack of comments for these complex DDL operations and an ignored generic exception further obscure intent and potential issues. While indentation is correct, the core logic is very hard to follow and maintain due to deep coupling.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

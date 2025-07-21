@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Unconventional naming (`_variable`). Poor structure: a massive, error-prone boolean expression. Critically, multiple fields (`_boolean`, `_string`, `key`, `custom`, etc.) risk NullPointerExceptions during comparison due to improper null checks (e.g., `_obj.equals()` when `_obj` is null). `custom` array access is unsafe (NPE/AIOOBE). Inconsistent indentation. Commented-out code. Method is overly long, complex, uses verbose/buggy patterns.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

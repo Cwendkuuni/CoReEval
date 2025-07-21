@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Step 1: Naming is excellent; variables (e.g., `initializerByEntityReference`, `bidirectionalEntityReference`) and the method name `resolveEntityKey` are descriptive, albeit long, enhancing clarity. Step 2: Structure is logical, processing bidirectional references then other fetches. However, recursion with polymorphic arguments (passing `EntityReferenceInitializer` or `CompositeFetch` as `fetchSource`) makes the control flow complex. Step 3: Indentation and formatting are consistent and clean, aiding visual parsing. Step 4: Comments are minimal; the single comment is relevant but more would be beneficial for the recursive logic and type handling. Step 5: Method length is acceptable. Complexity is high due to recursion, type-checking (`isInstance`), and casting, increasing cognitive load. Overall, good fundamental practices are offset by inherent complexity.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

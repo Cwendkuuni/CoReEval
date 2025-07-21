@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low due to heavy reliance on complex, brittle XPath locators and magic strings (e.g., '//div[8]/div/div/ul/li[1]', 'socialofficefriendfn...'). Manual polling loops with swallowed exceptions (`try{...} catch(Exception e){}`) are used instead of clearer explicit waits. Lack of comments and abstractions (like Page Objects) makes understanding the test flow difficult. Indentation in the provided snippet is inconsistent.",
-  "groundtruth_score": 2.9604520798,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

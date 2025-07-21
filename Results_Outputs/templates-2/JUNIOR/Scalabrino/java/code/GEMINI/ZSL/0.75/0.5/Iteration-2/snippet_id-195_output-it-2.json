@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical, sequential processing. Nesting: Flat (max 1 level of if-statements). Goal: Clear - override schema/catalog in an annotation with defaults if not present. Length: Mostly concise; boolean flag assignments (e.g., `schemaDefined = true` within an `if`) could be more direct (e.g., `schemaDefined = annotationInstance.value(\"schema\") != null;`), slightly reducing length. Inline Actions: One main action per line, well-formatted. Reading Flow: Natural and easy to follow. Overall, very readable code.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

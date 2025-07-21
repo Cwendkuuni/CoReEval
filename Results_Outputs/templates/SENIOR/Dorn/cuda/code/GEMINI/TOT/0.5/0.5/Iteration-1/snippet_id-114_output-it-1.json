@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code suffers from extremely poor readability. Key issues: 1. Proliferation of uninformative variable names (e.g., b0-b15, p0-p15). 2. Functions with excessively long parameter lists using these variables, indicating poor data structuring. 3. Heavy, un-transparent use of C preprocessor macros (implied by '##length##' and overall structure) obscuring the actual logic. 4. Critical lack of comments explaining complex operations and data representation within the main processing loop. While some CUDA-specific patterns are standard, the core algorithm's presentation is cryptic and hard to maintain.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "15.5",
-  "reasoning": "Code Structure: Logical with an early exit, then primary attempt and fallback loop. Nesting: Reaches 3 levels within the catch block (try-catch inside a loop inside a catch), impacting flatness. Understandable Goal: Very clear from Javadoc and method name. Code Length: Acceptable for the logic involving multiple load attempts and logging. Inline Actions: Well-managed, generally one action per line. Reading Flow: Mostly sequential, but the nested try-catch within the loop (itself in an outer catch) complicates tracing the `bundle`'s state and how it's ultimately assigned.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.1,
-  "likert_category": "readable"
-}

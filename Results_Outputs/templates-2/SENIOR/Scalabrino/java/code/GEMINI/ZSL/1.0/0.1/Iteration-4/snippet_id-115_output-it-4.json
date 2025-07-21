@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure is somewhat tangled by an unnecessary outer block and a `do-while(true)/break` with a label (`_loop119`), less logical than a simple `while`. Nesting is 3 levels, with the outermost being superfluous. Goal (parsing statements) is hinted by `caseSList` but significantly obscured by cryptic names (`_tokenSet_6`, `LA(1)`). Length is verbose due to the chosen loop structure and extra block. Inline actions are good (one per line). Reading flow is less natural due to the `do-while/break` and label, requiring a scan for the exit condition.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

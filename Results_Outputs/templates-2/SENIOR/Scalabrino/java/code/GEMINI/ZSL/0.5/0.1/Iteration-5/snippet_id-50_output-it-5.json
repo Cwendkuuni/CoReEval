@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical event handling, but nested loops for matching add complexity. Nesting: Deep (4 levels: if->for->if->for->if), hindering clarity. Goal: Updating UI selection based on added targets is fairly clear. Length: Concise for its task. Inline Actions: Problematic; `rowItem` retrieval (`((DefaultMutableTreeNode)getPathForRow(j).getLastPathComponent()).getUserObject()`) combines multiple calls, casting, and assignment on one line, severely reducing readability. Flow: Generally top-down but disrupted by deep nesting and dense inline actions.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

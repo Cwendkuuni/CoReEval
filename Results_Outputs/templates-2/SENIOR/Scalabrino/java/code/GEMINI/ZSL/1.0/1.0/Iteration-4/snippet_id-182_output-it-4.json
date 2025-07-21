@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code Structure: Logical; appends base fragment, then a conditional one, then calls super. Nesting: Minimal `if` block nesting is good, but arguments to methods use deeply chained calls (e.g., `getCollectionReferenceAliases().getCollectionColumnAliases().getSuffix()`), making lines conceptually nested and dense. Understandable Goal: Clear from method name (`applyRootReturnSelectFragments`) and performed actions. Code Length: Method is concise; lines are long/dense due to chaining but not unnecessarily so in count. Inline Actions: Multiple distinct method calls (actions) are chained on single lines to construct arguments, reducing step-by-step clarity. Reading Flow: Overall structure flows well, but the long method chains on single lines disrupt smooth line-by-line parsing.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

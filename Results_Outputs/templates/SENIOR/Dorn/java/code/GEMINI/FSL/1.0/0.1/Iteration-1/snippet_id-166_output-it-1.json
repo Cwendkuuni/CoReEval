@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Good class/method names (e.g., SWTSkinPropertiesImpl, getColor) and correct indentation. Structure is mostly clear. Major issues: `colorMap` uses a raw `Map` type, lacking generics, which impacts type safety and modern Java clarity. Comments are sparse: Javadoc is minimal, and crucial logic in `getColor` (e.g., `rgb[0] > -1` condition, static cache behavior) is uncommented. Commented-out code is present.",
-  "groundtruth_score": 2.7513227463,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

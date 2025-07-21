@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical `if-else` separates distinct execution paths (no unresolved actions vs. handling unresolved ones).\n2. Nesting: Flat (single `if-else` block), promoting easy comprehension of control flow.\n3. Understandable Goal: Clear, due to explicit Javadoc explaining the method's purpose and behavior, and descriptive identifiers.\n4. Code Length: Concise; lines in the `else` block are purposeful, gathering specific details for error reporting without unnecessary verbosity.\n5. Inline Actions: Mostly one action per line; chained `iterator().next()` calls are a standard Java idiom, and their results are assigned to well-named variables, aiding clarity.\n6. Reading Flow: Natural; progresses logically from an initial `isEmpty` check to detailed error data gathering and throwing a specific exception in the `else` block.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "1. Structure: Logically branched for sources, but tangled because variable `d` is assigned in one branch and used after the conditional block, creating a confusing dependency. 2. Nesting: Good; nesting is shallow (max depth of 2). 3. Goal: Mostly understandable as a double-click handler, but ambiguous variable names (`sel`, `d`) obscure specifics. 4. Length: Concise. 5. Inline Actions: Clear, one main action per line. 6. Flow: Disorganized. Actions are decoupled from assignments, forcing the reader to track the state of `sel` and `d` across separate conditional paths, which is not a natural reading flow.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

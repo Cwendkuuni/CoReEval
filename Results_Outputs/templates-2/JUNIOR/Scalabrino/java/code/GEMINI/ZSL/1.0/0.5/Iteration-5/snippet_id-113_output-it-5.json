@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code structure is logical, populating bytes sequentially. Nesting is flat. The goal is clear from Javadoc and method name. Code length is unnecessarily long due to explicit repetition of assignments for 8 bytes where a loop would be more concise and idiomatic. Each line performs one action. Reading flow is sequential; the consistent `(val << K) >> 56` bit-shift pattern, while functional, is slightly less direct than alternatives for byte extraction, marginally affecting flow.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

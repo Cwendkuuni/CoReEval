@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Step 1: Naming is mostly clear (e.g., `isUnequivocallyNonDirty`, `customEntityDirtinessStrategy`). However, the first `if`'s `return ((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes();` is potentially misleading. If `$$_hibernate_hasDirtyAttributes()` returns true when dirty, this contradicts the `isUnequivocallyNonDirty` method's intent for that branch. Step 2: Structure is good, using clear early returns for sequential checks based on different strategies. Step 3: Indentation and formatting are consistent and clean. Step 4: Comments are minimal; one relevant comment explains a condition. More could clarify overall logic. The `@SuppressWarnings` is noted. Step 5: Method length and cyclomatic complexity (5) are acceptable. The primary readability challenge is the ambiguity in the first conditional branch's logic relative to the method name, impacting overall comprehension.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

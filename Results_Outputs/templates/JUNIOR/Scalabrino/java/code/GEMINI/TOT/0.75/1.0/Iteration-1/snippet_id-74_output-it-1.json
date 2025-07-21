@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Low readability due to non-standard naming (leading underscores), a very long and poorly structured boolean return statement with inconsistent indentation. Manual array comparison for `_bytes` is verbose. Object comparisons are confusing and risk NPEs (e.g., `(x==y) || x.equals(y)` or direct `.equals()` on potentially null objects); `Objects.equals` should be preferred. Commented-out code clutters. Overall clarity and maintainability are poor.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

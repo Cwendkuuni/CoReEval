@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "The kernel structure is logically divided but the device-side logic for handling different block sizes is deeply nested via switch-case. The use of inline actions like sum calculations and thread indexing are clear, but the switch-case for different block sizes makes the overall flow less natural and harder to follow without comments or additional context.",
-  "groundtruth_score": 1.7327935696,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

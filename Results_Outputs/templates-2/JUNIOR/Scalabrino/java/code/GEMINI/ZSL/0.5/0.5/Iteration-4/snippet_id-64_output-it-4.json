@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure is logical, building the string sequentially. Nesting is flat (one `if` block). Goal is clear: a `toString` implementation. Length is concise, partly due to chained calls. Reading flow is natural, with a comment explaining the conditional logic. However, criterion 5 (One action per line) is not strictly met: several lines chain two `append` calls (e.g., `.append(key).append(value)`). While idiomatic for `StringBuilder` and often considered readable, this constitutes multiple actions per line.",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

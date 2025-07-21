@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "1. Code Structure: Logical; it first checks `getTarget()`, then retrieves `kind`, and uses sequential `if-else if-else` for `kind` values. Not tangled. (Good)\n2. Nesting: Deeply nested; reaches 4 levels of `if-else` blocks, making conditions harder to track and reducing clarity. (Poor)\n3. Understandable Goal: Clear purpose; the method sets a `selected` state based on the `target`'s aggregation `kind`. (Good)\n4. Code Length: Unnecessarily long; repetitive verbose calls like `Model.getAggregationKind().getNone()` and `ActionSetAssociationEndAggregation.COMMAND` contribute to verbosity. (Poor)\n5. Inline Actions: Good; mostly one distinct action (assignment, condition check) per line. Chained calls form single conceptual steps. (Good)\n6. Reading Flow: Disorganized; deep nesting and repetition of long static method calls disrupt a natural, smooth reading experience. (Fair)",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical; a new thread is created to run the test, and a `finally` block ensures cleanup (`runFinished`). This is a clear, not tangled, structure for asynchronous operations.\n2. Nesting: 4 levels of block nesting (method > anonymous `Thread` > `run` method > `try`/`finally`). While not perfectly flat, this is a common and understandable depth for inline thread definitions, not excessively deep.\n3. Understandable Goal: Clear; the method `runTest` aims to execute a test asynchronously and ensure `runFinished` is called, which is unambiguous.\n4. Code Length: Concise; the code effectively implements asynchronous test execution with cleanup without unnecessary lines.\n5. Inline Actions: Mostly one action per line. The anonymous `Thread` declaration and instantiation spans multiple lines for its definition, which is standard and readable, not multiple distinct actions crammed onto single lines.\n6. Reading Flow: Natural; the sequence of creating a thread, defining its `run` logic (with `try-finally`), and starting it is a standard, easy-to-follow pattern, not disorganized.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

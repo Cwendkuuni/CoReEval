@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code readability is very low. It features two polling blocks; the first is an implied loop (ending with '}') potentially lacking a timeout, risking an infinite loop. Both use critical empty catch blocks, suppressing errors. Logic is duplicated. Magic numbers (1000, 30000, 90) obscure intent. `Thread.sleep` is used for polling, which is suboptimal. These issues severely hinder understanding, debugging, and reliability.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

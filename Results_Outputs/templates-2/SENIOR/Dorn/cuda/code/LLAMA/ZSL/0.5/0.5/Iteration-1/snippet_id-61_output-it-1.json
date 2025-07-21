@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "The kernel structure is mostly logical, but there are multiple unrelated actions (weight calculation, sigmoid, error calculation) tangled together. Nesting is moderate, with 3-4 levels of indentation. The goal of the kernel is understandable, but some variable names (e.g., `iw`, `mOffset`) are unclear. Code length is moderate, but some lines have multiple actions. Reading flow is mostly natural, but the use of magic numbers (e.g., `32`) and unclear indexing (e.g., `PATTERN * numInputs + (i - 1)`) disrupts the flow.",
-  "groundtruth_score": 3.4126985073,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

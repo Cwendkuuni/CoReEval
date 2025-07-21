@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Clear naming (fromLong, longValue), good structure, and correct indentation. Javadoc explains intent but could be more precise (e.g., \"big-endian byte array\" instead of \"The binary\"). The core logic uses a consistent `(val << N*8) >> 56` pattern for byte extraction. While functional, this bit manipulation is slightly less direct than alternative shifting like `val >> (56-N*8)`, potentially requiring a brief mental parse. Overall, quite readable.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

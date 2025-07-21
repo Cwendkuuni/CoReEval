@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Code lacks CUDA kernels, making most CUDA-specific criteria (organization, thread indexing, sync, GPU memory patterns) largely N/A or minimal. Host-side `set_inViewMatrix` uses CUDA types; `iDivUp` is a relevant utility. Formatting is poor (cramped lines) and a dangling `#endif` is a critical syntax error, severely impacting readability and making the snippet uncompilable. `cutil_inline.h` is deprecated. Minimal actual CUDA device code to assess.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

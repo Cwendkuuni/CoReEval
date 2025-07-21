@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Good indentation and basic structure. Naming is mostly adequate, but the `getSqlTypeCode()` call within the method (presumably to a field's getter or an overloaded method with the same name) is confusing and should be more distinct (e.g., `getExistingSqlTypeCode()`). The complete absence of comments, especially Javadoc for a public method, significantly hinders understanding its contract and context. Exception messages are informative. The Hibernate-specific call `type.sqlTypes(mapping)[getTypeIndex()]` is dense but typical for ORM interactions.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

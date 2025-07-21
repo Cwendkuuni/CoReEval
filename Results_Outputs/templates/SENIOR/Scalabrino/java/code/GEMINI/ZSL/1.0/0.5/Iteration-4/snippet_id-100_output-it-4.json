@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Score is low due to severe Law of Demeter violations via extremely long, repetitive method chains into Hibernate internals (e.g., `...getTransactionCoordinator().getJdbcCoordinator()`). This, plus casting to `SessionImplementor` (internal API use) and lack of explanatory comments, makes the code very complex, hard to read, and difficult to maintain. Indentation is good, but core logic is obscured.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

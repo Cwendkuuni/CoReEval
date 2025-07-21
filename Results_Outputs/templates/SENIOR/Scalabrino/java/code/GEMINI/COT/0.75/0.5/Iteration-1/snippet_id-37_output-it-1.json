@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Step 1: Naming clarity is poor due to the ambiguous internal call `getSqlTypeCode()`. It shares its name with the method being defined but is called without parameters, likely referring to a class field's getter. This naming collision creates significant confusion. Other names (`mapping`, `type`, local `sqlTypeCode`) are clear. Step 2: Structure is reasonable with a try-catch block, but the `if` condition's logic is obscured by the ambiguous call. Step 3: Indentation and formatting are consistent and follow Java conventions. Step 4: No comments are present; comments are crucial to explain the ambiguous `getSqlTypeCode()` call's origin/purpose. Step 5: Method length is good (short), but cognitive complexity is high due to the naming ambiguity. The core issue is the severe ambiguity of `getSqlTypeCode()` within the `if`, hindering comprehension.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code exhibits a common CUDA reduction pattern, but its readability is very low. Major issues include: extreme code density due to multiple operations and the `EMUSYNC` macro being crammed into single lines within `if` statements; a complete lack of comments, rendering the purpose of `EMUSYNC` and the overall logic obscure; and inconsistent, confusing indentation of closing braces. While variable names like `smem` and `tid` are acceptable, these do not compensate for the severe formatting and documentation deficiencies.",
-  "groundtruth_score": 2.2896826267,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

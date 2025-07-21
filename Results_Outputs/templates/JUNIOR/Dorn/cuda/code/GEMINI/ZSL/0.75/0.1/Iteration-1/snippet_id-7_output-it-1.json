@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code is severely obfuscated by non-standard macros (KERNEL, cudafloat) and index-swapping macros (SH, SVW), hiding memory layouts and intent. Naming is cryptic (UpdateW_MD, sum1, sum2) and there are zero comments to explain the complex tiling logic, boundary checks, or optimization strategy. While it uses a standard tiled approach with correct synchronization, the implementation is extremely difficult to parse, maintain, or debug, making it highly unreadable.",
-  "groundtruth_score": 2.2575106621,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

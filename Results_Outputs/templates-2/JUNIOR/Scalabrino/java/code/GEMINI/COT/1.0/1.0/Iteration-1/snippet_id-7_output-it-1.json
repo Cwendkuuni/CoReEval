@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical; uses a guard clause for an early exit, followed by a primary attempt in a try-catch, and a fallback mechanism involving a loop. 2. Nesting: Moderate; reaches 3 levels within the first catch block (catch -> while -> try), which is acceptable for this fallback logic but not perfectly flat. 3. Understandable Goal: Very clear; Javadoc and method name `loadBundle` explicitly state the purpose of loading a resource bundle, and the code implements this with fallback class loaders. 4. Code Length: Concise; appropriate for its function which includes multiple loading attempts, error handling, and logging. 5. Inline Actions: Mostly one distinct action per line; string concatenations within logging statements are common and acceptable. 6. Reading Flow: Natural; the logic progresses sequentially: check cache, attempt default load, then iterate through custom class loaders if needed, with a `break` on success.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "The code shows moderate readability. Descriptive method and variable names are used ('openSession', 'testEscapedJDBC', 'savedA', 'savedB', 'name'). 'openSession', 'save', and 'delete' are common enough to be recognizable by Java users. Use of inline comments is beneficial, especially when explaining dialect functionality. The test case's logic is clear enough but the SQL-specific naming, such as '{a.class}', may be unconventional for those unfamiliar with Hibernate's object-relational mapping. The code maintains good structure with a straightforward approach. However, the SQL query construction, particularly the handling of 'TimesTenDialect', is complex and could potentially confuse readers due to the specialty handling within that case. The complexity and unconventional structure of the test harms the score, thus reducing the overall readability.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

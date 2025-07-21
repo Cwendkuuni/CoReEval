@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Partial snippet. Good: Implied shared memory tiling, clear sync. Bad: Extreme manual unrolling (if fully present for 16 iterations) drastically reduces readability vs. a 'for' loop. Global memory write `C[y + H*x]` (x from `threadIdx.x`) is non-coalesced, a CUDA anti-pattern. `pow(x,2)` is verbose. Incomplete host code.",
-  "groundtruth_score": 3.0051813126,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

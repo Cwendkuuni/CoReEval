@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Good documentation and naming conventions (`g_`, `s_`) are undermined by severe flaws. The code is incomplete and contains a critical race condition due to a commented-out `__syncthreads()`. A comment claims single-block execution, but the code uses `blockIdx.x`, a major contradiction. Obscure macros (`IMUL`, `BETTER_THAN`) and confusing logic for shared memory access and boundary conditions make the kernel difficult to trust and debug.",
-  "groundtruth_score": 1.8345865011,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

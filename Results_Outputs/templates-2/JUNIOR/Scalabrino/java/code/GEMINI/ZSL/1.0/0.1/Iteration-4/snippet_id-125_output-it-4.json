@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code structure is logical: it sequentially prepares the main timeout exception, then conditionally incorporates a stuck thread exception. Nesting is flat, with only one level of `if` and `if-else` blocks. The goal is clear from the descriptive method name `createTimeoutException`. Code length is concise, fitting the logic without verbosity. Inline actions are mostly one per line; complex initializations (e.g., `new Exception(String.format(...))`) are standard and clear. Reading flow is natural, progressing from the general timeout to specific stuck thread details if applicable.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

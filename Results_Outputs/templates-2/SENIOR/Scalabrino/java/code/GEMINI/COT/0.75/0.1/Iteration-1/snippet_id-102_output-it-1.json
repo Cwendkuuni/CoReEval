@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical `if-else` clearly separates the empty case (simple log) from the non-empty case (detailed error reporting). The `else` block systematically prepares for exception throwing. 2. Nesting: Flat with only one level of `if-else`, enhancing clarity and ease of following. 3. Goal: Clear from the descriptive method name (`checkNoUnresolvedActionsAfterOperation`) and the code's actions; it verifies and reports specific unresolved actions by throwing a detailed exception. 4. Length: Concise. The `else` block's length is justified by the necessary steps to gather specific information for constructing a meaningful `PropertyValueException`. 5. Inline Actions: Mostly one logical action per line. Chained calls like `iterator().next()` are standard for Java collections but introduce a slight density to those lines. 6. Flow: Natural and sequential. It checks a condition, then either logs or proceeds through a series of data retrieval steps culminating in throwing an exception, making it easy to follow.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

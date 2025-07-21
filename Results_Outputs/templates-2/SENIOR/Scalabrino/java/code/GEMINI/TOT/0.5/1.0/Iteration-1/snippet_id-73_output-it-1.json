@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Consensus: The goal (async test) is clear and inline actions are good. Structure is logical with `try-finally`, but the anonymous inner class for `Thread` significantly impacts readability: it increases Code Length unnecessarily, adds to Nesting depth, and makes the Reading Flow less smooth compared to modern alternatives (e.g., lambdas). `ActiveTestSuite.this` also hints at coupling, slightly complicating the structure. Readable, but dated and verbose.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Code Structure: Logical, with distinct phases for execution, process registration, and finalization (cache invalidation, cleanup). Nesting: Moderate; 3 levels (`try` > `for` > `try-finally`) plus an `if` in the outer `finally` reduce flatness. Understandable Goal: Very clear due to explicit Javadoc and the `executeActions` method name. Code Length: Concise for the multiple operations performed. Inline Actions: Well-managed; generally one action per line. Reading Flow: Natural, following execute-then-cleanup; nested `finally` blocks require attention but are contextually logical.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

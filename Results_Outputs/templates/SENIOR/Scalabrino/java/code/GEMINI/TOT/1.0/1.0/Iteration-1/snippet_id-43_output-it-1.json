@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Naming is clear. Readability suffers due to high cyclomatic complexity from nested `if` statements and compound conditions for event type ranges. The `instanceof` checks for listener types are repetitive. Argument indentation in the snippet is poor. The absence of comments makes the multi-dispatch logic for `ANY_EVENT` (which can trigger multiple handlers) and the distinct handling for generator events less obvious. This structure is verbose and hard to maintain.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

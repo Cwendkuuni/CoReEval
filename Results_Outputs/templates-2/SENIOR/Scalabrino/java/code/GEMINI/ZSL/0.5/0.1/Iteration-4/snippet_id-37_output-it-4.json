@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Code structure is logical (try-catch) and nesting is flat (2 levels). Length is concise. Goal is mostly clear (get and validate SQL type code) but the `getSqlTypeCode()` no-arg call within `getSqlTypeCode(Mapping)` is confusing due to similar naming, slightly obscuring intent. The line calculating `sqlTypeCode` (`type.sqlTypes(mapping)[getTypeIndex()]`) packs multiple actions. The `if` condition also involves multiple actions and a redundant call to `getSqlTypeCode()`. Reading flow is decent but slightly hindered by the dense line and the confusingly named method call.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

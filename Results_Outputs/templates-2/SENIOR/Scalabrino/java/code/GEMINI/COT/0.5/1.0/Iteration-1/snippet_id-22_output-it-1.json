@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical; try-catch encapsulates SQL state parsing and switch-based handling. 2. Nesting: Flat; only two levels (try, then switch), promoting easy scanning. 3. Goal: Clear; method name `extractConstraintName` and `SQLException` param are explicit. Comments clarify SQL state codes. 4. Length: Concise; directly addresses the problem without verbosity. 5. Inline Actions: Mostly one action per line. `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))` is slightly dense but common. 6. Flow: Natural; top-down logic, clear error handling for parsing and default cases.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

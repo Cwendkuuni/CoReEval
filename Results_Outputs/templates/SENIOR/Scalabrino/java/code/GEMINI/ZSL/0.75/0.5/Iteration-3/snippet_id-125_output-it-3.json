@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Good variable naming (e.g., `stuckThread`) and logical conditional structure. Indentation is consistent and complexity is low. Readability is impacted by two main factors: 1) Complete absence of comments, which would be useful for the 'stuck thread' logic (`fLookForStuckThread`, `getStuckThread`). 2) The method `createTimeoutException` has a side effect (`thread.interrupt()`), making its name not fully representative of its actions and reducing its single responsibility.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

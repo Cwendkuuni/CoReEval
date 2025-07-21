@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure is somewhat tangled due to an unnecessary initial block and the `_loop119`/`do-while(true)/break` construct, which is less direct than a standard `while`. Nesting is acceptable (effectively 3 levels). Goal (parsing statements in a list) is partially obscured for general readers by parser-specific terms (`_tokenSet_6`, `LA(1)`) and unconventional label (`_loop119`). Code is slightly verbose due to the chosen loop style and empty block. Inline actions are good. Reading flow is somewhat unnatural for typical Java due to the `do-while(true)/break _loop119` idiom.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

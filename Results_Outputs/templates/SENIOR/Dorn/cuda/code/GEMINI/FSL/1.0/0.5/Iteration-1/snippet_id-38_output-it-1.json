@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Macro-generated kernel (`MakeSHA1ChainLen##length`) offers some descriptive power but adds indirection. Formatting is consistent. Thread indexing and shared memory use are clear and good CUDA practices. However, the code's readability is severely hampered by extreme complexity of the SHA1 algorithm, coupled with numerous opaque variable names (e.g., b0-b15, a-e) and a critical lack of comments to explain the cryptographic operations or CUDA choices.",
-  "groundtruth_score": 3.2553191185,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

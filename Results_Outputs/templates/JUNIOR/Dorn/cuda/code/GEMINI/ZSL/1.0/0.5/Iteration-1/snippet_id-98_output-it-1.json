@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Clarity of kernel/device names is mixed (DEVICE_ good, a,b0.. poor). GPU kernel organization is partially visible. Formatting is okay. Critically, no GPU-specific comments for complex SHA1 logic. Memory access (sharedBitmap, many params for potential register use) is CUDA-relevant but the numerous parameters to checkHashMultiSHA1 severely harm readability. Thread/block indexing and sync not shown. High complexity due to args & macros.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

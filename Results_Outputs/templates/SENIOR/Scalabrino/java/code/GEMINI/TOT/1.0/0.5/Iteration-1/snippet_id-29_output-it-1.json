@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Code benefits from clear naming (e.g., `isEntityClassType`, enum constants) and excellent, explanatory inline comments. Indentation is correct. The primary readability concern lies in the first `if` block: its compound condition combined with a nested `if` that redundantly re-checks `AnnotatedClassType.NONE` (already covered by the outer `if`) makes this part less direct. While functional, this specific structure slightly obscures the logic flow for the `NONE` case and adds minor complexity.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

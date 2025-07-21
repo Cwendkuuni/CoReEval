@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Naming is mostly clear (e.g., `invViewMatrix`, `detector_scale`). The structure of `set_inViewMatrix` is logical, but C-style `calloc`/`free` for temporary matrices is verbose. Indentation is inconsistent, especially the dense, unaligned assignments to `invViewMatrix` and the unindented `memset`, significantly harming readability. Section comments (e.g., `//rotate`) are present but minimal. Function length is acceptable; complexity is moderate, involving standard matrix operations.",
-  "groundtruth_score": 3.2063491344,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

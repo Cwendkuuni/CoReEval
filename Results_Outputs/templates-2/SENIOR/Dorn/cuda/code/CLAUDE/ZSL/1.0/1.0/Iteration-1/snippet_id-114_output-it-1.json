@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code suffers from poor readability due to: 1) Excessively long parameter lists making kernel functions difficult to trace, 2) Unclear kernel structure with many functions taking 15+ parameters, 3) Multiple actions per line in transform operations, 4) Backslashes suggesting macro use without clear organization, 5) Poor variable naming (b0-b15, p0-p15). The macro generation pattern (CUDA_SSHA_KERNEL_CREATE) is efficient but lacks documentation about thread/block organization.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

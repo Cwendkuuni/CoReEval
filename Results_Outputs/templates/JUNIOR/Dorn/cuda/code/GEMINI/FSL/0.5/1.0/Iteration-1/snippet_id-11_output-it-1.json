@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Heavy reliance on non-standard macros (`KERNEL`, `SH`) obscures standard CUDA syntax and logic. The index-swapping `SH` macro is a confusing optimization that severely harms readability. Commented-out alternative macros create ambiguity. The shared memory declaration `__shared__ cudafloat SH(32, 32);` is syntactically incorrect, making the code uncompilable and difficult to reason about.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

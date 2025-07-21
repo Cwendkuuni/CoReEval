@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Good structure (try-catch-finally, if/else) and nesting. Concise, one action per line. However, the sorting logic is ambiguous. If 'orderByComparator' is null, SQL is set with 'ORDER_BY_JPQL' (based on the preceding 'else' block ending on that line), then 'QueryUtil.list' is called, then 'Collections.sort(list)'. The necessity/interaction of these multiple sorting steps is unclear, impacting goal understanding and reading flow for that part of the logic.",
-  "groundtruth_score": 3.0753769875,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

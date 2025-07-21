@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming and Javadoc are clear. Code structure with try-finally for lock management is good. Indentation is consistent. However, the CAS `for` loops for min/max updates, while efficient, are dense and reduce immediate glance-value. Inline comments are somewhat helpful, but one explaining lock interaction with another method (`getExecutionAvgTime`) is imprecisely phrased. Overall readability is decent but impacted by the compact concurrent patterns.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

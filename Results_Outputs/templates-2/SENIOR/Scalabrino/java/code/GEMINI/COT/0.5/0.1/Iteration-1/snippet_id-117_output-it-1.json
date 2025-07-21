@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Code structure is tangled due to framework-specific boilerplate mixed with core logic. Inline actions are poor, with multiple declarations/initializations on the first line (`int _ttype; Token _token=null;...`). The goal is ambiguous for those unfamiliar with the ANTLR framework (`LA(1)`, `_ttype`). The code is unnecessarily long; the switch statement is verbose. The reading flow is disorganized by unconventional variable names and structure. Only nesting is acceptable (flat).",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

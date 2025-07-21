@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Method name (`equalsFoo`) and indentation are good. However, readability and correctness are severely undermined by critical NPE bugs in most object field comparisons (e.g., `X.equals(Y)` if X is null, or the `(X==Y)||X.equals(Y)` pattern if X is null and Y is not). `_bytes` comparison is verbose. `custom` array logic is unsafe (assumes length, no proper null checks). Commented-out code and numerous fields further reduce clarity.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

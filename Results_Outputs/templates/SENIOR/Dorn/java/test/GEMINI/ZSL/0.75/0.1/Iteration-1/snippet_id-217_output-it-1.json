@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Code is fragmented (missing surrounding switch/loop context), making `case 3:` and `label = 3; continue;` unclear. Uses magic numbers (3, 90, 1000). The infinite `for` loop for waiting is less readable than explicit waits. An empty `catch` block hides potential errors. Hardcoded locators (`link=...`, `//select[@id='_125_status']`) hurt maintainability. No comments explain the complex flow or magic values. Overall clarity is low due to missing context and poor practices.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

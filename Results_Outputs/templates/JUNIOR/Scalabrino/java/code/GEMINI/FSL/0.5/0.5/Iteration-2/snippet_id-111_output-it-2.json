@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Descriptive method name (`isUnequivocallyNonDirty`), good indentation, and logical structure with sequential checks. However, readability is hampered by: 1. Lack of comments for complex conditions and framework-specific calls. 2. Chained method calls increasing cognitive load (e.g., `persistenceContext.getSession()...`). 3. The first `if` block's return of `$$_hibernate_hasDirtyAttributes()` could be confusing if that internal method indicates 'is dirty', as it would contradict the 'NonDirty' intent of the main method. This ambiguity and the dense framework interactions require careful analysis.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

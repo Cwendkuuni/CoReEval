@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "This code isn't actually CUDA kernel code but host-side functions that process CUDA results. The functions have clear purposes (writing data and trimming spectrum), flat nesting, and reasonable flow. However, they lack GPU-specific elements, have no kernel structure, and the indexing calculations (m*ppc + i) could be more readable with better variable names.",
-  "groundtruth_score": 2.3854749203,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

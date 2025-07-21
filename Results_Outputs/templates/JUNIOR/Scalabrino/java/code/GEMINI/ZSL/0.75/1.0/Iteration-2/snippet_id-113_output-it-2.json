@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming (`fromLong`, `longValue`) is clear. Structure and indentation are good. Javadoc exists but is misleading: 'binary form' and 'The binary' are inaccurate for a `byte[]` representing a long. The bitwise operations correctly convert to big-endian bytes. However, the pattern `(val << N) >> 56` used for most bytes is less direct than standard shift patterns (e.g., `val >> M`), slightly obscuring the logic. Repetition is explicit but the chosen pattern reduces immediate clarity.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

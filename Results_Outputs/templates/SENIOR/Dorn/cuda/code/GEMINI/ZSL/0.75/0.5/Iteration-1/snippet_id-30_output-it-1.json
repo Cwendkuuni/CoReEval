@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code shows CUDA awareness with launch helpers & conditional kernel execution. Kernel names are somewhat clear. However, severe lack of GPU-specific comments (e.g., on kernel variants, threading strategy) is a major drawback. Short variable names (I, J, w, b) and `Kernel...` prefix for host-side launcher functions reduce clarity. Preprocessor directives (`#ifdef`) for different code paths also hinder readability.",
-  "groundtruth_score": 2.96062994,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

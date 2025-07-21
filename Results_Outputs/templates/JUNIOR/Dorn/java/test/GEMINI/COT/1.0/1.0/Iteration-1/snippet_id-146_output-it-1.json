@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code's readability is severely hampered by major anti-patterns. Empty catch blocks swallow exceptions, masking errors and making debugging extremely difficult. The use of polling loops with `Thread.sleep()` is an inefficient and brittle way to implement waits. Magic strings for locators and magic numbers for timeouts reduce clarity and maintainability. The absence of comments to justify these poor choices further lowers the quality.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

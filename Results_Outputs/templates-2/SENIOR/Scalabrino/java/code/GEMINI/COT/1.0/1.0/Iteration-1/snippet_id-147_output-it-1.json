@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical; the method sequentially checks and sets properties on `hibernateTypeDescriptor` and `value` if they are not already populated. 2. Nesting: Flat, with a maximum depth of two `if` statements, which is very good for readability. 3. Understandable Goal: Clear from the descriptive method name (`pushHibernateTypeInformationDownIfNeeded`) and parameter names; it aims to populate type information. 4. Code Length: Concise; the method is appropriately sized for its specific task. 5. Inline Actions: Mostly one distinct action or assignment per line. The chained call `resolvedHibernateType.getReturnedClass().getName()` is standard and clear. 6. Reading Flow: Natural top-down progression with an early exit. The long tilde comment (`// java type information ~~~`) is a minor visual disruption but doesn't significantly hinder comprehension.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

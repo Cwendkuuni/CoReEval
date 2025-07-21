@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Naming is clear (e.g., 'optional' prefix). Structure uses nested ifs but is generally logical. Indentation is correct. A helpful comment explains a specific path. The primary readability concern is the complex conditional statement with multiple long, chained method calls (`entityPersister.isInstance(...) && ... .isVirtual() && ... .isEmbedded()`), which significantly increases cognitive load for that logic branch. The cast to `CompositeType` also adds minor complexity. Overall, fairly clear but could be improved by simplifying the dense condition.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

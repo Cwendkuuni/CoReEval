@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code shows some CUDA best practices like `cudaMemcpyToSymbol` and a clear kernel generation pattern (`CUDA_SSHA_KERNEL_CREATE`). However, readability is severely hindered by the kernel's use of an excessive number of individual, similarly-named parameters (e.g., `b0-b15`, `p0-p15`), making data flow difficult to trace. Heavy C preprocessor macro usage obscures direct kernel logic. GPU-specific comments are sparse, and critical details like thread indexing and synchronization are absent.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code's readability is low due to extensive use of \"magic strings\" for locators (e.g., \"//td[2]/a\") and magic numbers for timeouts. The structure is poor, featuring repetitive code blocks that should be extracted into helper methods. A major flaw is the custom wait loop with a generic, empty catch block, which is a severe anti-pattern that hides errors and makes debugging difficult. The complete absence of comments obscures the test's intent.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

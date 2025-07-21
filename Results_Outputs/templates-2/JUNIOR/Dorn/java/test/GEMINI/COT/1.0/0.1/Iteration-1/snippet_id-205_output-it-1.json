@@ -1,7 +1,0 @@
-{
-  "score": "1",
-  "reasoning": "1. Test Structure: Fails completely. A `while` loop with a `switch` and `label` is used instead of a clear Arrange-Act-Assert pattern. 2. Test Names: No method name is visible, and the code's logic is too convoluted to infer a clear name. 3. Assertions: A `fail` is buried in a timeout loop, and `assertTrue` uses a regex, making them hard to find and parse. 4. Test Code Size: Not concise. The code is long, deeply nested, and complex. 5. Test Purpose Clarity: Extremely low. The state-machine-like flow (`label`, `continue`) completely obscures the test's goal. 6. Fixture Simplicity: Poor. Setup logic (navigation, waits) is complex and mixed directly with test actions, not separated.",
-  "groundtruth_score": 2.8064515591,
-  "normalized_score": 1.2,
-  "likert_category": "unreadable"
-}

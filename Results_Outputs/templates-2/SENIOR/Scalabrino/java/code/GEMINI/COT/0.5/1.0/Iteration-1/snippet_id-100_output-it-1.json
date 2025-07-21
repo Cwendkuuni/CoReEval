@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "1. Structure: Logical setup/cleanup. Tangled by deep Hibernate internal calls (e.g. `getJdbcCoordinator`), poor practice.\n2. Nesting: Moderate (anonymous class, try-catch), acceptable.\n3. Goal: Clear: drop and create 'Point' table.\n4. Length: Lines with internal calls are excessively long, not concise.\n5. Inline Actions: Lines complex due to long method chains for one logical DB action.\n6. Reading Flow: Disrupted by verbose internal API calls; hard to follow.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

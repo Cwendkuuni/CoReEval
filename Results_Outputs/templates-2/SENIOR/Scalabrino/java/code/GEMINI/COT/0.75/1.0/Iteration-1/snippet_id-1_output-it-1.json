@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical; a new thread is created for test execution, with a try-finally block ensuring `runFinished` is called, which is a robust pattern. Nesting: Moderate; 4 levels of nesting (method -> anonymous class -> run method -> try block) due to the anonymous inner class. Goal: Clear; the method aims to run a test asynchronously and ensure a finalization step (`runFinished`). Length: Concise for the anonymous inner class pattern used; not unnecessarily long. Inline Actions: Good; generally one distinct action or declaration per line. Reading Flow: Natural; follows a standard sequence of thread creation, defining its task with error handling, and starting it. The anonymous class adds slight verbosity and deeper nesting compared to modern lambdas, which is the main minor readability drawback.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

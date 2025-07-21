@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical; uses a new thread for test execution with a `try-finally` block ensuring `runFinished()` is called, which is a clean pattern. 2. Nesting: Moderate (4 levels: method -> anonymous class -> method -> try); not perfectly flat, but standard for an anonymous `Thread` subclass. 3. Understandable Goal: Clear; the method aims to run a test asynchronously and perform a cleanup action. 4. Code Length: Concise for the functionality provided. 5. Inline Actions: Good; generally one distinct action per line. 6. Reading Flow: Natural; the sequence of creating a thread, defining its action, and starting it, along with the `try-finally`, is easy to follow. Overall, the code is very readable, with nesting being the only minor point preventing a perfect score.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

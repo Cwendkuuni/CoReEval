@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "Kernel signature is excessively long with 11 parameters, including multiple double pointers, severely harming readability. The code is incomplete, lacking thread/block indexing, making its parallelism strategy opaque. The visible shared memory access is performed by all threads redundantly, indicating a flawed parallel pattern. The absence of comments and use of cryptic names like `rmsF` and `bRMS` further reduce clarity.",
-  "groundtruth_score": 3.5288889408,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

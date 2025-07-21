@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical; a new thread is created for the test, with a `finally` block ensuring cleanup via `runFinished`. Nesting: Moderate (4 levels: method > anonymous class > method > try/finally), which is common for this older Java pattern. Goal: Clear; execute `test.run(result)` asynchronously and perform cleanup. The comment adds context. Length: Concise for an anonymous inner class approach to threading. Inline Actions: Good; generally one distinct action per line. Reading Flow: Natural for developers familiar with anonymous inner classes, though this construct is more verbose than modern lambda expressions.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Fails Arrange-Act-Assert; it's a long procedural script with interleaved actions and assertions. Test purpose is unclear, combining navigation, searching, and form submission into one brittle test. Assertions are obscured by `RuntimeVariables.replace()` and verbose locators. The code is bloated with repetitive waits and a manual timeout loop. Fixture is complex, using magic strings for locators and hardcoded paths, making it unreadable and hard to maintain.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

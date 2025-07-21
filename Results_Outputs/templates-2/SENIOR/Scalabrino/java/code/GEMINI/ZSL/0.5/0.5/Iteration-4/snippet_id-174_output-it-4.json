@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical; builder with anonymous `Integrator` is clear. The delegation within `Integrator` is also logical.\n2. Nesting: Moderately deep (4 levels) due to the anonymous inner class and its methods, which slightly reduces clarity.\n3. Understandable Goal: Clear; the code's purpose is to add a `CustomLoadListener` for `EventType.LOAD` during bootstrap.\n4. Code Length: Verbose due to the inline anonymous class definition; however, the core logic within is concise.\n5. Inline Actions: Good; most lines perform a single action. Chained calls like `getService(...).prependListeners(...)` are acceptable and common.\n6. Reading Flow: Mostly natural. The large anonymous class definition creates a context switch, slightly disrupting the flow of the outer method.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

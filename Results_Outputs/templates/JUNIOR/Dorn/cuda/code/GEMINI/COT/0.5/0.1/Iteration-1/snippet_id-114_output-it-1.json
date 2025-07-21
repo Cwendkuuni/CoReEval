@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Naming is mixed; function names are clear (e.g., LoadPasswordAtPosition), but variables like 'b0-b15', 'p0-p15' are opaque without domain context, hindering general clarity. The structure relies on macros for kernel generation (CUDA_SSHA_KERNEL_CREATE), a common CUDA optimization pattern that can reduce direct readability. Excessively long parameter lists for functions within the core loop severely hinder tracing data flow. Indentation is mostly consistent, but very long lines and a minor inconsistency in the loop body exist. Comments are critically sparse, especially for the complex hashing logic within the loop, making it difficult to understand. Overall complexity is high due to dense operations and massive parameter lists.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

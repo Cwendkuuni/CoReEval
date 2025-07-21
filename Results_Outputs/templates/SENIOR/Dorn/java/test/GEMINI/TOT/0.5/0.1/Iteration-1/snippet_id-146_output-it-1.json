@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The score is low due to severe anti-patterns. Empty catch blocks swallow exceptions, making failures difficult to debug. The use of `Thread.sleep()` and manual `for` loops for polling, instead of modern explicit waits, results in brittle, slow, and unreliable tests. The code lacks clarity and comments for magic numbers (e.g., 90), and its structure is convoluted and difficult to maintain, despite a simple underlying intent.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

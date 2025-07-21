@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Initial null/self checks and naming are good. However, the core logic in the return statement uses a single, extremely long line of deeply nested ternary operators. This makes comparison of name, schema, and catalog very hard to parse, understand, and verify. This complexity obscures a potential NullPointerException (e.g., if schema is non-null, table.getSchema() is null, and schema is not quoted). Absence of comments for such intricate logic further impairs readability.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

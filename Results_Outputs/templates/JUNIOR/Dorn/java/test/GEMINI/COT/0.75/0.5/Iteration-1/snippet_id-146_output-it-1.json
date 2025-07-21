@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code suffers from major structural flaws. The use of infinite loops with `Thread.sleep()` is a brittle and inefficient anti-pattern for handling waits in tests. Most critically, the empty `catch (Exception e)` blocks swallow all exceptions, which hides potential test failures and makes debugging extremely difficult. While variable naming is acceptable and indentation is consistent, these severe structural problems and the complete lack of comments make the code hard to understand and maintain.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

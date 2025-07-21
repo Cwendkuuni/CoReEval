@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical, sequential byte assignments. 2. Nesting: Flat, improving clarity. 3. Goal: Clear from Javadoc/name (long to bytes). Bitwise logic `((val << X) >> 56)` is correct and consistent, though a more common `(val >> Y)` pattern might be marginally faster to parse for some. 4. Length: Concise; unrolling is fine for fixed 8 bytes. 5. Inline Actions: One clear assignment per line. 6. Flow: Natural and predictable. Highly readable overall.",
-  "groundtruth_score": 4.1111111111,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Score reflects very low readability. Key issues: complete absence of comments, cryptic single-letter variable names (a-e, b0-b15) for critical state, and complex, unexplained array indexing (e.g., `OutputArray32[0 * ... + chain_index]`). The code is part of a C macro (indicated by `\\`) and utilizes kernel generator macros (`CREATE_SHA1_CH_KERNEL`), which adds significant indirection and obscures the underlying SHA1 logic, making it hard to follow.",
-  "groundtruth_score": 3.0306122303,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

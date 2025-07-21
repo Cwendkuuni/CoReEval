@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Logical try-catch structure, but the `if` condition's recursive `getSqlTypeCode()` call tangles structure. Nesting is flat. Method's overall goal is suggested by its name, but the `if`'s purpose is highly ambiguous due to this recursion (likely a bug). Length is concise. Multiple lines combine several actions (e.g., `type.sqlTypes(...)[...]`, the `if` condition), reducing clarity. Reading flow is severely disorganized by the confusing recursive logic in the `if`.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

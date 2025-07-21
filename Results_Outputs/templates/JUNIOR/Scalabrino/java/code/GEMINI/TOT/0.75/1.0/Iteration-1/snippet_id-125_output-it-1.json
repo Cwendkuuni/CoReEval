@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Moderately readable. Strengths: informative exception messages, handles distinct failure paths (e.g. stuck thread). Weaknesses: unconventional 'f' prefix for variables (e.g., `fLookForStuckThread`, `fTimeout`) harms clarity; critical lack of comments for the `fLookForStuckThread` boolean and the `thread.interrupt()` side-effect. This side-effect within an exception creation method reduces predictability and overall understanding of the method's full impact.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

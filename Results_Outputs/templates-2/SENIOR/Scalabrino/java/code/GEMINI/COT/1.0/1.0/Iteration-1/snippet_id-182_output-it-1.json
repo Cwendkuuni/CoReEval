@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical flow (base selection, conditional for many-to-many, then super call). Nesting: Shallow control flow (one 'if' statement), but deep method chains for parameters reduce line-level clarity. Goal: Understandable (applying select fragments for a query) given domain context (ORM-like names). Length: Method is concise; however, individual lines are very long and dense due to extensive method chaining. Inline Actions: Primarily one main action per statement, but argument construction involves multiple chained getter calls, making lines carry many sub-actions. Reading Flow: Natural at a high level; however, the deep method chains within arguments make detailed line-by-line parsing slow and more cognitively demanding. Readability is moderately impacted by these complex argument chains.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

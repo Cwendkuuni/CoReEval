@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical, sequential pre-commit steps. Nesting: Shallow (max 1 level), enhancing clarity. Goal: Clear from method name `beforeTransactionCommit` and internal calls. Length: Concise for its functionality. Inline Actions: Mostly one action per line; `flush` boolean assignment is a single logical operation, though its condition is somewhat complex. Reading Flow: Natural top-down. The `flush` condition requires focus, and repeated `transactionCoordinator().getTransactionContext()` calls slightly hinder flow.",
-  "groundtruth_score": 4.2222222222,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

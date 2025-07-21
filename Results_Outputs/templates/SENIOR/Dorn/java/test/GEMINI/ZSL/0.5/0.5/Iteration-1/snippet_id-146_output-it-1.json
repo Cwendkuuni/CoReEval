@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Code readability is low due to poor practices: explicit `Thread.sleep` within polling loops (instead of Selenium explicit waits), empty catch blocks swallowing exceptions, and magic strings/numbers for locators ('link=Sign Out', '//input[@value=\\'Sign In\\']') and timeouts ('30000', 90, 1000). Lack of comments and the convoluted waiting mechanism obscure the test's intent, making it brittle and hard to maintain.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

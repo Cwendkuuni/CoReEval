@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical: init, base exception, conditional stack trace, then stuck thread logic.\n2. Nesting: Flat: Max depth 1 (single `if`, `if-else`), very readable.\n3. Goal: Clear name `createTimeoutException`, but includes side-effect `thread.interrupt()`.\n4. Length: Concise: Fitting for its task, not overly verbose.\n5. Inline: Mostly one action/line; ternary/return new are standard.\n6. Flow: Natural: Top-down, clear `if/else`. Side-effect is conditional but flow remains clear.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

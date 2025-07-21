@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Readable overall. Naming mostly clear (Ray, o, d standard in gfx), structs defined, good indentation. Comments assist understanding; reference link is good. __device__, __constant__ are apt. Downsides: cryptic `_bk` in `c_invViewMatrix_bk`; dense, unusual structure for `largest_tmin`/`smallest_tmax` (e.g., `fmaxf(fmaxf(A,B),fmaxf(A,C))` for 3-var max) impedes quick grasp. Function lacks return/uses all params, a minor distraction.",
-  "groundtruth_score": 3.1203320026,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

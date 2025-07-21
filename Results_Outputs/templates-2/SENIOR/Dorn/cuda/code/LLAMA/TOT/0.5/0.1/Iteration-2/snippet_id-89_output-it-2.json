@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Experts agree that the code has a clear goal (calculating voxel-based NMI gradient) and concise variable declarations. However, the kernel structure is tangled with multiple cudaMemcpyToSymbol and cudaBindTexture calls, making it hard to follow. The code also lacks a clear separation of concerns, with both data preparation and kernel launch in the same block. Additionally, the use of magic numbers (e.g., 0, 1, 2, 3) and unclear variable names (e.g., c_VoxelNumber) detract from readability. Overall, the code is somewhat readable but could benefit from refactoring and clearer organization.",
-  "groundtruth_score": 3.9411764145,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

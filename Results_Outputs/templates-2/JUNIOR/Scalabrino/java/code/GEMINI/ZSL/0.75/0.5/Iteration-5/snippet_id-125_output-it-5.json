@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Code Structure is logical, addressing primary (timeout) and secondary (stuck thread) exception cases. Nesting is flat (max 1 level within conditionals). Understandable Goal is very clear from the method name 'createTimeoutException' and its straightforward logic. Code Length is concise and appropriate for its function. Inline Actions are mostly one per line; the return statement `new MultipleFailureException(Arrays.asList(...))` combines list creation and object instantiation, slightly increasing density but is a common idiom. Reading Flow is natural and top-down with clear conditional paths. Overall, highly readable.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

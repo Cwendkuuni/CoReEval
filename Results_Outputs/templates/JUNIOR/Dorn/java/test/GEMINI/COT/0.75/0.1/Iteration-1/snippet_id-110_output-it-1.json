@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The code suffers from poor readability due to extensive use of 'magic strings' for locators and timeouts, which should be constants. It contains duplicated wait logic in `for` loops, a poor practice that should be abstracted into a helper method. The use of `Thread.sleep()` and empty `catch` blocks is inefficient and hides potential errors. The complete absence of comments makes the test flow difficult to follow without deep context.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

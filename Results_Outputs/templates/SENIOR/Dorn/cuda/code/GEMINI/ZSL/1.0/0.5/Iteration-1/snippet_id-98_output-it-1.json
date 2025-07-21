@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is low due to excessive, generically named parameters (e.g., b0-b15, p0-p15) in device function/macro calls, obscuring data flow. Crucially, GPU-specific comments explaining memory layout (e.g., for sharedBitmap or HashTable access) or algorithmic choices for parallelism are absent. Preprocessor token pasting in 'incrementCounters##length##Multi()' adds indirection. While 'DEVICE_' prefixes aid clarity for memory spaces, the overall snippet is dense and lacks self-documentation.",
-  "groundtruth_score": 2.9259259701,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

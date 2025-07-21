@@ -1,7 +1,0 @@
-{
-  "score": "6.5",
-  "reasoning": "Predominantly host code. Lacks GPU kernels, so kernel organization, thread indexing, and sync evaluation are largely N/A. `set_inViewMatrix` naming is clear, but its implementation uses clunky temporary allocations and has poorly formatted matrix assignments. Use of deprecated `cutil` is a minus. `iDivUp` utility and `float_N` types are CUDA-idiomatic. GPU-specific comments are sparse. Incomplete snippet (#endif). Moderate readability for host setup, low for CUDA specifics.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 2.3,
-  "likert_category": "unreadable"
-}

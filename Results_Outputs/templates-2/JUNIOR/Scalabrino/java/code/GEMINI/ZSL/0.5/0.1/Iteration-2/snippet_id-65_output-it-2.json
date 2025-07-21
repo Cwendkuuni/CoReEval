@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure is logical and nesting is flat (single 'if'). Length is concise. Reading flow is natural. Inline actions are mostly single, though one chained call exists (`getSession()...`). The main readability issue is the ambiguous goal: the name 'processEntity' suggests processing, but the action is a specific Hibernate side-effect, and the method *always* returns null, making its overall purpose unclear despite the simple code.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

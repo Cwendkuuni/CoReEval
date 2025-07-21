@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "Clear kernel names & consistent formatting. Good GPU-specific comments (shared memory, RNG, reduction). Thread indexing mostly standard; `posID` in `setup_kernel` is a bit dense. Memory access seems optimized (coalesced global, shared mem). `__syncthreads` correctly used. Templates & `#ifdef` add flexibility. `IMUL` macro & includes are external, slightly impacting standalone clarity.",
-  "groundtruth_score": 4.0447154045,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

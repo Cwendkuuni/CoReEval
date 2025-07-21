@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "1. Structure: Logical; an initial guard clause for empty associations, followed by a main processing loop in the `else` block. \n2. Nesting: Acceptable at max 3 block levels (`if-else` > `for` > `if`). Ternary operators create dense lines but not deep block nesting. \n3. Goal: Clear; Javadoc and method name (`selectString`) clearly state the purpose of generating a select list, which the code implements. \n4. Length: Concise; the method length is appropriate for iterating associations and constructing a select string. \n5. Inline Actions: Weak; several lines combine multiple actions, notably assignments with complex ternary operators and method calls with arguments containing ternaries (e.g., `next` assignment, `selectFragment` arguments). \n6. Flow: Mostly top-down and natural, but significantly hindered by the dense lines identified in 'Inline Actions', requiring careful parsing.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

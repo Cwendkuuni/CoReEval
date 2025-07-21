@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Code readability is low due to heavy use of magic strings (locators like '//td[2]/a', text like 'Control Panel') and numbers ('30000'). Structure lacks abstraction (e.g., Page Object Model), leading to repetitive calls. The custom wait loop (`for (int second...)`) with a swallowed exception (`catch (Exception e) {}`) is poor practice and obscures intent compared to standard explicit waits. No comments explain the steps or locators. Indentation seems okay.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

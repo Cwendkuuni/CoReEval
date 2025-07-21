@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The code is extremely difficult to read due to multiple anti-patterns. It uses a `goto`-like structure with a `case` label, which is highly confusing. It also features an empty `catch` block that dangerously swallows exceptions, hard-coded waits (`Thread.sleep`), and magic strings for UI locators (`_125_status`). The complete absence of comments makes understanding the convoluted logic nearly impossible. Naming is also poor with generic variables like `label`.",
-  "groundtruth_score": 4.2437810898,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

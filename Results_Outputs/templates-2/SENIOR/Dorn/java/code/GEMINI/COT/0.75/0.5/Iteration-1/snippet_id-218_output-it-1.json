@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Structure: Tangled. The empty catch block is a severe anti-pattern that swallows all exceptions, hiding critical information. Nesting: Moderately nested (implied loop -> try -> if). Goal: Ambiguous. It's a polling loop, but swallowing exceptions makes its failure behavior completely opaque. Length: Unnecessarily long due to the try-catch boilerplate. Flow: Disorganized. The empty catch is a major red flag that breaks the logical flow and forces the reader to guess its purpose.",
-  "groundtruth_score": 3.1020407677,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

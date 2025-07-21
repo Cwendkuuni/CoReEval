@@ -1,7 +1,0 @@
-{
-  "score": "19",
-  "reasoning": "1. Code Structure: Logical; setup (state clearing), then iteration with conditional processing. Aligns with top comments (1,2).\n2. Nesting: Flat; main logic is within a single loop containing one if-else (depth 2), promoting easy comprehension.\n3. Understandable Goal: Clear; method name `postFlush` and comments effectively indicate synchronization of collection state post-database flush, typical for ORM internals.\n4. Code Length: Concise; appropriate for its specific operations (state clearing, iteration, conditional updates) without unnecessary verbosity.\n5. Inline Actions: Clear; mostly one action per line. Standard chained calls like `persistenceContext.getCollectionsByKey().clear()` are readable.\n6. Reading Flow: Natural; proceeds sequentially from setup to iteration and conditional logic. Descriptive variable names and helpful comments aid understanding.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.8,
-  "likert_category": "readable"
-}

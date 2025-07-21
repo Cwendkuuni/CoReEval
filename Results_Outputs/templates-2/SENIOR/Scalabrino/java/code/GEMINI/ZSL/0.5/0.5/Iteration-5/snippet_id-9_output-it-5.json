@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Code Structure: Logical (gets listeners, iterates, notifies). Nesting: Moderate (for > if > if for lazy init); inner `if` for lazy init has awkward multi-line formatting for its action, making it feel clunky. Understandable Goal: Clear from method name/Javadoc. Code Length: Concise. Inline Actions: Mostly one per line; event creation `e = \\n new...` is one action but poorly formatted. Reading Flow: Natural for event dispatch, but `EventListenerList` iteration (i-=2) and the event creation formatting slightly disrupt.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

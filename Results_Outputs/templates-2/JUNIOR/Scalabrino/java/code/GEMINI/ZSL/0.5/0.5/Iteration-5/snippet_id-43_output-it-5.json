@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical, using if/else for event dispatch. Goal is clear: route events. Inline actions are good (one per line). However, nesting reaches 3 levels, hindering flatness. Code length is increased by repetitive `if (listener instanceof...) { handle... }` blocks, especially in the `else` part. Reading flow is mostly sequential but slightly impacted by this repetition and the series of independent `if` checks for event types instead of a more streamlined structure.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

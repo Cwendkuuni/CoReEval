@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Despite some clarity in test purpose and structure, the test uses overly complex anonymous inner class instantiation, and overrides result checking that could be broken down further. Assertions are not immediately clear and rely on `yogiExpected` and `shermanExpected`, which aren't defined within the test. The inline setup and teardown via anonymous classes could be refactored into actual utility methods, enhancing readability and test independence. Overall, better naming could vastly improve understandability.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

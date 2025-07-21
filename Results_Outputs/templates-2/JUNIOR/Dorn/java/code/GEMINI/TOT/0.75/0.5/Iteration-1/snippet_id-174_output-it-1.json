@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Consensus is low due to poor code structure; an empty catch block swallows exceptions, making the goal ambiguous and behavior untrustworthy. This severely hinders the reading flow, which is also disrupted by a hardcoded `Thread.sleep`. The multiple preceding closing braces indicate deep nesting. The logic is tangled and difficult to follow, despite the final `selenium` action being relatively clear on its own.",
-  "groundtruth_score": 2.5851063728,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Naming is mostly clear (method name 'executed' is generic). Javadoc and inline comments are very good, especially explaining the locking strategy. However, readability is significantly impacted by the extremely dense single-line `for` loops used for compare-and-set operations. While compact, this formatting makes the core logic hard to parse quickly. The method is short, but these CAS loops and the concurrency context introduce notable cognitive complexity.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

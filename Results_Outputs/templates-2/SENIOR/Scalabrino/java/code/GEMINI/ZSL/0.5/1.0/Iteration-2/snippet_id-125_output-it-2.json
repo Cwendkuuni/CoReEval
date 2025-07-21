@@ -1,7 +1,0 @@
-{
-  "score": "17",
-  "reasoning": "Structure: Logical, creating timeout exception then optionally adding stuck thread info. Nesting: Flat, max 1 level (if/else). Goal: Clear from method name `createTimeoutException` and implementation. Length: Concise for the functionality. Inline Actions: Some lines combine multiple conceptual actions (e.g., ternary, exception creation with formatting, final return constructing nested objects), not strictly one action per line. Reading Flow: Natural, sequential logic. Minor side-effect (`thread.interrupt()`) within a conditional block slightly deviates from pure exception creation.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 4.4,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "1. Code Structure: Logical loop/conditionals. `oldAction` use (key from `newActions[i].getKey()`, no null check after fetch) is tangled and potentially buggy.\n2. Nesting: Flat (max 2 levels), good.\n3. Understandable Goal: Clear from Javadoc/name. Logic for different save states is mostly understandable.\n4. Code Length: Concise for its functionality.\n5. Inline Actions: Multiple chained calls & complex boolean expressions per line are dense, reducing clarity.\n6. Reading Flow: Mostly natural. Dense conditions & `oldAction` handling (purpose, lack of null check) hinder smooth reading.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

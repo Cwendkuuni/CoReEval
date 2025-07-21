@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Structure: Loops are logical, but core logic is tangled by counter-intuitive map updates (e.g., `propertyAccessMap.put` for `AccessType.FIELD`) contradicting map names/JPA intent, plus duplication. Nesting: Good (flat). Goal: Clear by name, but highly ambiguous effect due to misleading map ops & confusing logs. Length: Okay, reducible by refactoring duplication. Inline Actions: Good. Flow: Disorganized & misleading due to map ops, making JPA logic very hard to trace.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

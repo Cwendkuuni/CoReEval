@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Step 1 (Naming): Mixed; 'pass_len' is clear, but many variables (a,b,c,d,bN) and macros (MD4HH) are cryptic without domain context. Token pasting ('##pass_len') reduces immediate clarity. Step 2 (Structure): Heavily macro-dependent, obscuring the direct execution flow. The pattern of generating kernels for different lengths is common for performance but impacts readability. Step 3 (Indentation): Consistent and well-applied. Step 4 (Comments): Completely absent, a critical flaw for understanding the complex cryptographic operations and macro functionalities. Step 5 (Complexity): High, due to the cryptographic algorithm, nested conditional logic, and functions like 'checkHash128LENTLM' with an excessive number of parameters. The code is dense and optimized for performance over readability.",
-  "groundtruth_score": 3.3846154213,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

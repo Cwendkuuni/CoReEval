@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Good: Naming (e.g., `sqlTypeCode`, `mapping`) and indentation. Bad: No comments. Critically, the `if` condition contains recursive calls to `getSqlTypeCode()`. This is highly confusing, likely a bug (potential StackOverflowError), drastically increases complexity, and severely obscures the intended logic. While exception handling is informative, this central flaw makes the method's behavior very hard to understand.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

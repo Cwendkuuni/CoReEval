@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "Code heavily relies on macros (MD4HH, MAKE_MFN_NTLM_KERNEL1_8LENGTH), obscuring kernel logic, memory access patterns, and thread management. Naming is mixed: some device variables are descriptive (e.g., deviceGlobalBitmapAPlainNTLM) but internal ones (a,b,c,b0-14) are cryptic. No comments explain CUDA-specific operations or the complex NTLM hashing logic. Token pasting for function names (e.g., NTLM##pass_len) further reduces clarity. Formatting is consistent for macros but doesn't overcome the inherent complexity and lack of visible CUDA primitives like thread indexing or synchronization.",
-  "groundtruth_score": 3.3846154213,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

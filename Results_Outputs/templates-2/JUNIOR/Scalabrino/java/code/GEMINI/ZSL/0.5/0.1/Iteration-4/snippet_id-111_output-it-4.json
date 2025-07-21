@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code structure is logical (sequential guard clauses) and nesting is flat. However, readability is significantly hampered by an ambiguous goal in the first `if`: `return $$_hibernate_hasDirtyAttributes()` for `isUnequivocallyNonDirty` is confusing if the Hibernate method signals dirtiness. This disrupts reading flow. Code length is moderate, but long chained calls on single lines reduce conciseness. Inline actions are mostly one per line.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Code structure is logical: it processes bidirectional references then polymorphic fetches. Nesting is moderate (max 3 levels), not too deep. Method's goal `resolveEntityKey` is fairly clear given ORM context, but its recursive application to different types (FetchSource, EntityReferenceInitializer, CompositeFetch assumed compatible subtypes) for the same parameter slot complicates immediate understanding. Code length is concise. Inline actions are good, mostly one per line. Reading flow is organized for recursion, but polymorphism and type checks require careful tracing.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

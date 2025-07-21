@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Poor readability due to hardcoded, complex XPath locators, making tests brittle and hard to understand. Uses an explicit wait loop (`for`, `Thread.sleep`) which is an anti-pattern; Selenium offers better wait mechanisms. The `try-catch` block swallows exceptions, hiding potential errors. Magic numbers (90, 1000, 30000) lack context. Missing surrounding code (`case 3:`) hinders comprehension. No comments explain the logic or locators.",
-  "groundtruth_score": 3.1372549534,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

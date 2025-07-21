@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Kernel name 'RobustLearning' is clear, formatting good. However, signature is very long with many `cudafloat**` (double pointer) parameters, obscuring data flow. Uses non-standard `KERNEL` macro. Critically lacks comments. Shared memory init appears inefficient (all threads doing same global read/shared write) and lacks `threadIdx` guards or `__syncthreads()`. No thread indexing shown for parallel work. Low readability due to these omissions and implied complexity.",
-  "groundtruth_score": 3.5288889408,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

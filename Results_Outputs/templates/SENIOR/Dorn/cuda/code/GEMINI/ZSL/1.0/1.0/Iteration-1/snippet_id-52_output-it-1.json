@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "The snippet shows good memory access patterns (likely coalesced) and clear thread indexing with a grid-stride loop. Variable names (inputs, weights) are good and formatting is consistent. `IsInfOrNaN` check improves robustness. However, readability is severely hampered by its incompleteness: the main logic in the `else` branch is missing, `SAMPLE`'s origin is unknown, and full kernel organization/complexity cannot be assessed. No GPU-specific comments are present.",
-  "groundtruth_score": 2.5041322708,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

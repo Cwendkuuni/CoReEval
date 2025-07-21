@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Code suffers from poor readability due to extensive use of magic strings (locators like '//td[2]/a', data like 'selen01') and magic numbers ('30000'). Structure is repetitive (click/wait/load pattern) suggesting lack of abstraction. A custom wait loop with an empty catch block is used instead of standard Selenium waits, reducing clarity and robustness. No comments explain the test steps or locators. Indentation appears consistent.",
-  "groundtruth_score": 3.3825137615,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

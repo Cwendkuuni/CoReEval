@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "Structure is logical (`try-finally` for locks). Nesting is flat (1 level), aiding readability. Goal is clear from Javadoc and variable names. Length is concise. **Major readability issue**: Inline Actions. The `for` loops for CAS operations consolidate multiple actions (get, compare, conditional set via CAS, re-get for retry) into their control structures, violating the one-action-per-line principle. This density impairs Reading Flow for these critical logic sections, requiring familiarity with the specific idiom.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Code uses `__syncthreads()` and thread-specific updates, common in CUDA. Formatting is consistent. However, readability suffers from very terse variable names (I, J, u, d, vd, hd), missing derivation of indices i & j within the snippet (obscuring thread mapping and global memory access patterns), and minimal comments. While function calls are clear, the specialized update conditions (e.g., `threadIdx.y == 0`) lack explanation, increasing cognitive load.",
-  "groundtruth_score": 1.9750000238,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

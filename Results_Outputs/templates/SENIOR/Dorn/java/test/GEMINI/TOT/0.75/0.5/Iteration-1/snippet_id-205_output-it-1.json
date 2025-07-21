@@ -1,7 +1,0 @@
-{
-  "score": "3",
-  "reasoning": "The use of a `while/switch` with a label variable creates a GOTO-like, non-linear control flow that is extremely difficult to follow. This core structural flaw makes the test's intent obscure. Readability is further degraded by multiple anti-patterns: an empty catch block that swallows errors, hardcoded `Thread.sleep` waits, magic numbers for timeouts, and brittle, auto-generated locators. The code is exceptionally hard to maintain or debug.",
-  "groundtruth_score": 2.8064515591,
-  "normalized_score": 1.6,
-  "likert_category": "unreadable"
-}

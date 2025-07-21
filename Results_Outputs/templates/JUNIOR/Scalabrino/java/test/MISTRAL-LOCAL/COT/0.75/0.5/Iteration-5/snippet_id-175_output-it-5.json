@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "The code is generally well-structured and organized, with clear variable and method names that reflect their purpose (e.g., `testLoadEntityWithEagerFetchingToKeyManyToOneReferenceBackToSelf`, `cust`, `order`). The comments provide a good explanation of the issue being tested (HHH-2277) and the problematic scenario.  However, the method length could be improved by breaking it down into smaller, more manageable functions, as it currently contains multiple steps. This would enhance readability and maintainability. Additionally, the try-catch block could be replaced with a more idiomatic Java exception handling approach, such as using `assertThrows` or `requireNoException`.  Lastly, while the indentation is consistent, the formatting style could be more standardized according to a widely-used Java coding convention (e.g., Google Java Style Guide or Oracle Java Code Conventions).",
-  "groundtruth_score": 4.0,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

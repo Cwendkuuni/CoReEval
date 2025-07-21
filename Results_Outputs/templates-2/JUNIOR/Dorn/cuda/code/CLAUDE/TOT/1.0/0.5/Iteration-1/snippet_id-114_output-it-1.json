@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "The kernel structure is difficult to follow with many parameters passed to functions. Excessive parameter lists (16 variables b0-b15, p0-p15) make the code verbose and hard to read. The macro CUDA_SSHA_KERNEL_CREATE obscures implementation details. There's poor separation of concerns with mixed memory operations, SHA transformations, and hash checking. The code lacks comments explaining GPU-specific optimizations or thread organization.",
-  "groundtruth_score": 2.8624339104,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

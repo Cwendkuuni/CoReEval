@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Decent indentation and some clear names (e.g., method name, `sqlTypeCode`). However, readability is severely impacted by the `if (getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)` condition. This self-referential call is extremely confusing, likely indicates dead code or a bug, and makes the method's core purpose unclear. Absence of comments for this complex part and for `getTypeIndex()` further obscures intent. Chained calls also add some density.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

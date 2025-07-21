@@ -1,7 +1,0 @@
-{
-  "score": "4",
-  "reasoning": "The code suffers from severe readability and maintainability issues. It relies on brittle, indexed XPath locators and outdated practices like `Thread.sleep` within a custom wait loop that dangerously swallows all exceptions. The control flow is highly confusing, using a `switch-case` structure with a `goto`-like `continue` statement, making the logic difficult to follow and debug. The lack of comments for this complex logic exacerbates the problem.",
-  "groundtruth_score": 2.9366514683,
-  "normalized_score": 1.8,
-  "likert_category": "unreadable"
-}

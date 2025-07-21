@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Code Structure: Logical, with an initial guard clause (`if (bundles.containsKey(name))`) enhancing clarity. The sequence of loading attempts (default, then classloaders) is well-structured. 2. Nesting: Reaches 3 levels within the classloader iteration loop (`while` -> `try` -> `catch`), which is moderately deep and slightly tangles the flow for that section. 3. Understandable Goal: Excellent; the Javadoc and method name `loadBundle` clearly state the purpose. 4. Code Length: Concise and appropriate for the functionality, which includes a primary attempt and a fallback loop. 5. Inline Actions: Generally one clear action per line; string concatenations for logging are standard. 6. Reading Flow: Mostly natural and top-down. The nested try-catch within the `while` loop for classloaders makes this specific part less straightforward than the initial loading attempt, slightly disrupting the otherwise smooth flow.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

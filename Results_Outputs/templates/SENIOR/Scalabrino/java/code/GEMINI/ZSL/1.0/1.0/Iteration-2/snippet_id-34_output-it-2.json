@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "Good Javadoc and mostly clear names, but raw type `List` necessitates casts. Structure suffers from complex/long lines due to multiple ternary operators, esp. in `selectFragment` call arguments. Indentation is inconsistent (Javadoc) and doesn't fully mitigate long line issues. A significant flaw in comma append logic (prepends comma to the first element) impacts correctness and clarity. Complexity is high due to nested conditions and varied responsibilities. Overall, while the intent is clear, dense logic and the comma bug reduce readability.",
-  "groundtruth_score": 2.5555555556,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

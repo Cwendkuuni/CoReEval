@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "The code is well-organized with clear function and variable names, such as `setup_kernel`, `findBestFitness`, and `curandState`. The use of templates for the `findBestFitness` function allows for flexibility in handling different thread numbers. The code is also structured logically, with comments that explain the purpose of the code and the role of certain variables.  Indentation is consistent, making the structure of the code easy to follow. The use of `#ifdef` directives for the maximization and minimization cases improves readability by keeping the code clean and avoiding duplication. The use of shared memory for dynamic allocation is a good practice for memory management in CUDA.  However, the code could be improved by adding more comments to explain the purpose of certain functions, such as `reduceToMax` and `reduceToMin`. Additionally, the function `findBestFitness` is quite long, which could be broken down into smaller functions to improve readability.  Overall, the code is well-written and easy to understand, earning a score of 16.",
-  "groundtruth_score": 4.0447154045,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "10",
-  "reasoning": "1. Code Structure: Logical for event handling (guard, iterate targets, iterate UI rows, update selection) but the nested search can feel tangled. 2. Nesting: Deep (4 levels: outer if, target for-loop, Fig if/row for-loop, match if), a major readability impediment. 3. Understandable Goal: Clear; method name `targetAdded` and UI actions like `addSelectionRow` indicate updating UI selection. 4. Code Length: Moderate; not excessively long, but appears dense due to nesting. 5. Inline Actions: Mostly one action per line, but `rowItem` extraction is very complex for a single line (multiple casts and chained calls). 6. Reading Flow: Disorganized by deep nesting and the complex `rowItem` line. Boolean flags (`updatingSelectionViaTreeSelection`) add cognitive load to track state.",
-  "groundtruth_score": 3.1111111111,
-  "normalized_score": 3.0,
-  "likert_category": "neutral"
-}

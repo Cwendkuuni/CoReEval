@@ -1,7 +1,0 @@
-{
-  "score": "15",
-  "reasoning": "Good structure (guard clauses) and indentation. Naming is acceptable (`o` is standard, fields clear). Lacks comments. The primary readability issue is the dense ternary operator for null-safe string comparisons (e.g., for 'name' and 'surname'); `Objects.equals()` would be significantly clearer. This makes the null-safe logic less immediately obvious and slightly increases cognitive load.",
-  "groundtruth_score": 3.8888888889,
-  "normalized_score": 4.0,
-  "likert_category": "readable"
-}

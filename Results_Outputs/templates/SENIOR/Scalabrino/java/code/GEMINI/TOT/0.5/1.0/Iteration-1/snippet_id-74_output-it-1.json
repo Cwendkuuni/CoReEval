@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Extremely low readability primarily due to a massive, unmanageable chain of boolean AND conditions in the return statement. This makes the logic very hard to follow, debug, and maintain. Further issues include inconsistent indentation, verbose and repetitive null-safe object comparison patterns (e.g., `(a==b) || a.equals(b)`), and commented-out code. The `custom` array comparison is also brittle, lacking null/length checks.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Readability is severely hampered by the `if` condition. It appears to make recursive calls to `getSqlTypeCode()`, likely leading to StackOverflowError. Comparing its `int` return with `null` is erroneous. These suggest fundamental flaws. Naming of `getValue()`/`getTypeIndex()` lacks context. Absence of comments for complex lines (e.g., `type.sqlTypes(...)[...]` or the `if` logic) further reduces clarity. Indentation is good. Exception handling structure is standard.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

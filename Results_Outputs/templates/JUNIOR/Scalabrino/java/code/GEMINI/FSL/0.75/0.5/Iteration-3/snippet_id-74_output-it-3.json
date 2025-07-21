@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Critically flawed by NullPointerExceptions in many object comparisons (e.g., `_obj.equals()` without null check for `_obj`). This makes the code unreliable and hard to trust. Further issues: poor `for` loop indentation, distracting commented-out (and erroneous) code, an extremely long `return` statement, and unsafe array access for `custom`. Naming is mostly adequate. `Objects.equals` and `Arrays.equals/deepEquals` should be used for safer, clearer comparisons.",
-  "groundtruth_score": 1.8888888889,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

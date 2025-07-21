@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Structure: Logical. Guard clauses (e.g., `resolvedHibernateType == null`) and sequential `if` statements enhance clarity. No tangled logic.\n2. Nesting: Flat. Maximum nesting depth is 2 (inside the `SimpleValue` check), which is very good and avoids complexity.\n3. Goal: Clear. The method name `pushHibernateTypeInformationDownIfNeeded` is descriptive. The code's purpose of updating type information conditionally is evident.\n4. Length: Concise. The method is appropriately sized for its functionality, not unnecessarily long.\n5. Inline Actions: Mostly one action per line. Chained calls like `resolvedHibernateType.getReturnedClass().getName()` are standard and acceptable.\n6. Flow: Natural. Early exit guard clauses and sequential conditional checks make the logic easy to follow from top to bottom.",
-  "groundtruth_score": 3.4444444444,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

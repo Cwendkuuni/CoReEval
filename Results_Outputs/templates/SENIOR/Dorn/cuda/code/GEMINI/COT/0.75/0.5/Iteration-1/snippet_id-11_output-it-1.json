@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Cryptic macro (SH, SVW) and variable (W,H,V,n,m,r) names. Shared memory declaration using access macros (e.g., `__shared__ cudafloat SH(32,32);`) is highly confusing, obscuring actual array names (`sh`, `svw`) and intent. Commented-out alternative macro definitions without explanation create ambiguity. Absence of explanatory comments for macros, parameters, or kernel logic. Inconsistent indexing (transposed via SH, direct via SVW) increases cognitive load.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

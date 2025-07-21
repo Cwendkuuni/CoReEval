@@ -1,7 +1,0 @@
-{
-  "score": "9",
-  "reasoning": "Naming clarity is mixed; variables like `po`, `sp1`, `if2` are cryptic without context of the `plot_option` struct. The structure is dense, intertwining initialization with plotting logic, and uses static variables (`xvals`, `n_chan`) which create hidden state, reducing predictability. Indentation is mostly consistent, but single-line `if-else` blocks and complex assignments harm readability. Comments are sparse, with some being commented-out code instead of explanations for complex logic (e.g., `n_bin` modification, `nx,ny` calculation, data indexing `x[n+2*n_bin*m]`). The function is moderately complex and the provided snippet is incomplete.",
-  "groundtruth_score": 3.4120602608,
-  "normalized_score": 2.8,
-  "likert_category": "neutral"
-}

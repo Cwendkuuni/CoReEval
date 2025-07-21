@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Uses a macro (`MD5_CUDA_KERNEL_CREATE_LONG`) to generate multiple kernels. The macro name and parameters (lengths 19-48) make the high-level intent of creating specific MD5 kernels somewhat clear. Formatting of the macro calls is consistent. However, all crucial CUDA-specific implementation details (kernel logic, memory access, thread indexing, synchronization, internal organization) are entirely hidden within the macro. This severely limits readability of the actual GPU operations from the snippet. No comments.",
-  "groundtruth_score": 2.4043715,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

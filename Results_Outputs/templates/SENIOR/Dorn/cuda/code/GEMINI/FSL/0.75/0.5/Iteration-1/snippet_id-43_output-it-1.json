@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Core GPU kernel logic is hidden by opaque macros (`MD5_CUDA_KERNEL_CREATE_LONG`), making kernel organization, indexing, and internal memory access unassessable. This severely impacts readability. The host function `copyMD5DataToConstant` is clear and well-formatted. Lack of comments for macros and magic numbers (e.g., 8192) further reduces clarity. The existing comment is slightly inaccurate.",
-  "groundtruth_score": 2.9330544472,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

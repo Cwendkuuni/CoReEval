@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming is very clear and specific (e.g., `BidirectionalEntityReference`), and indentation is flawless. The structure is logical, handling bidirectional references then other fetches. However, recursion (`resolveEntityKey` calling itself with different parameter types) and nested conditional logic (`if EntityFetch`, `else if CompositeFetch`) significantly increase cognitive load. Comments are sparse, offering little guidance through these complex parts. While the code addresses a complex domain, its density and reliance on recursion limit readability without deep context. Repetitive call patterns could be refactored for minor improvement.",
-  "groundtruth_score": 3.0,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

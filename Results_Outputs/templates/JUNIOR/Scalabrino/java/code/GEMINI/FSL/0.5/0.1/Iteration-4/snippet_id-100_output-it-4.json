@@ -1,7 +1,0 @@
-{
-  "score": "7",
-  "reasoning": "Method name and indentation are good. However, readability is severely hampered by extremely long, repeated chained calls to internal Hibernate APIs (e.g., SessionImplementor), making the core logic very difficult to understand and maintain. The practice of catching and ignoring all exceptions, coupled with a complete lack of comments explaining the DDL operations or error handling, further reduces clarity and robustness.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.4,
-  "likert_category": "unreadable"
-}

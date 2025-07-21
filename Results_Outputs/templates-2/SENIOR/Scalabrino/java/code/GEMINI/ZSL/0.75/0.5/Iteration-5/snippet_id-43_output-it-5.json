@@ -1,7 +1,0 @@
-{
-  "score": "11",
-  "reasoning": "Structure: Logical top-level `if/else` for `ANY_EVENT`, but tangled by duplicated handler logic for `Module/Notation` listeners within branches. Nesting: Reaches 3 levels (e.g., `else -> if range -> if instanceof`), impacting flatness. Goal: Event dispatch is clear, but specific trigger conditions for `Module/Notation` listeners are muddled by the repetitive structure. Length: Unnecessarily long due to repeated `instanceof` checks and handler calls for `Module/Notation` events. Inline Actions: Good, mostly one action per line. Reading Flow: Disorganized; the duplicated logic for `Module/Notation` listeners makes it hard to track their precise invocation conditions without careful comparison of branches.",
-  "groundtruth_score": 2.8888888889,
-  "normalized_score": 3.2,
-  "likert_category": "neutral"
-}

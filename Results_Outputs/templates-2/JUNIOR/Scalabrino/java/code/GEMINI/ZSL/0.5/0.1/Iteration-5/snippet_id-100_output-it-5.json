@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Understandable Goal (table DDL) & acceptable Nesting (3 levels). However, Code Structure is tangled by deep, repeated chains accessing internals (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()`). Code Length is poor due to these very long lines. Inline Actions are multiple per line within these chains. This results in a disorganized Reading Flow, making it hard to follow the logic within lines. Breaking chains would improve readability.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

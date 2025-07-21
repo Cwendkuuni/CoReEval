@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code suffers from very poor readability. Naming is unclear due to the heavy use of \"magic strings\" for XPath locators and hardcoded timeouts. The structure is a long, procedural script with significant code repetition. The custom wait loop is an anti-pattern; it uses `Thread.sleep` and dangerously swallows all exceptions in an empty catch block. The complete absence of comments makes the test's purpose and flow extremely difficult to decipher.",
-  "groundtruth_score": 3.3829786777,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

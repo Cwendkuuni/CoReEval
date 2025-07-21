@@ -1,7 +1,0 @@
-{
-  "score": "2",
-  "reasoning": "Test Structure: No clear Arrange-Act-Assert pattern; it's a procedural script. Assertions: The actual check (`isVisible`) is hidden in a loop and try-catch block, with a crude `fail(\"timeout\")` as the only explicit assertion. Test Code Size: Very verbose due to manual polling loops using `Thread.sleep`, an anti-pattern. Test Purpose Clarity: The goal is obscured by the complex and brittle implementation. Fixture Simplicity: Logic is complex, using fragile sleeps and empty catch blocks.",
-  "groundtruth_score": 3.2297873497,
-  "normalized_score": 1.4,
-  "likert_category": "unreadable"
-}

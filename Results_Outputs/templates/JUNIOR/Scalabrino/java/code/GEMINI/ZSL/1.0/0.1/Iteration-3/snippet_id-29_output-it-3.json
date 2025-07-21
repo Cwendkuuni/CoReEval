@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Naming is generally clear (e.g., `isEntityClassType`). Indentation is excellent. Comments attempt to clarify early `false` returns. However, readability is significantly hampered by poor structure and resulting complexity. The initial `if` combines multiple ORs with a nested `if` for logging, creating a tangled control flow. The `AnnotatedClassType.NONE` check is redundant. Most critically, the exception message is misleading, listing types as 'should have' for which the function has already returned `false`, obscuring the true error condition.",
-  "groundtruth_score": 3.6666666667,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

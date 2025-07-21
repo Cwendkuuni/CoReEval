@@ -1,7 +1,0 @@
-{
-  "score": "16",
-  "reasoning": "1. Structure: Mostly logical using if-else if to separate sources. However, the logic for variable 'd' is tangled, as it's assigned in one branch but its use is checked after both branches complete. 2. Nesting: Good. Nesting is shallow (max 2 levels), which is easy to follow. 3. Goal: The purpose is clear\u2014it's a double-click handler that sets a target based on the UI source. 4. Length: Concise, but has duplicated code for getting the selected row. 5. Inline Actions: Excellent, follows one action per line. 6. Flow: Disorganized. The logic for setting the diagram target should be inside the first 'if' block where 'd' is assigned, not at the end of the method.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 4.2,
-  "likert_category": "readable"
-}

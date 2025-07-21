@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Good naming (e.g., `schema`, `isQuoted`) and standard initial `equals` checks. The primary readability issue is the single, extremely dense `return` statement. It combines name, schema, and catalog comparisons using deeply nested ternary operators for logic including quoting and null checks. This high complexity makes the core logic very hard to understand, verify, and maintain. Absence of comments for this critical section further reduces clarity. Refactoring is highly advised.",
-  "groundtruth_score": 2.2222222222,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

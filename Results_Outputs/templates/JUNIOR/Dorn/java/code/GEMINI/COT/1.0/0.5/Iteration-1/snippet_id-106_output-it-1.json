@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Step 1: Naming is largely clear (e.g., `createInstallationConfigGroup`, `disable_on_install`), though some local vars (`lp`, `dm`, `am`, `jpi`) are short or acronyms, acceptable in context. Step 2: The structure's main confusion lies in modifying `parameter_group` by adding `dm` and `am` *after* it's seemingly consumed by `createGroup(model, \"auto_config\", parameter_group)`, obscuring their grouping intent. Step 3: Indentation and formatting are consistent and good. Step 4: Comments explain some logic (e.g., `disable_on_install`) but miss explaining magic strings (resource keys). No method Javadoc. Step 5: Method length is moderate; complexity arises from UI element management and the ambiguous `parameter_group` usage.",
-  "groundtruth_score": 3.5434782505,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

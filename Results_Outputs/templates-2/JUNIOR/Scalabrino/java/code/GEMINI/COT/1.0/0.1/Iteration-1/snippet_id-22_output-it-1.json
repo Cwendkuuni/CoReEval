@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical. Uses a `try-catch` for parsing the SQL state and a `switch` statement to handle different error codes, a clear approach. 2. Nesting: Flat. Maximum of two nesting levels (`try` block containing a `switch`), which is minimal and easy to follow. 3. Understandable Goal: Clear. The method name `extractConstraintName`, `SQLException` parameter, and `case` statements with comments (e.g., \"CHECK VIOLATION\") clearly indicate the purpose. 4. Code Length: Concise. The method is short and efficiently handles multiple SQL error cases without unnecessary lines. 5. Inline Actions: Some lines combine multiple operations (e.g., `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`) or a call and return. While idiomatic, this is not strictly one action per line. 6. Reading Flow: Natural. Logic flows top-down: parse state, handle cases in `switch`, with a `catch` for parsing errors.",
-  "groundtruth_score": 4.5555555556,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

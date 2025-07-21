@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Step 1: Naming is clear but verbose (e.g., `getCollectionReferenceAliases`, `applyRootReturnSelectFragments`), typical for ORM frameworks. Step 2: Structure is logical with an override and a conditional block. However, deeply chained method calls (e.g., `getQueryableCollection().getCollectionReferenceAliases().getCollectionColumnAliases().getSuffix()`) reduce clarity and suggest Law of Demeter violations. Step 3: Indentation and formatting are consistent and well-applied, aiding readability of long lines. Step 4: Only an `@Override` annotation is present; no comments explain the complex domain-specific logic (query fragment selection), which would be beneficial. Step 5: Method length is good (short). Cyclomatic complexity is low, but cognitive complexity is elevated due to the chained calls and implicit domain knowledge required.",
-  "groundtruth_score": 3.3333333333,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

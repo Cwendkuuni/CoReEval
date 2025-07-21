@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The code contains no CUDA kernels, only host-side C helper functions, making most CUDA-specific criteria inapplicable. It uses the deprecated `cutil` library, indicating it's outdated. The `set_inViewMatrix` function demonstrates poor practices like inefficient `calloc` calls for small temporary matrices and extremely dense, unreadable formatting. The code also lacks any comments and contains a syntax error (dangling `#endif`), severely impacting overall quality.",
-  "groundtruth_score": 1.8972972631,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

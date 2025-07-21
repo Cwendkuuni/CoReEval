@@ -1,7 +1,0 @@
-{
-  "score": "18",
-  "reasoning": "1. Code Structure: Logical; `get` method follows clear sequential steps (null check, context/locale retrieval, value lookup, optional logging). Other methods are simple stubs.\n2. Nesting: Flat; `get` uses a maximum of two levels of nesting, which is easily manageable and clear.\n3. Understandable Goal: Clear; `get` aims to retrieve localized strings using JSF context and `LanguageUtil`. `isEmpty` and `keySet` clearly indicate unsupported operations.\n4. Code Length: Concise; The `get` method is appropriately sized for its functionality, avoiding unnecessary verbosity. Other methods are minimal.\n5. Inline Actions: Mostly one action per line. Standard Java chained calls (e.g., `getViewRoot().getLocale()`) are used appropriately. The log line combines multiple operations for a single logging action, which is acceptable.\n6. Reading Flow: Natural; Code reads top-to-bottom with clear conditional branches. The logic progression in `get` is straightforward and easy to follow.",
-  "groundtruth_score": 3.3958332539,
-  "normalized_score": 4.6,
-  "likert_category": "readable"
-}

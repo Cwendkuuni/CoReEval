@@ -1,7 +1,0 @@
-{
-  "score": "12",
-  "reasoning": "Good indentation and standard try-catch. The method name `getSqlTypeCode(Mapping)` is descriptive. However, readability suffers due to: 1. Calls to less clear methods like `getValue()`, `getTypeIndex()`, and a no-argument `getSqlTypeCode()` whose purpose (likely a getter for a stored value) isn't immediately obvious without context/comments. 2. The `if` condition inefficiently calls the no-arg `getSqlTypeCode()` twice, making it harder to parse. 3. Complete lack of comments for non-obvious logic (e.g., `getTypeIndex()`). 4. The line calculating `sqlTypeCode` is dense.",
-  "groundtruth_score": 3.7777777778,
-  "normalized_score": 3.4,
-  "likert_category": "neutral"
-}

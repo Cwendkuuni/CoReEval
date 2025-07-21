@@ -1,7 +1,0 @@
-{
-  "score": "13",
-  "reasoning": "Goal (`mHEX_DIGIT`) is very clear. Code structure is mostly logical, but a redundant block around the `switch` is present. Nesting is acceptable (max 3 levels due to this block). Length is concise. Reading flow is natural for a lexer. Main readability issue: `int _ttype; Token _token=null; int _begin=text.length();` combines multiple declarations/actions on one line, violating 'one action per line'. Unused `_saveIndex` adds minor clutter.",
-  "groundtruth_score": 3.5555555556,
-  "normalized_score": 3.6,
-  "likert_category": "readable"
-}

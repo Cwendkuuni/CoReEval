@@ -1,7 +1,0 @@
-{
-  "score": "6",
-  "reasoning": "Readability is low due to several factors. Duplicated polling loops with `Thread.sleep` are a primary concern, indicating a need for a reusable wait utility. Empty `catch` blocks dangerously hide potential errors. The use of 'magic string' locators significantly impairs clarity and maintainability. Finally, a complete lack of comments, especially for the custom wait logic, makes the code's intent difficult to discern.",
-  "groundtruth_score": 3.992307663,
-  "normalized_score": 2.2,
-  "likert_category": "unreadable"
-}

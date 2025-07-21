@@ -1,7 +1,0 @@
-{
-  "score": "14",
-  "reasoning": "Structure: Logical `if-else if` for sources. `Diagram d` handling (set in one branch, used with `sel` for `TargetManager`) is tangled. Nesting: Flat (max depth 2), good. Goal: `myDoubleClick` clear, but dual `setTarget` calls (`d` then `sel`) create ambiguity. Length: Concise. Inline Actions: Good, one per line. Flow: `d`'s lifecycle & consecutive `setTarget` calls (conditional then unconditional) disrupt clarity.",
-  "groundtruth_score": 3.2222222222,
-  "normalized_score": 3.8,
-  "likert_category": "readable"
-}

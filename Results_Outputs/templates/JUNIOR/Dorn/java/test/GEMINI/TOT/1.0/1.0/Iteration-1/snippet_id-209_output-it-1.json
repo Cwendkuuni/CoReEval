@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "The score is low due to the highly unconventional `for` loop used as a timeout mechanism. This custom wait is confusing, inefficient (uses `Thread.sleep`), and brittle due to an empty `catch` block that hides errors. While Naming and structure are acceptable, the lack of clarity in this core polling logic makes the code difficult to understand and maintain. A standard explicit wait would be far more readable.",
-  "groundtruth_score": 4.1368422508,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}

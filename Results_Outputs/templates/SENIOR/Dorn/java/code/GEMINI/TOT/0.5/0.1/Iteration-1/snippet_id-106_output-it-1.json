@@ -1,7 +1,0 @@
-{
-  "score": "8",
-  "reasoning": "Method `createInstallationConfigGroup` is long, violating SRP by handling multiple UI setup tasks. Naming is poor: 'parameter_group' (snake_case, unclear reuse pattern), 'lp', 'dm', 'am' (terse). The logic for `parameter_group` is confusing: elements are added after its use in `createGroup`, suggesting dead code or a flawed reuse strategy. UI state logic and an anonymous listener add complexity. Comments are sparse; one about reuse adds to confusion given the code.",
-  "groundtruth_score": 3.5434782505,
-  "normalized_score": 2.6,
-  "likert_category": "neutral"
-}

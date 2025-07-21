@@ -1,7 +1,0 @@
-{
-  "score": "5",
-  "reasoning": "Kernel name `UpdateW_AD` is adequate. Macros `SH`/`SVW` are terse. The shared memory declaration syntax `__shared__ cudafloat SH(32,32);` is highly problematic: `SH` is defined as an access macro (e.g., `sh[(_C)][(_R)]`), making its use in a declaration context confusing and likely incorrect. This severely impacts readability of shared memory setup. Comments on macro alternatives are a minor positive. Snippet is incomplete.",
-  "groundtruth_score": 2.3779528141,
-  "normalized_score": 2.0,
-  "likert_category": "unreadable"
-}
