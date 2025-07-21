@@ -11,15 +11,14 @@ OUTPUT_BASE = "Results_Outputs"
 LOGS_BASE = "Logs-Local"
 TEMPLATE_GROUP = "templates-2"  # à changer si besoin (ex: "templates")
 
-LLMS = [
-    "deepseek-local", "llama3-local", "mistral-local", "qwen-local",
-    "phi-local", "gemma-local", "falcon-local"
-]
+LLMS = ["phi-local"]
 PROMPTS = ["zsl", "fsl", "cot", "tot"]
 EXPERIENCES = ["junior", "senior"]
 TOP_P_VALUES = [0.5, 0.75, 1.0]
 TEMPERATURE_VALUES = [0.1, 0.5, 1.0]
-ITERATIONS = 5
+#ITERATIONS = 5
+
+ITERATIONS = 3
 
 # === Dossiers ===
 LOGS_DIR = os.path.join(LOGS_BASE, TEMPLATE_GROUP)

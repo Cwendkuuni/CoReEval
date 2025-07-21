@@ -1,0 +1,14 @@
+[
+    {
+        "snippet_id":13,
+        "code_snippet":"\t * @param expected expected value\n\t * @param actual actual value\n\t *\/\n\tstatic public void assertEquals(String message, Object expected, Object actual) {\n\t\tif (expected == null && actual == null)\n\t\t\treturn;\n\t\tif (expected != null && isEquals(expected, actual))\n\t\t\treturn;\n\t\telse if (expected instanceof String && actual instanceof String) {\n\t\t\tString cleanMessage= message == null ? \"\" : message;\n",
+        "min_score":1.0,
+        "max_score":5.0,
+        "mean_score":3.041322314,
+        "language":"java",
+        "LOC":7,
+        "cyclomatic_complexity":1,
+        "code_type":"Test",
+        "Dataset":"Buse"
+    }
+]

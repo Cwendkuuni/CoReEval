@@ -1,0 +1,3654 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+0,"__global__ void sa_step(const uint32_t solutionNumber, const uint32_t problemDimension, const uint32_t actualSolutionSize,
+						float* positions, float* potentialPositions, float2* bounds, curandState* devStates)
+{
+	const uint32_t tid = threadIdx.x;
+	const uint32_t solutionID = IMUL(blockIdx.x, gridDim.y) + blockIdx.y;
+	const uint32_t posID = IMUL( solutionID, actualSolutionSize) + tid;
+	curandState localState = devStates[posID];
+
+	if(tid < problemDimension)
+	{	
+		float y = positions[posID] + (-0.1f + (curand_uniform(&localState) * 0.2f));
+		cropPosition(bounds, y, blockIdx.x, tid, actualSolutionSize);
+		potentialPositions[posID] = y;
+	}
+
+	devStates[posID] = localState;
+}
+
+__global__ void sa_selection (float* positions, float* potentialPositions, float temp, float* fitnesses, float* potentialFitnesses,
+							 unsigned int problemDimension, unsigned int actualSolutionSize, curandState* devStates)
+{
+	uint32_t  tid = threadIdx.x;
+	const uint32_t solutionPosID = IMUL(blockIdx.x, gridDim.y)+blockIdx.y;
+	uint32_t posID = IMUL( solutionPosID, actualSolutionSize) + tid;
+
+	__shared__ bool update;
+	curandState localState = devStates[posID];
+
+	if (tid == 0)
+	{
+		float potentialFitness = potentialFitnesses[solutionPosID];
+		float oldFitness = fitnesses[solutionPosID];
+
+		if ((potentialFitness BETTER_THAN oldFitness) || 
+		#ifdef MAXIMIZE
+			(exp((potentialFitness - oldFitness)/temp) > curand_uniform(&localState) ) )
+		#else
+			(exp((oldFitness - potentialFitness)/temp) > curand_uniform(&localState) ) )
+		#endif
+		{
+			update = true;
+			fitnesses[solutionPosID] = potentialFitness;
+		}
+		else
+			update = false;
+	}
+	__syncthreads ();
+
+	if (update && tid<problemDimension)
+		positions[posID] = potentialPositions[posID];
+",2.0,5.0,3.6666667461395264,cuda,40,2,Code,Dorn
+1,"
+/* *************************************************************** */
+/* *************************************************************** */
+void reg_affine_positionField_gpu(	mat44 *affineMatrix,
+					nifti_image *targetImage,
+					float4 **array_d)
+{
+	int3 imageSize = make_int3(targetImage->nx,targetImage->ny,targetImage->nz);
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ImageSize,&imageSize,sizeof(int3)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_VoxelNumber,&(targetImage->nvox),sizeof(int)));
+",1.0,5.0,2.4595744609832764,cuda,7,1,Code,Dorn
+2,"			sum_activity    += g_activity[index]*exp(-sum_attenuation);
+			index += pixelNumber;
+			}
+		g_sinogram[tid]=sum_activity;
+		//g_sinogram[tid]=g_activity[tid+128*128*50];
+	}
+	return; 	
+}
+
+
+",1.0,5.0,2.460869550704956,cuda,7,1,Code,Dorn
+3,"*/
+
+#include ""RBMconfig.h""
+
+namespace GPUMLib {
+
+KERNEL InitBiasDeltasRBM(cudafloat * bias, cudafloat initialBias, cudafloat * lastDeltaW, cudafloat * lastDeltaB, cudafloat * lastDeltaWithoutLearningMomentumW, cudafloat * lastDeltaWithoutLearningMomentumB, cudafloat * learningRateW, cudafloat * learningRateB, cudafloat initialLearningRate, int weights, int J) {
+	int idx = blockIdx.x * blockDim.x + threadIdx.x;
+
+	if (idx < weights) {
+		lastDeltaW[idx] = CUDA_VALUE(0.0);
+
+		#ifdef USE_STEP_SIZE
+		learningRateW[idx] = initialLearningRate;
+		lastDeltaWithoutLearningMomentumW[idx] = CUDA_VALUE(0.0);				
+		#endif
+
+		if (idx < J) {
+			bias[idx] = initialBias;
+			lastDeltaB[idx] = CUDA_VALUE(0.0);
+			#ifdef USE_STEP_SIZE
+			lastDeltaWithoutLearningMomentumB[idx] = CUDA_VALUE(0.0);
+			learningRateB[idx] = initialLearningRate;
+			#endif
+		}
+	}
+}
+
+KERNEL InitInputBiasDeltasRBM(cudafloat * v, cudafloat * bias, cudafloat * lastDeltaA, cudafloat * lastDeltaWithoutLearningMomentumA, cudafloat * learningRateA, cudafloat initialLearningRate, int I, int samples) {
+	int input = blockIdx.x * blockDim.x + threadIdx.x;
+",1.0,5.0,2.943478345870972,cuda,17,5,Code,Dorn
+4,"#include <stdint.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+#define TRANSFER_SIZE 5000000
+
+int main(){
+    
+    int i;
+
+    void* hostPtr = NULL;
+    void* backPtr = NULL;
+    
+    hostPtr = malloc(TRANSFER_SIZE);
+    backPtr = malloc(TRANSFER_SIZE);
+    
+    if(hostPtr == NULL || backPtr == NULL){
+        fprintf(stderr, ""unable to allocate memory\n"");
+        return -1;
+    }
+
+    for(i = 0; i < TRANSFER_SIZE; i++)
+        ((uint8_t*)hostPtr)[i] = (i % 126) + 1;
+/*
+    if(mlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to pin memory to ram!\n"");
+        return -1;
+    }
+*/
+    void* devPtr;
+    if(cudaMalloc(&devPtr, TRANSFER_SIZE) != cudaSuccess){
+    
+        fprintf(stderr, ""Unable to allocate device memory!\n"");
+        return -1;
+    }
+
+    cudaMemcpy(devPtr, (const void*)hostPtr, TRANSFER_SIZE, cudaMemcpyHostToDevice);
+    cudaMemcpy(backPtr, (const void*)devPtr, TRANSFER_SIZE, cudaMemcpyDeviceToHost);
+/*
+    if(munlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to unpin memory!\n"");
+        return -1;
+    }
+*/
+    free(hostPtr);
+
+    return 0;
+
+}
+",1.0,5.0,2.542222261428833,cuda,30,5,Code,Dorn
+5,"
+    // set logfile name and start logs
+    shrSetLogFileName (""bandwidthTest.txt"");
+    shrLog(""%s Starting...\n\n"", argv[0]); 
+
+    int iRetVal = runTest(argc, (const char**)argv);
+    // finish
+    shrQAFinishExit(argc, (const char **)argv, (iRetVal==0 ? QA_PASSED : QA_FAILED));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//Parse args, run the appropriate tests
+///////////////////////////////////////////////////////////////////////////////
+int runTest(const int argc, const char **argv)
+{
+    int start = DEFAULT_SIZE;
+    int end = DEFAULT_SIZE;
+    int startDevice = 0;
+    int endDevice = 0;
+    int increment = DEFAULT_INCREMENT;
+    testMode mode = QUICK_MODE;
+    bool htod = false;
+    bool dtoh = false;
+    bool dtod = false;
+    bool wc = false;
+    char *modeStr;
+    char *device = NULL;
+    printMode printmode = USER_READABLE;
+    char *memModeStr = NULL;
+    memoryMode memMode = PAGEABLE;
+",1.0,5.0,3.753363132476807,cuda,22,1,Code,Dorn
+6,"#include ""MBPkernels.h""
+
+namespace GPUMLib {
+
+KERNEL RobustLearning(cudafloat * rmsF, cudafloat * bestRMS, cudafloat maxErrorGrowth, int layers, int * numberWeights, cudafloat ** weights, cudafloat ** bestWeights, cudafloat ** learningRate, cudafloat r, cudafloat ** lastDeltaWithoutLearningMomentum, cudafloat ** lastDelta) {
+	__shared__ cudafloat rms;
+	__shared__ cudafloat bRMS;
+	
+	rms = *rmsF;
+	bRMS = *bestRMS;
+",1.0,5.0,3.528888940811157,cuda,6,1,Code,Dorn
+7,"
+#define SVH(_R, _C) svh[(_R)][(_C)]
+//#define SVH(_R, _C) (svh[(_C)][(_R)])
+
+//#define SH(_R, _C) sh[(_R)][(_C)]
+#define SH(_R, _C) sh[(_C)][(_R)]
+
+#define SVW(_R, _C) svw[(_R)][(_C)]
+//#define SVW(_R, _C) svw[(_C)][(_R)]
+
+KERNEL UpdateW_MD(cudafloat * W, cudafloat * H, cudafloat * V, cudafloat * WH, cudafloat * sumH, int n, int m, int r) {
+	__shared__ cudafloat SH(32, 32);
+	__shared__ cudafloat SVW(32, 32);
+
+	int x = blockIdx.x * 32 + threadIdx.x;	
+	int y = blockIdx.y * 32 + threadIdx.y;
+
+	cudafloat sum1 = CUDA_VALUE(0.0);
+	cudafloat sum2 = CUDA_VALUE(0.0);
+
+	for(int k = 0; k < m; k += 32) {
+		int tx = threadIdx.x + 16;
+
+		if (x < r && threadIdx.y + k < m) {
+			int ky = k + threadIdx.y;
+			SH(threadIdx.x, threadIdx.y) = HMATRIX(x, ky, r, m);
+			SH(tx, threadIdx.y) = (x + 16 < r) ? HMATRIX(x + 16, ky, r, m) : CUDA_VALUE(0.0);
+		} else {
+			SH(threadIdx.x, threadIdx.y) = CUDA_VALUE(0.0);
+			SH(tx, threadIdx.y) = CUDA_VALUE(0.0);
+		}
+
+		if (y < n && k + threadIdx.x < m) {
+			int idx = (k + threadIdx.x) * n + y;
+			SVW(threadIdx.y, threadIdx.x) = (V[idx] / (WH[idx] + SMALL_VALUE_TO_ADD_DENOMINATOR));
+
+			idx += (n << 4);
+			SVW(threadIdx.y, tx) = (k + tx < m) ? (V[idx] / (WH[idx] + SMALL_VALUE_TO_ADD_DENOMINATOR)) : CUDA_VALUE(0.0);
+		} else {
+			SVW(threadIdx.y, threadIdx.x) = CUDA_VALUE(0.0);
+			SVW(threadIdx.y, tx) = CUDA_VALUE(0.0);
+		}
+		__syncthreads();
+
+		for(int i = 0; i < 32; i++) {
+			sum1 += SH(threadIdx.x, i) * SVW(threadIdx.y, i);
+			sum2 += SH(tx, i) * SVW(threadIdx.y, i);
+		}
+		__syncthreads();
+	}
+",1.0,5.0,2.2575106620788574,cuda,33,1,Code,Dorn
+8,"	d_localGradient.ResizeWithoutPreservingData(neurons * patterns);
+		
+	sharedMemFire = connections * sizeof(cudafloat);
+	sharedMemGradients = (nextLayerNeurons * (neurons + 1)) * sizeof(cudafloat);
+
+	dimNeuronsPatterns.x = neurons;
+	dimNeuronsPatterns.y = patterns;
+
+	dimInputsNeurons.x = inputs;
+	dimInputsNeurons.y = neurons;
+",1.0,5.0,2.6892430782318115,cuda,7,1,Code,Dorn
+9,"{
+    const int tid=blockIdx.x*blockDim.x+threadIdx.x;
+    if(tid < c_VoxelNumber){
+        int3 imageSize = c_ImageDim;
+
+        short z=(int)(tid/((imageSize.x)*(imageSize.y)));
+
+        int radius = (windowSize-1)/2;
+        int index = tid - imageSize.x*imageSize.y*radius;
+        z -= radius;
+
+        float4 finalValue = make_float4(0.0f, 0.0f, 0.0f, 0.0f);
+
+        for(int i=0; i<windowSize; i++){
+            if(-1<z && z<imageSize.z){
+                float4 gradientValue = tex1Dfetch(gradientImageTexture,index);
+                float windowValue = tex1Dfetch(convolutionKernelTexture,i);
+                finalValue.x += gradientValue.x * windowValue;
+                finalValue.y += gradientValue.y * windowValue;
+                finalValue.z += gradientValue.z * windowValue;
+            }
+            index += imageSize.x*imageSize.y;
+            z++;
+        }
+
+        smoothedImage[tid] = finalValue;
+    }
+    return;
+}
+
+",1.0,5.0,4.049429893493652,cuda,24,4,Code,Dorn
+10,"#define   COLUMNS_HALO_STEPS 1
+
+__global__ void convolutionColumnsKernel(float *d_Dst,float *d_Src,int imageW,int imageH,int pitch,int kernelRadius){
+    __shared__ float s_Data[COLUMNS_BLOCKDIM_X][(COLUMNS_RESULT_STEPS + 2 * COLUMNS_HALO_STEPS) * COLUMNS_BLOCKDIM_Y + 1];
+
+    //Offset to the upper halo edge
+    const int baseX = blockIdx.x * COLUMNS_BLOCKDIM_X + threadIdx.x;
+    const int baseY = (blockIdx.y * COLUMNS_RESULT_STEPS - COLUMNS_HALO_STEPS) * COLUMNS_BLOCKDIM_Y + threadIdx.y;
+    d_Src += baseY * pitch + baseX;
+    d_Dst += baseY * pitch + baseX;
+
+    //Main data
+    #pragma unroll
+    for(int i = COLUMNS_HALO_STEPS; i < COLUMNS_HALO_STEPS + COLUMNS_RESULT_STEPS; i++)
+        s_Data[threadIdx.x][threadIdx.y + i * COLUMNS_BLOCKDIM_Y] = d_Src[i * COLUMNS_BLOCKDIM_Y * pitch];
+
+    //Upper halo
+    #pragma unroll
+    for(int i = 0; i < COLUMNS_HALO_STEPS; i++)
+        s_Data[threadIdx.x][threadIdx.y + i * COLUMNS_BLOCKDIM_Y] = (baseY >= -i * COLUMNS_BLOCKDIM_Y) ? d_Src[i * COLUMNS_BLOCKDIM_Y * pitch] : 0;
+
+    //Lower halo
+    #pragma unroll
+    for(int i = COLUMNS_HALO_STEPS + COLUMNS_RESULT_STEPS; i < COLUMNS_HALO_STEPS + COLUMNS_RESULT_STEPS + COLUMNS_HALO_STEPS; i++)
+        s_Data[threadIdx.x][threadIdx.y + i * COLUMNS_BLOCKDIM_Y]= (imageH - baseY > i * COLUMNS_BLOCKDIM_Y) ? d_Src[i * COLUMNS_BLOCKDIM_Y * pitch] : 0;
+
+    //Compute and store results
+    __syncthreads();
+    #pragma unroll
+    for(int i = COLUMNS_HALO_STEPS; i < COLUMNS_HALO_STEPS + COLUMNS_RESULT_STEPS; i++){
+        float sum = 0;
+        #pragma unroll
+        for(int j = -kernelRadius; j <= kernelRadius; j++)
+            sum += c_Kernel[(2*kernelRadius+1) + kernelRadius - j] * s_Data[threadIdx.x][threadIdx.y + i * COLUMNS_BLOCKDIM_Y + j];
+
+        d_Dst[i * COLUMNS_BLOCKDIM_Y * pitch] = sum;
+    }
+}
+
+extern ""C"" void convolutionColumnsGPU(float *d_Dst,float *d_Src,int imageW,int imageH,int kernelRadius){
+//    assert( COLUMNS_BLOCKDIM_Y * COLUMNS_HALO_STEPS >= KERNEL_RADIUS );
+    assert( imageW % COLUMNS_BLOCKDIM_X == 0 );
+    assert( imageH % (COLUMNS_RESULT_STEPS * COLUMNS_BLOCKDIM_Y) == 0 );
+
+    dim3 blocks(imageW / COLUMNS_BLOCKDIM_X, imageH / (COLUMNS_RESULT_STEPS * COLUMNS_BLOCKDIM_Y));
+    dim3 threads(COLUMNS_BLOCKDIM_X, COLUMNS_BLOCKDIM_Y);
+
+    convolutionColumnsKernel<<<blocks, threads>>>(d_Dst, d_Src, imageW, imageH, imageW, kernelRadius);
+    cutilCheckMsg(""convolutionColumnsKernel() execution failed\n"");
+}
+",1.0,5.0,3.3333332538604736,cuda,28,9,Code,Dorn
+11,"
+//#define SH(_R, _C) sh[(_R)][(_C)]
+#define SH(_R, _C) sh[(_C)][(_R)]
+
+#define SVW(_R, _C) svw[(_R)][(_C)]
+//#define SVW(_R, _C) svw[(_C)][(_R)]
+
+KERNEL UpdateW_AD(cudafloat * W, cudafloat * H, cudafloat * V, cudafloat * WH, cudafloat * sumH, int n, int m, int r) {
+	__shared__ cudafloat SH(32, 32);
+	__shared__ cudafloat SVW(32, 32);
+",1.0,5.0,2.377952814102173,cuda,3,1,Code,Dorn
+12,"                        sum_attenuation += g_attenuation[index];
+			g_backprojection[index] = s_sino[threadIdx.x]*exp(-sum_attenuation);
+                        //g_backprojection[index] = g_sinogram[tid];
+			index += pixelNumber;
+		}
+	}
+	return;  
+}
+
+",1.0,5.0,2.2438015937805176,cuda,7,1,Code,Dorn
+13,"
+typedef struct {
+        float4 m[3];
+} float3x4;
+
+__constant__ float3x4 c_invViewMatrix_bk;  // inverse view matrix
+
+struct Ray {
+	float3 o;	// origin
+	float3 d;	// direction
+};
+
+// intersect ray with a box
+// http://www.siggraph.org/education/materials/HyperGraph/raytrace/rtinter3.htm
+
+__device__
+int intersectBox(Ray r, float3 boxmin, float3 boxmax, float *tnear, float *tfar)
+{
+    // compute intersection of ray with all six bbox planes
+    float3 invR = make_float3(1.0f) / r.d;
+    float3 tbot = invR * (boxmin - r.o);
+    float3 ttop = invR * (boxmax - r.o);
+
+    // re-order intersections to find smallest and largest on each axis
+    float3 tmin = fminf(ttop, tbot);
+    float3 tmax = fmaxf(ttop, tbot);
+
+    // find the largest tmin and the smallest tmax
+    float largest_tmin = fmaxf(fmaxf(tmin.x, tmin.y), fmaxf(tmin.x, tmin.z));
+    float smallest_tmax = fminf(fminf(tmax.x, tmax.y), fminf(tmax.x, tmax.z));
+",1.0,5.0,3.1203320026397705,cuda,18,1,Code,Dorn
+14,"    r.x = dot(v, M.m[0]);
+    r.y = dot(v, M.m[1]);
+    r.z = dot(v, M.m[2]);
+    r.w = 1.0f;
+    return r;
+}
+
+
+__global__ void
+d_tt_backproject_ray(float *d_projection, float *d_output, uint3 volumeVoxels, float3 sourcePosition, float3 volumeSize, uint2 detectorPixels, float tStep, int interpolation)
+{
+    const uint   image_width_pixels  = detectorPixels.x; 
+    const uint   image_height_pixels = detectorPixels.y; 
+    const float3 volume_size = volumeSize; 
+    const uint3  volume_voxels = volumeVoxels;
+    const float3 source_position = sourcePosition;
+
+    const float  tstep    = tStep;
+    const int    maxSteps = MAX_STEPS; //(volume_size.x^2+volume_size.y^2+volume_size.z^2)^0.5f/tStep;       //diagonal of the bounding box
+    const float3 boxMin = make_float3(0.0f, 0.0f, 0.0f);
+    const float3 boxMax = make_float3(volume_size.x, volume_size.y, volume_size.z);
+
+    //x and y index detector pixel
+    uint x = blockIdx.x*blockDim.x + threadIdx.x;
+    uint y = blockIdx.y*blockDim.y + threadIdx.y;
+    if ((x >= image_width_pixels) || (y >= image_height_pixels)) return;
+
+    //u and v are in normalized detector pixel [0,0]->[1,1]
+    float u = (x / (float) image_width_pixels);
+    float v = (y / (float) image_height_pixels);
+",1.0,5.0,3.469827651977539,cuda,23,1,Code,Dorn
+15,"
+		float a;
+		float b;
+
+		for(int i = 0; i < centers_width; i++){
+
+			a = Centers[idnx * centers_width + i];
+			b = Input[idny * input_width + i];
+
+			sum = sum + pow( a - b , 2);
+
+		}
+
+		Output[idnx + idny * output_width] = sqrt(sum);
+	}
+}
+
+extern ""C"" void KernelEuclidianDistance(cudafloat *Output, int output_height, int output_width, cudafloat *Input, int input_width, cudafloat *Centers, int centers_width)
+{
+	int blockSize = 16;
+
+	int wBlocks = output_width/blockSize + ((output_width%blockSize == 0)?0:1);
+	int hBlocks = output_height/blockSize + ((output_height%blockSize == 0)?0:1);
+
+	dim3 grid(wBlocks,hBlocks);
+	dim3 threads(blockSize,blockSize);
+	EuclidianDistance<<<grid,threads>>>(Output, output_height, output_width, Input, input_width, Centers, centers_width);
+}
+
+KERNEL FindMinKernel(cudafloat *Output, int output_height, int output_width, float *min_array, int* min_idx, cudafloat* Targets){
+",1.0,5.0,3.032407522201538,cuda,20,4,Code,Dorn
+16,"        p44, p45, p46, p47, \
+        b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+  CUDA_GENERIC_MD4(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15,\
+        a, b, c, d, (pass_length * 4)); \
+  checkDuplicatedHashMultiLong(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword, \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+                p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, \
+                p30, p31, p32, p33, p34, p35, p36, p37, p38, p39, p40, p41, p42, p43, \
+                p44, p45, p46, p47, \
+		a, b, c, d, b0, b1, b2, b3, b4, b5); \
+  password_count++; \
+  incrementCounters##length##Multi(); \
+  } \
+}
+
+
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(1)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(2)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(3)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(4)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(5)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(6)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(7)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(8)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(9)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(10)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(11)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(12)
+DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG(13)
+",1.0,5.0,3.05627703666687,cuda,28,1,Code,Dorn
+17,"
+	// Bind to the supplied port
+	if (bind(sock_fd, res->ai_addr, res->ai_addrlen) == -1)
+	{
+		perror(""bind()"");
+		close(sock_fd);
+		exit(EXIT_FAILURE);
+	}
+
+	fprintf(stderr, ""Bound to port %s\n"", port);
+	freeaddrinfo(res);
+
+	// Receive connections with a back log of 1
+	if (listen(sock_fd, 1) == -1)
+	{
+		perror(""listen()"");
+		close(sock_fd);
+		exit(EXIT_FAILURE);
+	}
+
+	return sock_fd;
+}
+
+int net_accept(int sock_fd)
+{
+	int					client_fd;
+	struct sockaddr_in6	caddr;
+	socklen_t			casize = sizeof(caddr);
+
+	if ((client_fd = accept(sock_fd, (struct sockaddr *)&caddr, &casize)) == -1)
+	{
+		perror(""accept()"");
+		close(sock_fd);
+		exit(EXIT_FAILURE);
+	}
+
+	char client_ip[128];
+	unsigned int client_port;
+	inet_ntop(AF_INET6, &caddr.sin6_addr, client_ip, 128);
+	client_port = ntohs(caddr.sin6_port);
+	fprintf(stderr, ""Accepted connection from [%s]:%u\n\n"",
+		client_ip, client_port);
+
+	return client_fd;
+}
+
+int net_recv(int client_fd, char *net_data, int nbytes)
+{
+	char	*bptr = net_data;
+	int		rbytes;
+",1.0,5.0,1.719008207321167,cuda,39,4,Code,Dorn
+18,"	cudafloat * lgNextLayer = (lg + (NUM_OUTPUTS * NUM_NEURONS));
+
+	if (NEURON == 0) lgNextLayer[OUTPUT_NEURON] = localGradientNextLayer[SAMPLE * NUM_OUTPUTS + OUTPUT_NEURON];
+
+	int connection = OUTPUT_NEURON * NUM_INPUTS_OUTPUT_NEURON + NEURON + 1;    
+	int threadId = (NEURON * NUM_OUTPUTS + OUTPUT_NEURON);
+
+	__syncthreads();    
+
+	lg[threadId] = weights[connection] * lgNextLayer[OUTPUT_NEURON];
+	__syncthreads();
+
+	int numberElemSum = NUM_OUTPUTS;
+	for(int sumUpTo = (numberElemSum >> 1); numberElemSum > 1; sumUpTo = (numberElemSum >> 1)) {
+		int nextNumberElemSum = sumUpTo;
+		if (numberElemSum & 1) nextNumberElemSum++;
+	
+		if (OUTPUT_NEURON < sumUpTo) lg[threadId] += lg[threadId + nextNumberElemSum];
+		
+		numberElemSum = nextNumberElemSum;
+		
+		__syncthreads();
+	}
+	
+	if (OUTPUT_NEURON == 0) {
+		cudafloat lgn = CUDA_VALUE(0.0);
+
+		int n = SAMPLE * NUM_NEURONS + NEURON;
+
+		cudafloat i = inputs[n];
+",1.0,5.0,3.245901584625244,cuda,19,1,Code,Dorn
+19,"    hash_order_a = (a & 0xff) << 24 | ((a >> 8) & 0xff) << 16 | ((a >> 16) & 0xff) << 8 | ((a >> 24) & 0xff);
+    // Endian issues...
+    //hash_order_a = a;
+    // Adjust search_high & search_low to work through space
+    if (hash_order_mem < hash_order_a) {
+      search_low = search_index + 1;
+    } else  {
+      search_high = search_index;
+    }
+    if ((hash_order_a == hash_order_mem) && (search_low < numberOfPasswords)) {
+      // Break out of the search loop - search_index is on a value
+      break;
+    }
+  }
+
+  // Yes - it's a goto.  And it speeds up performance significantly (15%).
+  // It stays.  These values are already loaded.  If they are not the same,
+  // there is NO point to touching global memory again.
+  if (hash_order_a != hash_order_mem) {
+    goto next;
+  }
+  // We've broken out of the loop, search_index should be on a matching value
+  // Loop while the search index is the same - linear search through this to find all possible
+  // matching passwords.
+  // We first need to move backwards to the beginning, as we may be in the middle of a set of matching hashes.
+  // If we are index 0, do NOT subtract, as we will wrap and this goes poorly.
+
+  while (search_index && (a == DEVICE_Hashes_32[(search_index - 1) * 2])) {
+    search_index--;
+  }
+",1.0,5.0,3.0655736923217773,cuda,16,4,Code,Dorn
+20,"
+    //Convolve slices one by one
+    for (int slice=0; slice<n_slices; slice++)
+        {
+        //Determine slice pointer
+        d_Data = (*d_data) + slice * data_slice_size; 
+        d_Kernel = (*d_kernel) + slice * kernel_slice_size;
+        d_Result = (*d_result) + slice * data_slice_size;
+
+        //Zero pad
+//        fprintf_verbose(""Padding convolution kernel and input data...\n"");
+        cutilSafeCall( cudaMemset(d_PaddedKernel, 0, fftH * fftW * sizeof(float)) );
+        cutilSafeCall( cudaMemset(d_PaddedData,   0, fftH * fftW * sizeof(float)) );
+        padKernel(d_PaddedKernel,d_Kernel,fftH,fftW,kernelH,kernelW,kernelY,kernelX);
+cutilSafeCall( cudaThreadSynchronize() );
+	if (!d_PaddedData || !d_PaddedKernel) fprintf_verbose(""NULL arguments!\n"");
+//        fprintf_verbose( ""%d %d %d %d %d %d %d %d %d %d\n"", d_PaddedData,d_Data,fftH,fftW,dataH,dataW,kernelH,kernelW,kernelY,kernelX);
+        padDataClampToBorder(d_PaddedData,d_Data,fftH,fftW,dataH,dataW,kernelH,kernelW,kernelY,kernelX);
+cutilSafeCall( cudaThreadSynchronize() );
+        //Convolve
+//        fprintf_verbose(""Transforming convolution kernel...\n"");
+        cufftSafeCall( cufftExecR2C(fftPlanFwd, d_PaddedKernel, (cufftComplex *)d_KernelSpectrum) );
+
+//        fprintf_verbose(""Running GPU FFT convolution...\n"");
+        cutilSafeCall( cudaThreadSynchronize() );
+        cufftSafeCall( cufftExecR2C(fftPlanFwd, d_PaddedData, (cufftComplex *)d_DataSpectrum) );
+        modulateAndNormalize(d_DataSpectrum, d_KernelSpectrum, fftH, fftW);
+        cufftSafeCall( cufftExecC2R(fftPlanInv, (cufftComplex *)d_DataSpectrum, d_PaddedData) );
+        cutilSafeCall( cudaThreadSynchronize() );
+      
+
+        //Crop result
+//        fprintf_verbose(""Cropping result image...\n"");
+        //cutilSafeCall( cudaMemset(d_Result, 11, dataH * dataW * sizeof(float)) ); //FIXME do the real thing
+        crop_image(d_Result,d_PaddedData,fftH,fftW,dataH,dataW,kernelH,kernelW);
+        }
+
+    //Destroy cuFFT plan and free memory
+//    fprintf_verbose(""Shutting down...\n"");
+    cufftSafeCall( cufftDestroy(fftPlanInv) );
+    cufftSafeCall( cufftDestroy(fftPlanFwd) );
+    cutilSafeCall( cudaFree(d_DataSpectrum)   );
+    cutilSafeCall( cudaFree(d_KernelSpectrum) );
+    cutilSafeCall( cudaFree(d_PaddedData)   );
+    cutilSafeCall( cudaFree(d_PaddedKernel) );
+
+    status = 0;
+    return status;
+}
+
+",1.0,5.0,3.684426307678223,cuda,29,3,Code,Dorn
+21,"				volatile unsigned int* smem = sdata;
+				if (blockSize >=  64) { smem[tid] = mySum = min(mySum, smem[tid + 32]); EMUSYNC; }
+				if (blockSize >=  32) { smem[tid] = mySum = min(mySum, smem[tid + 16]); EMUSYNC; }
+				if (blockSize >=  16) { smem[tid] = mySum = min(mySum, smem[tid +  8]); EMUSYNC; }
+				if (blockSize >=   8) { smem[tid] = mySum = min(mySum, smem[tid +  4]); EMUSYNC; }
+				if (blockSize >=   4) { smem[tid] = mySum = min(mySum, smem[tid +  2]); EMUSYNC; }
+				if (blockSize >=   2) { smem[tid] = mySum = min(mySum, smem[tid +  1]); EMUSYNC; }
+			}
+	}
+}
+",1.0,5.0,2.289682626724243,cuda,10,6,Code,Dorn
+22,"    int count = 1000;
+    int i;
+    
+    void* devPtr;
+    void* hostPtr;
+
+    if (cudaMalloc(&devPtr, count) != cudaSuccess)
+        return -1;
+
+    hostPtr = malloc(count);
+
+    for(i = 0; i < count; i++){
+        ((uint8_t*)hostPtr)[i] = i % 255;
+    }
+    for(i = 0; i < count; i++)
+        fprintf(stderr, ""In pos %d: %d\n"", i, ((uint8_t*)hostPtr)[i]);
+
+    if (cudaMemcpy(devPtr, hostPtr, count, cudaMemcpyHostToDevice) != cudaSuccess)
+        return -1;
+
+    for(i = 0; i < count; i++){
+        
+        ((uint8_t*)hostPtr)[i] = 0;
+    }
+
+    if (cudaMemcpy(hostPtr, devPtr, count, cudaMemcpyDeviceToHost) != cudaSuccess)
+        return -1;
+
+    for(i = 0; i < count; i++)
+        fprintf(stderr, ""In pos %d: %d\n"", i, ((uint8_t*)hostPtr)[i]);
+",1.0,5.0,3.310861349105835,cuda,21,2,Code,Dorn
+23,"
+        cudaChannelFormatDesc channelDesc = cudaCreateChannelDesc<float>();
+        CUDA_SAFE_CALL(cudaBindTextureToArray(sourceTexture, *sourceImageArray_d, channelDesc));
+
+        //Bind positionField to texture
+        CUDA_SAFE_CALL(cudaBindTexture(0, positionFieldTexture, *positionFieldImageArray_d, activeVoxelNumber*sizeof(float4)));
+
+        //Bind positionField to texture
+        CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+        // Bind the real to voxel matrix to texture
+        mat44 *sourceMatrix;
+        if(sourceImage->sform_code>0)
+                sourceMatrix=&(sourceImage->sto_ijk);
+        else sourceMatrix=&(sourceImage->qto_ijk);
+        float4 *sourceRealToVoxel_h;CUDA_SAFE_CALL(cudaMallocHost((void **)&sourceRealToVoxel_h, 3*sizeof(float4)));
+        float4 *sourceRealToVoxel_d;
+        CUDA_SAFE_CALL(cudaMalloc((void **)&sourceRealToVoxel_d, 3*sizeof(float4)));
+        for(int i=0; i<3; i++){
+                sourceRealToVoxel_h[i].x=sourceMatrix->m[i][0];
+                sourceRealToVoxel_h[i].y=sourceMatrix->m[i][1];
+                sourceRealToVoxel_h[i].z=sourceMatrix->m[i][2];
+                sourceRealToVoxel_h[i].w=sourceMatrix->m[i][3];
+        }
+        CUDA_SAFE_CALL(cudaMemcpy(sourceRealToVoxel_d, sourceRealToVoxel_h, 3*sizeof(float4), cudaMemcpyHostToDevice));
+        CUDA_SAFE_CALL(cudaFreeHost((void *)sourceRealToVoxel_h));
+        CUDA_SAFE_CALL(cudaBindTexture(0, sourceMatrixTexture, sourceRealToVoxel_d, 3*sizeof(float4)));
+
+        const unsigned int Grid_reg_resampleSourceImage = (unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_resampleSourceImage);
+        dim3 B1(Block_reg_resampleSourceImage,1,1);
+        dim3 G1(Grid_reg_resampleSourceImage,1,1);
+
+        reg_resampleSourceImage_kernel <<< G1, B1 >>> (*resultImageArray_d);
+        CUDA_SAFE_CALL(cudaThreadSynchronize());
+#if _VERBOSE
+        printf(""[VERBOSE] reg_resampleSourceImage_kernel kernel: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+                cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+        // Unbind 
+        CUDA_SAFE_CALL(cudaUnbindTexture(sourceTexture));
+        CUDA_SAFE_CALL(cudaUnbindTexture(positionFieldTexture));
+        CUDA_SAFE_CALL(cudaUnbindTexture(maskTexture));
+        CUDA_SAFE_CALL(cudaUnbindTexture(sourceMatrixTexture));
+
+        cudaFree(sourceRealToVoxel_d);
+}
+
+
+
+
+",1.0,5.0,3.301652908325196,cuda,33,1,Code,Dorn
+24,"__global__ void CUDA_MD4_Search_##length (unsigned char *OutputPassword, unsigned char *success,  \
+			    int charsetLen, uint32_t numberOfPasswords, struct start_positions *DEVICE_Start_Positions, \
+				unsigned int count, unsigned char * DEVICE_Hashes, unsigned char *DEVICE_HashTable) { \
+  const int pass_length = length; \
+  uint32_t b0,b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15; \
+  uint32_t a,b,c,d; \
+  uint32_t thread_index = blockIdx.x*blockDim.x + threadIdx.x; \
+  uint32_t *DEVICE_Hashes_32 = (uint32_t *)DEVICE_Hashes; \
+  unsigned char p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15; \
+  UINT4 password_count = 0; \
+  __shared__ __align__(16) unsigned char sharedCharset[MAX_CHARSET_LENGTH * MAX_PASSWORD_LEN]; \
+  __shared__ __align__(16) unsigned char sharedBitmap[8192]; \
+  __shared__ unsigned char sharedLengths[16]; \
+  copyCharsetAndBitmap(sharedCharset, sharedBitmap, sharedLengths, charsetLen, pass_length); \
+  loadStartPositions(pass_length, thread_index, DEVICE_Start_Positions,  \
+		   p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15); \
+  while (password_count < count) { \
+  initMD(pass_length, sharedCharset, \
+  	p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+	b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15);	 \
+  CUDA_MD4(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, a, b, c, d); \
+  checkHashMulti(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword, \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+		a, b, c, d, b0, b1, b2, b3, b4, b5); \
+  password_count++; \
+  incrementCounters##length##Multi(); \
+  } \
+}
+
+",1.0,5.0,2.495901584625244,cuda,29,1,Code,Dorn
+25,"	// Bind Symbols
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_VoxelNumber,&voxelNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Binning,&binning,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Entropies,&entropies_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NMI,&NMI,sizeof(float)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ActiveVoxelNumber,&activeVoxelNumber,sizeof(int)));
+
+	// Texture binding
+	CUDA_SAFE_CALL(cudaBindTexture(0, targetImageTexture, *targetImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageTexture, *resultImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageGradientTexture, *resultGradientArray_d, voxelNumber*sizeof(float4)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, histogramTexture, *logJointHistogram_d, binNumber*sizeof(float)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+    CUDA_SAFE_CALL(cudaMemset(*voxelNMIGradientArray_d, 0, voxelNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_getVoxelBasedNMIGradientUsingPW = 
+		(unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_getVoxelBasedNMIGradientUsingPW);
+	dim3 B1(Block_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+	dim3 G1(Grid_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+
+	reg_getVoxelBasedNMIGradientUsingPW_kernel <<< G1, B1 >>> (*voxelNMIGradientArray_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#ifndef NDEBUG
+	printf(""[DEBUG] reg_getVoxelBasedNMIGradientUsingPW_kernel: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+}
+
+",1.0,4.0,1.2625482082366943,cuda,20,1,Code,Dorn
+26,"	g_positions[posID] = pos;
+}
+
+
+//********************************************
+//Kernel code for the first local bests update
+//********************************************
+
+///@brief cuda kernel to update the index of the local best particle and the ""update best position"" flag for all particles in parallel (at once)
+///This kernel uses only one thread-block to load the current fitness value of all particles and determine all the local best indices. This is called only the first time to force the update of the personal best fitness values.
+///@param g_bestFitnesses pointer to the GPU's global-memory array containing the current personal best fitness of all particles
+///@param g_localBestIDs pointer to the GPU's global-memory array containing the indexes (for all particles) of the best neighbour (for the ring topology in this case)
+static __global__ void g_firstBestsUpdate(float*  g_bestFitnesses, float* g_fitnesses, uint32_t* g_localBestIDs)
+{
+	//threadIdx.x represents the index of the particle inside the swarm
+	//blockDim.x represents the NUMBER_OF_PARTICLES
+	uint32_t particleID = threadIdx.x;
+	uint32_t posID = IMUL(blockIdx.x, blockDim.x) + particleID;
+
+	float* s_fitnesses = (float*) s_addends;
+
+	//Load the fitness value from global memory
+	float fitness = tex1Dfetch(t_texFitnesses, posID);
+	g_bestFitnesses[posID] = fitness;
+
+	int bestID = particleID + 1;
+	s_fitnesses[bestID] = fitness;
+
+	//Toroidal ring topology...
+	if (particleID == blockDim.x - 1)
+		s_fitnesses[0 ] = fitness;
+	if (particleID == 0)
+		s_fitnesses[blockDim.x + 1] = fitness;
+	//__syncthreads();
+
+	//Find the local best (among the two neighbours of the ring)
+
+	//Controls the left-neighbour
+	if (s_fitnesses[particleID] BETTER_THAN s_fitnesses[bestID])
+		bestID = particleID;
+
+	//Controls the right-neighbour
+	if (s_fitnesses[particleID+2] BETTER_THAN s_fitnesses[bestID])
+		bestID = particleID+2;
+
+
+	if (bestID == 0)
+		bestID = blockDim.x;
+	if (bestID == (blockDim.x + 1))
+		bestID = 1;
+",1.0,4.0,1.834586501121521,cuda,23,1,Code,Dorn
+27,"	float scale_A = (float)hist_size/(max_A-min_A);
+	float scale_B = (float)hist_size/(max_B-min_B);
+
+	if(tid < array_size){
+		//load array to shared mem and bin it
+		s_binned_A[threadIdx.x] = floor( (d_array_A[tid] - min_A) * scale_A );
+		s_binned_B[threadIdx.x] = floor( (d_array_B[tid] - min_B) * scale_B );
+
+		if (s_binned_A[threadIdx.x] < 0)
+			s_binned_A[threadIdx.x] = 0;
+		if (s_binned_B[threadIdx.x] < 0)
+			s_binned_B[threadIdx.x] = 0;
+		if (s_binned_A[threadIdx.x] >= hist_size)
+			s_binned_A[threadIdx.x] = hist_size-1;
+		if (s_binned_B[threadIdx.x] >= hist_size)
+			s_binned_B[threadIdx.x] = hist_size-1;
+
+		__syncthreads();
+	}
+	//only one thread writes the results
+	if (threadIdx.x == 0)
+		for(int i=0;i< blockDim.x; i++)
+			if (blockIdx.x*blockDim.x + i < array_size)
+				d_joint_hist[ s_binned_A[i] * hist_size + s_binned_B[i] ] ++;
+	//d_joint_hist[ s_binned_A[threadIdx.x] * hist_size + s_binned_B[threadIdx.x] ] ++;
+	return;  
+}
+
+
+
+",1.0,5.0,3.590733528137207,cuda,21,5,Code,Dorn
+28,"    float3 tmin = fminf(ttop, tbot);
+    float3 tmax = fmaxf(ttop, tbot);
+
+    // find the largest tmin and the smallest tmax
+    float largest_tmin = fmaxf(fmaxf(tmin.x, tmin.y), fmaxf(tmin.x, tmin.z));
+    float smallest_tmax = fminf(fminf(tmax.x, tmax.y), fminf(tmax.x, tmax.z));
+
+    *tnear = largest_tmin;
+    *tfar = smallest_tmax;
+
+    return smallest_tmax > largest_tmin;
+}
+
+// transform vector by matrix (no translation)
+__device__
+float3 mul(const float3x4 &M, const float3 &v)
+{
+    float3 r;
+    r.x = dot(v, make_float3(M.m[0]));
+    r.y = dot(v, make_float3(M.m[1]));
+    r.z = dot(v, make_float3(M.m[2]));
+    return r;
+}
+
+// transform vector by matrix with translation
+__device__
+float4 mul(const float3x4 &M, const float4 &v)
+{
+    float4 r;
+    r.x = dot(v, M.m[0]);
+    r.y = dot(v, M.m[1]);
+    r.z = dot(v, M.m[2]);
+    r.w = 1.0f;
+    return r;
+}
+
+
+__global__ void
+d_tt_backproject_ray(float *d_projection, float *d_output, uint3 volumeVoxels, float3 sourcePosition, float3 volumeSize, uint2 detectorPixels, float tStep, int interpolation)
+{
+    const uint   image_width_pixels  = detectorPixels.x; 
+    const uint   image_height_pixels = detectorPixels.y; 
+    const float3 volume_size = volumeSize; 
+    const uint3  volume_voxels = volumeVoxels;
+    const float3 source_position = sourcePosition;
+
+    const float  tstep    = tStep;
+    const int    maxSteps = MAX_STEPS; //(volume_size.x^2+volume_size.y^2+volume_size.z^2)^0.5f/tStep;       //diagonal of the bounding box
+    const float3 boxMin = make_float3(0.0f, 0.0f, 0.0f);
+    const float3 boxMax = make_float3(volume_size.x, volume_size.y, volume_size.z);
+",1.0,5.0,3.282442808151245,cuda,37,2,Code,Dorn
+29,"	x |= x >> 2;
+	x |= x >> 4;
+	x |= x >> 8;
+	x |= x >> 16;
+	return ++x;
+}
+
+KERNEL reduce2(int *g_idata,int *g_odata, int *g_idata_old, unsigned int n)
+{
+	extern __shared__ int sdata2[];
+",1.0,5.0,3.4574899673461914,cuda,9,1,Code,Dorn
+30,"	
+void KernelComputeStatusVisibleUnitsRBM(dim3 & gridSize, int blockSize, cudafloat * h, cudafloat * weights, cudafloat * a, cudafloat * v, float * randomValues, int J);
+void KernelComputeStatusHiddenUnitsRBM(dim3 & gridSize, int blockSize, cudafloat * v, cudafloat * weights, cudafloat * b, cudafloat * h, float * randomValues, int I);
+KERNEL ComputeStatusHiddenUnitsSmallRBM(cudafloat * v, cudafloat * weights, cudafloat * b, cudafloat * h, float * randomValues);
+KERNEL ComputeStatusVisibleUnitsSmallRBM(cudafloat * h, cudafloat * weights, cudafloat * a, cudafloat * v, float * randomValues);
+
+void RBM::RandomizeWeights() {
+	int nWeights = w.Elements();
+
+	cudafloat * weights = w.HostPointer();
+			
+	for (int i = 0; i < nWeights; i++) weights[i] = CUDA_VALUE(2.0) * stdWeights * ((cudafloat) rand() / RAND_MAX) - stdWeights;
+	w.UpdateDevice();
+
+	int blockSize = NumberThreadsPerBlockThatBestFit(nWeights);
+	int blocks = NumberBlocks(nWeights, blockSize);
+
+	#ifdef USE_STEP_SIZE
+		InitBiasDeltasRBM<<<blocks, blockSize>>>(b.DevicePointer(), INITIAL_BIAS_HIDDEN_UNITS, lastDeltaW.Pointer(), lastDeltaB.Pointer(), lastDeltaWithoutLearningMomentumW.Pointer(), lastDeltaWithoutLearningMomentumB.Pointer(), learningRateW.Pointer(), learningRateB.Pointer(), initialLearningRate, nWeights, J);
+	#else
+		InitBiasDeltasRBM<<<blocks, blockSize>>>(b.DevicePointer(), INITIAL_BIAS_HIDDEN_UNITS, lastDeltaW.Pointer(), lastDeltaB.Pointer(), nWeights, J);
+		learningRate = initialLearningRate;
+	#endif
+
+	blocks = NumberBlocks(I, inputsBlockSize);
+
+	#ifdef USE_STEP_SIZE
+		InitInputBiasDeltasRBM<<<blocks, inputsBlockSize>>>(v.Pointer(),  a.DevicePointer(), lastDeltaA.Pointer(), lastDeltaWithoutLearningMomentumA.Pointer(), learningRateA.Pointer(), initialLearningRate, I, samples);
+	#else
+		InitInputBiasDeltasRBM<<<blocks, inputsBlockSize>>>(v.Pointer(), a.DevicePointer(), lastDeltaA.Pointer(), I, samples);
+	#endif
+
+	epoch = 0;
+}
+
+void RBM::ComputeStatusUnits(cudafloat * v, cudafloat * h, cudafloat * v_reconstructed) {
+	if (proportionRandomValuesUsed == proportionRandomValuesGenerated) {
+		Random::Fill(randomValues);
+		proportionRandomValuesUsed = 0;
+	}
+
+	int connections = w.Elements();
+
+	float * rnd = (v_reconstructed == nullptr) ? nullptr : (randomValues.Pointer() + (proportionRandomValuesUsed * randomValuesNeededPerEpoch));
+
+	if(connections > MAX_THREADS_PER_BLOCK) {
+		KernelComputeStatusHiddenUnitsRBM(dimJsamples, inputsBlockSize, v, w.DevicePointer(), b.DevicePointer(), h, rnd, I);
+	} else {
+		ComputeStatusHiddenUnitsSmallRBM<<<samples, dimIJ, connections * sizeof(cudafloat)>>>(v, w.DevicePointer(), b.DevicePointer(), h, rnd);
+	}
+",1.0,5.0,2.960629940032959,cuda,31,4,Code,Dorn
+31," 
+#include <stdio.h>
+#include <sys/mman.h>
+#include <sched.h>
+#include <cuda_runtime.h>
+#include <stdint.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+#define TRANSFER_SIZE 5000000
+
+int main(){
+    
+    int i;
+
+    void* hostPtr = NULL;
+    void* backPtr = NULL;
+    
+    hostPtr = malloc(TRANSFER_SIZE);
+    backPtr = malloc(TRANSFER_SIZE);
+    
+    if(hostPtr == NULL || backPtr == NULL){
+        fprintf(stderr, ""unable to allocate memory\n"");
+        return -1;
+    }
+
+    for(i = 0; i < TRANSFER_SIZE; i++)
+        ((uint8_t*)hostPtr)[i] = (i % 126) + 1;
+/*
+    if(mlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to pin memory to ram!\n"");
+        return -1;
+    }
+*/
+    void* devPtr;
+    if(cudaMalloc(&devPtr, TRANSFER_SIZE) != cudaSuccess){
+    
+        fprintf(stderr, ""Unable to allocate device memory!\n"");
+        return -1;
+    }
+
+    cudaMemcpy(devPtr, (const void*)hostPtr, TRANSFER_SIZE, cudaMemcpyHostToDevice);
+    cudaMemcpy(backPtr, (const void*)devPtr, TRANSFER_SIZE, cudaMemcpyDeviceToHost);
+/*
+    if(munlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to unpin memory!\n"");
+        return -1;
+    }
+*/
+    free(hostPtr);
+",1.0,5.0,2.30115818977356,cuda,28,1,Code,Dorn
+32,"
+	// Update H
+	W.ReplaceByTranspose();
+	DeviceMatrix<cudafloat>::Multiply(W, V, deltaH);
+	W.MultiplyBySelfTranspose(aux);
+	//DeviceMatrix<cudafloat>::Multiply(aux, H, deltaH, CUDA_VALUE(-1.0), CUDA_VALUE(1.0));
+	DeviceMatrix<cudafloat>::Multiply(aux, H, deltaH2);
+	W.ReplaceByTranspose();
+	//UpdateMatrixNMFadditive<<<NumberBlocks(H.Elements(), SIZE_BLOCKS_NMF), SIZE_BLOCKS_NMF>>>(H.Pointer(), deltaH.Pointer(), CUDA_VALUE(0.001), H.Elements());
+	UpdateMatrix_AE<<<NumberBlocks(H.Elements(), SIZE_BLOCKS_NMF), SIZE_BLOCKS_NMF>>>(H.Pointer(), deltaH.Pointer(), deltaH2.Pointer(), H.Elements());
+",1.0,5.0,3.647058725357056,cuda,6,1,Code,Dorn
+33,"		proportionRandomValuesUsed = 0;
+	}
+
+	int connections = w.Elements();
+
+	float * rnd = (v_reconstructed == nullptr) ? nullptr : (randomValues.Pointer() + (proportionRandomValuesUsed * randomValuesNeededPerEpoch));
+
+	if(connections > MAX_THREADS_PER_BLOCK) {
+		KernelComputeStatusHiddenUnitsRBM(dimJsamples, inputsBlockSize, v, w.DevicePointer(), b.DevicePointer(), h, rnd, I);
+	} else {
+		ComputeStatusHiddenUnitsSmallRBM<<<samples, dimIJ, connections * sizeof(cudafloat)>>>(v, w.DevicePointer(), b.DevicePointer(), h, rnd);
+	}
+
+	if (v_reconstructed != nullptr) {
+		rnd = (useBinaryValuesVisibleReconstruction) ? (rnd + J * samples) : nullptr;
+
+		if(connections > MAX_THREADS_PER_BLOCK) {
+			KernelComputeStatusVisibleUnitsRBM(dimIsamples, hiddenUnitsBlockSize, h, w.DevicePointer(), a.DevicePointer(), v_reconstructed, rnd, J);
+		} else {		
+			ComputeStatusVisibleUnitsSmallRBM<<<samples, dimJI, connections * sizeof(cudafloat)>>>(h, w.DevicePointer(), a.DevicePointer(), v_reconstructed, rnd);
+		}
+	}
+	
+	proportionRandomValuesUsed++;
+}
+
+void RBM::ContrastiveDivergence(int n) {
+	ComputeStatusUnits(v.Pointer(), h_data.Pointer(), v_recon.Pointer());
+	for (int k = 1; k < n; k++) ComputeStatusUnits(v_recon.Pointer(), h_recon.Pointer(), v_recon.Pointer());
+	ComputeStatusUnits(v_recon.Pointer(), h_recon.Pointer(), nullptr);
+",1.0,5.0,2.3828125,cuda,23,4,Code,Dorn
+34,"#include ""_reg_mutualinformation_gpu.h""
+#include ""_reg_mutualinformation_kernels.cu""
+
+void reg_getVoxelBasedNMIGradientUsingPW_gpu(   nifti_image *targetImage,
+                                                nifti_image *resultImage,
+                                                float **targetImageArray_d,
+                                                float **resultImageArray_d,
+                                                float4 **resultGradientArray_d,
+                                                float **logJointHistogram_d,
+                                                float4 **voxelNMIGradientArray_d,
+                                                int **mask_d,
+                                                int activeVoxelNumber,
+                                                double *entropies,
+                                                int binning)
+{
+	const int voxelNumber = targetImage->nvox;
+	const int binNumber = binning*(binning+2);
+    const float4 entropies_h=make_float4((float)entropies[0],(float)entropies[1],(float)entropies[2],(float)entropies[3]);
+	const float NMI = (float)((entropies[0]+entropies[1])/entropies[2]);
+
+	// Bind Symbols
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_VoxelNumber,&voxelNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Binning,&binning,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Entropies,&entropies_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NMI,&NMI,sizeof(float)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ActiveVoxelNumber,&activeVoxelNumber,sizeof(int)));
+
+	// Texture binding
+	CUDA_SAFE_CALL(cudaBindTexture(0, targetImageTexture, *targetImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageTexture, *resultImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageGradientTexture, *resultGradientArray_d, voxelNumber*sizeof(float4)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, histogramTexture, *logJointHistogram_d, binNumber*sizeof(float)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+    CUDA_SAFE_CALL(cudaMemset(*voxelNMIGradientArray_d, 0, voxelNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_getVoxelBasedNMIGradientUsingPW = 
+		(unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_getVoxelBasedNMIGradientUsingPW);
+	dim3 B1(Block_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+	dim3 G1(Grid_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+
+	reg_getVoxelBasedNMIGradientUsingPW_kernel <<< G1, B1 >>> (*voxelNMIGradientArray_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#ifndef NDEBUG
+	printf(""[DEBUG] reg_getVoxelBasedNMIGradientUsingPW_kernel: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+}
+
+",1.0,5.0,2.6091954708099365,cuda,36,1,Code,Dorn
+35,"		seqs_mapQ_de,
+		seqs_pos_de,
+		seqs_maxdiff_mapQ_de,
+		seqs_sa_de,
+		n_seqs,
+		n_block,
+		n_seq_per_block,
+		block_mod,
+		max_mm,
+		fnr);
+",1.0,5.0,2.165322542190552,cuda,10,1,Code,Dorn
+36,"		if (threadIdx.x == 0) {
+			cudafloat fRMS = CUDA_SQRT(shared_rms[0] / numberPatternsNeurons) / CUDA_VALUE(2.0);
+			if (IsInfOrNaN(fRMS)) fRMS = numberPatternsNeurons;
+			*rmsF = fRMS;
+		}
+	}
+}
+
+void KernelCalculateRMS(cudaStream_t stream, int blockSize, cudafloat * rms, cudafloat * rmsOut, int numberPatterns, cudafloat numberPatternsNeurons) {
+	switch(blockSize) {
+		#ifdef FERMI
+		case 1024:
+			CalculateRMS<1024><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+		#endif
+		case 512:
+			CalculateRMS<512><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 256:
+			CalculateRMS<256><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 128:
+			CalculateRMS<128><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 64:
+			CalculateRMS<64><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 32:
+			CalculateRMS<32><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 16:
+			CalculateRMS<16><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 8:
+			CalculateRMS<8><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 4:
+			CalculateRMS<4><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+
+		case 2:
+			CalculateRMS<2><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(rms, rmsOut, numberPatterns, numberPatternsNeurons);
+			break;
+",1.0,5.0,2.6509804725646973,cuda,38,2,Code,Dorn
+37,"            free(toFree);
+        }
+
+        search->previous->next = search->next;
+        search->next->previous = search->previous;
+        free((void*) search);
+
+        return 0;
+    }
+    else{
+        return -1;
+    }
+
+}
+
+
+static FILE *fp;
+
+struct iolistener_common *ioc;
+
+static void cudaFwdMsgHandler(void *msg, uint32_t msg_sz, void** respMsg, uint32_t *resMsgSz);
+static void cudaFwdMemTransfHandler(void* msg, uint32_t msg_sz, void** respMsg, uint32_t *respMsgSz);
+
+int cudaforward_init(FILE *cfp){
+
+    ioc = registerPortHandler(cudaFwdMsgHandler, IOLISTENER_IO_DATA_START, IOLISTENER_IO_CONTROL_START);
+    if(ioc == NULL)
+        return -1;
+
+ //   fp = cfp;
+ //   fprintf(fp, ""cudaforwarder initialized !\n"");
+
+    dummyLaunchConf = 
+        (struct kernLaunchConfig*) malloc(sizeof(struct kernLaunchConfig));
+    dummyFatBin = 
+        (struct fatbinaryLL*) malloc(sizeof(struct fatbinaryLL));
+    dummyKernLaunch = 
+        (struct kernLaunchLL*) malloc(sizeof(struct kernLaunchLL));
+    
+    dummyLaunchConf->next = dummyLaunchConf;
+    dummyLaunchConf->previous = dummyLaunchConf;
+
+    dummyFatBin->next = dummyFatBin;
+    dummyFatBin->previous = dummyFatBin;
+
+    dummyKernLaunch->next = dummyKernLaunch;
+    dummyKernLaunch->previous = dummyKernLaunch;
+
+    if(dummyLaunchConf == 0 || dummyFatBin == 0 || dummyKernLaunch == 0)
+        return -1;
+",1.0,5.0,2.75984263420105,cuda,33,1,Code,Dorn
+38,"#include ""../../inc/GRT_CUDA_device/CUDA_Load_Store_Registers.h""
+
+
+#define CREATE_SHA1_GEN_KERNEL(length) \
+__global__ void MakeSHA1ChainLen##length(unsigned char *InitialPasswordArray, unsigned char *OutputHashArray, \
+    uint32_t PasswordSpaceOffset, uint32_t StartChainIndex, uint32_t StepsToRun, uint32_t charset_offset) { \
+    const int pass_length = length; \
+    uint32_t CurrentStep, PassCount, password_index; \
+    uint32_t b0,b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15; \
+    uint32_t a,b,c,d,e; \
+    uint32_t *InitialArray32; \
+    uint32_t *OutputArray32; \
+    InitialArray32 = (uint32_t *)InitialPasswordArray; \
+    OutputArray32 = (uint32_t *)OutputHashArray; \
+    __shared__ char charset[512]; \
+    copySingleCharsetToShared(charset, SHA1_Generate_Device_Charset_Constant); \
+    password_index = ((blockIdx.x*blockDim.x + threadIdx.x) + (PasswordSpaceOffset * SHA1_Generate_Device_Number_Of_Threads)); \
+    if (password_index >= SHA1_Generate_Device_Number_Of_Chains) { \
+        return; \
+    } \
+    clearB0toB15(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15); \
+    LoadMD5RegistersFromGlobalMemory(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15, \
+        InitialArray32, SHA1_Generate_Device_Number_Of_Chains, password_index, pass_length); \
+    for (PassCount = 0; PassCount < StepsToRun; PassCount++) { \
+        CurrentStep = PassCount + StartChainIndex; \
+        b15 = ((pass_length * 8) & 0xff) << 24 | (((pass_length * 8) >> 8) & 0xff) << 16; \
+        SetCharacterAtPosition(0x80, pass_length, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15 ); \
+        SHA_TRANSFORM(a, b, c, d, e, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        a = reverse(a);b = reverse(b);c = reverse(c);d = reverse(d);e = reverse(e); \
+        clearB0toB15(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15); \
+        reduceSingleCharsetNormal(b0, b1, b2, a, b, c, d, CurrentStep, charset, charset_offset, pass_length, SHA1_Generate_Device_Table_Index); \
+        charset_offset++; \
+        if (charset_offset >= SHA1_Generate_Device_Charset_Length) { \
+            charset_offset = 0; \
+        } \
+    } \
+    if (CurrentStep >= (SHA1_Generate_Device_Chain_Length - 1)) { \
+        OutputArray32[0 * SHA1_Generate_Device_Number_Of_Chains + password_index] = a; \
+        OutputArray32[1 * SHA1_Generate_Device_Number_Of_Chains + password_index] = b; \
+        OutputArray32[2 * SHA1_Generate_Device_Number_Of_Chains + password_index] = c; \
+        OutputArray32[3 * SHA1_Generate_Device_Number_Of_Chains + password_index] = d; \
+        OutputArray32[4 * SHA1_Generate_Device_Number_Of_Chains + password_index] = e; \
+    } \
+    else { \
+    SaveMD5RegistersIntoGlobalMemory(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15, \
+        InitialArray32, SHA1_Generate_Device_Number_Of_Chains, password_index, pass_length); \
+    } \
+}
+
+
+",1.0,5.0,3.255319118499756,cuda,44,1,Code,Dorn
+39,"    
+    if(hostPtr == NULL || backPtr == NULL){
+        fprintf(stderr, ""unable to allocate memory\n"");
+        return -1;
+    }
+
+    for(i = 0; i < TRANSFER_SIZE; i++)
+        ((uint8_t*)hostPtr)[i] = (i % 126) + 1;
+/*
+    if(mlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to pin memory to ram!\n"");
+        return -1;
+    }
+*/
+    void* devPtr;
+    if(cudaMalloc(&devPtr, TRANSFER_SIZE) != cudaSuccess){
+    
+        fprintf(stderr, ""Unable to allocate device memory!\n"");
+        return -1;
+    }
+
+    cudaMemcpy(devPtr, (const void*)hostPtr, TRANSFER_SIZE, cudaMemcpyHostToDevice);
+    cudaMemcpy(backPtr, (const void*)devPtr, TRANSFER_SIZE, cudaMemcpyDeviceToHost);
+/*
+    if(munlock(hostPtr, TRANSFER_SIZE) != 0){
+        fprintf(stderr, ""Unable to unpin memory!\n"");
+        return -1;
+    }
+*/
+    free(hostPtr);
+",1.0,5.0,1.710084080696106,cuda,22,2,Code,Dorn
+41,"#include <stdio.h>
+
+#include ""main.h""
+#include ""data_handling.h""
+
+/*
+ * Function to open the input file.
+ */
+void open_input(FILE **ifp, char *input)
+{
+	if ((*ifp = fopen(input, ""r"")) == NULL)
+	{
+		// Failed to open input file, print an error
+		fprintf(stderr, ""%s: Failed to open file\n"", input);
+		exit(EXIT_FAILURE);
+	}
+}
+
+/*
+ * Function to open the output file
+ */
+void open_output(FILE **ofp, char *output)
+{
+	if ((*ofp = fopen(output, ""w"")) == NULL)
+	{
+		// Failed to open output file, print an error
+		fprintf(stderr, ""%s: Failed to open file\n"", output);
+		exit(EXIT_FAILURE);
+	}
+}
+",1.0,5.0,4.072000026702881,cuda,16,4,Code,Dorn
+42,"#include ""utilities.h""
+#include ""reductions.cu""
+#include ""IOptimizer.cuh""
+
+/* extern shared memory for dynamic allocation */
+extern __shared__ float array[];
+
+__global__ void setup_kernel(curandState *state, unsigned long seed)
+{
+	uint32_t posID = IMUL( IMUL(blockIdx.x, gridDim.y) + blockIdx.y, blockDim.x) + threadIdx.x;
+	/* Each thread gets same seed, a different sequence number,
+	no offset */
+	curand_init(seed, posID, 0, &state[posID]);
+}
+
+template <uint32_t threadNum>
+static __global__ void findBestFitness(float* g_fitnesses, float *g_globalBestFitness, 
+							uint32_t* g_globalBestID, int solution_number)
+{
+	float* s_fitnesses = (float*) array;
+	uint32_t tid = threadIdx.x;
+	uint32_t setID = blockIdx.x;
+	uint32_t posID = IMUL(setID, solution_number) + tid;
+
+	float bestFitness;
+	#ifdef MAXIMIZE
+		s_fitnesses[tid] = -1e20;		//Start with the lowest possible value
+		bestFitness = -1e20;
+	#else
+		s_fitnesses[tid] = 1e20;	//Start with a very high value
+		bestFitness = 1e20;
+	#endif
+
+	if (tid < solution_number)
+	{
+		bestFitness = g_fitnesses[posID];
+		s_fitnesses[tid] = bestFitness;
+	}
+
+	//Reduction of the s_fitnesses vector to find the minimum value
+	#ifdef MAXIMIZE
+		reduceToMax<threadNum>(s_fitnesses, tid);
+	#else
+		reduceToMin<threadNum>(s_fitnesses, tid);
+	#endif
+	
+	//The first thread updates the global best data
+	if (tid == 0)
+		g_globalBestFitness[setID] = s_fitnesses[0];
+	__syncthreads();
+",1.0,5.0,4.044715404510498,cuda,30,1,Code,Dorn
+43,"MD5_CUDA_KERNEL_CREATE_LONG(47)
+MD5_CUDA_KERNEL_CREATE_LONG(48)
+
+// Copy the shared variables to the host
+extern ""C"" void copyMD5DataToConstant(char *hostCharset, int charsetLength,
+        unsigned char *hostCharsetLengths, unsigned char *hostSharedBitmap, int threadId) {
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(deviceCharset, hostCharset, (MAX_CHARSET_LENGTH * charsetLength)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantBitmap, hostSharedBitmap, 8192));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(charsetLengths, hostCharsetLengths, MAX_PASSWORD_LEN));
+}
+",1.0,5.0,2.9330544471740723,cuda,8,1,Code,Dorn
+44,"
+			vd[threadIdx.x] = dat;
+			vr[threadIdx.x] = rec;
+
+			cudafloat e = dat - rec;
+			deltaA += e;
+
+			error += e * e;
+		}
+
+		if (threadIdx.x == 0 && j < J) {
+			cudafloat dat = h_data[s * J + j];
+			cudafloat rec = h_recon[s * J + j];
+
+			hd[threadIdx.y] = dat;
+			hr[threadIdx.y] = rec;
+
+			deltaB += dat - rec;
+		}
+
+		__syncthreads();
+
+		deltaW += vd[threadIdx.x] * hd[threadIdx.y] - vr[threadIdx.x] * hr[threadIdx.y];
+	}
+
+	// update weights
+	if (i < I && j < J) {
+		deltaW /= samples;
+
+		int w = j * I + i;
+",1.0,5.0,2.5862069129943848,cuda,19,1,Code,Dorn
+45,"MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(8)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(9)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(10)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(11)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(12)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(13)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(14)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(15)
+MD5SALTEDMD5SALTPASS_CUDA_KERNEL_CREATE(16)
+
+",1.0,5.0,3.004424810409546,cuda,9,1,Code,Dorn
+46,"				donor = solutions[bestPosID] + f * (solutions[r1+tid] - solutions[r2+tid]);
+			}
+			break;
+
+		default:break;
+		}
+
+		// crop donor
+		cropPosition(bounds, donor, blockIdx.x, tid, actualSolutionSize);
+
+		// b. CROSSOVER
+		//    use the selected algorithm, binomial or exponential,
+		//    to calculate the trial vector
+		switch (crossover)
+
+		{
+		case DE_BINOMIAL:
+			trialVectors[posID] =  (tid==jr ||  curand_uniform(&localState)<=cr) ? donor : solutions[posID];
+			break;
+		case DE_EXPONENTIAL:
+			trialVectors[posID] =  (overflow) ? ((tid>=jr||tid<L) ? donor : solutions[posID]) : ((tid>=jr&&tid<L) ? donor : solutions[posID]);
+			break;
+
+		default:break;
+		}
+	}
+
+	randStates[posID] = localState;
+}
+
+__global__ void de_selection (float*  solutions, float*  trialVectors, float* fitnesses, float* trialFitnesses,
+							unsigned int problemDimension, unsigned int actualSolutionSize)
+{
+	uint32_t  tid = threadIdx.x;
+	const uint32_t solutionPosID = IMUL(blockIdx.x, gridDim.y)+blockIdx.y;
+	uint32_t posID = IMUL( solutionPosID, actualSolutionSize) + tid;
+
+	__shared__ bool update;
+
+	if (tid == 0)
+	{
+		float trialFitness = trialFitnesses[solutionPosID];
+		if (trialFitness BETTER_THAN fitnesses[solutionPosID])
+		{
+			update = true;
+			fitnesses[solutionPosID] = trialFitness;
+		}
+		else update = false;
+	}
+	__syncthreads ();
+",1.0,5.0,2.640495777130127,cuda,37,10,Code,Dorn
+47,"__host__ void h_cudaPSO_firstBestsUpdate(float* g_bestFitnesses, float* g_fitnesses, uint32_t* g_localBestIDs, int particlesNumber, dim3 bestsUpdateGrid, dim3 bestsUpdateBlock)
+{
+	const unsigned int bestsUpdateSharedAmount = (particlesNumber + 2) * sizeof(float);
+	g_firstBestsUpdate<<<bestsUpdateGrid, bestsUpdateBlock, bestsUpdateSharedAmount>>>(g_bestFitnesses, g_fitnesses, g_localBestIDs);
+	optimizerCudaCheckError(""h_cudaPSO_firstBestsUpdate: execution failed\n"", __FILE__, __LINE__);
+}
+
+__host__ void h_cudaPSO_positionsUpdate(float W, float C1, float C2, float* g_positions, float* g_velocities, float* g_bestPositions,
+										 uint32_t* g_updateFlags,  uint32_t* g_localBestIDs, curandState* devStates, 
+										 float2* g_bounds, dim3 updateGrid, dim3 updateBlock)
+{
+	g_positionsUpdate<<<updateGrid, updateBlock>>>(W, C1, C2, g_positions, g_velocities, g_bestPositions, g_updateFlags, g_localBestIDs, devStates, g_bounds);
+	optimizerCudaCheckError(""h_cudaPSO_Optimize: g_positionsUpdate() execution failed\n"", __FILE__, __LINE__);
+}
+
+__host__ void h_cudaPSO_bestsUpdate(float* g_bestFitnesses,float*  g_fitnesses, uint32_t* g_localBestIDs, uint32_t* g_updateFlags,
+										int particlesNumber, dim3 bestsUpdateGrid, dim3 bestsUpdateBlock)
+{
+	const unsigned int bestsUpdateSharedAmount = (particlesNumber + 2) * sizeof(float);
+	g_bestsUpdate<<<bestsUpdateGrid, bestsUpdateBlock, bestsUpdateSharedAmount>>>(g_bestFitnesses, g_fitnesses, g_localBestIDs, g_updateFlags);
+	optimizerCudaCheckError(""h_cudaPSO_bestsUpdate: execution failed\n"", __FILE__, __LINE__);
+}
+
+/// Initialization of the GPU...
+/// Here global variables pointing to device memory are initialized...
+/// @param particlesNumber number of particles in the swarm
+/// @param problemDimension dimensionality of the problem
+/// @param numberOfGenerations number of generation to be performed during the optimization
+__host__ void h_cudaPSO_BindTextures(int swarmsNumber, int particlesNumber, int problemDimension,
+									float* g_positions, float* g_bestPositions, float* g_velocities, 
+									float* g_fitnesses, float* g_bestFitnesses, uint32_t* g_localBestIDs, uint32_t* g_update)
+{
+	int dim, actualParticleSize = iAlignUp(problemDimension, 16);
+
+
+	dim = swarmsNumber * particlesNumber * actualParticleSize * sizeof(float);
+	
+	cudaBindTexture(NULL, t_texPositions, g_positions, dim);
+	optimizerCudaCheckError(""h_init_cudaPSO: cudaBindTexture() execution failed\n"", __FILE__, __LINE__);
+	cudaBindTexture(NULL, t_texBestPositions, g_bestPositions, dim);
+	optimizerCudaCheckError(""h_cudaPSOBindBestPositionsTextures: cudaBindTexture() execution failed\n"", __FILE__, __LINE__);
+	cudaBindTexture(NULL, t_texVelocities, g_velocities, dim);
+	optimizerCudaCheckError(""h_cudaPSOBindPositionsTextures: cudaBindTexture() execution failed\n"", __FILE__, __LINE__);
+
+	dim = swarmsNumber * particlesNumber * sizeof(float);
+
+	cudaBindTexture(NULL, t_texFitnesses, g_fitnesses, dim);
+	optimizerCudaCheckError(""h_cudaPSOBindFitnessesTextures: cudaBindTexture() execution failed\n"", __FILE__, __LINE__);
+	cudaBindTexture(NULL, t_texBestFitnesses, g_bestFitnesses, dim);
+	optimizerCudaCheckError(""h_cudaPSOBindBestFitnessesTextures: cudaBindTexture() execution failed\n"", __FILE__, __LINE__);
+",1.0,5.0,2.651583671569824,cuda,37,3,Code,Dorn
+48,"		__syncthreads();
+
+		deltaW += vd[threadIdx.x] * hd[threadIdx.y] - vr[threadIdx.x] * hr[threadIdx.y];
+	}
+
+	// update weights
+	if (i < I && j < J) {
+		deltaW /= samples;
+
+		int w = j * I + i;
+
+		cudafloat learningRate = UpdateLearningRate(learningRateW, lastDeltaWithoutLearningMomentumW, deltaW, w, u, d);
+		UpdateWeight(learningRate, momentum, deltaW, lastDeltaW, lastDeltaWithoutLearningMomentumW, weights, w);
+	}
+
+	if(i < I && threadIdx.y == 0) {
+		errors[i] = error;
+
+		// Update a
+		if (j == 0) {
+			deltaA /= samples;
+
+			cudafloat learningRate = UpdateLearningRate(learningRateA, lastDeltaWithoutLearningMomentumA, deltaA, i, u, d);
+			UpdateWeight(learningRate, momentum, deltaA, lastDeltaA, lastDeltaWithoutLearningMomentumA, a, i);
+		}
+	}
+
+	// Update b
+	if (i == 0 && j < J) {
+		deltaB /= samples;
+",1.0,5.0,1.975000023841858,cuda,19,3,Code,Dorn
+49,"	}
+	//copy the subsitution matrix, gap opening penalty and gap extending penalty from host to GPU
+	cudasw->swMemcpyParameters(matrix, gapOpen,gapExtend);
+	//create the channel format descriptor
+	cudasw->swCreateChannelFormatDesc();
+
+	//copy the database sequences from host to GPU
+	cudasw->cudaInterSeqs = cudasw->swMallocArray(width, height, pChannelFormatKindUnsignedChar4);
+	pMemcpyToArray(cudasw->cudaInterSeqs, 0, 0, array, width * height * sizeof(uchar4), pMemcpyHostToDevice);
+	pFreeHost(array);	
+",1.0,5.0,2.9460580348968506,cuda,6,1,Code,Dorn
+50,"                    displacement.z+=nodeCoefficient.z * basis;
+                    basis = xFirst.z * tempBasis.x;
+                    Tx_x+=nodeCoefficient.x * basis;
+                    Ty_x+=nodeCoefficient.y * basis;
+                    Tz_x+=nodeCoefficient.z * basis;
+                    basis = xBasis.z * tempBasis.y;
+                    Tx_y+=nodeCoefficient.x * basis;
+                    Ty_y+=nodeCoefficient.y * basis;
+                    Tz_y+=nodeCoefficient.z * basis;
+                    basis = xBasis.z * tempBasis.z;
+                    Tx_z+=nodeCoefficient.x * basis;
+                    Ty_z+=nodeCoefficient.y * basis;
+                    Tz_z+=nodeCoefficient.z * basis;
+                    nodeCoefficient = tex1Dfetch(controlPointTexture,indexXYZ);
+                    basis = xBasis.w * tempBasis.x;
+                    displacement.x+=nodeCoefficient.x * basis;
+                    displacement.y+=nodeCoefficient.y * basis;
+                    displacement.z+=nodeCoefficient.z * basis;
+                    basis = xFirst.w * tempBasis.x;
+                    Tx_x+=nodeCoefficient.x * basis;
+                    Ty_x+=nodeCoefficient.y * basis;
+                    Tz_x+=nodeCoefficient.z * basis;
+                    basis = xBasis.w * tempBasis.y;
+                    Tx_y+=nodeCoefficient.x * basis;
+                    Ty_y+=nodeCoefficient.y * basis;
+                    Tz_y+=nodeCoefficient.z * basis;
+                    basis = xBasis.w * tempBasis.z;
+                    Tx_z+=nodeCoefficient.x * basis;
+                    Ty_z+=nodeCoefficient.y * basis;
+                    Tz_z+=nodeCoefficient.z * basis;
+",1.0,5.0,3.21052622795105,cuda,30,1,Code,Dorn
+51,"	__syncthreads();
+
+	SumBeforeWarp<blockSize>(sum);
+
+	if (threadIdx.x < 32) {
+		SumWarp<blockSize>(sum);
+
+		if (threadIdx.x == 0) output[blockIdx.x] = sum[0] * multiplyFactor;
+	}
+}
+
+void KernelSumSmallArray(cudaStream_t stream, int blockSize, cudafloat * inputs, cudafloat * output, int numInputs, cudafloat multiplyFactor) {
+	switch(blockSize) {
+		#ifdef FERMI
+		case 1024:
+			SumSmallArray<1024><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		#endif
+		case 512:
+			SumSmallArray<512><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 256:
+			SumSmallArray<256><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 128:
+			SumSmallArray<128><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 64:
+			SumSmallArray<64><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 32:
+			SumSmallArray<32><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 16:
+			SumSmallArray<16><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 8:
+			SumSmallArray<8><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 4:
+			SumSmallArray<4><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 2:
+			SumSmallArray<2><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+		case 1:
+			SumSmallArray<1><<<1, blockSize, blockSize * sizeof(cudafloat), stream>>>(inputs, output, numInputs, multiplyFactor);
+			break;
+	}
+}
+",1.0,5.0,1.7327935695648191,cuda,44,15,Code,Dorn
+52,"	for (int n = threadIdx.x; n < numNeurons; n += blockDim.x) {
+		int idx = SAMPLE * numNeurons + n;
+
+		cudafloat o = inputs[idx];
+
+		if (IsInfOrNaN(o)) {
+			o = CUDA_VALUE(0.0);
+		} else {
+			cudafloat w = weights[n];
+			cudafloat b = bias[n];
+",1.0,5.0,2.5041322708129883,cuda,8,1,Code,Dorn
+53,"  MD5GG (d, a, b, c, b14, MD5S22, 0xc33707d6); /* 26 */
+  MD5GG (c, d, a, b, b3, MD5S23, 0xf4d50d87); /* 27 */
+  MD5GG (b, c, d, a, b8, MD5S24, 0x455a14ed); /* 28 */
+  MD5GG (a, b, c, d, b13, MD5S21, 0xa9e3e905); /* 29 */
+  MD5GG (d, a, b, c, b2, MD5S22, 0xfcefa3f8); /* 30 */
+  MD5GG (c, d, a, b, b7, MD5S23, 0x676f02d9); /* 31 */
+  MD5GG (b, c, d, a, b12, MD5S24, 0x8d2a4c8a); /* 32 */
+
+  /* Round 3 */
+  MD5HH (a, b, c, d, b5, MD5S31, 0xfffa3942); /* 33 */
+  MD5HH (d, a, b, c, b8, MD5S32, 0x8771f681); /* 34 */
+  MD5HH (c, d, a, b, b11, MD5S33, 0x6d9d6122); /* 35 */
+  MD5HH (b, c, d, a, b14, MD5S34, 0xfde5380c); /* 36 */
+  MD5HH (a, b, c, d, b1, MD5S31, 0xa4beea44); /* 37 */
+  MD5HH (d, a, b, c, b4, MD5S32, 0x4bdecfa9); /* 38 */
+  MD5HH (c, d, a, b, b7, MD5S33, 0xf6bb4b60); /* 39 */
+  MD5HH (b, c, d, a, b10, MD5S34, 0xbebfbc70); /* 40 */
+  MD5HH (a, b, c, d, b13, MD5S31, 0x289b7ec6); /* 41 */
+  MD5HH (d, a, b, c, b0, MD5S32, 0xeaa127fa); /* 42 */
+  MD5HH (c, d, a, b, b3, MD5S33, 0xd4ef3085); /* 43 */
+  MD5HH (b, c, d, a, b6, MD5S34,  0x4881d05); /* 44 */
+  MD5HH (a, b, c, d, b9, MD5S31, 0xd9d4d039); /* 45 */
+
+  // These are done after the initial ""a"" check.
+  // MD5HH (d, a, b, c, b12, MD5S32, 0xe6db99e5); /* 46 */
+  // MD5HH (c, d, a, b, b15, MD5S33, 0x1fa27cf8); /* 47 */
+  // MD5HH (b, c, d, a, b2, MD5S34, 0xc4ac5665); /* 48 */
+
+  // Round 4 and the final constants go byebye!
+}
+
+
+
+// Reverses the MD5
+__device__ void MD5_Reverse(UINT4 b0, UINT4 b1, UINT4 b2, UINT4 b3, UINT4 b4, UINT4 b5, UINT4 b6, UINT4 b7,
+               UINT4 b8, UINT4 b9, UINT4 b10, UINT4 b11, UINT4 b12, UINT4 b13, UINT4 b14, UINT4 b15,
+               UINT4 &a, UINT4 &b, UINT4 &c, UINT4 &d,
+               int data_length_bytes, uint32_t *DEVICE_Hashes_32) {
+
+
+    a = DEVICE_Hashes_32[0];
+    b = DEVICE_Hashes_32[1];
+    c = DEVICE_Hashes_32[2];
+    d = DEVICE_Hashes_32[3];
+
+
+    a -= 0x67452301;
+    b -= 0xefcdab89;
+    c -= 0x98badcfe;
+    d -= 0x10325476;
+",1.0,5.0,3.57851243019104,cuda,33,1,Code,Dorn
+54,"      /*		if ((q+1)%(n_bins/channels) == 0)*/
+	  fprintf(outfile, ""\n""); 
+	}
+      cpgebuf();
+    }
+
+  /* TODO: Removed to allow consecutive calls without segfault
+  if (outfile!=NULL)
+    fclose(outfile);
+	*/
+",1.0,5.0,2.6352458000183105,cuda,6,1,Code,Dorn
+55,"        } \
+    } \
+    if (CurrentStep >= (NTLM_Regenerate_Device_Chain_Length - 1)) { \
+    } \
+    else { \
+        SaveNTLMRegistersIntoGlobalMemory(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15, \
+            InitialArray32, NTLM_Regenerate_Device_Number_Of_Chains_To_Regen, password_index, pass_length); \
+     } \
+}
+
+",1.0,5.0,3.109243631362915,cuda,9,1,Code,Dorn
+56,"
+	reg_getVoxelBasedNMIGradientUsingPW_kernel <<< G1, B1 >>> (*voxelNMIGradientArray_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#if _VERBOSE
+	printf(""[VERBOSE] reg_getVoxelBasedNMIGradientUsingPW_kernel: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+}
+
+",1.0,5.0,2.092050313949585,cuda,5,1,Code,Dorn
+57,"bool CUDAIsosurfaceVRScene::_renderCore()
+{
+	if (!SingleScalarVolumePrepare(m_Data)) return false;
+	if (!IsosurfaceRayCasterPrepare(m_RayCaster)) return false;
+	GenerateImage(m_RayProducer);
+	SingleScalarVolumeClear();
+	return true;
+}
+
+",1.0,5.0,2.125,cuda,8,3,Code,Dorn
+58,"
+
+
+
+
+
+KERNEL CalculateNetworkActivation(cudafloat* output, cudafloat* Sample,int Length,cudafloat* dCenters,int NumCenters,cudafloat* dWeights,int NumClasses,cudafloat* dWidths,float scaling_factor){
+
+	int idnx = blockIdx.x*blockDim.x + threadIdx.x;
+	int idny = blockIdx.y*blockDim.y + threadIdx.y;
+",1.0,5.0,3.460317373275757,cuda,3,1,Code,Dorn
+59,"	}
+
+	if (blockSize >= 512) {
+		if (threadIdx.x < 256 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 256]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 256];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 256];
+		}
+		__syncthreads();
+	}
+
+	if (blockSize >= 256) {
+		if (threadIdx.x < 128 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 128]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 128];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 128];
+		}
+		__syncthreads();
+	}
+
+	if (blockSize >= 128) {
+		if (threadIdx.x < 64 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 64]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 64];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 64];
+		}
+		__syncthreads();
+	}
+
+	if (threadIdx.x < 32) {
+		volatile cudafloat * _minvalue = minvalue;
+		volatile int * _minpos = minpos;
+
+		if (blockSize >= 64) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 32]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 32];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 32];
+			}
+		}
+	
+		if (blockSize >= 32) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 16]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 16];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 16];
+			}
+		}
+	
+		if (blockSize >= 16) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 8]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 8];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 8];
+			}
+		}
+",1.0,5.0,2.230188608169556,cuda,43,9,Code,Dorn
+60,"        fprintf(stderr, ""Unable to pop the context in cudaforward init!\n"");
+        return -1;
+    }
+
+    fprintf(stderr, ""cudaforwarder initialized !\n"");
+    return 0;
+}
+ 
+/* For the libvirt data transfers using datatransfer-serial.h, this handler function is
+ * executed as its own thread. That means, as it is executed, it will not have a context.
+ * This creates a problem in cases where the guest calls driver api functions. This is solved
+ * by creating a main cuda handler thread. The CUDA API can the manage contexts itself, 
+ * as is normal. Please see the comment in the main cuda handler function above. 
+ *
+ * We have to manually set and unset the context on enter and leave to this function.
+ *
+ * For now, it is garuanteed that only one handler exists at a time (to avoid race conditions
+ * and a lot of work..) */
+static void cudaFwdMsgHandler(void *msg, uint32_t msg_sz, void** respMsg, uint32_t *respMsgSz){
+
+    if(msg == NULL) // Handle empty messages
+        return;
+
+    inArgs->msg = msg;
+    inArgs->msgSz = msg_sz;
+    sem_post(&sem_in);
+    sem_wait(&sem_out);
+
+    *respMsg = outArgs->respMsg;
+    *respMsgSz = outArgs->respMsgSz;
+",1.0,5.0,3.021505355834961,cuda,13,1,Code,Dorn
+61,"	extern __shared__ cudafloat iw[];
+	
+	iw[threadIdx.x] = CUDA_VALUE(0.0);
+	for(int i = threadIdx.x; i <= numInputs; i += blockDim.x) {
+		cudafloat i_w = weights[NEURON * (numInputs + 1) + i];
+		if (i > BIAS) i_w *= inputs[PATTERN * numInputs + (i - 1)];
+		iw[threadIdx.x] += i_w;
+	}
+	__syncthreads();
+
+	SumBeforeWarp<blockSize>(iw);
+
+	if (threadIdx.x < 32) {
+		SumWarp<blockSize>(iw);
+		
+		if (threadIdx.x == 0) {
+			int n = PATTERN * NUM_NEURONS + NEURON;
+			int nSelAct = PATTERN * totalNeuronsWithSelectiveActivation + NEURON + mOffset;
+
+			cudafloat output = CUDA_SIGMOID(iw[0]);
+			cudafloat M = (m != nullptr) ? m[nSelAct] : CUDA_VALUE(1.0);
+			cudafloat outn = output * M;
+			
+			cudafloat error = (desiredOutputs[n] - outn);
+			
+			if (m != nullptr) localGradientSpaceNet[nSelAct] = error * output * CUDA_SIGMOID_DERIVATE(M);
+			
+			outputs[n] = outn;
+			
+			localGradient[n] = error * M * CUDA_SIGMOID_DERIVATE(output);
+",1.0,5.0,3.41269850730896,cuda,21,2,Code,Dorn
+62,"
+        __syncthreads();
+
+        t += tstep;
+        pos += step;
+
+    }
+}
+
+
+",1.0,5.0,2.797814130783081,cuda,5,1,Code,Dorn
+63,"	
+	const unsigned int grid = (unsigned int)ceil(array_size/(float)BLOCK);
+	dim3 B(BLOCK,1,1);
+	dim3 G(grid,1,1);
+	
+	et_joint_histogram_gpu_kernel <<<G,B>>> (*d_array_A, *d_array_B, *d_jont_hist, array_size, hist_size, min_A, max_A, min_B, max_B);
+	
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+}
+
+",1.0,5.0,3.5811517238616943,cuda,6,1,Code,Dorn
+64,"#include ""_reg_mutualinformation_gpu.h""
+#include ""_reg_mutualinformation_kernels.cu""
+
+void reg_getVoxelBasedNMIGradientUsingPW_gpu(   nifti_image *targetImage,
+                                                nifti_image *resultImage,
+                                                float **targetImageArray_d,
+                                                float **resultImageArray_d,
+                                                float4 **resultGradientArray_d,
+                                                float **logJointHistogram_d,
+                                                float4 **voxelNMIGradientArray_d,
+                                                int **mask_d,
+                                                int activeVoxelNumber,
+                                                double *entropies,
+                                                int binning)
+{
+	const int voxelNumber = targetImage->nvox;
+	const int binNumber = binning*(binning+2);
+    const float4 entropies_h=make_float4((float)entropies[0],(float)entropies[1],(float)entropies[2],(float)entropies[3]);
+	const float NMI = (float)((entropies[0]+entropies[1])/entropies[2]);
+
+	// Bind Symbols
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_VoxelNumber,&voxelNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Binning,&binning,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Entropies,&entropies_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NMI,&NMI,sizeof(float)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ActiveVoxelNumber,&activeVoxelNumber,sizeof(int)));
+
+	// Texture binding
+	CUDA_SAFE_CALL(cudaBindTexture(0, targetImageTexture, *targetImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageTexture, *resultImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageGradientTexture, *resultGradientArray_d, voxelNumber*sizeof(float4)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, histogramTexture, *logJointHistogram_d, binNumber*sizeof(float)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+    CUDA_SAFE_CALL(cudaMemset(*voxelNMIGradientArray_d, 0, voxelNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_getVoxelBasedNMIGradientUsingPW = 
+		(unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_getVoxelBasedNMIGradientUsingPW);
+	dim3 B1(Block_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+	dim3 G1(Grid_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+
+	reg_getVoxelBasedNMIGradientUsingPW_kernel <<< G1, B1 >>> (*voxelNMIGradientArray_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#ifndef NDEBUG
+	printf(""[DEBUG] reg_getVoxelBasedNMIGradientUsingPW_kernel: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+}
+
+",1.0,5.0,2.400000095367432,cuda,36,1,Code,Dorn
+65,"		}
+		total_rbytes += rbytes;
+		
+ 		if (verbose) fprintf(stderr,""Read in %d for a total of %.1f kB\r"",rbytes,((float) total_rbytes)/1024);
+
+		if (rbytes == 0 && !online)
+		{
+			// Processed all the data
+			break;
+		}
+",1.0,5.0,2.1025640964508057,cuda,7,1,Code,Dorn
+66,"		}
+		__syncthreads();
+	}
+
+	if (y < n && x < r) {
+		WMATRIX(y, x, n, r) *= (sum1 / sumH[x]);
+		x += 16;
+		if (x < r) WMATRIX(y, x, n, r) *= (sum2 / sumH[x]);
+	}
+}
+",1.0,5.0,3.9222798347473145,cuda,9,2,Code,Dorn
+67,"	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageGradientTexture, *resultGradientArray_d, voxelNumber*sizeof(float4)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, histogramTexture, *logJointHistogram_d, binNumber*sizeof(float)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+    CUDA_SAFE_CALL(cudaMemset(*voxelNMIGradientArray_d, 0, voxelNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_getVoxelBasedNMIGradientUsingPW = 
+		(unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_getVoxelBasedNMIGradientUsingPW);
+	dim3 B1(Block_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+	dim3 G1(Grid_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+",1.0,5.0,2.5767195224761963,cuda,8,1,Code,Dorn
+68,"////////////////////////////////////////////////////////////////////////////////
+// 2D Convolution
+////////////////////////////////////////////////////////////////////////////////
+
+int et_convolveSeparable2D_gpu(float **d_data, int *data_size, float **d_kernel_separated, int *kernel_size, float **d_result)
+{
+    int status = 1;
+    const int dataH = data_size[0];
+    const int dataW = data_size[1];
+    const int kernelRadius = (kernel_size[0]-1)/2;
+
+    const int n_slices = data_size[2];
+    const int data_slice_size = dataH * dataW;
+
+    float *d_Data, *d_Kernel_separated, *d_Result, *d_Buffer;
+
+    cutilSafeCall( cudaMalloc((void **)&d_Buffer , dataW * dataH * sizeof(float)) );
+
+    //Convolve slices one by one
+    for (int slice=0; slice<n_slices; slice++)
+        {
+        //Determine slice pointer
+        d_Data = (*d_data) + slice * data_slice_size; 
+        d_Result = (*d_result) + slice * data_slice_size;
+        d_Kernel_separated = (*d_kernel_separated) + slice * 2 * kernel_size[0];
+
+        //Convolve  //FIXME: make it up to 10% faster by using texture memory for the kernels 
+        setConvolutionKernel(d_Kernel_separated,kernelRadius);
+        convolutionRowsGPU(d_Buffer,d_Data,dataW,dataH,kernelRadius);
+        convolutionColumnsGPU(d_Result,d_Buffer,dataW,dataH,kernelRadius);
+",1.0,5.0,2.298429250717163,cuda,18,1,Code,Dorn
+69,"        MD4HH (b, c, d, a, b12, MD4S34); \
+        MD4HH (a, b, c, d, b2, MD4S31); \
+        MD4HH (d, a, b, c, b10, MD4S32); \
+        MD4HH (c, d, a, b, b6, MD4S33); \
+        MD4HH (b, c, d, a, b14, MD4S34); \
+        MD4HH (a, b, c, d, b1, MD4S31); \
+        if (pass_len > 6) { \
+            MD4HH (d, a, b, c, b9, MD4S32); \
+            MD4HH (c, d, a, b, b5, MD4S33); \
+            MD4HH (b, c, d, a, b13, MD4S34); \
+            MD4HH (a, b, c, d, b3, MD4S31); \
+            if (pass_len > 14) { \
+                MD4HH (d, a, b, c, b11, MD4S32); \
+                MD4HH (c, d, a, b, b7, MD4S33); \
+            } \
+        } \
+        checkHash128LENTLM(a, b, c, d, b0, b1, b2, b3, \
+            b4, b5, b6, b7, sharedBitmap, \
+            deviceGlobalBitmapAPlainNTLM, deviceGlobalBitmapBPlainNTLM, \
+            deviceGlobalBitmapCPlainNTLM, deviceGlobalBitmapDPlainNTLM, \
+            deviceGlobalFoundPasswordsPlainNTLM, deviceGlobalFoundPasswordFlagsPlainNTLM, \
+            deviceGlobalHashlistAddressPlainNTLM, numberOfHashesPlainNTLM, \
+            passwordLengthPlainNTLM); \
+        if (charsetLengthsPlainNTLM[1] == 0) { \
+                makeMFNSingleIncrementorsNTLM##pass_len (sharedCharsetPlainNTLM, sharedReverseCharsetPlainNTLM, sharedCharsetLengthsPlainNTLM); \
+        } else { \
+                makeMFNMultipleIncrementorsNTLM##pass_len (sharedCharsetPlainNTLM, sharedReverseCharsetPlainNTLM, sharedCharsetLengthsPlainNTLM); \
+        } \
+        password_count++; \
+    } \
+    storeNTLMPasswords32(deviceGlobalStartPasswords32PlainNTLM, deviceNumberThreadsPlainNTLM, pass_len); \
+}
+
+
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(1);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(2);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(3);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(4);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(5);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(6);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(7);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(8);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(9);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(10);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(11);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(12);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(13);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(14);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(15);
+MAKE_MFN_NTLM_KERNEL1_8LENGTH(16);
+",1.0,5.0,3.384615421295166,cuda,48,2,Code,Dorn
+70,"    
+    char* kernPtr;        // Pointer identifier
+    char* kernName;       // Kernel name as in code
+    void* fatBin;
+};
+
+// Linked list containing kernLaunch structures, identified by guest PID
+struct kernLaunchLL{
+    struct kernLaunch launchData;
+    pid_t guest_pid;
+",1.0,5.0,1.7021276950836182,cuda,7,1,Code,Dorn
+71,"	if(tid<c_ActiveVoxelNumber){
+
+		//Get the real world position in the source space
+		float4 realPosition = tex1Dfetch(positionFieldTexture,tid);
+
+		//Get the voxel-based position in the source space
+		float3 voxelPosition;
+		float4 matrix = tex1Dfetch(sourceMatrixTexture,0);
+		voxelPosition.x =	matrix.x*realPosition.x + matrix.y*realPosition.y  +
+					matrix.z*realPosition.z  +  matrix.w;
+		matrix = tex1Dfetch(sourceMatrixTexture,1);
+		voxelPosition.y =	matrix.x*realPosition.x + matrix.y*realPosition.y  +
+					matrix.z*realPosition.z  +  matrix.w;
+		matrix = tex1Dfetch(sourceMatrixTexture,2);
+		voxelPosition.z =	matrix.x*realPosition.x + matrix.y*realPosition.y  +
+					matrix.z*realPosition.z  +  matrix.w;
+
+		int3 sourceImageSize = c_SourceDim;
+		if(	-1<voxelPosition.x && voxelPosition.x<=sourceImageSize.x &&
+			-1<voxelPosition.y && voxelPosition.y<=sourceImageSize.y &&
+			-1<voxelPosition.z && voxelPosition.z<=sourceImageSize.z){
+			float3 relativePosition;
+			relativePosition.x=(voxelPosition.x+0.5f)/(float)c_SourceDim.x;
+			relativePosition.y=(voxelPosition.y+0.5f)/(float)c_SourceDim.y;
+			relativePosition.z=(voxelPosition.z+0.5f)/(float)c_SourceDim.z;
+			resultArray[tex1Dfetch(maskTexture,tid)]=tex3D(sourceTexture, relativePosition.x, relativePosition.y, relativePosition.z);
+		}
+		else resultArray[tex1Dfetch(maskTexture,tid)]=c_PaddingValue;
+	}
+}
+",1.0,5.0,3.5999999046325684,cuda,25,7,Code,Dorn
+72,"
+	//float *attenuationIntegralPlaneArray_d;    //stores partial integral on planes parallel to the camera
+	//CUDA_SAFE_CALL(cudaMalloc((void **)&attenuationIntegralPlaneArray_d, img->dim[1]*img->dim[3]*sizeof(float)));
+	
+	et_line_integral_attenuated_gpu_kernel <<<G1,B1>>> (*d_activity, *d_attenuation, currentCamPointer);
+
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+}
+
+",1.0,5.0,2.757225513458252,cuda,3,1,Code,Dorn
+73,"{
+    numSeqs = 0;
+    numThreshold = 0;
+    maxSeqLength = 0;
+    totalAminoAcids = 0;
+    dbSeqsSize = 0;
+    dbSeqs = 0;
+    dbSeqsLen = 0;
+    dbSeqsAlignedLen = 0;
+    dbSeqsName = 0;
+	sortedSeqs = 0;
+
+	this->params = params;
+}
+
+CSearch::~CSearch()
+{
+	int i;
+	if(sortedSeqs){
+		pFreeHost(sortedSeqs);
+	}
+	//free database
+	if(dbSeqs){
+		for(i = 0; i < numSeqs; i++){
+			free(dbSeqs[i]);
+			free(dbSeqsName[i]);
+		}
+		free(dbSeqs);
+		free(dbSeqsName);
+		free(dbSeqsLen);
+		free(dbSeqsAlignedLen);
+	}
+}
+void CSearch::run ()
+{
+    //read in the input sequence
+    char* query = params->getQueryFile();
+	char* mat = params->getSubMatrixName();
+    char* db = params->getDbFile();
+
+	//get the gap penalties
+	gapOpen = params->getGapOpen();
+	gapExtend = params->getGapExtend();
+
+	printf(""/**********************************/\n"");
+	printf(""\tModel:\t\t\t%s\n"", params->isUseSIMTModel() == true ? ""SIMT scalar"" : ""SIMD vectorized"");
+	printf(""\tScoring matrix:\t\t\t%s\n"", mat);
+	printf(""\tGap Open penalty:\t\t%d\n"", gapOpen);
+	printf(""\tGap Extension penalty:\t\t%d\n"", gapExtend);
+	printf(""/**********************************/\n"");
+",1.0,5.0,2.125,cuda,43,4,Code,Dorn
+74,"    shrQAFinishExit(argc, (const char **)argv, (iRetVal==0 ? QA_PASSED : QA_FAILED));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+//Parse args, run the appropriate tests
+///////////////////////////////////////////////////////////////////////////////
+int runTest(const int argc, const char **argv)
+{
+    int start = DEFAULT_SIZE;
+    int end = DEFAULT_SIZE;
+    int startDevice = 0;
+    int endDevice = 0;
+    int increment = DEFAULT_INCREMENT;
+    testMode mode = QUICK_MODE;
+    bool htod = false;
+    bool dtoh = false;
+    bool dtod = false;
+    bool wc = false;
+    char *modeStr;
+    char *device = NULL;
+    printMode printmode = USER_READABLE;
+    char *memModeStr = NULL;
+    memoryMode memMode = PAGEABLE;
+
+    //process command line args
+    if(shrCheckCmdLineFlag( argc, argv, ""help""))
+    {
+        printHelp();
+        return -1;
+    }
+",1.0,5.0,3.195122003555298,cuda,24,1,Code,Dorn
+75,"/*
+	Noel Lopes is an Assistant Professor at the Polytechnic Institute of Guarda, Portugal
+	Copyright (C) 2009, 2010, 2011, 2012 Noel de Jesus Mendonça Lopes
+
+	This file is part of GPUMLib.
+
+	GPUMLib is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 3 of the License, or
+	(at your option) any later version.
+
+	This program is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#include ""NMFmultiplicativeDivergence.h""
+
+namespace GPUMLib {
+
+//! \addtogroup nmf Non-negative Matrix Factorization classes
+//! @{
+
+void NMF_MultiplicativeDivergence::DoIteration(bool updateW) {
+	int n = V.Rows();
+	int m = V.Columns();
+	int r = W.Columns();
+	
+	// Update H
+	DeviceMatrix<cudafloat>::Multiply(W, H, WH);
+
+	DetermineQualityImprovement(false);
+
+	KernelSumW(NumberThreadsPerBlockThatBestFit(n), W.Pointer(), n, r, sum.Pointer());
+
+	UpdateH_MD<<<gh, bh>>>(H.Pointer(), W.Pointer(), V.Pointer(), WH.Pointer(), sum.Pointer(), n, m, r);
+
+	if (!updateW) return;
+
+	// Update W
+	DeviceMatrix<cudafloat>::Multiply(W, H, WH);
+	KernelSumH(NumberThreadsPerBlockThatBestFit(m), H.Pointer(), r, m, sum.Pointer());
+
+	UpdateW_MD<<<gw, bw>>>(W.Pointer(), H.Pointer(), V.Pointer(), WH.Pointer(), sum.Pointer(), n, m, r);
+}
+",1.0,5.0,3.3085713386535645,cuda,27,2,Code,Dorn
+76,"	if(sortedSeqs){
+		pFreeHost(sortedSeqs);
+	}
+	//free database
+	if(dbSeqs){
+		for(i = 0; i < numSeqs; i++){
+			free(dbSeqs[i]);
+			free(dbSeqsName[i]);
+		}
+		free(dbSeqs);
+		free(dbSeqsName);
+		free(dbSeqsLen);
+		free(dbSeqsAlignedLen);
+	}
+}
+void CSearch::run ()
+{
+    //read in the input sequence
+    char* query = params->getQueryFile();
+	char* mat = params->getSubMatrixName();
+    char* db = params->getDbFile();
+
+	//get the gap penalties
+	gapOpen = params->getGapOpen();
+	gapExtend = params->getGapExtend();
+
+	printf(""/**********************************/\n"");
+	printf(""\tModel:\t\t\t%s\n"", params->isUseSIMTModel() == true ? ""SIMT scalar"" : ""SIMD vectorized"");
+	printf(""\tScoring matrix:\t\t\t%s\n"", mat);
+	printf(""\tGap Open penalty:\t\t%d\n"", gapOpen);
+	printf(""\tGap Extension penalty:\t\t%d\n"", gapExtend);
+	printf(""/**********************************/\n"");
+
+	//loading substitution matrix
+	params->getMatrix (matrix);
+
+	//load database
+	loaddb(db);
+
+	//generate the object
+    dbsearch(query);    
+
+	printf(""Finished!\n"");
+}
+
+//for quick sort
+int	CSearch::compar_ascent(const void * va, const void * vb)
+{
+	const SeqEntry* a = (const SeqEntry*)va;
+	const SeqEntry* b = (const SeqEntry*)vb;
+",1.0,5.0,2.5705883502960205,cuda,36,5,Code,Dorn
+77,"				resultImageGradient.y,
+				resultImageGradient.z);
+				
+			if( resultImageGradient.x==resultImageGradient.x &&
+				resultImageGradient.y==resultImageGradient.y &&
+				resultImageGradient.z==resultImageGradient.z){
+					
+				float jointEntropyDerivative_X = 0.0f;
+				float movingEntropyDerivative_X = 0.0f;
+				float fixedEntropyDerivative_X = 0.0f;
+",1.0,5.0,3.27439022064209,cuda,8,1,Code,Dorn
+78,"		g_globalBestID[setID] = s_fitnesses[0];
+}
+
+////////////////////////////////////////////////////HOST FUNCTIONS////////////////////////////////////////////////////
+
+__host__  void initRandomStates(unsigned int m_setNumber, unsigned int solutionsNumber, unsigned int actualSolutionSize, curandState* devStates)
+{ setup_kernel<<<dim3(m_setNumber, solutionsNumber,1), actualSolutionSize>>>(devStates, time(NULL)); }
+
+__host__  int getThreadNumForReduction(int size) {return (int) rint( pow(2.0f, (int)ceil( log2( (float) size) ) ) );}
+
+__host__ void h_findBestFitness(float* g_fitnesses, float* g_globalBestFitness, unsigned int * g_globalBestID, int solution_num, dim3 findBestFitnessGrid, dim3 findBestFitnessBlock)
+{
+	if(findBestFitnessBlock.x <= 8)
+		findBestFitness<   8><<<findBestFitnessGrid,   8,   16*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 16)
+		findBestFitness<  16><<<findBestFitnessGrid,  16,  32*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 32)
+		findBestFitness<  32><<<findBestFitnessGrid,  32,  32*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 64)
+		findBestFitness<  64><<<findBestFitnessGrid,  64,  64*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 128)
+		findBestFitness< 128><<<findBestFitnessGrid, 128, 128*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 256)
+		findBestFitness< 256><<<findBestFitnessGrid, 256, 256*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 512)
+		findBestFitness< 512><<<findBestFitnessGrid, 512, 512*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	else if(findBestFitnessBlock.x <= 1024)
+		findBestFitness<1024><<<findBestFitnessGrid,1024,1024*sizeof(float)>>>(g_fitnesses, g_globalBestFitness, g_globalBestID, solution_num);
+	optimizerCudaCheckError(""h_cudafindBestFitness: execution failed\n"", __FILE__, __LINE__);
+}
+",1.0,5.0,3.1005916595458984,cuda,25,11,Code,Dorn
+79,"
+void tt_perspective_positionField_gpu(nifti_image *attenuation, float *image_origin, float *detector_origin, float *detector_size, float4 **d_positionField)
+{
+	int3 imageSize = make_int3(attenuation->dim[1],attenuation->dim[2],attenuation->dim[3]);
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ImageSize,&imageSize,sizeof(int3)));
+
+        float3 imageOrigin = make_float3(image_origin[0],image_origin[1],image_origin[2]);
+        CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ImageOrigin,&imageOrigin,sizeof(float3)));
+
+        float3 detectorOrigin = make_float3(detector_origin[0],detector_origin[1],detector_origin[2]);
+        CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_DetectorOrigin,&detectorOrigin,sizeof(float3)));
+
+        float2 detectorSize = make_float2(detector_size[0],detector_size[1]);
+        CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_DetectorSize,&detectorSize,sizeof(float2)));
+
+	
+	//const unsigned int Grid = (unsigned int)ceil(img->nx*img->ny/(float)BLOCK);
+	const unsigned int grid_x = (unsigned int)ceil(attenuation->dim[1]/(float)BLOCK);
+        const unsigned int grid_y = (unsigned int)ceil(attenuation->dim[3]/(float)BLOCK);
+	dim3 B1(BLOCK,BLOCK,1);
+	dim3 G1(grid_x,grid_y,1);
+	
+//	float *currentCamPointer = (*d_sinogram) + cam * img->dim[1] * img->dim[3] ;
+	
+	tt_perspective_positionField_gpu_kernel <<<G1,B1>>> (*d_positionField);
+
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+}
+
+",1.0,5.0,1.7062146663665771,cuda,17,1,Code,Dorn
+80,"	int ppc = bins/channels;
+
+	for (int m = 0; m < channels; m++)
+	{
+		for (int i = 0; i <= ppc/2; i++)
+		{
+			h_h[m*ppc/2 + i] = h_o[m*ppc + i]/norm;
+		}
+	}
+}
+",1.0,5.0,2.467836141586304,cuda,9,2,Code,Dorn
+81,"
+		// No computation is performed if any of the point is part of the background
+        // The two is added because the image is resample between 2 and bin +2
+        // if 64 bins are used the histogram will have 68 bins et the image will be between 2 and 65
+        if( targetImageValue>0.0f &&
+            resultImageValue>0.0f &&
+            targetImageValue<c_Binning &&
+            resultImageValue<c_Binning &&
+            targetImageValue==targetImageValue &&
+            resultImageValue==resultImageValue){
+
+            targetImageValue = floor(targetImageValue); // Parzen window filling of the joint histogram is approximated
+            resultImageValue = floor(resultImageValue);
+
+			float3 resDeriv = make_float3(
+				resultImageGradient.x,
+				resultImageGradient.y,
+				resultImageGradient.z);
+				
+			if( resultImageGradient.x==resultImageGradient.x &&
+				resultImageGradient.y==resultImageGradient.y &&
+				resultImageGradient.z==resultImageGradient.z){
+					
+				float jointEntropyDerivative_X = 0.0f;
+				float movingEntropyDerivative_X = 0.0f;
+				float fixedEntropyDerivative_X = 0.0f;
+						
+				float jointEntropyDerivative_Y = 0.0f;
+				float movingEntropyDerivative_Y = 0.0f;
+				float fixedEntropyDerivative_Y = 0.0f;
+						
+				float jointEntropyDerivative_Z = 0.0f;
+				float movingEntropyDerivative_Z = 0.0f;
+				float fixedEntropyDerivative_Z = 0.0f;
+						
+				for(int t=(int)(targetImageValue-1.0f); t<(int)(targetImageValue+2.0f); t++){
+					if(-1<t && t<c_Binning){
+						for(int r=(int)(resultImageValue-1.0f); r<(int)(resultImageValue+2.0f); r++){
+							if(-1<r && r<c_Binning){
+								float commonValue = GetBasisSplineValue((float)t-targetImageValue) *
+									GetBasisSplineDerivativeValue((float)r-resultImageValue);
+		
+								float jointLog = tex1Dfetch(histogramTexture, t*c_Binning+r);
+								float targetLog = tex1Dfetch(histogramTexture, c_Binning*c_Binning+t);
+								float resultLog = tex1Dfetch(histogramTexture, c_Binning*c_Binning+c_Binning+r);
+		
+								float temp = commonValue * resDeriv.x;
+								jointEntropyDerivative_X -= temp * jointLog;
+								fixedEntropyDerivative_X -= temp * targetLog;
+								movingEntropyDerivative_X -= temp * resultLog;
+",1.0,5.0,3.0114941596984863,cuda,37,1,Code,Dorn
+82,"                        p101 = p001; p101.z+=1;
+                        p110 = p100; p110.y+=1;
+                        p111 = p110; p111.x+=1; 
+                        float3 d;
+                        d.x = pos.x-p000.x;
+                        d.y = pos.y-p000.y;
+                        d.z = pos.z-p000.z; 
+                        float w000, w001, w010, w011, w100, w101, w110, w111;                      
+                        w000 = (1-d.z)*(1-d.y)*(1-d.x)*proj;
+                        w001 = (1-d.z)*(1-d.y)*( d.x )*proj;
+                        w010 = (1-d.z)*( d.y )*(1-d.x)*proj;
+                        w011 = (1-d.z)*( d.y )*( d.x )*proj;
+                        w100 = ( d.z )*(1-d.y)*(1-d.x)*proj;
+                        w101 = ( d.z )*(1-d.y)*( d.x )*proj;
+                        w110 = ( d.z )*( d.y )*(1-d.x)*proj;
+                        w111 = ( d.z )*( d.y )*( d.x )*proj;
+                        d_output[p000.z*volumeVoxels.y*volumeVoxels.x+p000.y*volumeVoxels.x+p000.x] += w000;
+                        d_output[p001.z*volumeVoxels.y*volumeVoxels.x+p001.y*volumeVoxels.x+p001.x] += w001;
+                        d_output[p010.z*volumeVoxels.y*volumeVoxels.x+p010.y*volumeVoxels.x+p010.x] += w010;
+                        d_output[p011.z*volumeVoxels.y*volumeVoxels.x+p011.y*volumeVoxels.x+p011.x] += w011;
+                        d_output[p100.z*volumeVoxels.y*volumeVoxels.x+p100.y*volumeVoxels.x+p100.x] += w100;
+                        d_output[p101.z*volumeVoxels.y*volumeVoxels.x+p101.y*volumeVoxels.x+p101.x] += w101;
+                        d_output[p110.z*volumeVoxels.y*volumeVoxels.x+p110.y*volumeVoxels.x+p110.x] += w110;
+                        d_output[p111.z*volumeVoxels.y*volumeVoxels.x+p111.y*volumeVoxels.x+p111.x] += w111;
+        }
+
+        __syncthreads();
+
+        t += tstep;
+        pos += step;
+",1.0,5.0,2.629213571548462,cuda,28,1,Code,Dorn
+83,"MD5_CUDA_KERNEL_CREATE_LONG(19)
+MD5_CUDA_KERNEL_CREATE_LONG(20)
+MD5_CUDA_KERNEL_CREATE_LONG(21)
+MD5_CUDA_KERNEL_CREATE_LONG(22)
+MD5_CUDA_KERNEL_CREATE_LONG(23)
+MD5_CUDA_KERNEL_CREATE_LONG(24)
+MD5_CUDA_KERNEL_CREATE_LONG(25)
+MD5_CUDA_KERNEL_CREATE_LONG(26)
+MD5_CUDA_KERNEL_CREATE_LONG(27)
+MD5_CUDA_KERNEL_CREATE_LONG(28)
+MD5_CUDA_KERNEL_CREATE_LONG(29)
+MD5_CUDA_KERNEL_CREATE_LONG(30)
+MD5_CUDA_KERNEL_CREATE_LONG(31)
+MD5_CUDA_KERNEL_CREATE_LONG(32)
+MD5_CUDA_KERNEL_CREATE_LONG(33)
+MD5_CUDA_KERNEL_CREATE_LONG(34)
+MD5_CUDA_KERNEL_CREATE_LONG(35)
+MD5_CUDA_KERNEL_CREATE_LONG(36)
+MD5_CUDA_KERNEL_CREATE_LONG(37)
+MD5_CUDA_KERNEL_CREATE_LONG(38)
+MD5_CUDA_KERNEL_CREATE_LONG(39)
+MD5_CUDA_KERNEL_CREATE_LONG(40)
+MD5_CUDA_KERNEL_CREATE_LONG(41)
+MD5_CUDA_KERNEL_CREATE_LONG(42)
+MD5_CUDA_KERNEL_CREATE_LONG(43)
+MD5_CUDA_KERNEL_CREATE_LONG(44)
+MD5_CUDA_KERNEL_CREATE_LONG(45)
+MD5_CUDA_KERNEL_CREATE_LONG(46)
+MD5_CUDA_KERNEL_CREATE_LONG(47)
+MD5_CUDA_KERNEL_CREATE_LONG(48)
+",1.0,5.0,2.404371500015259,cuda,30,1,Code,Dorn
+84,"        e = InitialArray32[4]; \
+    } else { \
+        a = OutputArray32[0 * SHA1_Candidate_Device_Chain_Length + chain_index]; \
+        b = OutputArray32[1 * SHA1_Candidate_Device_Chain_Length + chain_index]; \
+        c = OutputArray32[2 * SHA1_Candidate_Device_Chain_Length + chain_index]; \
+        d = OutputArray32[3 * SHA1_Candidate_Device_Chain_Length + chain_index]; \
+        e = OutputArray32[4 * SHA1_Candidate_Device_Chain_Length + chain_index]; \
+    } \
+    step_to_calculate = chain_index + StartStep; \
+    charset_offset = step_to_calculate % SHA1_Candidate_Device_Charset_Length; \
+    clearB0toB15(b0,b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+    reduceSingleCharsetNormal(b0, b1, b2, a, b, c, d, step_to_calculate, charset, charset_offset, pass_length, SHA1_Candidate_Device_Table_Index); \
+    step_to_calculate++; \
+    charset_offset++; \
+    if (charset_offset >= SHA1_Candidate_Device_Charset_Length) { \
+        charset_offset = 0; \
+    } \
+    if ((step_to_calculate + StepsToRun) > SHA1_Candidate_Device_Chain_Length) { \
+        last_step_for_iteration = SHA1_Candidate_Device_Chain_Length - 1; \
+    } else { \
+        last_step_for_iteration = (step_to_calculate + StepsToRun - 1); \
+    } \
+    for (i = step_to_calculate; i <= last_step_for_iteration; i++) { \
+        b15 = ((pass_length * 8) & 0xff) << 24 | (((pass_length * 8) >> 8) & 0xff) << 16; \
+        SetCharacterAtPosition(0x80, pass_length, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15 ); \
+        SHA_TRANSFORM(a, b, c, d, e, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        a = reverse(a);b = reverse(b);c = reverse(c);d = reverse(d);e = reverse(e); \
+        clearB0toB15(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15); \
+        reduceSingleCharsetNormal(b0, b1, b2, a, b, c, d, i, charset, charset_offset, pass_length, SHA1_Candidate_Device_Table_Index); \
+        charset_offset++; \
+        if (charset_offset >= SHA1_Candidate_Device_Charset_Length) { \
+            charset_offset = 0; \
+        } \
+    } \
+    OutputArray32[0 * SHA1_Candidate_Device_Chain_Length + chain_index] = a; \
+    OutputArray32[1 * SHA1_Candidate_Device_Chain_Length + chain_index] = b; \
+    OutputArray32[2 * SHA1_Candidate_Device_Chain_Length + chain_index] = c; \
+    OutputArray32[3 * SHA1_Candidate_Device_Chain_Length + chain_index] = d; \
+    OutputArray32[4 * SHA1_Candidate_Device_Chain_Length + chain_index] = e; \
+}
+
+CREATE_SHA1_CH_KERNEL(6)
+CREATE_SHA1_CH_KERNEL(7)
+CREATE_SHA1_CH_KERNEL(8)
+CREATE_SHA1_CH_KERNEL(9)
+CREATE_SHA1_CH_KERNEL(10)
+
+
+extern ""C"" void LaunchSHA1CandidateHashKernel(int PasswordLength, int CUDA_Blocks, int CUDA_Threads,
+        unsigned char *DEVICE_End_Hashes, uint32_t ThreadSpaceOffset, uint32_t StartStep, uint32_t StepsToRun) {
+",1.0,5.0,3.030612230300904,cuda,47,4,Code,Dorn
+85,"			p->x = matrix[i][query[j]];
+			p->y = matrix[i][query[j + 1]];
+			p->w = matrix[i][query[j + 2]];
+			p->z = matrix[i][query[j + 3]];
+			//increase the pointer
+			p++;
+		}
+	}
+	pMemcpy2DToArray(cudaInterQueryPrf, 0, 0, hostQueryPrf, prfLength * sizeof(int4), prfLength * sizeof(int4), 32, pMemcpyHostToDevice);
+	pFreeHost(hostQueryPrf);
+",1.0,5.0,1.952380895614624,cuda,9,1,Code,Dorn
+86,"			if((a+9) <= aEnd) Csub += pow(AS(ty, 9) - BS(tx, 9),2);
+			if((a+10) <= aEnd) Csub += pow(AS(ty, 10) - BS(tx, 10),2);
+			if((a+11) <= aEnd) Csub += pow(AS(ty, 11) - BS(tx, 11),2);
+			if((a+12) <= aEnd) Csub += pow(AS(ty, 12) - BS(tx, 12),2);
+			if((a+13) <= aEnd) Csub += pow(AS(ty, 13) - BS(tx, 13),2);
+			if((a+14) <= aEnd) Csub += pow(AS(ty, 14) - BS(tx, 14),2);
+			if((a+15) <= aEnd) Csub += pow(AS(ty, 15) - BS(tx, 15),2);
+
+			// Synchronize to make sure that the preceding
+			// computation is done before loading two new
+			// sub-matrices of A and B in the next iteration
+			__syncthreads();
+	}
+
+	// Write the block sub-matrix to device memory;
+	// each thread writes one element
+	if(idnx < wC && idny < hC){
+		int c = hC * BLOCK_SIZE * bx + BLOCK_SIZE * by;
+		C[c + hC * tx + ty] = exp(-(Csub/(scalingfactor*pow(c_width[idnx],2))));         
+	}
+}
+
+
+extern ""C"" void KernelActivationMatrix(cudafloat *d_C, cudafloat* d_A, cudafloat* d_B,int uiWA,int uiWB, int uiWC, int uiHC, float scalingfactor, float* c_width)
+{
+
+	int blockSize = 16;
+
+	int wBlocks = uiWC/blockSize + ((uiWC%blockSize == 0)?0:1);
+	int hBlocks = uiHC/blockSize + ((uiHC%blockSize == 0)?0:1);
+",1.0,5.0,3.005181312561035,cuda,19,1,Code,Dorn
+87,"
+#define NUM_INPUTS_OUTPUT_NEURON (NUM_NEURONS + 1)
+
+#define PATTERN blockIdx.x
+
+namespace GPUMLib {
+
+KERNEL CalculateLocalGradient(cudafloat * rmsF, cudafloat * bestRMS, cudafloat maxErrorGrowth, cudafloat * outputs, cudafloat * weights, cudafloat * m, int mOffset, int totalNeuronsWithSelectiveActivation, cudafloat * localGradientNextLayer, cudafloat * localGradient, cudafloat * localGradientSpaceNet) {
+	extern __shared__ cudafloat lg[];
+	
+	if (bestRMS != nullptr) {
+		__shared__ cudafloat rms;
+		__shared__ cudafloat bRMS;
+		
+		rms = *rmsF;
+		bRMS = *bestRMS;
+		if (rms >= bRMS * maxErrorGrowth) return;
+	}
+
+	cudafloat * lgNextLayer = (lg + (NUM_OUTPUTS * NUM_NEURONS));
+			
+	if (NEURON == 0) lgNextLayer[OUTPUT_NEURON] = localGradientNextLayer[PATTERN * NUM_OUTPUTS + OUTPUT_NEURON];
+	
+	int connection = OUTPUT_NEURON * NUM_INPUTS_OUTPUT_NEURON + NEURON + 1;    
+	int threadId = (NEURON * NUM_OUTPUTS + OUTPUT_NEURON);
+	
+	__syncthreads();    
+	
+	lg[threadId] = weights[connection] * lgNextLayer[OUTPUT_NEURON];
+	__syncthreads();
+",1.0,5.0,2.801075220108032,cuda,17,1,Code,Dorn
+89,"                                                int **mask_d,
+                                                int activeVoxelNumber,
+                                                double *entropies,
+                                                int binning)
+{
+	const int voxelNumber = targetImage->nvox;
+	const int binNumber = binning*(binning+2);
+	const float4 entropies_h=make_float4(entropies[0],entropies[1],entropies[2],entropies[3]);
+	const float NMI = (entropies[0]+entropies[1])/entropies[2];
+
+	// Bind Symbols
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_VoxelNumber,&voxelNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Binning,&binning,sizeof(int)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_Entropies,&entropies_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NMI,&NMI,sizeof(float)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_ActiveVoxelNumber,&activeVoxelNumber,sizeof(int)));
+
+	// Texture binding
+	CUDA_SAFE_CALL(cudaBindTexture(0, targetImageTexture, *targetImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageTexture, *resultImageArray_d, voxelNumber*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageGradientTexture, *resultGradientArray_d, voxelNumber*sizeof(float4)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, histogramTexture, *logJointHistogram_d, binNumber*sizeof(float)));
+    CUDA_SAFE_CALL(cudaBindTexture(0, maskTexture, *mask_d, activeVoxelNumber*sizeof(int)));
+
+    CUDA_SAFE_CALL(cudaMemset(*voxelNMIGradientArray_d, 0, voxelNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_getVoxelBasedNMIGradientUsingPW = 
+		(unsigned int)ceil((float)activeVoxelNumber/(float)Block_reg_getVoxelBasedNMIGradientUsingPW);
+	dim3 B1(Block_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+	dim3 G1(Grid_reg_getVoxelBasedNMIGradientUsingPW,1,1);
+",1.0,5.0,3.941176414489746,cuda,24,1,Code,Dorn
+90,"	float3 d;	// direction
+};
+
+// intersect ray with a box
+// http://www.siggraph.org/education/materials/HyperGraph/raytrace/rtinter3.htm
+
+__device__
+int intersectBox(Ray r, float3 boxmin, float3 boxmax, float *tnear, float *tfar)
+{
+    // compute intersection of ray with all six bbox planes
+    float3 invR = make_float3(1.0f) / r.d;
+    float3 tbot = invR * (boxmin - r.o);
+    float3 ttop = invR * (boxmax - r.o);
+
+    // re-order intersections to find smallest and largest on each axis
+    float3 tmin = fminf(ttop, tbot);
+    float3 tmax = fmaxf(ttop, tbot);
+
+    // find the largest tmin and the smallest tmax
+    float largest_tmin = fmaxf(fmaxf(tmin.x, tmin.y), fmaxf(tmin.x, tmin.z));
+    float smallest_tmax = fminf(fminf(tmax.x, tmax.y), fminf(tmax.x, tmax.z));
+
+    *tnear = largest_tmin;
+    *tfar = smallest_tmax;
+
+    return smallest_tmax > largest_tmin;
+}
+
+// transform vector by matrix (no translation)
+__device__
+float3 mul(const float3x4 &M, const float3 &v)
+{
+    float3 r;
+    r.x = dot(v, make_float3(M.m[0]));
+    r.y = dot(v, make_float3(M.m[1]));
+    r.z = dot(v, make_float3(M.m[2]));
+    return r;
+}
+
+// transform vector by matrix with translation
+__device__
+float4 mul(const float3x4 &M, const float4 &v)
+{
+    float4 r;
+    r.x = dot(v, M.m[0]);
+    r.y = dot(v, M.m[1]);
+    r.z = dot(v, M.m[2]);
+    r.w = 1.0f;
+    return r;
+}
+",1.0,5.0,2.147058725357056,cuda,33,3,Code,Dorn
+91,"}
+
+int MultipleBackPropagation::GetNumberLayersSpaceNetwork() const {
+	return spaceLayers.Length();
+}
+
+int MultipleBackPropagation::GetNumberNeuronsSpaceNetwork(int layer) const {
+	assert(layer >= 0 && layer < spaceLayers.Length());
+	return spaceLayers[layer].neurons;
+}
+",1.0,5.0,3.863095283508301,cuda,8,3,Code,Dorn
+92,"  CUDA_MD4(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, a, b, c, d); \
+  checkHashMulti(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword, \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+		a, b, c, d, b0, b1, b2, b3, b4, b5); \
+  password_count++; \
+  incrementCounters##length##Multi(); \
+  } \
+}
+
+",1.0,5.0,3.497326135635376,cuda,9,1,Code,Dorn
+93,"    password_index = ((blockIdx.x*blockDim.x + threadIdx.x) + (PasswordSpaceOffset * MD5_Generate_Device_Number_Of_Threads)); \
+    if (password_index >= MD5_Generate_Device_Number_Of_Chains) { \
+        return; \
+    } \
+    clearB0toB15(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15); \
+    LoadMD5RegistersFromGlobalMemory(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15, \
+        InitialArray32, MD5_Generate_Device_Number_Of_Chains, password_index, pass_length); \
+    for (PassCount = 0; PassCount < StepsToRun; PassCount++) { \
+        CurrentStep = PassCount + StartChainIndex; \
+        padMDHash(pass_length, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        CUDA_MD5(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, a, b, c, d); \
+        reduceSingleCharsetNormal(b0, b1, b2, a, b, c, d, CurrentStep, charset, charset_offset, pass_length, MD5_Generate_Device_Table_Index); \
+        charset_offset++; \
+        if (charset_offset >= MD5_Generate_Device_Charset_Length) { \
+            charset_offset = 0; \
+        } \
+    } \
+    if (CurrentStep >= (MD5_Generate_Device_Chain_Length - 1)) { \
+        OutputArray32[0 * MD5_Generate_Device_Number_Of_Chains + password_index] = a; \
+        OutputArray32[1 * MD5_Generate_Device_Number_Of_Chains + password_index] = b; \
+        OutputArray32[2 * MD5_Generate_Device_Number_Of_Chains + password_index] = c; \
+        OutputArray32[3 * MD5_Generate_Device_Number_Of_Chains + password_index] = d; \
+    } \
+    else { \
+    SaveMD5RegistersIntoGlobalMemory(b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15, \
+        InitialArray32, MD5_Generate_Device_Number_Of_Chains, password_index, pass_length); \
+    } \
+}
+
+
+",1.0,5.0,1.962962985038757,cuda,28,4,Code,Dorn
+94,"//#include <_tt_project_ray_gpu.h>
+
+#define MAX_EPSILON_ERROR 5.00f
+#define THRESHOLD         0.30f
+
+#define MAX(a,b) ((a > b) ? a : b)
+
+
+#include <cutil_inline.h>
+#include <vector_types.h>
+#include <vector_functions.h>
+#include <driver_functions.h>
+//#include <sys/time.h>
+#include <_tt_common.h>
+
+
+inline int iDivUp(int a, int b){
+    return (a % b != 0) ? (a / b + 1) : (a / b);
+}
+
+int set_inViewMatrix(float *invViewMatrix, float_2 detector_scale, float_3 detector_transl, float_3 detector_rotat)
+{
+    memset((void*)invViewMatrix,0,12*sizeof(float));
+    //rotate
+    mat_44 *rotation = (mat_44 *)calloc(1,sizeof(mat_44));
+    create_rotation_matrix44(rotation, detector_rotat.x,detector_rotat.y,detector_rotat.z,0,0,0);
+    //scale
+    mat_44 *scale = (mat_44 *)calloc(1,sizeof(mat_44));
+    scale->m[0][0] =detector_scale.x;
+    scale->m[1][1] =detector_scale.y;
+    scale->m[2][2] =1;
+    //transform
+    mat_44 *m = (mat_44 *)calloc(1,sizeof(mat_44));
+    *m = reg_mat_44_mul(rotation,scale);
+    invViewMatrix[0]=m->m[0][0]; invViewMatrix[1]=m->m[0][1]; invViewMatrix[2] =m->m[0][2]; 
+    invViewMatrix[4]=m->m[1][0]; invViewMatrix[5]=m->m[1][1]; invViewMatrix[6] =m->m[1][2]; 
+    invViewMatrix[8]=m->m[2][0]; invViewMatrix[9]=m->m[2][1]; invViewMatrix[10]=m->m[2][2];
+    //translate
+    invViewMatrix[3] =detector_transl.x;
+    invViewMatrix[7] =detector_transl.y;
+    invViewMatrix[11]=detector_transl.z; 
+    //cleanup
+    free(rotation);
+    free(scale);
+    free(m);
+    return 0;
+}
+
+
+#endif
+",1.0,5.0,1.8972972631454468,cuda,24,3,Code,Dorn
+95,"	//free database
+	if(dbSeqs){
+		for(i = 0; i < numSeqs; i++){
+			free(dbSeqs[i]);
+			free(dbSeqsName[i]);
+		}
+		free(dbSeqs);
+		free(dbSeqsName);
+		free(dbSeqsLen);
+		free(dbSeqsAlignedLen);
+	}
+}
+void CSearch::run ()
+{
+    //read in the input sequence
+    char* query = params->getQueryFile();
+	char* mat = params->getSubMatrixName();
+    char* db = params->getDbFile();
+
+	//get the gap penalties
+	gapOpen = params->getGapOpen();
+	gapExtend = params->getGapExtend();
+
+	printf(""/**********************************/\n"");
+	printf(""\tModel:\t\t\t%s\n"", params->isUseSIMTModel() == true ? ""SIMT scalar"" : ""SIMD vectorized"");
+	printf(""\tScoring matrix:\t\t\t%s\n"", mat);
+	printf(""\tGap Open penalty:\t\t%d\n"", gapOpen);
+	printf(""\tGap Extension penalty:\t\t%d\n"", gapExtend);
+	printf(""/**********************************/\n"");
+
+	//loading substitution matrix
+	params->getMatrix (matrix);
+
+	//load database
+	loaddb(db);
+
+	//generate the object
+    dbsearch(query);    
+
+	printf(""Finished!\n"");
+}
+
+//for quick sort
+int	CSearch::compar_ascent(const void * va, const void * vb)
+{
+	const SeqEntry* a = (const SeqEntry*)va;
+	const SeqEntry* b = (const SeqEntry*)vb;
+
+	if(a->value > b->value)	return 1;
+	if(a->value < b->value) return -1;
+",1.0,5.0,3.0103626251220703,cuda,35,4,Code,Dorn
+96,"    'extending',
+    'includes',
+    'includes/sqlite3',
+    'install',
+    'macmodules',
+    'modules',
+    'reference',
+    'tutorial',
+    'whatsnew',
+]
+",1.0,5.0,3.109999895095825,cuda,10,1,Code,Dorn
+97,"		regH0.y = max(regT, regE0.y);  	//adjust vecH value with vecE and vecShift
+		regH0.y = max(regH0.y, regF);
+				
+		regT = sub_sat(regH0.y, cudaGapOE);	//calculate the new vecE
+		regE0.y = max(regE0.y - cudaGapExtend, regT);
+		regF = max(regF - cudaGapExtend, regT); //calculate the new vecShift;
+
+		/*compute the vector segment starting from 6*/
+		regT = regP + regSubScore.z;
+		regMaxH = max(regMaxH, regT);
+",1.0,5.0,3.732323169708252,cuda,7,1,Code,Dorn
+98,"	b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15);	 \
+  SHA_TRANSFORM_SMALL(a, b, c, d, e, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+  checkHashMultiSHA1(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword, \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+		b0, b1, b2, b3, b4, a, b, c, d, e, b5); \
+  password_count++; \
+  incrementCounters##length##Multi(); \
+  } \
+}
+",1.0,5.0,2.925925970077514,cuda,10,1,Code,Dorn
+99,"	}
+
+	if (blockSize >= 512) {
+		if (threadIdx.x < 256 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 256]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 256];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 256];
+		}
+		__syncthreads();
+	}
+
+	if (blockSize >= 256) {
+		if (threadIdx.x < 128 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 128]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 128];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 128];
+		}
+		__syncthreads();
+	}
+
+	if (blockSize >= 128) {
+		if (threadIdx.x < 64 && minvalue[threadIdx.x] > minvalue[threadIdx.x + 64]) {
+			minvalue[threadIdx.x] = minvalue[threadIdx.x + 64];
+			minpos[threadIdx.x] = minpos[threadIdx.x + 64];
+		}
+		__syncthreads();
+	}
+
+	if (threadIdx.x < 32) {
+		volatile cudafloat * _minvalue = minvalue;
+		volatile int * _minpos = minpos;
+
+		if (blockSize >= 64) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 32]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 32];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 32];
+			}
+		}
+	
+		if (blockSize >= 32) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 16]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 16];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 16];
+			}
+		}
+	
+		if (blockSize >= 16) {
+			if (_minvalue[threadIdx.x] > _minvalue[threadIdx.x + 8]) {
+				_minvalue[threadIdx.x] = _minvalue[threadIdx.x + 8];
+				_minpos[threadIdx.x] = _minpos[threadIdx.x + 8];
+			}
+		}
+",1.0,5.0,2.0104167461395264,cuda,43,9,Code,Dorn
+100,"// Utilities and System includes
+
+//#include <_tt_project_ray_gpu.h>
+
+#define MAX_EPSILON_ERROR 5.00f
+#define THRESHOLD         0.30f
+
+#define MAX(a,b) ((a > b) ? a : b)
+
+
+#include <cutil_inline.h>
+#include <vector_types.h>
+#include <vector_functions.h>
+#include <driver_functions.h>
+//#include <sys/time.h>
+#include <_tt_common.h>
+
+
+inline int iDivUp(int a, int b){
+    return (a % b != 0) ? (a / b + 1) : (a / b);
+}
+
+int set_inViewMatrix(float *invViewMatrix, float_2 detector_scale, float_3 detector_transl, float_3 detector_rotat)
+{
+    memset((void*)invViewMatrix,0,12*sizeof(float));
+    //rotate
+    mat_44 *rotation = (mat_44 *)calloc(1,sizeof(mat_44));
+    create_rotation_matrix44(rotation, detector_rotat.x,detector_rotat.y,detector_rotat.z,0,0,0);
+    //scale
+    mat_44 *scale = (mat_44 *)calloc(1,sizeof(mat_44));
+    scale->m[0][0] =detector_scale.x;
+    scale->m[1][1] =detector_scale.y;
+    scale->m[2][2] =1;
+    //transform
+    mat_44 *m = (mat_44 *)calloc(1,sizeof(mat_44));
+    *m = reg_mat_44_mul(rotation,scale);
+    invViewMatrix[0]=m->m[0][0]; invViewMatrix[1]=m->m[0][1]; invViewMatrix[2] =m->m[0][2]; 
+    invViewMatrix[4]=m->m[1][0]; invViewMatrix[5]=m->m[1][1]; invViewMatrix[6] =m->m[1][2]; 
+    invViewMatrix[8]=m->m[2][0]; invViewMatrix[9]=m->m[2][1]; invViewMatrix[10]=m->m[2][2];
+    //translate
+    invViewMatrix[3] =detector_transl.x;
+    invViewMatrix[7] =detector_transl.y;
+    invViewMatrix[11]=detector_transl.z; 
+    //cleanup
+    free(rotation);
+    free(scale);
+    free(m);
+    return 0;
+}
+
+",1.0,5.0,3.2063491344451904,cuda,24,3,Code,Dorn
+101,"
+			// Synchronize to make sure that the preceding
+			// computation is done before loading two new
+			// sub-matrices of A and B in the next iteration
+			__syncthreads();
+	}
+
+	// Write the block sub-matrix to device memory;
+	// each thread writes one element
+	if(idnx < wC && idny < hC){
+		int c = wC * BLOCK_SIZE * by + BLOCK_SIZE * bx;
+		C[c + wC * ty + tx] = sqrt(Csub);
+	}
+}
+
+extern ""C"" void KernelEuclidianDistance(cudafloat *d_C, cudafloat* d_A, cudafloat* d_B,int uiWA,int uiWB, int uiWC, int uiHC)
+{
+
+	int blockSize = 16;
+
+	int wBlocks = uiWC/blockSize + ((uiWC%blockSize == 0)?0:1);
+	int hBlocks = uiHC/blockSize + ((uiHC%blockSize == 0)?0:1);
+
+	dim3 grid(wBlocks,hBlocks);
+	dim3 threads(blockSize,blockSize);
+
+	EuclidianDistance<<< grid, threads >>>(d_C, d_A, d_B, uiWA, uiWB, uiWC, uiHC);
+
+}
+
+",1.0,5.0,3.075268745422364,cuda,16,4,Code,Dorn
+102,"	{
+		perror(""listen()"");
+		close(sock_fd);
+		exit(EXIT_FAILURE);
+	}
+
+	return sock_fd;
+}
+
+int net_accept(int sock_fd)
+{
+	int					client_fd;
+	struct sockaddr_in6	caddr;
+	socklen_t			casize = sizeof(caddr);
+
+	if ((client_fd = accept(sock_fd, (struct sockaddr *)&caddr, &casize)) == -1)
+	{
+		perror(""accept()"");
+		close(sock_fd);
+		exit(EXIT_FAILURE);
+	}
+
+	char client_ip[128];
+	unsigned int client_port;
+	inet_ntop(AF_INET6, &caddr.sin6_addr, client_ip, 128);
+	client_port = ntohs(caddr.sin6_port);
+	fprintf(stderr, ""Accepted connection from [%s]:%u\n\n"",
+		client_ip, client_port);
+
+	return client_fd;
+}
+
+int net_recv(int client_fd, char *net_data, int nbytes)
+{
+	char	*bptr = net_data;
+	int		rbytes;
+	
+	for (;;)
+	{
+		if ((rbytes = recv(client_fd, bptr,
+			nbytes - (bptr - net_data), 0)) == -1)
+		{
+			perror(""recv()"");
+			return -1;
+		}
+
+		if (rbytes == 0)
+		{
+			return bptr - net_data;
+		}
+",1.0,5.0,2.9943501949310303,cuda,42,2,Code,Dorn
+103,"	//CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_backprojection_size,&backprojection_size,sizeof(int3)));
+	
+	const unsigned int grid = (unsigned int)ceil(array_size/(float)BLOCK);
+	dim3 B(BLOCK,1,1);
+	dim3 G(grid,1,1);
+	
+	et_joint_histogram_gpu_kernel <<<G,B>>> (*d_array_A, *d_array_B, *d_jont_hist, array_size, hist_size, min_A, max_A, min_B, max_B);
+	
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+}
+",1.0,5.0,2.8176469802856445,cuda,6,1,Code,Dorn
+104,"
+#include ""_et_line_backproject_attenuated_gpu.h""
+
+__device__ __constant__ int3 c_backprojection_size;
+
+
+__global__ void et_line_backproject_attenuated_gpu_kernel(float *g_sinogram, float *g_backprojection, float *g_attenuation)
+{
+	__shared__ float s_sino[BLOCK];
+	
+	const unsigned int tid = blockIdx.x*blockDim.x + threadIdx.x;
+	const unsigned int pixelNumber = c_backprojection_size.x * c_backprojection_size.z;
+	if(tid<pixelNumber){
+		//load sinogram to shared mem
+		s_sino[threadIdx.x] = g_sinogram[tid];
+		
+		//backproject
+                float sum_attenuation = 0.0f;
+		unsigned int index = tid;
+		for(unsigned int y=0; y < c_backprojection_size.y; y++){
+                        sum_attenuation += g_attenuation[index];
+			g_backprojection[index] = s_sino[threadIdx.x]*exp(-sum_attenuation);
+                        //g_backprojection[index] = g_sinogram[tid];
+			index += pixelNumber;
+		}
+	}
+	return;  
+}
+
+",1.0,5.0,2.604519844055176,cuda,18,3,Code,Dorn
+105,"
+#include ""_et_clear_accumulator_gpu.h""
+
+#define BLOCK 256
+
+void et_clear_accumulator_gpu(float **d_accumulator, nifti_image *accumulator)
+{
+	cudaMemset((void*)*d_accumulator,0.0f,accumulator->nx*accumulator->ny*accumulator->nz*sizeof(float));
+}				
+",1.0,5.0,2.9415204524993896,cuda,4,1,Code,Dorn
+106,"/*
+	Ricardo Quintas is a MSc Student at the University of Coimbra, Portugal
+    Copyright (C) 2009, 2010 Ricardo Quintas
+
+	This file is part of GPUMLib.
+
+    GPUMLib is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+#include ""../Common/CudaDefinitions.h""
+#include ""RBFkernels.h""
+
+KERNEL CenterAttribution(cudafloat *Output, int output_width, int *attrib_center){
+
+	int bx = blockIdx.x;
+    int by = blockIdx.y;
+
+	int idnx = blockIdx.x*blockDim.x + threadIdx.x;
+	int idny = blockIdx.y*blockDim.y + threadIdx.y;
+
+	double min_tmp = Output[idny*output_width];
+	int idx = 0;
+
+	for(int j = 0; j < output_width; j++){
+		if(Output[idny*output_width+j] < min_tmp){
+			min_tmp = Output[idny*output_width+j];
+			idx = j;
+		}
+	}
+
+	attrib_center[idny] = idx;
+}
+
+extern ""C"" void KernelCenterAttribution(cudafloat *Output, int output_height, int output_width, int *attrib_center)
+{
+	int blockSize = 16;
+
+	int wBlocks = 1;
+	int hBlocks = output_height/blockSize + ((output_height%blockSize == 0)?0:1);
+",1.0,5.0,2.8670520782470703,cuda,33,3,Code,Dorn
+107,"	printf(""\tScoring matrix:\t\t\t%s\n"", mat);
+	printf(""\tGap Open penalty:\t\t%d\n"", gapOpen);
+	printf(""\tGap Extension penalty:\t\t%d\n"", gapExtend);
+	printf(""/**********************************/\n"");
+
+	//loading substitution matrix
+	params->getMatrix (matrix);
+
+	//load database
+	loaddb(db);
+",1.0,5.0,3.477011442184448,cuda,6,1,Code,Dorn
+108,"				unsigned char * DEVICE_Hashes, unsigned char *DEVICE_HashTable) { \
+  const int pass_length = length; \
+  uint32_t b0,b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15; \
+  uint32_t a,b,c,d; \
+  uint32_t thread_index = blockIdx.x*blockDim.x + threadIdx.x; \
+  uint32_t *DEVICE_Hashes_32 = (uint32_t *)DEVICE_Hashes; \
+  unsigned char p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15; \
+  UINT4 password_count = 0, hash_to_check = 0; \
+  __shared__ __align__(16) unsigned char sharedCharset[MAX_CHARSET_LENGTH * MAX_PASSWORD_LEN]; \
+  __shared__ __align__(16) unsigned char sharedBitmap[8192]; \
+  __shared__ unsigned char sharedLengths[16]; \
+  copyCharsetAndBitmap(sharedCharset, sharedBitmap, sharedLengths, charsetLen, pass_length); \
+  loadStartPositions(pass_length, thread_index, DEVICE_Start_Positions, \
+    p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15); \
+  while (password_count < count) { \
+    for (hash_to_check = 0; hash_to_check < numberOfPasswords; hash_to_check++) { \
+    clearB0toB15(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+    LoadPasswordAtPosition(pass_length, 0, sharedCharset, \
+        p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+        b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        LoadSalt(pass_length, hash_to_check, constantSalts, constantSaltLengths, \
+            b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        CUDA_GENERIC_MD5(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, \
+            a, b, c, d, pass_length + constantSaltLengths[hash_to_check]); \
+        checkHashMulti(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword, \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+		a, b, c, d, b0, b1, b2, b3, b4, b5); \
+      } \
+  password_count++; \
+  incrementCounters##length##Multi(); \
+  } \
+}
+
+
+
+
+
+// Copy the shared variables to the host
+extern ""C"" void copyDCCDataToConstant(char *hostCharset, int charsetLength,
+        unsigned char *hostCharsetLengths, unsigned char *hostSharedBitmap, int threadId,
+        unsigned char *salts, unsigned char *saltLengths, uint32_t numberOfHashes) {
+    //printf(""Thread %d in CHHashTypeMD5.cu, copyMD5DataToCharset()\n"", threadId);
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(deviceCharset, hostCharset, (MAX_CHARSET_LENGTH * charsetLength)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantBitmap, hostSharedBitmap, 8192));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(charsetLengths, hostCharsetLengths, 16));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantSalts, salts, numberOfHashes * 32));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantSaltLengths, saltLengths, numberOfHashes));
+}
+
+",1.0,5.0,4.158192157745361,cuda,42,1,Code,Dorn
+110,"		(unsigned int)ceil((float)nodeNumber/(float)Block_reg_convertNMIGradientFromVoxelToRealSpace);
+	dim3 B1(Grid_reg_convertNMIGradientFromVoxelToRealSpace,1,1);
+	dim3 G1(Block_reg_convertNMIGradientFromVoxelToRealSpace,1,1);
+
+	_reg_convertNMIGradientFromVoxelToRealSpace_kernel <<< G1, B1 >>> (*nodeNMIGradientArray_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#ifndef NDEBUG
+	printf(""[DEBUG] reg_convertNMIGradientFromVoxelToRealSpace: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+	CUDA_SAFE_CALL(cudaFree(matrix_d));
+}
+
+
+void reg_initialiseConjugateGradient(	float4 **nodeNMIGradientArray_d,
+					float4 **conjugateG_d,
+					float4 **conjugateH_d,
+					int nodeNumber)
+{
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NodeNumber,&nodeNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, gradientImageTexture, *nodeNMIGradientArray_d, nodeNumber*sizeof(float4)));
+
+	const unsigned int Grid_reg_initialiseConjugateGradient =
+		(unsigned int)ceil((float)nodeNumber/(float)Block_reg_initialiseConjugateGradient);
+	dim3 B1(Grid_reg_initialiseConjugateGradient,1,1);
+	dim3 G1(Block_reg_initialiseConjugateGradient,1,1);
+
+	reg_initialiseConjugateGradient_kernel <<< G1, B1 >>> (*conjugateG_d);
+	CUDA_SAFE_CALL(cudaThreadSynchronize());
+#ifndef NDEBUG
+	printf(""[DEBUG] reg_initialiseConjugateGradient: %s - Grid size [%i %i %i] - Block size [%i %i %i]\n"",
+	       cudaGetErrorString(cudaGetLastError()),G1.x,G1.y,G1.z,B1.x,B1.y,B1.z);
+#endif
+	CUDA_SAFE_CALL(cudaMemcpy(*conjugateH_d, *conjugateG_d, nodeNumber*sizeof(float4), cudaMemcpyDeviceToDevice));
+}
+
+void reg_GetConjugateGradient(	float4 **nodeNMIGradientArray_d,
+				float4 **conjugateG_d,
+				float4 **conjugateH_d,
+				int nodeNumber)
+{
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_NodeNumber,&nodeNumber,sizeof(int)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, conjugateGTexture, *conjugateG_d, nodeNumber*sizeof(float4)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, conjugateHTexture, *conjugateH_d, nodeNumber*sizeof(float4)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, gradientImageTexture, *nodeNMIGradientArray_d, nodeNumber*sizeof(float4)));
+
+	// gam = sum((grad+g)*grad)/sum(HxG);
+	const unsigned int Grid_reg_GetConjugateGradient1 = (unsigned int)ceil((float)nodeNumber/(float)Block_reg_GetConjugateGradient1);
+	dim3 B1(Block_reg_GetConjugateGradient1,1,1);
+	dim3 G1(Grid_reg_GetConjugateGradient1,1,1);
+",1.0,5.0,4.1565656661987305,cuda,38,1,Code,Dorn
+111,"/*
+	Ricardo Quintas is a MSc Student at the University of Coimbra, Portugal
+    Copyright (C) 2009, 2010 Ricardo Quintas
+
+	This file is part of GPUMLib.
+
+    GPUMLib is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+#include ""../Common/CudaDefinitions.h""
+#include ""RBFkernels.h""
+
+KERNEL CenterAttribution(cudafloat *Output, int output_width, int *attrib_center){
+
+	int bx = blockIdx.x;
+    int by = blockIdx.y;
+
+	int idnx = blockIdx.x*blockDim.x + threadIdx.x;
+	int idny = blockIdx.y*blockDim.y + threadIdx.y;
+",1.0,5.0,2.1968913078308105,cuda,18,1,Code,Dorn
+112,"#include <stdlib.h>
+#include <string.h>
+#include <cpgplot.h>
+
+#include ""write_data.h""
+
+/*	write_data(ofp, h_o, channels, n/bpc); */
+/* PGPLOT interface with autocorrelator */
+void write_data_pg(FILE *outfile,float *x,plot_option po,int n_bin)
+{
+
+  char msg[80];
+  int n,m,echan,bchan;
+  float min,max,tmp;
+  static float *xvals=NULL;
+  static int nx,ny,swapped,n_chan=0;
+ 
+  n_bin=n_bin/2/po.nchan;
+  if (po.sp1) {bchan=po.sp1;} else {bchan=0;}
+  if (po.sp2) {echan=po.sp2;} else {echan=n_bin-1;}
+
+  if (n_chan!=po.nchan) { 
+    n_chan=po.if2-po.if1;
+    xvals=(float *) realloc(xvals,n_bin*sizeof(float));
+    for (n=0;n<n_bin;n++) xvals[n]=n;
+    ny=ceil(sqrt(n_chan));nx=(n_chan+ny-1)/ny;
+    //    nx=ceil(sqrt(n_chan));nx=3;ny=nx;
+    strcpy(msg,po.device);
+    if (cpgbeg(0,msg,nx,ny)!=1) fprintf(stderr, ""Error calling PGBEGIN"");
+    swapped=(echan<bchan?1:0);
+  }
+  
+  if (po.ymin||po.ymax) {min=po.ymin;max=po.ymax;}
+  else {min=1e30;max=-min;
+  for (n=bchan;n<=echan;n++) for (m=po.if1;m<po.if2;m++) {
+      tmp=x[n+2*n_bin*m];
+      min=(min<tmp?min:tmp);
+      max=(max>tmp?max:tmp);}}
+
+  //cpgsci(1);
+  //cpgpanl(1,1);
+  //cpgmtxt(""T"",2,0.5,0.5,po.title);
+  
+  for (m=0;m<n_chan;m++)
+    { 
+      cpgsci(1);
+      cpgbbuf();
+      cpgpanl(m%nx+1,m/nx+1);
+      cpgeras();
+      cpgvstd();
+",1.0,5.0,3.412060260772705,cuda,32,1,Code,Dorn
+113,"		
+		regP = regH0.w;					//save the old H value
+		regH0.w = max(regT, regE0.w);  	//adjust vecH value with vecE and vecShift
+		regH0.w = max(regH0.w, regF);
+				
+		regT = sub_sat(regH0.w, cudaGapOE);	//calculate the new vecE
+		regE0.w = max(regE0.w - cudaGapExtend, regT);
+		regF = max(regF - cudaGapExtend, regT); //calculate the new vecShift;
+
+		/*compute the vector segment starting from 8*/
+		j += THREADS_PER_WARP;
+		regSubScore = tex2D(InterPackedQueryPrf, j, res);  //to the upper-left direction
+		regT = regP + regSubScore.x;
+		regMaxH = max(regMaxH, regT);
+		
+		regP = regH1.x;					//save the old H value
+		regH1.x = max(regT, regE1.x);  	//adjust vecH value with vecE and vecShift
+		regH1.x = max(regH1.x, regF);
+				
+		regT = sub_sat(regH1.x, cudaGapOE);	//calculate the new vecE
+		regE1.x = max(regE1.x - cudaGapExtend, regT);
+		regF = max(regF - cudaGapExtend, regT); //calculate the new vecShift;
+
+		/*compute the vector segment starting from 9*/
+		regT = regP + regSubScore.y;
+		regMaxH = max(regMaxH, regT);
+		
+		regP = regH1.y;					//save the old H value
+		regH1.y = max(regT, regE1.y);  	//adjust vecH value with vecE and vecShift
+		regH1.y = max(regH1.y, regF);
+				
+		regT = sub_sat(regH1.y, cudaGapOE);	//calculate the new vecE
+		regE1.y = max(regE1.y - cudaGapExtend, regT);
+		regF = max(regF - cudaGapExtend, regT); //calculate the new vecShift;
+		
+		/*compute the vector segment starting from 10*/
+		regT = regP + regSubScore.z;
+		regMaxH = max(regMaxH, regT);
+		
+		regP = regH1.z;					//save the old H value
+		regH1.z = max(regT, regE1.z);  	//adjust vecH value with vecE and vecShift
+		regH1.z = max(regH1.z, regF);
+				
+		regT = sub_sat(regH1.z, cudaGapOE);	//calculate the new vecE
+		regE1.z = max(regE1.z - cudaGapExtend, regT);
+		regF = max(regF - cudaGapExtend, regT); //calculate the new vecShift;
+		
+		/*compute the vector segment starting from 11*/
+		regT = regP + regSubScore.w;
+		regMaxH = max(regMaxH, regT);
+",1.0,5.0,2.533678770065308,cuda,34,1,Code,Dorn
+114,"      for (hash_to_check = 0; hash_to_check < numberOfPasswords; hash_to_check++) { \
+          clearB0toB15(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+          LoadPasswordAtPosition(pass_length, 0, sharedCharset, \
+            p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, \
+            b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+          LoadSalt(pass_length, hash_to_check, constantSalts, constantSaltLengths, \
+            b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+          SetCharacterAtPosition(0x80, pass_length + constantSaltLengths[hash_to_check], \
+            b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+          b15 = (pass_length + constantSaltLengths[hash_to_check]) * 8 << 24; \
+          SHA_TRANSFORM(a, b, c, d, e, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15); \
+        checkHashMultiSHA1(pass_length, sharedBitmap, DEVICE_HashTable, numberOfPasswords, \
+		DEVICE_Hashes_32, success, OutputPassword,  \
+		p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15,  \
+		b0, b1, b2, b3, b4, a, b, c, d, e, b5); \
+      } \
+  password_count++;  \
+  incrementCounters##length##Multi(); \
+  } \
+}
+
+
+CUDA_SSHA_KERNEL_CREATE(1)
+CUDA_SSHA_KERNEL_CREATE(2)
+CUDA_SSHA_KERNEL_CREATE(3)
+CUDA_SSHA_KERNEL_CREATE(4)
+CUDA_SSHA_KERNEL_CREATE(5)
+CUDA_SSHA_KERNEL_CREATE(6)
+CUDA_SSHA_KERNEL_CREATE(7)
+CUDA_SSHA_KERNEL_CREATE(8)
+CUDA_SSHA_KERNEL_CREATE(9)
+CUDA_SSHA_KERNEL_CREATE(10)
+CUDA_SSHA_KERNEL_CREATE(11)
+CUDA_SSHA_KERNEL_CREATE(12)
+CUDA_SSHA_KERNEL_CREATE(13)
+CUDA_SSHA_KERNEL_CREATE(14)
+CUDA_SSHA_KERNEL_CREATE(15)
+CUDA_SSHA_KERNEL_CREATE(16)
+
+// Copy the shared variables to the host
+extern ""C"" void copySSHADataToConstant(char *hostCharset, int charsetLength,
+        unsigned char *hostCharsetLengths, unsigned char *hostSharedBitmap, int threadId,
+        unsigned char *salts, unsigned char *saltLengths, uint32_t numberOfHashes) {
+    //printf(""Thread %d in CHHashTypeMD5.cu, copyMD5DataToCharset()\n"", threadId);
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(deviceCharset, hostCharset, (MAX_CHARSET_LENGTH * charsetLength)));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantBitmap, hostSharedBitmap, 8192));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(charsetLengths, hostCharsetLengths, 16));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantSalts, salts, numberOfHashes * 32));
+    CUDA_SAFE_CALL(cudaMemcpyToSymbol(constantSaltLengths, saltLengths, numberOfHashes));
+}
+",1.0,5.0,2.862433910369873,cuda,45,2,Code,Dorn
+115,"	// Texture binding
+	const int numBlocks = bDim.x*bDim.y*bDim.z;
+	CUDA_SAFE_CALL(cudaBindTexture(0, targetImageArray_texture, *targetImageArray_d, targetImage->nvox*sizeof(float)));
+	CUDA_SAFE_CALL(cudaBindTexture(0, resultImageArray_texture, *resultImageArray_d, targetImage->nvox*sizeof(float)));	
+    CUDA_SAFE_CALL(cudaBindTexture(0, activeBlock_texture, *activeBlock_d, numBlocks*sizeof(int)));    
+	
+	// Copy the sform transformation matrix onto the device memort
+	mat44 *xyz_mat;
+	if(targetImage->sform_code>0)
+		xyz_mat=&(targetImage->sto_xyz);
+	else xyz_mat=&(targetImage->qto_xyz);
+	float4 t_m_a_h = make_float4(xyz_mat->m[0][0],xyz_mat->m[0][1],xyz_mat->m[0][2],xyz_mat->m[0][3]);
+	float4 t_m_b_h = make_float4(xyz_mat->m[1][0],xyz_mat->m[1][1],xyz_mat->m[1][2],xyz_mat->m[1][3]);
+	float4 t_m_c_h = make_float4(xyz_mat->m[2][0],xyz_mat->m[2][1],xyz_mat->m[2][2],xyz_mat->m[2][3]);
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(t_m_a, &t_m_a_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(t_m_b, &t_m_b_h,sizeof(float4)));
+	CUDA_SAFE_CALL(cudaMemcpyToSymbol(t_m_c, &t_m_c_h,sizeof(float4)));	
+	// We need to allocate some memory to keep track of overlap areas and values for blocks
+	unsigned memSize = BLOCK_SIZE * params->activeBlockNumber;    
+	float * targetValues;CUDA_SAFE_CALL(cudaMalloc((void **)&targetValues, memSize * sizeof(float)));    
+    memSize = BLOCK_SIZE * params->activeBlockNumber;
+	float * resultValues;CUDA_SAFE_CALL(cudaMalloc((void **)&resultValues, memSize * sizeof(float)));        
+    unsigned int Grid_block_matching = (unsigned int)ceil((float)params->activeBlockNumber/(float)Block_target_block);
+    unsigned int Grid_block_matching_2 = 1;
+
+    // We have hit the limit in one dimension
+    if (Grid_block_matching > 65335) {
+        Grid_block_matching_2 = (unsigned int)ceil((float)Grid_block_matching/65535.0f);
+        Grid_block_matching = 65335;
+    }
+",1.0,5.0,2.005102157592773,cuda,24,1,Code,Dorn
+116,"curandRngType_t Random::randomGeneratorType = CURAND_RNG_PSEUDO_DEFAULT;
+
+curandGenerator_t Random::RandomGenerator() {
+	if (randomGenerator == nullptr) {
+		curandCreateGenerator(&randomGenerator, randomGeneratorType);
+		atexit(&CleanUp);
+	}
+
+	return randomGenerator;
+}
+
+void Random::CleanUp() {
+	if (randomGenerator != nullptr) {
+		curandDestroyGenerator(randomGenerator);
+		randomGenerator = nullptr;
+	}
+}
+
+void Random::SetSeed(unsigned long long seed, curandRngType_t generatorType) {
+	if (generatorType != randomGeneratorType) {
+		randomGeneratorType = generatorType;
+		CleanUp();		
+	}
+
+	curandSetPseudoRandomGeneratorSeed(RandomGenerator(), seed);
+}
+
+void Random::Fill(DeviceArray<float> & a) {
+	curandGenerateUniform(RandomGenerator(), a.Pointer(), a.Length());
+}
+",1.0,5.0,2.0615384578704834,cuda,24,7,Code,Dorn
+117,"		
+								float temp = commonValue * resDeriv.x;
+								jointEntropyDerivative_X -= temp * jointLog;
+								fixedEntropyDerivative_X -= temp * targetLog;
+								movingEntropyDerivative_X -= temp * resultLog;
+		
+								temp = commonValue * resDeriv.y;
+								jointEntropyDerivative_Y -= temp * jointLog;
+								fixedEntropyDerivative_Y -= temp * targetLog;
+								movingEntropyDerivative_Y -= temp * resultLog;
+		
+								temp = commonValue * resDeriv.z;
+								jointEntropyDerivative_Z -= temp * jointLog;
+								fixedEntropyDerivative_Z -= temp * targetLog;
+								movingEntropyDerivative_Z -= temp * resultLog;
+							} // O<t<bin
+						} // t
+					} // 0<r<bin
+				} // r
+		
+				float NMI= c_NMI;
+		           float temp = c_Entropies.z;
+		           // (Marc) I removed the normalisation by the voxel number as each gradient has to be normalised in the same way
+				gradValue.x = (fixedEntropyDerivative_X + movingEntropyDerivative_X - NMI * jointEntropyDerivative_X) / temp;
+				gradValue.y = (fixedEntropyDerivative_Y + movingEntropyDerivative_Y - NMI * jointEntropyDerivative_Y) / temp;
+				gradValue.z = (fixedEntropyDerivative_Z + movingEntropyDerivative_Z - NMI * jointEntropyDerivative_Z) / temp;
+		
+			}
+		}
+		voxelNMIGradientArray_d[targetIndex]=gradValue;
+",1.0,5.0,3.75,cuda,24,1,Code,Dorn
+118,"
+void et_joint_histogram_gpu(float **d_array_A, float **d_array_B, int **d_jont_hist, int array_size, int hist_size, float min_A, float max_A, float min_B, float max_B)
+{
+	//CUDA_SAFE_CALL(cudaMemcpyToSymbol(c_backprojection_size,&backprojection_size,sizeof(int3)));
+	
+	const unsigned int grid = (unsigned int)ceil(array_size/(float)BLOCK);
+	dim3 B(BLOCK,1,1);
+	dim3 G(grid,1,1);
+	
+	et_joint_histogram_gpu_kernel <<<G,B>>> (*d_array_A, *d_array_B, *d_jont_hist, array_size, hist_size, min_A, max_A, min_B, max_B);
+",1.0,5.0,2.963730573654175,cuda,6,1,Code,Dorn
+119," */
+void write_data(FILE *ofp, float *h_o, int channels, int bins)
+{
+	int ppc = bins/channels;
+
+	for (int m = 0; m < channels; m++)
+	{
+		for (int i = 0; i <= ppc/2; i++)
+		{
+			fprintf(ofp, ""%f\n"", h_o[m*ppc + i]);
+		}
+		fprintf(ofp, ""\n"");
+	}
+}
+
+/*
+ * Function to discard the last half of each channel from the spectrum
+ */
+void trim_spectrum(float *h_o, float *h_h, int channels, int bins, float norm)
+{
+	int ppc = bins/channels;
+
+	for (int m = 0; m < channels; m++)
+	{
+		for (int i = 0; i <= ppc/2; i++)
+		{
+			h_h[m*ppc/2 + i] = h_o[m*ppc + i]/norm;
+		}
+	}
+}
+",1.0,5.0,2.385474920272827,cuda,23,6,Code,Dorn
