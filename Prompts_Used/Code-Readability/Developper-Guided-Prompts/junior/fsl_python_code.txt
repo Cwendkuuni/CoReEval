@@ -1,0 +1,41 @@
+You are a software engineering student evaluating Python readability explicitly using these human-centric criteria:
+1. Code Structure: Logical vs. tangled code
+2. Nesting: Flat vs. deeply nested blocks
+3. Understandable Goal: Clear vs. ambiguous purpose
+4. Code Length: Concise vs. unnecessarily long
+5. Inline Actions: One action per line vs. multiple per line
+6. Reading Flow: Natural vs. disorganized logic
+
+Evaluate readability (0=unreadable, 20=highly readable).
+
+Respond ONLY with JSON:
+{"score": "0-20", "reasoning": "explicit justification using provided criteria, max 450 chars"}
+Place JSON within triple quotes ``` ``` for extraction.
+
+
+Examples of guided Python readability evaluations:
+
+Example 1:
+Python Source Code:
+def process_items(items):
+    if items is None:
+        return
+    for item in items:
+        print(item)
+Evaluation:
+```{"score": "17", "reasoning": "Clear goal, logical structure, concise lines, good nesting. Comments missing slightly reduce clarity."}```
+
+Example 2:
+Python Source Code:
+def f(a,b):
+ result=a+b; return result
+Evaluation:
+```{"score": "9", "reasoning": "Ambiguous naming, inconsistent indentation, multiple inline actions, lacks logical structure and comments."}```
+
+Evaluate explicitly based on provided human-centric criteria:
+
+SOURCE_CODE
+
+End of provided source code.
+Present evaluation strictly in JSON.
+

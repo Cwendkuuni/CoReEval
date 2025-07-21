@@ -1,0 +1,1102 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+102,"import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class TearDownBlogsEntryCPTest extends BaseTestCase {
+	public void testTearDownBlogsEntryCP() throws Exception {
+		int label = 1;
+
+		while (label >= 1) {
+			switch (label) {
+			case 1:
+				selenium.open(""/web/guest/home/"");
+				loadRequiredJavaScriptModules();
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isElementPresent(""link=Control Panel"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+",1.0,5.0,3.541832685470581,java,22,1,Test,Dorn
+107,"					RuntimeVariables.replace(""Select All""));
+				assertTrue(selenium.isChecked(
+						""xPath=(//input[@name='_125_allRowIds'])[2]""));
+				selenium.clickAt(""//input[@value='Deactivate']"",
+					RuntimeVariables.replace(""Deactivate""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to deactivate the selected users[\\s\\S]$""));
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isVisible(
+									""//div[@class='portlet-msg-success']"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+
+				assertEquals(RuntimeVariables.replace(
+						""Your request completed successfully.""),
+					selenium.getText(""//div[@class='portlet-msg-success']""));
+
+			case 2:
+				selenium.clickAt(""link=Search All Users"",
+					RuntimeVariables.replace(""Search All Users""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean advancedVisible = selenium.isVisible(
+						""link=Advanced \u00bb"");
+
+				if (!advancedVisible) {
+					label = 3;
+
+					continue;
+				}
+
+				selenium.clickAt(""link=Advanced \u00bb"",
+					RuntimeVariables.replace(""Advanced""));
+
+			case 3:
+",1.0,5.0,2.936651468276977,java,40,5,Test,Dorn
+110,"		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(""link=Site Name"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Site Name"", RuntimeVariables.replace(""Site Name""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Web Content Display Test Page"",
+			RuntimeVariables.replace(""Web Content Display Test Page""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"",
+				""More""));
+		selenium.clickAt(""//a[@id='_145_addApplication']"",
+			RuntimeVariables.replace(""More""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(
+							""//div[@title='Web Content Display']/p/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Web Content Display']/p/a"",
+			RuntimeVariables.replace(""Web Content Display""));
+",1.0,5.0,3.992307662963867,java,42,8,Test,Dorn
+113,"
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//td[@id='cke_contents__15__15_structure_el_TextAreaField_content']/iframe"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.selectFrame(
+			""//td[@id='cke_contents__15__15_structure_el_TextAreaField_content']/iframe"");
+		selenium.type(""//body"",
+			RuntimeVariables.replace(""WCD Web Content Content""));
+		selenium.selectFrame(""relative=top"");
+		selenium.clickAt(""//a[@id='_15_abstractLink']"",
+			RuntimeVariables.replace(""Abstract""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+",1.0,5.0,3.7459676265716553,java,25,4,Test,Dorn
+114," */
+public class AddAddress1MyAccountTest extends BaseTestCase {
+	public void testAddAddress1MyAccount() throws Exception {
+		selenium.open(""/web/guest/home"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+",1.0,5.0,3.177215099334717,java,8,1,Test,Dorn
+120,"	public void testCreate() throws Exception {
+		long pk = nextLong();
+
+		SCProductVersion scProductVersion = _persistence.create(pk);
+
+		assertNotNull(scProductVersion);
+
+		assertEquals(scProductVersion.getPrimaryKey(), pk);
+	}
+
+	public void testRemove() throws Exception {
+		SCProductVersion newSCProductVersion = addSCProductVersion();
+
+		_persistence.remove(newSCProductVersion);
+
+		SCProductVersion existingSCProductVersion = _persistence.fetchByPrimaryKey(newSCProductVersion.getPrimaryKey());
+
+		assertNull(existingSCProductVersion);
+	}
+
+	public void testUpdateNew() throws Exception {
+		addSCProductVersion();
+	}
+
+	public void testUpdateExisting() throws Exception {
+		long pk = nextLong();
+
+		SCProductVersion newSCProductVersion = _persistence.create(pk);
+
+		newSCProductVersion.setCompanyId(nextLong());
+
+		newSCProductVersion.setUserId(nextLong());
+
+		newSCProductVersion.setUserName(randomString());
+
+		newSCProductVersion.setCreateDate(nextDate());
+
+		newSCProductVersion.setModifiedDate(nextDate());
+
+		newSCProductVersion.setProductEntryId(nextLong());
+
+		newSCProductVersion.setVersion(randomString());
+
+		newSCProductVersion.setChangeLog(randomString());
+
+		newSCProductVersion.setDownloadPageURL(randomString());
+
+		newSCProductVersion.setDirectDownloadURL(randomString());
+
+		newSCProductVersion.setRepoStoreArtifact(randomBoolean());
+",1.0,5.0,3.3212852478027344,java,29,3,Test,Dorn
+121,"									""//div[@class='lfr-component lfr-menu-list']/ul/li[3]/a"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+
+				selenium.click(RuntimeVariables.replace(
+						""//div[@class='lfr-component lfr-menu-list']/ul/li[3]/a""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete this[\\s\\S]$""));
+
+			case 4:
+
+				boolean bookmarksFolder4Present = selenium.isElementPresent(
+						""//td[4]/span/ul/li/strong/a"");
+
+				if (!bookmarksFolder4Present) {
+					label = 5;
+
+					continue;
+				}
+
+				selenium.clickAt(""//td[4]/span/ul/li/strong/a"",
+					RuntimeVariables.replace(""""));
+",1.0,5.0,3.223140478134156,java,23,2,Test,Dorn
+145,"
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class ViewDeleteDLDocumentTypeTest extends BaseTestCase {
+	public void testViewDeleteDLDocumentType() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""link=Documents and Media Test Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Documents and Media Test Page"",
+			RuntimeVariables.replace(""Documents and Media Test Page""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		Thread.sleep(5000);
+		assertFalse(selenium.isElementPresent(
+				""//div[@class='lfr-component lfr-menu-list']/ul/li[10]/a""));
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""link=Documents and Media Test Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",1.0,5.0,1.991416335105896,java,39,1,Test,Dorn
+146,"			try {
+				if (selenium.isVisible(""link=Sign Out"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Sign Out"", RuntimeVariables.replace(""Sign Out""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//input[@value='Sign In']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.229787349700928,java,25,6,Test,Dorn
+152,"
+				boolean suborganization2Present = selenium.isElementPresent(
+						""//td[4]/span/ul/li/strong/a"");
+
+				if (!suborganization2Present) {
+					label = 3;
+
+					continue;
+				}
+
+				selenium.clickAt(""//input[@name='_125_allRowIds']"",
+					RuntimeVariables.replace(""All Rows""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Delete']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete this[\\s\\S]$""));
+
+			case 3:
+				selenium.clickAt(""link=Users and Organizations"",
+					RuntimeVariables.replace(""Users and Organizations""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.type(""//input[@id='_125_keywords']"",
+					RuntimeVariables.replace(""Selenium""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Search']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""//input[@name='_125_rowIds']"",
+					RuntimeVariables.replace(""Row""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Delete']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete this[\\s\\S]$""));
+				selenium.type(""//input[@id='_125_keywords']"",
+					RuntimeVariables.replace(""Test""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Search']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean organization3Present = selenium.isElementPresent(
+						""//td[4]/span/ul/li/strong/a"");
+
+				if (!organization3Present) {
+					label = 9;
+",1.0,5.0,2.799196720123291,java,43,1,Test,Dorn
+157,"				selenium.clickAt(""link=Control Panel"",
+					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Sites"", RuntimeVariables.replace(""Sites""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.type(""//input[@id='_134_name']"",
+					RuntimeVariables.replace(""Community""));
+				selenium.clickAt(""//input[@value='Search']"",
+					RuntimeVariables.replace(""Search""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean community1Present = selenium.isElementPresent(
+						""//span[@title='Actions']/ul/li/strong/a/span"");
+
+				if (!community1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//span[@title='Actions']/ul/li/strong/a/span"",
+					RuntimeVariables.replace(""Actions""));
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+",1.0,5.0,3.401639461517334,java,25,1,Test,Dorn
+159,"
+import com.liferay.portal.kernel.cal.DayAndPosition;
+import com.liferay.portal.kernel.cal.Duration;
+import com.liferay.portal.kernel.cal.Recurrence;
+
+import java.util.Calendar;
+
+/**
+ * @author Douglas Wong
+ */
+public class RecurrenceMonthlyByDayTest extends RecurrenceTestCase {
+
+	public void testRecurrence() {
+		Recurrence recurrence = getRecurrence(
+			dtStart, durationOneHour, FRIDAY, 3, 1);
+
+		Calendar beforeRecurrence = getCalendar(2008, FEBRUARY, 15, 22, 9);
+
+		assertRecurrenceEquals(false, recurrence, beforeRecurrence);
+
+		Calendar duringRecurrence1 = getCalendar(2008, FEBRUARY, 15, 22, 10);
+		Calendar duringRecurrence2 = getCalendar(2008, MARCH, 21, 22, 15);
+
+		assertRecurrenceEquals(true, recurrence, duringRecurrence1);
+		assertRecurrenceEquals(true, recurrence, duringRecurrence2);
+
+		Calendar afterRecurrence = getCalendar(2008, FEBRUARY, 15, 23, 10);
+
+		assertRecurrenceEquals(false, recurrence, afterRecurrence);
+	}
+",1.0,5.0,3.723999977111816,java,17,1,Test,Dorn
+167,"		selenium.clickAt(""link=Control Panel"",
+			RuntimeVariables.replace(""Control Panel""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Users and Organizations"",
+			RuntimeVariables.replace(""Users and Organizations""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""//input[@id='_125_keywords']"",
+			RuntimeVariables.replace(""selen01""));
+		selenium.clickAt(""//input[@value='Search']"",
+			RuntimeVariables.replace(""Search""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""//td[2]/a"", RuntimeVariables.replace(""User Name""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//a[@id='_125_phoneNumbersLink']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",1.0,5.0,3.3825137615203857,java,28,1,Test,Dorn
+173,"			RuntimeVariables.replace(""Add""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		assertEquals(RuntimeVariables.replace(""Basic Document""),
+			selenium.getText(
+				""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a""));
+		selenium.clickAt(""//div[@class='lfr-component lfr-menu-list']/ul/li[4]/a"",
+			RuntimeVariables.replace(""Basic Document""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""//input[@id='_20_file']"",
+			RuntimeVariables.replace(
+				""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portlet\\documentlibrary\\dependencies\\test_document.txt""));
+		selenium.type(""//input[@id='_20_title']"",
+			RuntimeVariables.replace(""DL Folder Document Title""));
+		selenium.type(""//textarea[@id='_20_description']"",
+			RuntimeVariables.replace(""DL Folder Document Description""));
+		selenium.clickAt(""//input[@value='Publish']"",
+			RuntimeVariables.replace(""Publish""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",1.0,5.0,3.492307662963867,java,44,4,Test,Dorn
+178,"   			return true;
+   		}
+   	}
+      return false;
+   }
+
+	@Test
+   public void testGetValueAt()
+   {
+   	for (int rowIdx = 0; rowIdx < classUnderTest.getRowCount(); rowIdx++) {
+   		for (int colIdx = 0; colIdx < classUnderTest.getColumnCount(); colIdx++) {
+   			assertNotNull(classUnderTest.getValueAt(rowIdx, colIdx));
+   		}
+   	}
+   }
+
+	@Test
+   public void testGetValueAt_InvalidColumn()
+   {
+		try {
+			classUnderTest.getValueAt(0, classUnderTest.getColumnCount());
+			fail(""Expected an exception for call to getValue with a column that is one higher that the "" +
+					""highest column index allowed by this table model"");
+		} catch (IndexOutOfBoundsException e) {
+			// This is acceptable
+		} catch (IllegalArgumentException e) {
+			// This is acceptable
+		}
+		
+   }
+",1.0,5.0,3.315476179122925,java,25,6,Test,Dorn
+191,"import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddFrontPageTest extends BaseTestCase {
+	public void testAddFrontPage() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+",1.0,5.0,3.7329843044281006,java,6,1,Test,Dorn
+192,"				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//section"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",1.0,5.0,3.709677457809448,java,9,2,Test,Dorn
+193,"					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Web Content"",
+					RuntimeVariables.replace(""Web Content""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean webContent1Present = selenium.isElementPresent(
+						""_15_rowIds"");
+
+				if (!webContent1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//input[@name='_15_allRowIds']"",
+					RuntimeVariables.replace(""""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Delete']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete the selected web content[\\s\\S]$""));
+
+			case 2:
+
+				boolean webContent2Present = selenium.isElementPresent(
+						""_15_rowIds"");
+",1.0,5.0,3.440000057220459,java,24,1,Test,Dorn
+194,"			selenium.getValue(""//input[@value='New Message']""));
+		selenium.clickAt(""//input[@value='New Message']"",
+			RuntimeVariables.replace(""New Message""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//span[2]/span/button"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//span[2]/span/button"",
+			RuntimeVariables.replace(""Dropdown""));
+		assertEquals(RuntimeVariables.replace(
+				""socialofficefriendfn socialofficefriendmn socialofficefriendln""),
+			selenium.getText(""//div[8]/div/div/ul/li[1]""));
+		selenium.clickAt(""//div[8]/div/div/ul/li[1]"",
+			RuntimeVariables.replace(
+				""socialofficefriendfn socialofficefriendmn socialofficefriendln""));
+		assertEquals(""socialofficefriendfn socialofficefriendmn socialofficefriendln <socialofficefriendsn>,"",
+			selenium.getValue(""//span/input""));
+		assertTrue(selenium.isVisible(""//span[1]/span/span/input""));
+		selenium.type(""//span[1]/span/span/input"",
+			RuntimeVariables.replace(""Message3 Subject""));
+		assertTrue(selenium.isVisible(""//textarea""));
+		selenium.type(""//textarea"", RuntimeVariables.replace(""Message3 Body""));
+		selenium.clickAt(""//input[@value='Send']"",
+			RuntimeVariables.replace(""Send""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//div[@class='portlet-msg-success']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+",1.0,5.0,2.960452079772949,java,44,4,Test,Dorn
+198,"		selenium.clickAt(""//input[@value='Search']"",
+			RuntimeVariables.replace(""Search""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertEquals(RuntimeVariables.replace(""Open""),
+			selenium.getText(""//td[2]/a""));
+		selenium.clickAt(""//td[2]/a"", RuntimeVariables.replace(""Open""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertEquals(RuntimeVariables.replace(""Test1 Folder1""),
+			selenium.getText(""//b""));
+		selenium.clickAt(""//b"", RuntimeVariables.replace(""Test1 Folder1""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""//input[@value='Add Document']"",
+			RuntimeVariables.replace(""Add Document""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//a[@class='use-fallback using-new-uploader']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		assertEquals(RuntimeVariables.replace(""Use the classic uploader.""),
+			selenium.getText(""//a[@class='use-fallback using-new-uploader']""));
+		selenium.click(""//a[@class='use-fallback using-new-uploader']"");
+		selenium.type(""//input[@id='_20_file']"",
+			RuntimeVariables.replace(
+				""L:\\portal\\build\\portal-web\\test\\com\\liferay\\portalweb\\portal\\dbupgrade\\sampledata523\\documentlibrary\\document\\dependencies\\test_document.txt""));
+		selenium.type(""//input[@id='_20_title']"",
+			RuntimeVariables.replace(""Test1 Document1""));
+		selenium.type(""//textarea[@id='_20_description']"",
+			RuntimeVariables.replace(""This is Test1 Document1""));
+		selenium.clickAt(""//input[@value='Save']"",
+			RuntimeVariables.replace(""Save""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+",1.0,5.0,3.382978677749634,java,46,4,Test,Dorn
+199,"/**
+ * @author Brian Wing Shun Chan
+ */
+public class ViewSitePublicPageDropDownTests extends BaseTestSuite {
+	public static Test suite() {
+		TestSuite testSuite = new TestSuite();
+		testSuite.addTestSuite(AddSitesTest.class);
+		testSuite.addTestSuite(AddSitesPublicPageTest.class);
+		testSuite.addTestSuite(ViewSitesPublicPageDropDownTest.class);
+		testSuite.addTestSuite(TearDownSitesTest.class);
+",1.0,5.0,2.4468085765838623,java,7,1,Test,Dorn
+203," */
+
+package com.liferay.portalweb.portal.dbupgrade.sampledata523.shopping.coupon;
+
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class ViewCouponTest extends BaseTestCase {
+	public void testViewCoupon() throws Exception {
+		selenium.open(""/user/joebloggs/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(""link=Communities I Own"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.4795918464660645,java,20,1,Test,Dorn
+204,"		assertEquals(existingEntryId, newEntryId);
+	}
+
+	public void testDynamicQueryByProjectionMissing() throws Exception {
+		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(RatingsEntry.class,
+				RatingsEntry.class.getClassLoader());
+
+		dynamicQuery.setProjection(ProjectionFactoryUtil.property(""entryId""));
+
+		dynamicQuery.add(RestrictionsFactoryUtil.in(""entryId"",
+				new Object[] { nextLong() }));
+
+		List<Object> result = _persistence.findWithDynamicQuery(dynamicQuery);
+
+		assertEquals(0, result.size());
+	}
+
+	public void testResetOriginalValues() throws Exception {
+		if (!PropsValues.HIBERNATE_CACHE_USE_SECOND_LEVEL_CACHE) {
+			return;
+		}
+
+		RatingsEntry newRatingsEntry = addRatingsEntry();
+
+		_persistence.clearCache();
+
+		RatingsEntryModelImpl existingRatingsEntryModelImpl = (RatingsEntryModelImpl)_persistence.findByPrimaryKey(newRatingsEntry.getPrimaryKey());
+
+		assertEquals(existingRatingsEntryModelImpl.getUserId(),
+			existingRatingsEntryModelImpl.getOriginalUserId());
+		assertEquals(existingRatingsEntryModelImpl.getClassNameId(),
+			existingRatingsEntryModelImpl.getOriginalClassNameId());
+		assertEquals(existingRatingsEntryModelImpl.getClassPK(),
+			existingRatingsEntryModelImpl.getOriginalClassPK());
+	}
+
+	protected RatingsEntry addRatingsEntry() throws Exception {
+		long pk = nextLong();
+
+		RatingsEntry ratingsEntry = _persistence.create(pk);
+
+		ratingsEntry.setCompanyId(nextLong());
+
+		ratingsEntry.setUserId(nextLong());
+
+		ratingsEntry.setUserName(randomString());
+
+		ratingsEntry.setCreateDate(nextDate());
+
+		ratingsEntry.setModifiedDate(nextDate());
+",1.0,5.0,3.515957355499268,java,33,2,Test,Dorn
+205,"		while (label >= 1) {
+			switch (label) {
+			case 1:
+				selenium.open(""/web/guest/home/"");
+				loadRequiredJavaScriptModules();
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isElementPresent(""link=Control Panel"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+
+				selenium.clickAt(""link=Control Panel"",
+					RuntimeVariables.replace(""Control Panel""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				selenium.clickAt(""link=Web Content"",
+					RuntimeVariables.replace(""Web Content""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean webContent1Present = selenium.isElementPresent(
+						""_15_rowIds"");
+
+				if (!webContent1Present) {
+					label = 2;
+
+					continue;
+				}
+
+				selenium.clickAt(""//input[@name='_15_allRowIds']"",
+					RuntimeVariables.replace(""""));
+				selenium.click(RuntimeVariables.replace(
+						""//input[@value='Delete']""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete the selected web content[\\s\\S]$""));
+
+			case 2:
+",1.0,5.0,2.8064515590667725,java,41,1,Test,Dorn
+209," */
+
+package com.liferay.portalweb.portlet.shopping.item.addtoshoppingcartcategoryitemmultiple;
+
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AddToShoppingCartCategoryItem3Test extends BaseTestCase {
+	public void testAddToShoppingCartCategoryItem3() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""link=Shopping Test Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,4.136842250823975,java,20,1,Test,Dorn
+210,"
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isElementPresent(""link=Control Panel"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""link=Control Panel"", RuntimeVariables.replace(""""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.clickAt(""link=Organizations"", RuntimeVariables.replace(""""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		selenium.type(""_126_keywords"",
+			RuntimeVariables.replace(""Web Content Display""));
+		selenium.clickAt(""//input[@value='Search']"",
+			RuntimeVariables.replace(""""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		Thread.sleep(5000);
+		assertEquals(RuntimeVariables.replace(""Actions""),
+			selenium.getText(""//strong/a""));
+		selenium.clickAt(""//strong/a"", RuntimeVariables.replace(""Actions""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(
+							""//div[@class='lfr-component lfr-menu-list']/ul/li[2]/a"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.502673864364624,java,43,8,Test,Dorn
+212," */
+
+package com.liferay.portalweb.portlet.wiki.wikipage.deletewikipagechildpage;
+
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class DeleteWikiPageChildPageTest extends BaseTestCase {
+	public void testDeleteWikiPageChildPage() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""link=Wiki Test Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.569948196411133,java,20,1,Test,Dorn
+215,"					RuntimeVariables.replace(""Actions""));
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isVisible(
+									""//div[@class='lfr-component lfr-menu-list']/ul/li[6]/a"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+
+				assertEquals(RuntimeVariables.replace(""Delete""),
+					selenium.getText(
+						""//div[@class='lfr-component lfr-menu-list']/ul/li[6]/a""));
+				selenium.click(RuntimeVariables.replace(
+						""//div[@class='lfr-component lfr-menu-list']/ul/li[6]/a""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+				assertTrue(selenium.getConfirmation()
+								   .matches(""^Are you sure you want to delete this[\\s\\S]$""));
+
+			case 3:
+",1.0,5.0,3.1372549533843994,java,25,4,Test,Dorn
+217,"
+				boolean advancedVisible = selenium.isVisible(
+						""link=Advanced \u00bb"");
+
+				if (!advancedVisible) {
+					label = 3;
+
+					continue;
+				}
+
+				selenium.clickAt(""link=Advanced \u00bb"",
+					RuntimeVariables.replace(""Advanced""));
+
+			case 3:
+
+				for (int second = 0;; second++) {
+					if (second >= 90) {
+						fail(""timeout"");
+					}
+
+					try {
+						if (selenium.isVisible(""//select[@id='_125_status']"")) {
+							break;
+						}
+					}
+					catch (Exception e) {
+					}
+
+					Thread.sleep(1000);
+				}
+",1.0,5.0,4.243781089782715,java,22,5,Test,Dorn
+219," */
+
+package com.liferay.portalweb.portal.cluster.cluster3;
+
+import com.liferay.portalweb.portal.BaseTestCase;
+import com.liferay.portalweb.portal.util.RuntimeVariables;
+
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class AssertNodeTwoTest extends BaseTestCase {
+	public void testAssertNodeTwo() throws Exception {
+		selenium.open(""/web/guest/home/"");
+		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""//input[@id='_58_login']"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.353535413742065,java,20,1,Test,Dorn
+220,"		loadRequiredJavaScriptModules();
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+
+			try {
+				if (selenium.isVisible(""link=Requests Test Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.click(RuntimeVariables.replace(""link=Requests Test Page""));
+		selenium.waitForPageToLoad(""30000"");
+		loadRequiredJavaScriptModules();
+		assertTrue(selenium.isPartialText(""//a[@id='_145_addApplication']"",
+				""More""));
+		selenium.clickAt(""//a[@id='_145_addApplication']"",
+			RuntimeVariables.replace(""More""));
+
+		for (int second = 0;; second++) {
+			if (second >= 90) {
+				fail(""timeout"");
+			}
+",1.0,5.0,3.345744609832764,java,25,4,Test,Dorn

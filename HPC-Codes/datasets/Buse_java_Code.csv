@@ -1,0 +1,859 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+1,"
+			Object ret = body.eval(callstack, interpreter);
+
+			boolean breakout = false;
+			if(ret instanceof ReturnControl)
+			{
+				switch(((ReturnControl)ret).kind )
+				{
+					case RETURN:
+						return ret;
+",1.0,5.0,2.9917355371900825,java,8,1,Code,Buse
+2,"
+        if (actionList.size() == 1) {
+            ActionMenu menu = actionList.get(0);
+
+            if (menu.getSubItems().length == 0) {
+                return null;
+            }
+
+            if (menu.getSubItems().length == 1) {
+                Action action = menu.getSubItems()[0].getAction();
+
+",1.0,5.0,3.743801652892562,java,7,1,Code,Buse
+3,"		private String compactString(String source) {
+			String result= DELTA_START + source.substring(fPrefix, source.length() - fSuffix + 1) + DELTA_END;
+			if (fPrefix > 0)
+				result= computeCommonPrefix() + result;
+			if (fSuffix > 0)
+				result= result + computeCommonSuffix();
+",1.0,5.0,2.6942148760330578,java,6,1,Code,Buse
+4,"    /**
+     * Constructor, with a argument reference to the PUBLIC User Object which
+     * is null if this is the SYS or PUBLIC user.
+     *
+     * The dependency upon a GranteeManager is undesirable.  Hopefully we
+     * can get rid of this dependency with an IOC or Listener re-design.
+     */
+    Grantee(String name, Grantee inGrantee,
+            GranteeManager man) throws HsqlException {
+
+        rightsMap      = new IntValueHashMap();
+        granteeName    = name;
+        granteeManager = man;}
+",1.0,5.0,4.033057851239669,java,5,1,Code,Buse
+5,"    /**
+     * Quits the application without any questions.
+     */
+    public void quit() {
+        getConnectController().quitGame(true);
+        if (!windowed) {
+            gd.setFullScreenWindow(null);
+        }
+        System.exit(0);}
+",2.0,5.0,4.190082644628099,java,6,2,Code,Buse
+6,"    xsp = jj_scanpos;
+    if (jj_scan_token(100)) {
+    jj_scanpos = xsp;
+    if (jj_scan_token(101)) return true;
+",1.0,5.0,2.190082644628099,java,4,1,Code,Buse
+7,"  /**
+   * Attention: DO NOT USE THIS!
+   * Under Os/2 it has some problems with calculating the real Date!
+   * 
+   * @deprecated
+   */
+  public Date(int daysSince1970) {
+
+    long l = (long) daysSince1970 * 24 * 60 * 60 * 1000;
+    java.util.Date d = new java.util.Date(l);
+    Calendar cal = Calendar.getInstance();}
+",1.0,5.0,3.628099173553719,java,4,1,Code,Buse
+8,"	public TestMethodRunner(Object test, Method method, RunNotifier notifier, Description description) {
+		super(test.getClass(), Before.class, After.class, test);
+		fTest= test;
+		fMethod= method;
+",1.0,5.0,2.8595041322314048,java,4,1,Code,Buse
+9,"    /**
+     * Returns a vector containing the URI (type + path) for all the databases.
+     */
+    public static Vector getDatabaseURIs() {
+
+        Vector   v  = new Vector();
+        Iterator it = databaseIDMap.values().iterator();
+
+        while (it.hasNext()) {
+            Database db = (Database) it.next();
+",2.0,5.0,4.132231404958677,java,5,1,Code,Buse
+10,"    private void moveUnit(KeyEvent e) {
+        if (!parent.isMapboardActionsEnabled()) {
+            return;
+        }
+        
+        switch (e.getKeyCode()) {
+        case KeyEvent.VK_ESCAPE:
+            // main menu
+            break;
+        case KeyEvent.VK_NUMPAD1:
+        case KeyEvent.VK_END:
+            inGameController.moveActiveUnit(Map.SW);
+",1.0,5.0,3.347107438016529,java,10,1,Code,Buse
+11,"
+		if ( clas == null )
+			throw new ClassNotFoundException(
+				""Class: "" + value+ "" not found in namespace"");
+
+		asClass = clas;
+		return asClass;
+",1.0,5.0,3.644628099173554,java,5,1,Code,Buse
+12,"
+        
+        btPanel.add(cancel);
+
+        getRootPane().setDefaultButton(ok);
+        
+        panel.add(btPanel, BorderLayout.SOUTH);
+",1.0,5.0,3.5371900826446283,java,3,1,Code,Buse
+14,"    Object removeName(String name) throws HsqlException {
+
+        Object owner = nameList.remove(name);
+
+        if (owner == null) {
+
+            // should contain name
+            throw Trace.error(Trace.GENERAL_ERROR);
+        }
+
+        return owner;
+",2.0,5.0,4.049586776859504,java,6,1,Code,Buse
+15,"
+        int stepSize = Math.min((option.getMaximumValue() - option.getMinimumValue()) / 10, 1000);
+        spinner = new JSpinner(new SpinnerNumberModel(option.getValue(), option.getMinimumValue(),
+                option.getMaximumValue(), Math.max(1, stepSize)));
+        spinner.setToolTipText(option.getShortDescription());
+",1.0,5.0,1.834710743801653,java,4,1,Code,Buse
+16,"		if ( parent != null )
+			setStrictJava( parent.getStrictJava() );
+		this.sourceFileInfo = sourceFileInfo;
+
+		BshClassManager bcm = BshClassManager.createClassManager( this );
+",1.0,5.0,2.900826446280992,java,4,1,Code,Buse
+17,"        
+        mDevices = new Vector<DeviceIf>();
+        
+        DeviceFileHandling reader = new DeviceFileHandling();
+
+        for (int i = 0; i < num; i++) {
+            String classname = (String) in.readObject();
+",2.0,5.0,3.7355371900826446,java,4,1,Code,Buse
+18,"	/**
+	 * Do not use. Testing purposes only.
+	 */
+	public Result runMain(String... args) {
+		System.out.println(""JUnit version "" + Version.id());
+		List<Class<?>> classes= new ArrayList<Class<?>>();
+		List<Failure> missingClasses= new ArrayList<Failure>();
+",1.0,5.0,2.471074380165289,java,4,1,Code,Buse
+19,"    /**
+     * temp constraint constructor
+     */
+    Constraint(HsqlName name, int[] mainCols, Table refTable, int[] refCols,
+               int type, int deleteAction, int updateAction) {
+
+        core              = new ConstraintCore();
+        constName         = name;
+        constType         = type;
+",1.0,5.0,3.553719008264463,java,5,1,Code,Buse
+20,"        int eventId = active? ON : OFF;
+        ActionEvent blinkEvent = new ActionEvent(this,eventId,""blink"");
+        
+        fireActionEvent(blinkEvent);
+",1.0,5.0,3.2644628099173554,java,3,1,Code,Buse
+21,"		else if ( isPrimitive( returnType ) ) 
+		{
+			int opcode = IRETURN;
+			String type;
+			String meth;
+",1.0,5.0,3.727272727272727,java,5,1,Code,Buse
+22,"    /**
+     * Returns the PluginPanel
+     * @return Panel
+     */
+    public JPanel createSettingsPanel() {
+      mPanel = new CapturePluginPanel(mOwner, mCloneData);
+      mPanel.setBorder(Borders.createEmptyBorder(Sizes.DLUY5,Sizes.DLUX5,Sizes.DLUY5,Sizes.DLUX5));
+      mPanel.setSelectedTab(mCurrentPanel);
+",1.0,5.0,2.7355371900826446,java,4,1,Code,Buse
+23,"	protected void printFailures(Result result) {
+		if (result.getFailureCount() == 0)
+			return;
+		if (result.getFailureCount() == 1)
+			getWriter().println(""There was "" + result.getFailureCount() + "" failure:"");
+		else
+			getWriter().println(""There were "" + result.getFailureCount() + "" failures:"");
+",1.0,5.0,3.933884297520661,java,7,1,Code,Buse
+24,"    public static long getNormalisedTime(long t) {
+
+        synchronized (tempCalDefault) {
+            setTimeInMillis(tempCalDefault, t);
+            resetToTime(tempCalDefault);
+
+            return getTimeInMillis(tempCalDefault);
+",1.0,5.0,3.479338842975207,java,5,1,Code,Buse
+25,"
+            public boolean check(Unit u, PathNode p) {
+                if (p.getTile().getSettlement() != null && p.getTile().getSettlement().getOwner() == player
+                        && p.getTile().getSettlement() != inSettlement) {
+                    Settlement s = p.getTile().getSettlement();
+                    int turns = p.getTurns();
+                    destinations.add(new ChoiceItem(s.toString() + "" ("" + turns + "")"", s));
+",1.0,5.0,2.0991735537190084,java,6,1,Code,Buse
+26,"
+     if ((bufpos + 1) >= len)
+        System.arraycopy(buffer, bufpos - len + 1, ret, 0, len);
+     else
+     {
+        System.arraycopy(buffer, bufsize - (len - bufpos - 1), ret, 0,
+                                                          len - bufpos - 1);
+        System.arraycopy(buffer, 0, ret, len - bufpos - 1, bufpos + 1);
+",1.0,5.0,2.3884297520661155,java,7,1,Code,Buse
+27,"    /**
+     * Compute the proper position for a centered window
+     */
+    private Point comuteDisplayPointCentre(Dimension dim) {
+        Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        int x = (screen.width - dim.width) / 2;
+        int y = (screen.height - dim.height) / 2;
+",1.0,5.0,3.7520661157024793,java,4,1,Code,Buse
+28,"	public void filter(Filter filter) throws NoTestsRemainException {
+		for (Iterator<Runner> iter= fRunners.iterator(); iter.hasNext();) {
+			Runner runner= iter.next();
+			if (filter.shouldRun(runner.getDescription()))
+				filter.apply(runner);
+			else
+				iter.remove();
+",1.0,5.0,2.8677685950413223,java,7,1,Code,Buse
+29,"        boolean    hasReturnValue;
+
+        outlen = parameters.length;
+        offset = 0;
+",1.0,5.0,3.9421487603305785,java,3,1,Code,Buse
+30,"    /**
+     * Sets the currently chosen <code>MapTransform</code>.
+     * @param mt The transform that should be applied to a
+     *      <code>Tile</code> that is clicked on the map.
+     */
+    public void setMapTransform(MapTransform mt) {
+        currentMapTransform = mt;
+        MapControlsAction mca = (MapControlsAction) freeColClient.getActionManager().getFreeColAction(MapControlsAction.ID);
+        if (mca.getMapControls() != null) {
+            mca.getMapControls().update(mt);
+",1.0,5.0,2.793388429752066,java,5,1,Code,Buse
+31,"			
+			if (iterateOverMe instanceof String)
+				return createEnumeration(((String)iterateOverMe).toCharArray());
+			
+			if (iterateOverMe instanceof StringBuffer)
+				return createEnumeration(
+					iterateOverMe.toString().toCharArray());
+
+			throw new IllegalArgumentException(
+				""Cannot enumerate object of type ""+iterateOverMe.getClass());
+",1.0,5.0,3.2644628099173554,java,7,1,Code,Buse
+32,"  /**
+   * Constructs a new Date object, initialized with the current date.
+   */
+  public Date() {
+    Calendar mCalendar = Calendar.getInstance();
+    mYear = mCalendar.get(Calendar.YEAR);
+    mMonth = mCalendar.get(Calendar.MONTH) + 1;
+",1.0,5.0,4.223140495867769,java,4,1,Code,Buse
+33,"		/**
+		 * @param contextLength the maximum length for <code>expected</code> and <code>actual</code>. When contextLength 
+		 * is exceeded, the Strings are shortened
+		 * @param expected the expected string value
+		 * @param actual the actual string value
+		 */
+		public ComparisonCompactor(int contextLength, String expected, String actual) {
+			fContextLength= contextLength;
+			fExpected= expected;
+			fActual= actual;
+",1.0,5.0,4.016528925619835,java,4,1,Code,Buse
+34,"
+            case CompiledStatement.DELETE :
+                return executeDeleteStatement(cs);
+
+            case CompiledStatement.CALL :
+                return executeCallStatement(cs);
+
+            case CompiledStatement.DDL :
+                return executeDDLStatement(cs);
+",1.0,5.0,4.347107438016529,java,6,1,Code,Buse
+35,"    /**
+     * Creates a new <code>DisbandUnitAction</code>.
+     * 
+     * @param freeColClient The main controller object for the client.
+     */
+    DisbandUnitAction(FreeColClient freeColClient) {
+        super(freeColClient, ""unit.state.8"", null, KeyStroke.getKeyStroke('D', 0));
+        putValue(BUTTON_IMAGE, freeColClient.getImageLibrary().getUnitButtonImageIcon(ImageLibrary.UNIT_BUTTON_DISBAND,
+                0));
+        putValue(BUTTON_ROLLOVER_IMAGE, freeColClient.getImageLibrary().getUnitButtonImageIcon(
+                ImageLibrary.UNIT_BUTTON_DISBAND, 1));
+",1.0,5.0,2.008264462809917,java,6,1,Code,Buse
+36,"			Class clas = object.getClass();
+			Field field = Reflect.resolveJavaField( 
+				clas, name, false/*onlyStatic*/ );
+			if ( field != null )
+				return new Variable( 
+					name, field.getType(), new LHS( object, field ) );
+",1.0,5.0,2.5454545454545454,java,6,1,Code,Buse
+37,"    
+    for(AbstractPluginProgramFormating config : mConfigs)
+      if(config != null && config.isValid())
+        list.add(new ProgramReceiveTarget(this, config.getName(), config.getId()));
+    
+    if(list.isEmpty())
+      list.add(new ProgramReceiveTarget(this, DEFAULT_CONFIG.getName(), DEFAULT_CONFIG.getId()));
+    
+    return list.toArray(new ProgramReceiveTarget[list.size()]);
+",1.0,5.0,2.5785123966942147,java,6,1,Code,Buse
+38,"	Class<? extends Throwable> expectedException(Method method) {
+		Test annotation= method.getAnnotation(Test.class);
+		if (annotation.expected() == None.class)
+			return null;
+		else
+			return annotation.expected();
+",1.0,5.0,2.7768595041322315,java,6,1,Code,Buse
+39,"            row[1] = ns.getCatalogName(row[0]);
+            row[2] = schema.equals(defschema) ? Boolean.TRUE
+                                              : Boolean.FALSE;
+
+            t.insertSys(row);
+",1.0,5.0,2.9669421487603307,java,4,1,Code,Buse
+40,"    /**
+     * Handles an ""deliverGift""-request.
+     * 
+     * @param element The element (root element in a DOM-parsed XML tree) that
+     *            holds all the information.
+     */
+    private Element deliverGift(Element element) {
+        Element unitElement = Message.getChildElement(element, Unit.getXMLElementTagName());
+
+        Unit unit = (Unit) getGame().getFreeColGameObject(unitElement.getAttribute(""ID""));
+        unit.readFromXMLElement(unitElement);
+",1.0,5.0,2.909090909090909,java,4,1,Code,Buse
+41,"      switch ((jj_ntk==-1)?jj_ntk():jj_ntk) {
+      case EQ:
+        t = jj_consume_token(EQ);
+        break;
+      case NE:
+        t = jj_consume_token(NE);
+",1.0,5.0,2.4214876033057853,java,6,1,Code,Buse
+42,"  public synchronized void removeProgram(Program program) {
+    PluginTreeNode node = findProgramTreeNode(program, false);
+    if (node != null) {
+      mChildNodes.remove(node);
+      if (mMarker != null) {
+        program.unmark(mMarker);
+",1.0,5.0,3.0826446280991737,java,6,1,Code,Buse
+43,"		private TestClassRunnerForParameters(Class<?> klass, Object[] parameters, int i) {
+			super(klass);
+			fParameters= parameters;
+			fParameterSetNumber= i;
+",1.0,5.0,3.289256198347108,java,4,1,Code,Buse
+44,"        void link(IndexRowIterator other) {
+
+            other.next = next;
+            other.last = this;
+            next.last  = other;
+",1.0,5.0,4.074380165289257,java,4,1,Code,Buse
+45,"        final String heightText = Messages.message(""height"");
+        
+        final JTextField inputWidth = new JTextField(Integer.toString(DEFAULT_WIDTH), COLUMNS);
+        final JTextField inputHeight = new JTextField(Integer.toString(DEFAULT_HEIGHT), COLUMNS);
+",1.0,5.0,3.84297520661157,java,3,1,Code,Buse
+46,"	/**
+		Get the top level namespace or this namespace if we are the top.
+		Note: this method should probably return type bsh.This to be consistent
+		with getThis();
+	*/
+    public This getGlobal( Interpreter declaringInterpreter )
+    {
+		if ( parent != null )
+			return parent.getGlobal( declaringInterpreter );
+		else
+			return getThis( declaringInterpreter );
+",1.0,5.0,3.760330578512397,java,9,1,Code,Buse
+47,"    /**
+     * Read Settings
+     * @param stream
+     * @throws IOException
+     * @throws ClassNotFoundException
+     */
+    public void readData(ObjectInputStream stream) throws IOException, ClassNotFoundException {
+      int version = stream.readInt();
+      mNumber = stream.readInt();
+      mName = stream.readUTF();
+",1.0,5.0,3.87603305785124,java,4,1,Code,Buse
+48,"	/**
+	 * Constructs a comparison failure.
+	 * @param message the identifying message or null
+	 * @param expected the expected string value
+	 * @param actual the actual string value
+	 */
+	public ComparisonFailure (String message, String expected, String actual) {
+		super (message);
+		fExpected= expected;
+		fActual= actual;
+",1.0,5.0,3.933884297520661,java,4,1,Code,Buse
+49,"    public void close() {
+
+        if (isClosed) {
+            return;
+        }
+
+        isClosed = true;
+
+        try {
+            resultOut.setResultType(ResultConstants.SQLDISCONNECT);
+",1.0,5.0,4.049586776859504,java,7,1,Code,Buse
+50,"        public void actionPerformed(ActionEvent evt) {
+            if (!hasFocus()) {
+                stopBlinking();
+            }
+
+            if (blinkOn) {
+                setOpaque(false);
+                blinkOn = false;
+",1.0,5.0,4.1652892561983474,java,7,1,Code,Buse
+51,"	private static String getBaseName( String className ) 
+	{
+		int i = className.indexOf(""$"");
+		if ( i == -1 )
+			return className;
+
+		return className.substring(i+1);
+",2.0,5.0,3.9173553719008254,java,6,1,Code,Buse
+52,"
+    panel.add(UiUtilities.createHelpTextArea(mLocalizer.msg(""help"",""No endtime defined"")), cc.xy(1,1));
+    
+    mTimePanel = new TimeDateChooserPanel(date);
+    panel.add(mTimePanel, cc.xy(1,3));
+",1.0,5.0,2.644628099173554,java,3,1,Code,Buse
+53,"		try {
+			suiteMethod= klass.getMethod(""suite"");
+			if (! Modifier.isStatic(suiteMethod.getModifiers())) {
+				throw new Exception(klass.getName() + "".suite() must be static"");
+			}
+			suite= (Test) suiteMethod.invoke(null); // static method
+",1.0,5.0,2.727272727272727,java,6,1,Code,Buse
+54,"
+            // ----------------------------------------------------------------
+            // required
+            // ----------------------------------------------------------------
+            addColumn(t, ""PROCEDURE_CAT"", Types.VARCHAR);
+            addColumn(t, ""PROCEDURE_SCHEM"", Types.VARCHAR);
+            addColumn(t, ""PROCEDURE_NAME"", Types.VARCHAR, false);    // not null
+",1.0,5.0,3.603305785123967,java,3,1,Code,Buse
+55,"
+        if (missionChip == null) {
+            GraphicsConfiguration gc = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+                    .getDefaultConfiguration();
+            loadMissionChip(gc, color, expertMission);
+
+            if (expertMission) {
+                missionChip = expertMissionChips.get(color);
+",1.0,5.0,2.71900826446281,java,6,1,Code,Buse
+56,"	/**
+		Swap in the value as the new top of the stack and return the old
+		value.
+	*/
+	public NameSpace swap( NameSpace newTop ) {
+		NameSpace oldTop = (NameSpace)(stack.elementAt(0));
+		stack.setElementAt( newTop, 0 );
+		return oldTop;
+",1.0,5.0,3.611570247933885,java,6,1,Code,Buse
+57,"      
+      String classname = (String) in.readObject();
+      String devname = (String)in.readObject();
+      
+      DeviceIf dev = DriverFactory.getInstance().createDevice(classname, devname);
+",1.0,5.0,3.603305785123967,java,3,1,Code,Buse
+58,"			String simpleName= runnerClass.getSimpleName();
+			InitializationError error= new InitializationError(String.format(
+					CONSTRUCTOR_ERROR_FORMAT, simpleName, simpleName));
+			return Request.errorReport(fTestClass, error).getRunner();
+",1.0,5.0,2.413223140495868,java,4,1,Code,Buse
+59,"    public boolean isReadOnly() throws HsqlException {
+
+        Object info = getAttribute(Session.INFO_CONNECTION_READONLY);
+
+        isReadOnly = ((Boolean) info).booleanValue();
+
+        return isReadOnly;
+",2.0,5.0,3.826446280991736,java,4,1,Code,Buse
+60," 
+        boolean response = warehouseDialog.getResponseBoolean();
+        remove(warehouseDialog);
+        return response;
+",1.0,5.0,3.884297520661157,java,3,1,Code,Buse
+61,"			else if ( returnType.equals(""F"") )
+				opcode = FRETURN;
+			else if ( returnType.equals(""J"") )  //long
+				opcode = LRETURN;
+
+			cv.visitInsn(opcode);
+",1.0,5.0,3.776859504132232,java,5,1,Code,Buse
+62,"    String channelId;
+    
+    if (version==1) {
+      dataServiceId = (String)in.readObject();
+      channelId=""""+in.readInt();
+",1.0,5.0,3.471074380165289,java,4,1,Code,Buse
+63,"	@Override
+	public Description getDescription() {
+		Description spec= Description.createSuiteDescription(getName());
+		List<Method> testMethods= fTestMethods;
+		for (Method method : testMethods)
+				spec.addChild(methodDescription(method));
+",1.0,5.0,2.652892561983471,java,6,1,Code,Buse
+64,"
+            while (classNames.hasNext()) {
+                clsName         = (String) classNames.next();
+                clsCat          = ns.getCatalogName(clsName);
+                clsSchem        = ns.getSchemaName(clsName);
+",1.0,5.0,3.5950413223140494,java,4,1,Code,Buse
+65,"
+        String[] texts = new String[messages.length];
+        ImageIcon[] images = new ImageIcon[messages.length];
+        for (int i = 0; i < messages.length; i++) {
+            String ID = messages[i].getMessageID();
+",1.0,5.0,3.2148760330578514,java,4,1,Code,Buse
+66,"
+      mProgramTable.changeSelection(row, 0, false, false);
+
+      Program p = (Program) mProgramTableModel.getValueAt(row, 1);
+
+      JPopupMenu menu = devplugin.Plugin.getPluginManager().createPluginContextMenu(p, CapturePlugin.getInstance());
+",1.0,5.0,2.603305785123967,java,3,1,Code,Buse
+67,"  /**
+   * Add one zero if neccessary
+   * @param number
+   * @return
+   */
+  private CharSequence addZero(int number) {
+    StringBuilder builder = new StringBuilder();
+    
+    if (number < 10) {
+      builder.append('0');
+    }
+    
+    builder.append(Integer.toString(number));
+",1.0,5.0,4.016528925619835,java,6,1,Code,Buse
+68,"	@Override
+	public void run(RunNotifier notifier) {
+		TestResult result= new TestResult();
+		result.addListener(createAdaptingListener(notifier));
+		fTest.run(result);
+",1.0,5.0,3.363636363636364,java,5,1,Code,Buse
+69,"        t.checkColumnsMatch(tc.core.mainColArray, tc.core.refTable,
+                            tc.core.refColArray);
+        session.commit();
+
+        TableWorks tableWorks = new TableWorks(session, t);
+",1.0,5.0,2.925619834710744,java,4,1,Code,Buse
+70,"        @Override
+        public void mousePressed(MouseEvent e) {
+            if (f.getDesktopPane() == null || f.getDesktopPane().getDesktopManager() == null) {
+                return;
+            }
+            loc = SwingUtilities.convertPoint((Component) e.getSource(), e.getX(), e.getY(), null);
+            f.getDesktopPane().getDesktopManager().beginDraggingFrame(f);
+",1.0,5.0,2.4049586776859506,java,7,1,Code,Buse
+71,"	/**
+		Translate bsh.Modifiers into ASM modifier bitflags.
+	*/
+	static int getASMModifiers( Modifiers modifiers ) 
+	{
+		int mods = 0;
+		if ( modifiers == null )
+			return mods;
+
+		if ( modifiers.hasModifier(""public"") )
+			mods += ACC_PUBLIC;
+",1.0,5.0,3.6942148760330578,java,8,1,Code,Buse
+72,"    public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+
+        JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+        
+        String str;
+        
+        if (value instanceof DeviceIf) {
+            DeviceIf device = (DeviceIf)value; 
+",1.0,5.0,2.8595041322314048,java,5,1,Code,Buse
+73,"		public String compact(String message) {
+			if (fExpected == null || fActual == null || areStringsEqual())
+				return Assert.format(message, fExpected, fActual);
+
+			findCommonPrefix();
+			findCommonSuffix();
+",1.0,5.0,3.3801652892561984,java,5,1,Code,Buse
+74,"
+        classNames = classNameSet.iterator();
+
+        while (classNames.hasNext()) {
+            className = (String) classNames.next();
+            methods   = iterateRoutineMethods(className, andAliases);
+",1.0,5.0,3.809917355371901,java,4,1,Code,Buse
+75,"    /**
+     * Generates a color chip image and stores it in memory.
+     * 
+     * @param gc The GraphicsConfiguration is needed to create images that are
+     *            compatible with the local environment.
+     * @param c The color of the color chip to create.
+     */
+    private void loadColorChip(GraphicsConfiguration gc, Color c) {
+        BufferedImage tempImage = gc.createCompatibleImage(11, 17);
+        Graphics g = tempImage.getGraphics();
+        if (c.equals(Color.BLACK)) {
+            g.setColor(Color.WHITE);
+",1.0,5.0,3.396694214876033,java,5,1,Code,Buse
+76,"      
+      out.writeObject(device.getDriver().getClass().getName());
+      out.writeObject(device.getName());
+      
+      device.writeData(out);
+",1.0,5.0,3.487603305785124,java,3,1,Code,Buse
+77,"        
+        File data = new File(Plugin.getPluginManager().getTvBrowserSettings().getTvBrowserUserHome()  + File.separator + 
+                ""CaptureDevices"" + File.separator + mCount + "".dat"");
+        
+        ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(data));
+        
+        dev.writeData(stream);
+",1.0,5.0,2.727272727272727,java,4,1,Code,Buse
+78,"	private static Class<?>[] getAnnotatedClasses(Class<?> klass) throws InitializationError {
+		SuiteClasses annotation= klass.getAnnotation(SuiteClasses.class);
+		if (annotation == null)
+			throw new InitializationError(String.format(""class '%s' must have a SuiteClasses annotation"", klass.getName()));
+		return annotation.value();
+",1.0,5.0,2.2975206611570247,java,5,1,Code,Buse
+79,"
+        for (int j = 0; j < fieldcount; j++) {
+            int i = Column.compare(session.database.collation, a[cols[j]],
+                                   b[cols[j]], coltypes[cols[j]]);
+
+            if (i != 0) {
+                return i;
+            }
+        }
+
+        return 0;
+",1.0,5.0,3.347107438016529,java,8,2,Code,Buse
+80,"    /**
+     * Closes all panels, changes the background and shows the main menu.
+     */
+    public void returnToTitle() {
+        // TODO: check if the GUI object knows that we're not
+        // inGame. (Retrieve value of GUI::inGame.)  If GUI thinks
+        // we're still in the game then log an error because at this
+        // point the GUI should have been informed.
+        closeMenus();
+        removeInGameComponents();
+        showMainPanel();
+",2.0,5.0,4.148760330578512,java,4,1,Code,Buse
+81,"	/**
+		subsequent imports override earlier ones
+	*/
+    public void	importPackage(String name)
+    {
+		if(importedPackages == null)
+			importedPackages = new Vector();
+
+		// If it exists, remove it and add it at the end (avoid memory leak)
+		if ( importedPackages.contains( name ) )
+			importedPackages.remove( name );
+
+		importedPackages.addElement(name);
+",1.0,5.0,3.933884297520661,java,8,1,Code,Buse
+82,"        
+        if(dataServiceId.compareTo(cmpDataServiceId) != 0) {
+          return false;
+        }
+        
+        String country = getCountry();
+        String cmpCountry = cmp.getCountry();
+",1.0,5.0,4.0,java,5,1,Code,Buse
+83,"	public void filter(Filter filter) throws NoTestsRemainException {
+		for (Iterator<Method> iter= fTestMethods.iterator(); iter.hasNext();) {
+			Method method= iter.next();
+			if (!filter.shouldRun(methodDescription(method)))
+				iter.remove();
+		}
+		if (fTestMethods.isEmpty())
+			throw new NoTestsRemainException();
+",1.0,5.0,2.768595041322314,java,8,1,Code,Buse
+84,"        /* fredt - in FK constraints column lists for iColMain and iColRef have
+           identical sets to visible columns of iMain and iRef respectively
+           but the order of columns can be different and must be preserved
+         */
+        core.mainColArray = mainCols;
+        core.colLen       = core.mainColArray.length;
+        core.refColArray  = refCols;
+",1.0,5.0,3.9421487603305785,java,5,1,Code,Buse
+85,"    /**
+    * Adds a message to the list of messages that need to be displayed on the GUI.
+    * @param message The message to add.
+    */
+    public synchronized void addMessage(GUIMessage message) {
+        if (getMessageCount() == MESSAGE_COUNT) {
+            messages.remove(0);
+        }
+        messages.add(message);
+
+        freeColClient.getCanvas().repaint(0, 0, getWidth(), getHeight());
+",1.0,5.0,3.603305785123967,java,6,1,Code,Buse
+86,"private static final boolean jjCanMove_1(int hiByte, int i1, int i2, long l1, long l2)
+{
+   switch(hiByte)
+   {
+      case 0:
+         return ((jjbitVec0[i2] & l2) != 0L);
+      default : 
+         if ((jjbitVec1[i1] & l1) != 0L)
+            return true;
+         return false;
+",1.0,5.0,2.644628099173554,java,10,1,Code,Buse
+87,"    private static Date correctTimeZone(final Date date) {
+       Date ret=date;
+       if(java.util.TimeZone.getDefault().useDaylightTime()){
+            if(java.util.TimeZone.getDefault().inDaylightTime(date))
+                ret.setTime(date.getTime()+1*60*60*1000);
+        }
+        return ret;
+",1.0,5.0,2.87603305785124,java,7,1,Code,Buse
+88,"	@Override
+	public String getMessage() {
+		StringBuilder builder= new StringBuilder();
+		if (fMessage != null)
+			builder.append(fMessage);
+		builder.append(""arrays first differed at element "");
+",1.0,5.0,3.231404958677686,java,6,1,Code,Buse
+89,"    String getStateString() {
+
+        int state = getState();
+
+        switch (state) {
+
+            case DATABASE_CLOSING :
+                return ""DATABASE_CLOSING"";
+
+            case DATABASE_ONLINE :
+                return ""DATABASE_ONLINE"";
+",1.0,5.0,4.289256198347108,java,7,1,Code,Buse
+90,"    public boolean displayTileCursor(Tile tile, int canvasX, int canvasY) {
+        if (currentMode == ViewMode.VIEW_TERRAIN_MODE) {
+
+            Position selectedTilePos = gui.getSelectedTile();
+            if (selectedTilePos == null)
+                return false;
+
+            if (selectedTilePos.getX() == tile.getX() && selectedTilePos.getY() == tile.getY()) {
+                TerrainCursor cursor = gui.getCursor();
+",1.0,5.0,3.355371900826446,java,7,1,Code,Buse
+91,"private final int jjMoveStringLiteralDfa18_0(long old1, long active1, long old2, long active2)
+{
+   if (((active1 &= old1) | (active2 &= old2)) == 0L)
+      return jjStartNfa_0(16, 0L, old1, old2); 
+   try { curChar = input_stream.readChar(); }
+   catch(java.io.IOException e) {
+      jjStopStringLiteralDfa_0(17, 0L, active1, active2);
+",1.0,5.0,2.090909090909091,java,7,1,Code,Buse
+92,"    /**
+     * Get the List of all available Channels
+     * 
+     * @return All available Channels
+     */
+    public ElgatoChannel[] getAvailableChannels() {
+        ArrayList<ElgatoChannel> list = new ArrayList<ElgatoChannel>();
+
+        String res = null;
+        try {
+            res = mAppleScript.executeScript(CHANNELLIST);
+",1.0,5.0,3.363636363636364,java,5,1,Code,Buse
+93,"		private Method getParametersMethod() throws Exception {
+			for (Method each : fKlass.getMethods()) {
+				if (Modifier.isStatic(each.getModifiers())) {
+					Annotation[] annotations= each.getAnnotations();
+					for (Annotation annotation : annotations) {
+						if (annotation.annotationType() == Parameters.class)
+							return each;
+					}
+				}
+			}
+			throw new Exception(""No public static parameters method on class ""
+					+ getName());
+",1.0,5.0,2.355371900826446,java,12,1,Code,Buse
+94,"
+        Node r = x.getRight();
+
+        if (r != null) {
+            x = r;
+
+            Node l = x.getLeft();
+",1.0,5.0,4.074380165289257,java,4,1,Code,Buse
+95,"        InGameInputHandler inGameInputHandler = freeColClient.getInGameInputHandler();
+
+        freeColClient.getClient().setMessageHandler(inGameInputHandler);
+        gui.setInGame(true);
+",1.0,5.0,3.190082644628099,java,3,1,Code,Buse
+96,"    /**
+     * Applies this action.
+     * 
+     * @param e The <code>ActionEvent</code>.
+     */
+    public void actionPerformed(ActionEvent e) {
+        final Game game = freeColClient.getGame();
+        final Map map = game.getMap();
+
+        Parameters p = showParametersDialog();
+",2.0,5.0,3.809917355371901,java,4,1,Code,Buse
+97,"    public ActionMenu getButtonAction() {
+        AbstractAction action = new AbstractAction() {
+
+            public void actionPerformed(ActionEvent evt) {
+                showDialog();
+            }
+        };
+        action.putValue(Action.NAME, mLocalizer.msg(""CapturePlugin"", ""Capture Plugin""));
+        action.putValue(Action.SMALL_ICON, createImageIcon(""mimetypes"", ""video-x-generic"", 16));
+",1.0,5.0,2.909090909090909,java,8,1,Code,Buse
+98,"			Description description= Description.createSuiteDescription(name);
+			int n= ts.testCount();
+			for (int i= 0; i < n; i++)
+				description.addChild(makeDescription(ts.testAt(i)));
+",1.0,5.0,3.008264462809917,java,4,1,Code,Buse
+99,"
+        if (expression.exprType != VALUE && expression.exprType != COLUMN
+                && expression.exprType != FUNCTION
+                && expression.exprType != ALTERNATIVE
+                && expression.exprType != CASEWHEN
+                && expression.exprType != CONVERT) {
+            StringBuffer temp = new StringBuffer();
+
+            ddl = temp.append('(').append(ddl).append(')').toString();
+        }
+
+        return ddl;
+",1.0,5.0,2.958677685950413,java,9,1,Code,Buse
+100,"    private synchronized void purgeOldMessagesFromMessagesToIgnore(int thisTurn) {
+        List<String> keysToRemove = new ArrayList<String>();
+        for (Entry<String, Integer> entry : messagesToIgnore.entrySet()) {
+            if (entry.getValue().intValue() < thisTurn - 1) {
+                if (logger.isLoggable(Level.FINER)) {
+                    logger.finer(""Removing old model message with key "" + entry.getKey() + "" from ignored messages."");
+                }
+                keysToRemove.add(entry.getKey());
+",1.0,5.0,2.1322314049586777,java,8,1,Code,Buse

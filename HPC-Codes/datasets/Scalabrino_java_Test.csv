@@ -1,0 +1,2133 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+12,"public void testFailure() {
+        String expected = expected(new String[]{"".F"", ""Time: 0"", ""Failures here"", """", ""FAILURES!!!"", ""Tests run: 1,  Failures: 1,  Errors: 0"", """"});
+        ResultPrinter printer = new TestResultPrinter(new PrintStream(output)) {
+            @Override
+            public void printFailures(TestResult result) {
+                getWriter().println(""Failures here"");
+            }
+        };
+        runner.setPrinter(printer);
+        TestSuite suite = new TestSuite();
+        suite.addTest(new TestCase() {
+            @Override
+            public void runTest() {
+                throw new AssertionFailedError();
+            }
+        });
+        runner.doRun(suite);
+        assertEquals(expected, output.toString());
+    }",2.0,5.0,3.333333333333333,java,19,2,Test,Scalabrino
+17,"@Test
+	public void testHiLoAlgorithm() {
+		session = (SessionImpl) sessionFactory.openSession();
+		((Session)session).beginTransaction();
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		// initially sequence should be uninitialized
+		assertEquals( 0L, extractSequenceValue( (session) ) );
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		// historically the hilo generators skipped the initial block of values;
+		// 		so the first generated id value is maxlo + 1, here be 4
+		Long generatedValue = (Long) generator.generate( session, null );
+		assertEquals( 1L, generatedValue.longValue() );
+		// which should also perform the first read on the sequence which should set it to its ""start with"" value (1)
+		assertEquals( 1L, extractSequenceValue( (session) ) );
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		generatedValue = (Long) generator.generate( session, null );
+		assertEquals( 2L, generatedValue.longValue() );
+		assertEquals( 2L, extractSequenceValue( (session) ) );
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		generatedValue = (Long) generator.generate( session, null );
+		assertEquals( 3L, generatedValue.longValue() );
+		assertEquals( 3L, extractSequenceValue( (session) ) );
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		generatedValue = (Long) generator.generate( session, null );
+		assertEquals( 4L, generatedValue.longValue() );
+		assertEquals( 4L, extractSequenceValue( (session) ) );
+
+		// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+		generatedValue = (Long) generator.generate( session, null );
+		assertEquals( 5L, generatedValue.longValue() );
+		assertEquals( 5L, extractSequenceValue( (session) ) );
+
+		((Session)session).getTransaction().commit();
+		((Session)session).close();
+	}",1.0,5.0,3.6666666666666665,java,23,1,Test,Scalabrino
+23,"@Test
+	@TestForIssue(jiraKey = ""HHH-8007"")
+	public void testGetLimitStringSelectingMultipleColumnsFromSeveralTables() {
+		final String query = ""select t1.*, t2.* from tab1 t1, tab2 t2 where t1.ref = t2.ref order by t1.id desc"";
+
+		assertEquals(
+				""WITH query AS (SELECT inner_query.*, ROW_NUMBER() OVER (ORDER BY CURRENT_TIMESTAMP) as __hibernate_row_nr__ FROM ( "" +
+						""select TOP(?) t1.*, t2.* from tab1 t1, tab2 t2 where t1.ref = t2.ref order by t1.id desc ) inner_query ) "" +
+						""SELECT * FROM query WHERE __hibernate_row_nr__ >= ? AND __hibernate_row_nr__ < ?"",
+				dialect.buildLimitHandler( query, toRowSelection( 1, 3 ) ).getProcessedSql()
+		);
+	}",2.0,5.0,3.2222222222222223,java,11,1,Test,Scalabrino
+24,"@Test
+	public void testInsertLimitWithForUpdateAndWithClauses() {
+		final int limit = 50;
+		final int offset = 200;
+		final String input = ""select c11 as col1, c12 as col2, c13 as col13 from t1 where flight_id between 'AA1111' and 'AA1112' for update of c11,c13 with rr"";
+		final String expected = ""select c11 as col1, c12 as col2, c13 as col13 from t1 where flight_id between 'AA1111' and 'AA1112' offset "" + offset
+				+ "" rows fetch next "" + limit + "" rows only for update of c11,c13 with rr"";
+
+		final String actual = new LocalDerbyDialect().getLimitString( input, offset, limit );
+		assertEquals( expected, actual );
+	}",2.0,5.0,3.6666666666666665,java,10,1,Test,Scalabrino
+26,"@Test
+	public void testSqlTrimFunction() {
+		String fragment = ""trim( col )"";
+		String template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim("" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( both from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(both from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( leading from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(leading from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( TRAILING from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(TRAILING from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( 'b' from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim('b' from "" + Template.TEMPLATE + "".col)"", template );
+
+		fragment = ""trim( both 'b' from col )"";
+		template = Template.renderWhereStringTemplate( fragment, Template.TEMPLATE, DIALECT, FUNCTION_REGISTRY );
+		assertEquals( ""trim(both 'b' from "" + Template.TEMPLATE + "".col)"", template );
+	}",1.0,5.0,3.2222222222222223,java,24,1,Test,Scalabrino
+35,"@Test
+	public void testProperties() throws Exception {
+		final Properties props = new Properties();
+
+		props.put(""rpt.1.hibernate.dialect"", ""org.hibernate.dialect.DerbyDialect"");
+		props.put(""rpt.2.hibernate.connection.driver_class"", ""org.apache.derby.jdbc.ClientDriver"");
+		props.put(""rpt.3.hibernate.connection.url"", ""jdbc:derby://localhost:1527/db/reports.db"");
+		props.put(""rpt.4.hibernate.connection.username"", ""sa"");
+		props.put(""rpt.5.hibernate.connection.password_enc"", ""76f271db3661fd50082e68d4b953fbee"");
+		props.put(""rpt.6.hibernate.connection.password_enc"", ""76f271db3661fd50082e68d4b953fbee"");
+		props.put(""hibernate.connection.create"", ""true"");
+
+		final Properties outputProps = ConnectionProviderInitiator.getConnectionProperties( props );
+		Assert.assertEquals( 1, outputProps.size() );
+		Assert.assertEquals( ""true"", outputProps.get( ""create"" ) );
+	}",2.0,5.0,4.222222222222222,java,14,1,Test,Scalabrino
+53,"/**
+     * Verifies that listeners added with addFirstListener() while tests are run concurrently are
+     * notified about test failures.
+     */
+    @Test
+    public void reportConcurrentFailuresAfterAddFirstListener() throws Exception {
+        new AbstractConcurrentFailuresTest() {
+            @Override
+            protected void addListener(ExaminedListener listener) {
+                fNotifier.addFirstListener(listener);
+            }
+        }.test();
+    }",3.0,5.0,4.222222222222222,java,9,2,Test,Scalabrino
+56,"@Test
+	public void testBasicHiLoOptimizerUsage() {
+		int increment = 10;
+		Long next;
+
+		// test historic sequence behavior, where the initial values start at 1...
+		SourceMock sequence = new SourceMock( 1 );
+		Optimizer optimizer = buildHiloOptimizer( -1, increment );
+		for ( int i = 1; i <= increment; i++ ) {
+			next = ( Long ) optimizer.generate( sequence );
+			assertEquals( i, next.intValue() );
+		}
+		assertEquals( 1, sequence.getTimesCalled() ); // once to initialze state
+		assertEquals( 1, sequence.getCurrentValue() );
+		// force a ""clock over""
+		next = ( Long ) optimizer.generate( sequence );
+		assertEquals( 11, next.intValue() );
+		assertEquals( 2, sequence.getTimesCalled() );
+		assertEquals( 2, sequence.getCurrentValue() );
+
+		// test historic table behavior, where the initial values started at 0 (we now force 1 to be the first used id value)
+		sequence = new SourceMock( 0 );
+		optimizer = buildHiloOptimizer( -1, increment );
+		for ( int i = 1; i <= increment; i++ ) {
+			next = ( Long ) optimizer.generate( sequence );
+			assertEquals( i, next.intValue() );
+		}
+		assertEquals( 2, sequence.getTimesCalled() ); // here have have an extra call to get to 1 initially
+		assertEquals( 1, sequence.getCurrentValue() );
+		// force a ""clock over""
+		next = ( Long ) optimizer.generate( sequence );
+		assertEquals( 11, next.intValue() );
+		assertEquals( 3, sequence.getTimesCalled() );
+		assertEquals( 2, sequence.getCurrentValue() );
+	}",2.0,5.0,3.333333333333333,java,29,3,Test,Scalabrino
+57,"/**
+	 * Test default optimizer selection for sequence backed generators
+	 * based on the configured increment size; both in the case of the
+	 * dialect supporting pooled sequences (pooled) and not (hilo)
+	 */
+	@Test
+	public void testDefaultOptimizerBasedOnIncrementBackedBySequence() {
+		Properties props = buildGeneratorPropertiesBase();
+		props.setProperty( SequenceStyleGenerator.INCREMENT_PARAM, ""10"" );
+
+		// for dialects which do not support pooled sequences, we default to pooled+table
+		Dialect dialect = new SequenceDialect();
+		SequenceStyleGenerator generator = new SequenceStyleGenerator();
+		generator.configure( StandardBasicTypes.LONG, props, dialect );
+		assertClassAssignability( TableStructure.class, generator.getDatabaseStructure().getClass() );
+		assertClassAssignability( PooledOptimizer.class, generator.getOptimizer().getClass() );
+		assertEquals( SequenceStyleGenerator.DEF_SEQUENCE_NAME, generator.getDatabaseStructure().getName() );
+
+		// for dialects which do support pooled sequences, we default to pooled+sequence
+		dialect = new PooledSequenceDialect();
+		generator = new SequenceStyleGenerator();
+		generator.configure( StandardBasicTypes.LONG, props, dialect );
+		assertClassAssignability( SequenceStructure.class, generator.getDatabaseStructure().getClass() );
+		assertClassAssignability( PooledOptimizer.class, generator.getOptimizer().getClass() );
+		assertEquals( SequenceStyleGenerator.DEF_SEQUENCE_NAME, generator.getDatabaseStructure().getName() );
+	}",2.0,5.0,3.555555555555556,java,17,1,Test,Scalabrino
+68,"@Test
+	public void testQueryCollectionOfValues() throws Exception {
+		Session s = openSession();
+		s.beginTransaction();
+		Baz baz = new Baz();
+		baz.setDefaults();
+		s.save(baz);
+		Glarch g = new Glarch();
+		Serializable gid = s.save(g);
+
+		if ( !(getDialect() instanceof MySQLDialect) && !(getDialect() instanceof HSQLDialect) /*&& !(dialect instanceof MckoiDialect)*/ && !(getDialect() instanceof SAPDBDialect) && !(getDialect() instanceof PointbaseDialect) && !(getDialect() instanceof TimesTenDialect) ) {
+			s.createFilter( baz.getFooArray(), ""where size(this.bytes) > 0"" ).list();
+			s.createFilter( baz.getFooArray(), ""where 0 in elements(this.bytes)"" ).list();
+		}
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.beginTransaction();
+		s.createQuery( ""from Baz baz join baz.fooSet foo join foo.foo.foo foo2 where foo2.string = 'foo'"" ).list();
+		s.createQuery( ""from Baz baz join baz.fooArray foo join foo.foo.foo foo2 where foo2.string = 'foo'"" ).list();
+		s.createQuery( ""from Baz baz join baz.stringDateMap date where index(date) = 'foo'"" ).list();
+		s.createQuery( ""from Baz baz join baz.topGlarchez g where index(g) = 'A'"" ).list();
+		s.createQuery( ""select index(g) from Baz baz join baz.topGlarchez g"" ).list();
+
+		assertTrue( s.createQuery( ""from Baz baz left join baz.stringSet"" ).list().size()==3 );
+		baz = (Baz) s.createQuery( ""from Baz baz join baz.stringSet str where str='foo'"" ).list().get(0);
+		assertTrue( !Hibernate.isInitialized( baz.getStringSet() ) );
+		baz = (Baz) s.createQuery( ""from Baz baz left join fetch baz.stringSet"" ).list().get(0);
+		assertTrue( Hibernate.isInitialized( baz.getStringSet() ) );
+		assertTrue( s.createQuery( ""from Baz baz join baz.stringSet string where string='foo'"" ).list().size()==1 );
+		assertTrue( s.createQuery( ""from Baz baz inner join baz.components comp where comp.name='foo'"" ).list().size()==1 );
+		//List bss = s.find(""select baz, ss from Baz baz inner join baz.stringSet ss"");
+		s.createQuery( ""from Glarch g inner join g.fooComponents comp where comp.fee is not null"" ).list();
+		s.createQuery( ""from Glarch g inner join g.fooComponents comp join comp.fee fee where fee.count > 0"" ).list();
+		s.createQuery( ""from Glarch g inner join g.fooComponents comp where comp.fee.count is not null"" ).list();
+
+		s.delete(baz);
+		s.delete( s.get(Glarch.class, gid) );
+		s.getTransaction().commit();
+		s.close();
+	}",2.0,5.0,2.888888888888889,java,37,6,Test,Scalabrino
+69,"@SkipForDialect(value = AbstractHANADialect.class, comment = ""HANA currently requires specifying table name by 'FOR UPDATE of t1.c1' if there are more than one tables/views/subqueries in the FROM clause"")
+	@Test
+	public void testRefresh() throws Exception {
+		final Session s = openSession();
+		s.beginTransaction();
+		Foo foo = new Foo();
+		s.save( foo );
+		s.flush();
+		s.doWork(
+				new AbstractWork() {
+					@Override
+					public void execute(Connection connection) throws SQLException {
+						final String sql = ""update "" + getDialect().openQuote() + ""foos"" + getDialect().closeQuote() + "" set long_ = -3"";
+						Statement st = connection.createStatement();
+						st.executeUpdate( sql );
+					}
+				}
+		);
+		s.refresh(foo);
+		assertEquals( Long.valueOf( -3l ), foo.getLong() );
+		assertEquals( LockMode.READ, s.getCurrentLockMode( foo ) );
+		s.refresh(foo, LockMode.UPGRADE);
+		if ( getDialect().supportsOuterJoinForUpdate() ) {
+			assertEquals( LockMode.UPGRADE, s.getCurrentLockMode( foo ) );
+		}
+		s.delete(foo);
+		s.getTransaction().commit();
+		s.close();
+	}",2.0,5.0,3.0,java,29,1,Test,Scalabrino
+71,"@Test
+	@SkipForDialect( { HSQLDialect.class, PostgreSQL81Dialect.class, PostgreSQLDialect.class } )
+	public void testEscapedJDBC() throws HibernateException, SQLException {
+		Session session = openSession();
+		session.beginTransaction();
+		for ( Object entity : session.createQuery( ""from A"" ).list() ) {
+			session.delete( entity );
+		}
+		A savedA = new A();
+		savedA.setName(""Max"");
+		session.save(savedA);
+
+		B savedB = new B();
+		session.save(savedB);
+		session.flush();
+
+		int count = session.createQuery(""from A"").list().size();
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+
+		Query query;
+		if( getDialect() instanceof TimesTenDialect) {
+            // TimesTen does not permit general expressions (like UPPER) in the second part of a LIKE expression,
+            // so we execute a similar test 
+            query = session.createSQLQuery(""select identifier_column as {a.id}, clazz_discriminata as {a.class}, count_ as {a.count}, name as {a.name} from TA where {fn ucase(name)} like 'MAX'"" )
+					.addEntity( ""a"", A.class );
+        }
+		else {
+            query = session.createSQLQuery( ""select identifier_column as {a.id}, clazz_discriminata as {a.class}, count_ as {a.count}, name as {a.name} from TA where {fn ucase(name)} like {fn ucase('max')}"" )
+					.addEntity( ""a"", A.class );
+        }
+		List list = query.list();
+
+		assertNotNull(list);
+		assertEquals(1, list.size());
+		session.getTransaction().commit();
+		session.close();
+	}",1.0,5.0,3.555555555555556,java,34,2,Test,Scalabrino
+72,"@Test
+	@TestForIssue( jiraKey = ""HHH-21"" )
+    public void testCompositeIdId() throws HibernateException, SQLException {
+        Session s = openSession();
+		s.beginTransaction();
+        CompositeIdId id = new CompositeIdId();
+        id.setName(""Max"");
+        id.setSystem(""c64"");
+        id.setId(""games"");
+        s.save(id);
+		s.getTransaction().commit();
+        s.close();
+
+        s = openSession();
+		s.beginTransaction();
+        // having a composite id with one property named id works since the map used by sqlloader to map names to properties handles it.
+		String sql = ""select system as {c.system}, id as {c.id}, name as {c.name}, foo as {c.composite.foo}, bar as {c.composite.bar} from CompositeIdId where system=? and id=?"";
+		SQLQuery query = s.createSQLQuery( sql ).addEntity( ""c"", CompositeIdId.class );
+        query.setString(0, ""c64"");
+        query.setString(1, ""games"");
+
+        CompositeIdId id2 = (CompositeIdId) query.uniqueResult();
+        check(id, id2);
+
+		s.getTransaction().commit();
+        s.close();
+
+        s = openSession();
+		s.beginTransaction();
+        CompositeIdId useForGet = new CompositeIdId();
+        useForGet.setSystem(""c64"");
+        useForGet.setId(""games"");
+        // this doesn't work since the verification does not take column span into respect!
+        CompositeIdId getted = (CompositeIdId) s.get(CompositeIdId.class, useForGet);
+        check(id,getted);
+		s.getTransaction().commit();
+        s.close();
+    }",1.0,5.0,3.2222222222222223,java,32,1,Test,Scalabrino
+75,"@Test
+	public void testSerializationFailsOnAfterStatementAggressiveReleaseWithOpenResources() throws Throwable {
+		prepare();
+		Session s = getSessionUnderTest();
+
+		Silly silly = new Silly( ""silly"" );
+		s.save( silly );
+
+		// this should cause the CM to obtain a connection, and then release it
+		s.flush();
+
+		// both scroll() and iterate() cause batching to hold on
+		// to resources, which should make aggressive-release not release
+		// the connection (and thus cause serialization to fail)
+		ScrollableResults sr = s.createQuery( ""from Silly"" ).scroll();
+
+		try {
+			SerializationHelper.serialize( s );
+			fail( ""Serialization allowed on connected session; or aggressive release released connection with open resources"" );
+		}
+		catch( IllegalStateException e ) {
+			// expected behavior
+		}
+
+		// getting the first row only because SybaseASE15Dialect throws NullPointerException
+		// if data is not read before closing the ResultSet
+		sr.next();
+
+		// Closing the ScrollableResults does currently force batching to
+		// aggressively release the connection
+		sr.close();
+		SerializationHelper.serialize( s );
+
+		s.delete( silly );
+		s.flush();
+
+		release( s );
+		done();
+	}",2.0,5.0,3.888888888888889,java,22,2,Test,Scalabrino
+77,"@Test
+	@TestForIssue( jiraKey = ""HHH-2045"" )
+	@RequiresDialect( H2Dialect.class )
+	public void testEmptyInList() {
+		Session session = openSession();
+		session.beginTransaction();
+		Human human = new Human();
+		human.setName( new Name( ""Lukasz"", null, ""Antoniak"" ) );
+		human.setNickName( ""NONE"" );
+		session.save( human );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		List results = session.createQuery( ""from Human h where h.nickName in ()"" ).list();
+		assertEquals( 0, results.size() );
+		session.getTransaction().commit();
+		session.close();
+
+		session = openSession();
+		session.beginTransaction();
+		session.delete( human );
+		session.getTransaction().commit();
+		session.close();
+	}",4.0,5.0,4.444444444444445,java,24,1,Test,Scalabrino
+78,"@Test
+	@TestForIssue( jiraKey = ""HHH-2257"" )
+	public void testImplicitJoinsInDifferentClauses() {
+		// both the classic and ast translators output the same syntactically valid sql
+		// for all of these cases; the issue is that shallow (iterate) and
+		// non-shallow (list/scroll) queries return different results because the
+		// shallow skips the inner join which ""weeds out"" results from the non-shallow queries.
+		// The results were initially different depending upon the clause(s) in which the
+		// implicit join occurred
+		Session s = openSession();
+		s.beginTransaction();
+		SimpleEntityWithAssociation owner = new SimpleEntityWithAssociation( ""owner"" );
+		SimpleAssociatedEntity e1 = new SimpleAssociatedEntity( ""thing one"", owner );
+		SimpleAssociatedEntity e2 = new SimpleAssociatedEntity( ""thing two"" );
+		s.save( e1 );
+		s.save( e2 );
+		s.save( owner );
+		s.getTransaction().commit();
+		s.close();
+
+		checkCounts( ""select e.owner from SimpleAssociatedEntity e"", 1, ""implicit-join in select clause"" );
+		checkCounts( ""select e.id, e.owner from SimpleAssociatedEntity e"", 1, ""implicit-join in select clause"" );
+
+		// resolved to a ""id short cut"" when part of the order by clause -> no inner join = no weeding out...
+		checkCounts( ""from SimpleAssociatedEntity e order by e.owner"", 2, ""implicit-join in order-by clause"" );
+		// resolved to a ""id short cut"" when part of the group by clause -> no inner join = no weeding out...
+		checkCounts( ""select e.owner.id, count(*) from SimpleAssociatedEntity e group by e.owner"", 2, ""implicit-join in select and group-by clauses"" );
+
+	 	s = openSession();
+		s.beginTransaction();
+		s.delete( e1 );
+		s.delete( e2 );
+		s.delete( owner );
+		s.getTransaction().commit();
+		s.close();
+	}",3.0,5.0,3.7777777777777777,java,25,1,Test,Scalabrino
+79,"@Test
+	@TestForIssue( jiraKey = ""HHH-1631"" )
+	public void testSubclassOrSuperclassPropertyReferenceInJoinedSubclass() {
+		// this is a long standing bug in Hibernate; see HHH-1631 for details and history
+		//
+		// (1) pregnant is defined as a property of the class (Mammal) itself
+		// (2) description is defined as a property of the superclass (Animal)
+		// (3) name is defined as a property of a particular subclass (Human)
+
+		new SyntaxChecker( ""from Zoo z join z.mammals as m where m.name.first = 'John'"" ).checkIterate();
+
+		new SyntaxChecker( ""from Zoo z join z.mammals as m where m.pregnant = false"" ).checkAll();
+		new SyntaxChecker( ""select m.pregnant from Zoo z join z.mammals as m where m.pregnant = false"" ).checkAll();
+
+		new SyntaxChecker( ""from Zoo z join z.mammals as m where m.description = 'tabby'"" ).checkAll();
+		new SyntaxChecker( ""select m.description from Zoo z join z.mammals as m where m.description = 'tabby'"" ).checkAll();
+
+		new SyntaxChecker( ""from Zoo z join z.mammals as m where m.name.first = 'John'"" ).checkAll();
+		new SyntaxChecker( ""select m.name from Zoo z join z.mammals as m where m.name.first = 'John'"" ).checkAll();
+
+		new SyntaxChecker( ""select m.pregnant from Zoo z join z.mammals as m"" ).checkAll();
+		new SyntaxChecker( ""select m.description from Zoo z join z.mammals as m"" ).checkAll();
+		new SyntaxChecker( ""select m.name from Zoo z join z.mammals as m"" ).checkAll();
+
+		new SyntaxChecker( ""from DomesticAnimal da join da.owner as o where o.nickName = 'Gavin'"" ).checkAll();
+		new SyntaxChecker( ""select da.father from DomesticAnimal da join da.owner as o where o.nickName = 'Gavin'"" ).checkAll();
+		new SyntaxChecker( ""select da.father from DomesticAnimal da where da.owner.nickName = 'Gavin'"" ).checkAll();
+	}",3.0,5.0,4.333333333333333,java,17,1,Test,Scalabrino
+80,"@SuppressWarnings( {""unchecked""})
+	@Test
+	public void testAnyMappingReference() {
+		Session s = openSession();
+		s.beginTransaction();
+
+		PropertyValue redValue = new StringPropertyValue( ""red"" );
+		PropertyValue loneliestNumberValue = new IntegerPropertyValue( 1 );
+
+		Long id;
+		PropertySet ps = new PropertySet( ""my properties"" );
+		ps.setSomeSpecificProperty( redValue );
+		ps.getGeneralProperties().put( ""the loneliest number"", loneliestNumberValue );
+		ps.getGeneralProperties().put( ""i like"", new StringPropertyValue( ""pina coladas"" ) );
+		ps.getGeneralProperties().put( ""i also like"", new StringPropertyValue( ""getting caught in the rain"" ) );
+		s.save( ps );
+
+		s.getTransaction().commit();
+		id = ps.getId();
+		s.clear();
+		s.beginTransaction();
+
+		// TODO : setEntity() currently will not work here, but that would be *very* nice
+		// does not work because the corresponding EntityType is then used as the ""bind type"" rather
+		// than the ""discovered"" AnyType...
+		s.createQuery( ""from PropertySet p where p.someSpecificProperty = :ssp"" ).setParameter( ""ssp"", redValue ).list();
+
+		s.createQuery( ""from PropertySet p where p.someSpecificProperty.id is not null"" ).list();
+
+		s.createQuery( ""from PropertySet p join p.generalProperties gp where gp.id is not null"" ).list();
+
+		s.delete( s.load( PropertySet.class, id ) );
+
+		s.getTransaction().commit();
+		s.close();
+	}",2.0,5.0,3.6666666666666665,java,25,1,Test,Scalabrino
+81,"@Test
+	public void testFetchInSubqueryFails() {
+		Session s = openSession();
+		try {
+			s.createQuery( ""from Animal a where a.mother in (select m from Animal a1 inner join a1.mother as m join fetch m.mother)"" ).list();
+			fail( ""fetch join allowed in subquery"" );
+		}
+		catch( QueryException expected ) {
+			// expected behavior
+		}
+		s.close();
+	}",3.0,5.0,4.333333333333333,java,11,2,Test,Scalabrino
+82,"@Test
+	@TestForIssue( jiraKey = ""HHH-429"" )
+	@SuppressWarnings( {""unchecked""})
+	public void testSuperclassPropertyReferenceAfterCollectionIndexedAccess() {
+		// note: simply performing syntax checking in the db
+		Session s = openSession();
+		s.beginTransaction();
+		Mammal tiger = new Mammal();
+		tiger.setDescription( ""Tiger"" );
+		s.persist( tiger );
+		Mammal mother = new Mammal();
+		mother.setDescription( ""Tiger's mother"" );
+		mother.setBodyWeight( 4.0f );
+		mother.addOffspring( tiger );
+		s.persist( mother );
+		Zoo zoo = new Zoo();
+		zoo.setName( ""Austin Zoo"" );
+		zoo.setMammals( new HashMap() );
+		zoo.getMammals().put( ""tiger"", tiger );
+		s.persist( zoo );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.beginTransaction();
+		List results = s.createQuery( ""from Zoo zoo where zoo.mammals['tiger'].mother.bodyWeight > 3.0f"" ).list();
+		assertEquals( 1, results.size() );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.beginTransaction();
+		s.delete( tiger );
+		s.delete( mother );
+		s.delete( zoo );
+		s.getTransaction().commit();
+		s.close();
+	}",2.0,5.0,3.7777777777777777,java,35,1,Test,Scalabrino
+83,"@Test
+	@SuppressWarnings( {""UnusedAssignment"", ""UnusedDeclaration""})
+	public void testSelectExpressions() {
+		createTestBaseData();
+		Session session = openSession();
+		Transaction txn = session.beginTransaction();
+		Human h = new Human();
+		h.setName( new Name( ""Gavin"", 'A', ""King"" ) );
+		h.setNickName(""Oney"");
+		h.setBodyWeight( 1.0f );
+		session.persist( h );
+		List results = session.createQuery(""select 'found', lower(h.name.first) from Human h where lower(h.name.first) = 'gavin'"").list();
+		results = session.createQuery(""select 'found', lower(h.name.first) from Human h where concat(h.name.first, ' ', h.name.initial, ' ', h.name.last) = 'Gavin A King'"").list();
+		results = session.createQuery(""select 'found', lower(h.name.first) from Human h where h.name.first||' '||h.name.initial||' '||h.name.last = 'Gavin A King'"").list();
+		results = session.createQuery(""select a.bodyWeight + m.bodyWeight from Animal a join a.mother m"").list();
+		results = session.createQuery(""select 2.0 * (a.bodyWeight + m.bodyWeight) from Animal a join a.mother m"").list();
+		results = session.createQuery(""select sum(a.bodyWeight + m.bodyWeight) from Animal a join a.mother m"").list();
+		results = session.createQuery(""select sum(a.mother.bodyWeight * 2.0) from Animal a"").list();
+		results = session.createQuery(""select concat(h.name.first, ' ', h.name.initial, ' ', h.name.last) from Human h"").list();
+		results = session.createQuery(""select h.name.first||' '||h.name.initial||' '||h.name.last from Human h"").list();
+		results = session.createQuery(""select nickName from Human"").list();
+		results = session.createQuery(""select lower(nickName) from Human"").list();
+		results = session.createQuery(""select abs(bodyWeight*-1) from Human"").list();
+		results = session.createQuery(""select upper(h.name.first||' ('||h.nickName||')') from Human h"").list();
+		results = session.createQuery(""select abs(a.bodyWeight-:param) from Animal a"").setParameter(""param"", new Float(2.0)).list();
+		results = session.createQuery(""select abs(:param - a.bodyWeight) from Animal a"").setParameter(""param"", new Float(2.0)).list();
+		results = session.createQuery(""select lower(upper('foo')) from Animal"").list();
+		results = session.createQuery(""select lower(upper('foo') || upper('bar')) from Animal"").list();
+		results = session.createQuery(""select sum(abs(bodyWeight - 1.0) * abs(length('ffobar')-3)) from Animal"").list();
+		session.delete(h);
+		txn.commit();
+		session.close();
+		destroyTestBaseData();
+	}",2.0,5.0,3.4444444444444446,java,34,1,Test,Scalabrino
+85,"@Test public void testOtherSyntax() throws Exception {
+		parse( ""select bar from org.hibernate.test.Bar bar order by ((bar.x - :valueX)*(bar.x - :valueX))"" );
+		parse( ""from bar in class org.hibernate.test.Bar, foo in elements(bar.baz.fooSet)"" );
+		parse( ""from one in class org.hibernate.test.One, many in elements(one.manies) where one.id = 1 and many.id = 1"" );
+		parse( ""from org.hibernate.test.Inner _inner join _inner.middles middle"" );
+		parse( ""FROM m IN CLASS org.hibernate.test.Master WHERE NOT EXISTS ( FROM d IN elements(m.details) WHERE NOT d.i=5 )"" );
+		parse( ""FROM m IN CLASS org.hibernate.test.Master WHERE NOT 5 IN ( SELECT d.i FROM d IN elements(m.details) )"" );
+		parse( ""SELECT m FROM m IN CLASS org.hibernate.test.Master, d IN elements(m.details) WHERE d.i=5"" );
+		parse( ""SELECT m FROM m IN CLASS org.hibernate.test.Master, d IN elements(m.details) WHERE d.i=5"" );
+		parse( ""SELECT m.id FROM m IN CLASS org.hibernate.test.Master, d IN elements(m.details) WHERE d.i=5"" );
+		// I'm not sure about these... [jsd]
+//        parse(""select bar.string, foo.string from bar in class org.hibernate.test.Bar inner join bar.baz as baz inner join elements(baz.fooSet) as foo where baz.name = 'name'"");
+//        parse(""select bar.string, foo.string from bar in class org.hibernate.test.Bar, bar.baz as baz, elements(baz.fooSet) as foo where baz.name = 'name'"");
+//        parse(""select count(*) where this.amount>-1 and this.name is null"");
+//        parse(""from sm in class org.hibernate.test.SubMulti where exists sm.children.elements"");
+	}",1.0,5.0,3.888888888888889,java,11,1,Test,Scalabrino
+86,"@Test public void testPathologicalKeywordAsIdentifier() throws Exception {
+		// Super evil badness... a legitimate keyword!
+		parse( ""from Order order"" );
+		//parse( ""from Order order join order.group"" );
+		parse( ""from X x order by x.group.by.from"" );
+		parse( ""from Order x order by x.order.group.by.from"" );
+		parse( ""select order.id from Order order"" );
+		parse( ""select order from Order order"" );
+		parse( ""from Order order where order.group.by.from is not null"" );
+		parse( ""from Order order order by order.group.by.from"" );
+		// Okay, now this is getting silly.
+		parse( ""from Group as group group by group.by.from"" );
+	}",2.0,5.0,4.0,java,10,1,Test,Scalabrino
+87,"@Test public void testHHH1780() throws Exception {
+        // verifies the tree contains a NOT->EXISTS subtree
+        class Verifier {
+            public boolean verify(AST root) {
+                Stack<AST> queue = new Stack<AST>();
+                queue.push( root );
+                while ( !queue.isEmpty() ) {
+                    AST parent = queue.pop();
+                    AST child = parent.getFirstChild();
+                    while ( child != null ) {
+                        if ( parent.getType() == HqlTokenTypes.NOT &&
+                                child.getType() == HqlTokenTypes.EXISTS ) {
+                            return true;
+                        }
+                        queue.push( child );
+                        child = child.getNextSibling();
+                    }
+                }
+                return false;
+            }
+        }
+
+        // test inversion of AND
+        AST ast = doParse(
+                ""from Person p where not ( p.name is null and exists(select a.id from Address a where a.id=p.id))"",
+                false
+        );
+
+        assertTrue( new Verifier().verify( ast ) );
+
+        // test inversion of OR
+        ast = doParse(
+                ""from Person p where not ( p.name is null or exists(select a.id from Address a where a.id=p.id))"",
+                false
+        );
+
+        assertTrue( new Verifier().verify( ast ) );
+    }",1.0,5.0,3.2222222222222223,java,31,6,Test,Scalabrino
+88,"@Test
+	public void testDateTimeArithmeticReturnTypesAndParameterGuessing() {
+		QueryTranslatorImpl translator = createNewQueryTranslator( ""select o.orderDate - o.orderDate from Order o"" );
+		assertEquals( ""incorrect return type count"", 1, translator.getReturnTypes().length );
+		assertEquals( ""incorrect return type"", DoubleType.INSTANCE, translator.getReturnTypes()[0] );
+		translator = createNewQueryTranslator( ""select o.orderDate + 2 from Order o"" );
+		assertEquals( ""incorrect return type count"", 1, translator.getReturnTypes().length );
+		assertEquals( ""incorrect return type"", CalendarDateType.INSTANCE, translator.getReturnTypes()[0] );
+		translator = createNewQueryTranslator( ""select o.orderDate -2 from Order o"" );
+		assertEquals( ""incorrect return type count"", 1, translator.getReturnTypes().length );
+		assertEquals( ""incorrect return type"", CalendarDateType.INSTANCE, translator.getReturnTypes()[0] );
+
+		translator = createNewQueryTranslator( ""from Order o where o.orderDate > ?"" );
+		assertEquals( ""incorrect expected param type"", CalendarDateType.INSTANCE, translator.getParameterTranslations().getOrdinalParameterExpectedType( 1 ) );
+
+		translator = createNewQueryTranslator( ""select o.orderDate + ? from Order o"" );
+		assertEquals( ""incorrect return type count"", 1, translator.getReturnTypes().length );
+		assertEquals( ""incorrect return type"", CalendarDateType.INSTANCE, translator.getReturnTypes()[0] );
+		assertEquals( ""incorrect expected param type"", DoubleType.INSTANCE, translator.getParameterTranslations().getOrdinalParameterExpectedType( 1 ) );
+
+	}",2.0,5.0,3.6666666666666665,java,18,1,Test,Scalabrino
+89,"@Test
+	public void testExpressionWithParamInFunction() {
+		assertTranslation(""from Animal a where abs(a.bodyWeight-:param) < 2.0"");
+		assertTranslation(""from Animal a where abs(:param - a.bodyWeight) < 2.0"");
+		assertTranslation(""from Animal where abs(:x - :y) < 2.0"");
+		assertTranslation(""from Animal where lower(upper(:foo)) like 'f%'"");
+		if ( ! ( getDialect() instanceof SybaseDialect ) &&  ! ( getDialect() instanceof Sybase11Dialect ) &&  ! ( getDialect() instanceof SybaseASE15Dialect ) && ! ( getDialect() instanceof SQLServerDialect ) ) {
+			// Transact-SQL dialects (except SybaseAnywhereDialect) map the length function -> len; 
+			// classic translator does not consider that *when nested*;
+			// SybaseAnywhereDialect supports the length function
+
+			assertTranslation(""from Animal a where abs(abs(a.bodyWeight - 1.0 + :param) * abs(length('ffobar')-3)) = 3.0"");
+		}
+		if ( !( getDialect() instanceof MySQLDialect ) && ! ( getDialect() instanceof SybaseDialect ) && ! ( getDialect() instanceof Sybase11Dialect ) && !( getDialect() instanceof SybaseASE15Dialect ) && ! ( getDialect() instanceof SybaseAnywhereDialect ) && ! ( getDialect() instanceof SQLServerDialect ) ) {
+			assertTranslation(""from Animal where lower(upper('foo') || upper(:bar)) like 'f%'"");
+		}
+		if ( getDialect() instanceof PostgreSQLDialect || getDialect() instanceof PostgreSQL81Dialect ) {
+			return;
+		}
+		if ( getDialect() instanceof AbstractHANADialect ) {
+			// HANA returns
+			// ...al0_7_.mammal where [abs(cast(1 as float(19))-cast(? as float(19)))=1.0]
+			return;
+		}
+		assertTranslation(""from Animal where abs(cast(1 as float) - cast(:param as float)) = 1.0"");
+	}",2.0,4.0,2.888888888888889,java,20,14,Test,Scalabrino
+90,"@Test
+    public void testHHH6635() throws Exception {
+        MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+        Set<ObjectName> set = mBeanServer.queryNames( null, null );
+        boolean mbeanfound = false;
+        for ( ObjectName obj : set ) {
+            if ( obj.getKeyPropertyListString().indexOf( ""PooledDataSource"" ) > 0 ) {
+                mbeanfound = true;
+
+                // see according c3p0 settings in META-INF/persistence.xml
+
+                int actual_minPoolSize = (Integer) mBeanServer.getAttribute( obj, ""minPoolSize"" );
+                assertEquals( 50, actual_minPoolSize );
+
+                int actual_initialPoolSize = (Integer) mBeanServer.getAttribute( obj, ""initialPoolSize"" );
+                assertEquals( 50, actual_initialPoolSize );
+
+                int actual_maxPoolSize = (Integer) mBeanServer.getAttribute( obj, ""maxPoolSize"" );
+                assertEquals( 800, actual_maxPoolSize );
+
+                int actual_maxStatements = (Integer) mBeanServer.getAttribute( obj, ""maxStatements"" );
+                assertEquals( 50, actual_maxStatements );
+
+                int actual_maxIdleTime = (Integer) mBeanServer.getAttribute( obj, ""maxIdleTime"" );
+                assertEquals( 300, actual_maxIdleTime );
+
+                int actual_idleConnectionTestPeriod = (Integer) mBeanServer.getAttribute(
+                        obj,
+                        ""idleConnectionTestPeriod""
+                );
+                assertEquals( 3000, actual_idleConnectionTestPeriod );
+                break;
+            }
+        }
+
+        assertTrue( ""PooledDataSource BMean not found, please verify version of c3p0"", mbeanfound );
+    }",2.0,5.0,3.6666666666666665,java,28,3,Test,Scalabrino
+91,"@Test
+	public void testFilterApplicationOnHqlQueryWithImplicitSubqueryContainingPositionalParameter() {
+		TestData testData = new TestData();
+		testData.prepare();
+
+		Session session = openSession();
+		session.beginTransaction();
+
+		final String queryString = ""from Order o where ? in ( select sp.name from Salesperson sp )"";
+
+		// first a control-group query
+		List result = session.createQuery( queryString ).setParameter( 0, ""steve"" ).list();
+		assertEquals( 2, result.size() );
+
+		// now lets enable filters on Order...
+		session.enableFilter( ""fulfilledOrders"" ).setParameter( ""asOfDate"", testData.lastMonth.getTime() );
+		result = session.createQuery( queryString ).setParameter( 0, ""steve"" ).list();
+		assertEquals( 1, result.size() );
+
+		// now, lets additionally enable filter on Salesperson.  First a valid one...
+		session.enableFilter( ""regionlist"" ).setParameterList( ""regions"", new String[] { ""APAC"" } );
+		result = session.createQuery( queryString ).setParameter( 0, ""steve"" ).list();
+		assertEquals( 1, result.size() );
+
+		// ... then a silly one...
+		session.enableFilter( ""regionlist"" ).setParameterList( ""regions"", new String[] { ""gamma quadrant"" } );
+		result = session.createQuery( queryString ).setParameter( 0, ""steve"" ).list();
+		assertEquals( 0, result.size() );
+
+		session.getTransaction().commit();
+		session.close();
+
+		testData.release();
+	}",4.0,5.0,4.222222222222222,java,22,1,Test,Scalabrino
+92,"@SuppressWarnings( {""unchecked""})
+	@Test
+	public void testDistinctSelectWithJoin() {
+		feedDatabase();
+
+		Session s = openSession();
+
+		List<Entry> entries = s.createQuery(""select distinct e from Entry e join e.tags t where t.surrogate != null order by e.name"").setFirstResult(10).setMaxResults(5).list();
+
+		// System.out.println(entries);
+		Entry firstEntry = entries.remove(0);
+		assertFalse(""The list of entries should not contain dublicated Entry objects as we've done a distinct select"", entries.contains(firstEntry));
+
+		s.close();
+	}",4.0,5.0,4.555555555555555,java,10,1,Test,Scalabrino
+93,"@Test
+	@SkipForDialect(
+			value = { MySQLMyISAMDialect.class, AbstractHANADialect.class },
+			comment = ""MySQL (MyISAM) / Hana do not support FK violation checking""
+	)
+	public void testIntegrityViolation() throws Exception {
+		final Session session = openSession();
+		session.beginTransaction();
+
+		session.doWork(
+				new Work() {
+					@Override
+					public void execute(Connection connection) throws SQLException {
+						// Attempt to insert some bad values into the T_MEMBERSHIP table that should
+						// result in a constraint violation
+						PreparedStatement ps = null;
+						try {
+							ps = ((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator().getStatementPreparer().prepareStatement( ""INSERT INTO T_MEMBERSHIP (user_id, group_id) VALUES (?, ?)"" );
+							ps.setLong(1, 52134241);    // Non-existent user_id
+							ps.setLong(2, 5342);        // Non-existent group_id
+							((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().executeUpdate( ps );
+
+							fail(""INSERT should have failed"");
+						}
+						catch (ConstraintViolationException ignore) {
+							// expected outcome
+						}
+						finally {
+							releaseStatement( session, ps );
+						}
+					}
+				}
+		);
+
+		session.getTransaction().rollback();
+		session.close();
+	}",2.0,5.0,3.6666666666666665,java,31,1,Test,Scalabrino
+94,"@Test
+	public void testBadGrammar() throws Exception {
+		final Session session = openSession();
+		session.beginTransaction();
+
+		session.doWork(
+				new Work() {
+					@Override
+					public void execute(Connection connection) throws SQLException {
+						// prepare/execute a query against a non-existent table
+						PreparedStatement ps = null;
+						try {
+							ps = ((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator().getStatementPreparer().prepareStatement( ""SELECT user_id, user_name FROM tbl_no_there"" );
+							((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract( ps );
+
+							fail(""SQL compilation should have failed"");
+						}
+						catch (SQLGrammarException ignored) {
+							// expected outcome
+						}
+						finally {
+							releaseStatement( session, ps );
+						}
+					}
+				}
+		);
+
+		session.getTransaction().rollback();
+		session.close();
+	}",2.0,4.0,3.2222222222222223,java,25,3,Test,Scalabrino
+96,"@Test
+	public void testEntityWithLazyAssnList() throws Exception {
+		CriteriaExecutor criteriaExecutor = new CriteriaExecutor() {
+			protected Criteria getCriteria(Session s) {
+				// should use RootEntityTransformer by default
+				return s.createCriteria( Student.class )
+						.addOrder( Order.asc( ""studentNumber"" ) );
+			}
+		};
+		HqlExecutor hqlExecutor = new HqlExecutor() {
+			public Query getQuery(Session s) {
+				return s.createQuery( ""from Student order by studentNumber"" );
+			}
+		};
+		ResultChecker checker = new ResultChecker() {
+			public void check(Object results) {
+				List resultList = ( List ) results;
+				assertEquals( 2, resultList.size() );
+				assertEquals( yogiExpected, resultList.get( 0 ) );
+				assertEquals( shermanExpected, resultList.get( 1 ) );
+				assertNotNull( ((Student) resultList.get( 0 )).getEnrolments() );
+				assertNotNull( ( ( Student ) resultList.get( 0 ) ).getPreferredCourse() );
+				assertNotNull( ( ( Student ) resultList.get( 1 ) ).getEnrolments() );
+				assertNull( ( ( Student ) resultList.get( 1 ) ).getPreferredCourse() );
+				assertFalse( Hibernate.isInitialized( ( ( Student ) resultList.get( 0 ) ).getEnrolments() ) );
+				assertFalse( Hibernate.isInitialized( ( ( Student ) resultList.get( 0 ) ).getPreferredCourse() ) );
+				assertFalse( Hibernate.isInitialized( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+				assertNull( ( ( Student ) resultList.get( 1 ) ).getPreferredCourse() );
+			}
+		};
+		runTest( hqlExecutor, criteriaExecutor, checker, false );
+	}",2.0,5.0,3.111111111111111,java,31,4,Test,Scalabrino
+97,"@Test
+	public void testJoinWithFetchJoinListCriteria() throws Exception {
+		CriteriaExecutor criteriaExecutor = new CriteriaExecutor() {
+			protected Criteria getCriteria(Session s) {
+				return s.createCriteria( Student.class, ""s"" )
+						.createAlias( ""s.preferredCourse"", ""pc"", Criteria.LEFT_JOIN  )
+						.setFetchMode( ""enrolments"", FetchMode.JOIN )
+						.addOrder( Order.asc( ""s.studentNumber"") );
+			}
+		};
+		ResultChecker checker = new ResultChecker() {
+			public void check(Object results) {
+				List resultList = ( List ) results;
+				assertEquals( 2, resultList.size() );
+				assertEquals( yogiExpected, resultList.get( 0 ) );
+				// The following fails for criteria due to HHH-3524
+				//assertEquals( yogiExpected.getPreferredCourse(), ( ( Student ) resultList.get( 0 ) ).getPreferredCourse() );
+				assertEquals( yogiExpected.getPreferredCourse().getCourseCode(),
+						( ( Student ) resultList.get( 0 ) ).getPreferredCourse().getCourseCode() );
+				assertEquals( shermanExpected, resultList.get( 1 ) );
+				assertNull( ( ( Student ) resultList.get( 1 ) ).getPreferredCourse() );
+				if ( areDynamicNonLazyAssociationsChecked() ) {
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 0 ) ).getEnrolments() ) );
+					assertEquals( yogiExpected.getEnrolments(), ( ( Student ) resultList.get( 0 ) ).getEnrolments() );
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+					assertEquals( shermanExpected.getEnrolments(), ( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+				}
+			}
+		};
+		runTest( null, criteriaExecutor, checker, false );
+	}",2.0,4.0,2.7777777777777777,java,29,4,Test,Scalabrino
+98,"@Test
+	public void testEntityWithAliasedJoinFetchedLazyOneToManySingleElementListHql() throws Exception {
+		HqlExecutor hqlExecutor = new HqlExecutor() {
+			public Query getQuery(Session s) {
+				return s.createQuery( ""from Student s left join fetch s.enrolments e order by s.studentNumber"" );
+			}
+		};
+
+		ResultChecker checker = new ResultChecker() {
+			public void check(Object results) {
+				List resultList = ( List ) results;
+				assertEquals( 2, resultList.size() );
+				assertEquals( yogiExpected, resultList.get( 0 ) );
+				assertEquals(
+						yogiExpected.getPreferredCourse().getCourseCode(),
+						( ( Student ) resultList.get( 0 ) ).getPreferredCourse().getCourseCode()
+				);
+				assertEquals( shermanExpected, resultList.get( 1 ) );
+				assertNull( ( ( Student ) resultList.get( 1 ) ).getPreferredCourse() );
+				if ( areDynamicNonLazyAssociationsChecked() ) {
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 0 ) ).getEnrolments() ) );
+					assertEquals( yogiExpected.getEnrolments(), ( ( Student ) resultList.get( 0 ) ).getEnrolments() );
+					assertTrue( Hibernate.isInitialized( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+					assertEquals( shermanExpected.getEnrolments(), ( ( ( Student ) resultList.get( 1 ) ).getEnrolments() ) );
+				}
+			}
+		};
+
+		runTest( hqlExecutor, null, checker, false);
+	}",2.0,5.0,3.0,java,28,4,Test,Scalabrino
+99,"@Test
+	public void testMultiSelectNewMapUsingAliasesWithFetchJoinList() throws Exception {
+		CriteriaExecutor criteriaExecutor = new CriteriaExecutor() {
+			protected Criteria getCriteria(Session s) {
+				return s.createCriteria( Student.class, ""s"" )
+						.createAlias( ""s.preferredCourse"", ""pc"", Criteria.LEFT_JOIN  )
+						.setFetchMode( ""enrolments"", FetchMode.JOIN )
+						.addOrder( Order.asc( ""s.studentNumber"" ))
+						.setResultTransformer( Transformers.ALIAS_TO_ENTITY_MAP );
+			}
+		};
+		HqlExecutor hqlSelectNewMapExecutor = new HqlExecutor() {
+			public Query getQuery(Session s) {
+				return s.createQuery( ""select new map(s as s, pc as pc) from Student s left join s.preferredCourse pc left join fetch s.enrolments order by s.studentNumber"" );
+			}
+		};
+		ResultChecker checker = new ResultChecker() {
+			public void check(Object results) {
+				List resultList = ( List ) results;
+				assertEquals( 2, resultList.size() );
+				Map yogiMap = ( Map ) resultList.get( 0 );
+				assertEquals( yogiExpected, yogiMap.get( ""s"" ) );
+				assertEquals( yogiExpected.getPreferredCourse(), yogiMap.get( ""pc"" ) );
+				Map shermanMap = ( Map ) resultList.get( 1 );
+				assertEquals( shermanExpected, shermanMap.get( ""s"" ) );
+				assertNull( shermanMap.get( ""pc"" ) );
+				if ( areDynamicNonLazyAssociationsChecked() ) {
+					assertTrue( Hibernate.isInitialized( ( ( Student ) yogiMap.get( ""s"" ) ).getEnrolments() ) );
+					assertEquals( yogiExpected.getEnrolments(), ( ( Student ) yogiMap.get( ""s"" ) ).getEnrolments() );
+					assertTrue( Hibernate.isInitialized( ( ( Student ) shermanMap.get( ""s"" ) ).getEnrolments() ) );
+					assertEquals( shermanExpected.getEnrolments(), ( ( ( Student ) shermanMap.get( ""s"" ) ).getEnrolments() ) );
+				}
+			}
+		};
+		runTest( hqlSelectNewMapExecutor, criteriaExecutor, checker, false );
+	}",1.0,5.0,3.2222222222222223,java,36,5,Test,Scalabrino
+101,"@Test
+	public void testNoLoss() {
+		assertNoLoss( ""insert into Address (city, state, zip, \""from\"") values (?, ?, ?, 'insert value')"" );
+		assertNoLoss( ""delete from Address where id = ? and version = ?"" );
+		assertNoLoss( ""update Address set city = ?, state=?, zip=?, version = ? where id = ? and version = ?"" );
+		assertNoLoss( ""update Address set city = ?, state=?, zip=?, version = ? where id in (select aid from Person)"" );
+		assertNoLoss(
+				""select p.name, a.zipCode, count(*) from Person p left outer join Employee e on e.id = p.id and p.type = 'E' and (e.effective>? or e.effective<?) join Address a on a.pid = p.id where upper(p.name) like 'G%' and p.age > 100 and (p.sex = 'M' or p.sex = 'F') and coalesce( trim(a.street), a.city, (a.zip) ) is not null order by p.name asc, a.zipCode asc""
+		);
+		assertNoLoss(
+				""select ( (m.age - p.age) * 12 ), trim(upper(p.name)) from Person p, Person m where p.mother = m.id and ( p.age = (select max(p0.age) from Person p0 where (p0.mother=m.id)) and p.name like ? )""
+		);
+		assertNoLoss(
+				""select * from Address a join Person p on a.pid = p.id, Person m join Address b on b.pid = m.id where p.mother = m.id and p.name like ?""
+		);
+		assertNoLoss(
+				""select case when p.age > 50 then 'old' when p.age > 18 then 'adult' else 'child' end from Person p where ( case when p.age > 50 then 'old' when p.age > 18 then 'adult' else 'child' end ) like ?""
+		);
+		assertNoLoss(
+				""/* Here we' go! */ select case when p.age > 50 then 'old' when p.age > 18 then 'adult' else 'child' end from Person p where ( case when p.age > 50 then 'old' when p.age > 18 then 'adult' else 'child' end ) like ?""
+		);
+	}",1.0,5.0,3.333333333333333,java,22,1,Test,Scalabrino
+124,"@Test
+    public void listenersAreCalledCorrectlyInTheFaceOfFailures()
+            throws Exception {
+        JUnitCore core = new JUnitCore();
+        final List<Failure> failures = new ArrayList<Failure>();
+        core.addListener(new RunListener() {
+            @Override
+            public void testRunFinished(Result result) throws Exception {
+                failures.addAll(result.getFailures());
+            }
+        });
+        fMax.run(Request.aClass(TwoTests.class), core);
+        assertEquals(1, failures.size());
+    }",2.0,5.0,3.2222222222222223,java,14,2,Test,Scalabrino
+127,"@Test
+	public void testExplicitJoining() throws Exception {
+		assertFalse( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+
+		SessionImplementor session = (SessionImplementor) sessionFactory().withOptions().autoJoinTransactions( false ).openSession();
+		TransactionImplementor transaction = (TransactionImplementor) ( (Session) session ).getTransaction();
+
+		assertFalse( session.getTransactionCoordinator().isSynchronizationRegistered() );
+		assertFalse( transaction.isParticipating() );
+
+		session.getFlushMode();  // causes a call to TransactionCoordinator#pulse
+
+		assertFalse( session.getTransactionCoordinator().isSynchronizationRegistered() );
+		assertFalse( transaction.isParticipating() );
+
+		TestingJtaPlatformImpl.INSTANCE.getTransactionManager().begin();
+
+		assertTrue( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+		assertTrue( transaction.isActive() );
+		assertFalse( transaction.isParticipating() );
+		assertFalse( session.getTransactionCoordinator().isSynchronizationRegistered() );
+
+		session.getFlushMode();
+
+		assertTrue( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+		assertTrue( transaction.isActive() );
+		assertFalse( session.getTransactionCoordinator().isSynchronizationRegistered() );
+		assertFalse( transaction.isParticipating() );
+
+		transaction.markForJoin();
+		transaction.join();
+		session.getFlushMode();
+
+		assertTrue( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+		assertTrue( transaction.isActive() );
+		assertTrue( session.getTransactionCoordinator().isSynchronizationRegistered() );
+		assertTrue( transaction.isParticipating() );
+
+		( (Session) session ).close();
+
+		TestingJtaPlatformImpl.INSTANCE.getTransactionManager().commit();
+	}",1.0,4.0,2.7777777777777777,java,30,1,Test,Scalabrino
+128,"@Test
+	public void testImplicitJoining() throws Exception {
+		assertFalse( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+
+		TestingJtaPlatformImpl.INSTANCE.getTransactionManager().begin();
+		assertTrue( JtaStatusHelper.isActive( TestingJtaPlatformImpl.INSTANCE.getTransactionManager() ) );
+
+		SessionImplementor session = (SessionImplementor) sessionFactory().withOptions().autoJoinTransactions( false ).openSession();
+
+		session.getFlushMode();
+	}",2.0,4.0,3.333333333333333,java,8,1,Test,Scalabrino
+129,"public void testOneToOnePropertyRefGeneratedIds() {
+		try {
+			Session s = openSession();
+			s.beginTransaction();
+			Child c2 = new Child( ""c2"" );
+			ChildInfo info = new ChildInfo( ""blah blah blah"" );
+			c2.setInfo( info );
+			info.setOwner( c2 );
+			s.persist( c2 );
+			try {
+				s.getTransaction().commit();
+				fail( ""expecting TransientObjectException on flush"" );
+			}
+			catch( TransientObjectException e ) {
+				// expected result
+				log.trace( ""handled expected exception : "" + e );
+				s.getTransaction().rollback();
+			}
+			finally {
+				s.close();
+			}
+		}
+		finally {
+			cleanupData();
+		}
+	}",3.0,5.0,4.111111111111111,java,25,2,Test,Scalabrino
+130,"@Test
+   public void testBuildEntityCollectionRegionOverridesOnly() {
+      AdvancedCache cache;
+      Properties p = new Properties();
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.strategy"", ""LIRS"");
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.wake_up_interval"", ""3000"");
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.max_entries"", ""30000"");
+      p.setProperty(""hibernate.cache.infinispan.collection.eviction.strategy"", ""LRU"");
+      p.setProperty(""hibernate.cache.infinispan.collection.eviction.wake_up_interval"", ""3500"");
+      p.setProperty(""hibernate.cache.infinispan.collection.eviction.max_entries"", ""35000"");
+      InfinispanRegionFactory factory = createRegionFactory(p);
+      try {
+         factory.getCacheManager();
+         EntityRegionImpl region = (EntityRegionImpl) factory.buildEntityRegion(""com.acme.Address"", p, null);
+         assertNull(factory.getTypeOverrides().get(""com.acme.Address""));
+         cache = region.getCache();
+         Configuration cacheCfg = cache.getCacheConfiguration();
+         assertEquals(EvictionStrategy.LIRS, cacheCfg.eviction().strategy());
+         assertEquals(3000, cacheCfg.expiration().wakeUpInterval());
+         assertEquals(30000, cacheCfg.eviction().maxEntries());
+         // Max idle value comes from base XML configuration
+         assertEquals(100000, cacheCfg.expiration().maxIdle());
+
+         CollectionRegionImpl collectionRegion = (CollectionRegionImpl)
+               factory.buildCollectionRegion(""com.acme.Person.addresses"", p, null);
+         assertNull(factory.getTypeOverrides().get(""com.acme.Person.addresses""));
+         cache = collectionRegion.getCache();
+         cacheCfg = cache.getCacheConfiguration();
+         assertEquals(EvictionStrategy.LRU, cacheCfg.eviction().strategy());
+         assertEquals(3500, cacheCfg.expiration().wakeUpInterval());
+         assertEquals(35000, cacheCfg.eviction().maxEntries());
+         assertEquals(100000, cacheCfg.expiration().maxIdle());
+      } finally {
+         factory.stop();
+      }
+   }",2.0,4.0,3.2222222222222223,java,34,1,Test,Scalabrino
+131,"@Test
+   public void testBuildEntityRegionPersonPlusEntityOverridesWithoutCfg() {
+      final String person = ""com.acme.Person"";
+      Properties p = new Properties();
+      // Third option, no cache defined for entity and overrides for generic entity data type and entity itself.
+      p.setProperty(""hibernate.cache.infinispan.com.acme.Person.eviction.strategy"", ""LRU"");
+      p.setProperty(""hibernate.cache.infinispan.com.acme.Person.expiration.lifespan"", ""60000"");
+      p.setProperty(""hibernate.cache.infinispan.com.acme.Person.expiration.max_idle"", ""30000"");
+      p.setProperty(""hibernate.cache.infinispan.entity.cfg"", ""myentity-cache"");
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.strategy"", ""FIFO"");
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.wake_up_interval"", ""3000"");
+      p.setProperty(""hibernate.cache.infinispan.entity.eviction.max_entries"", ""10000"");
+      InfinispanRegionFactory factory = createRegionFactory(p);
+      try {
+         factory.getCacheManager();
+         assertNotNull(factory.getTypeOverrides().get(person));
+         assertFalse(factory.getDefinedConfigurations().contains(person));
+         EntityRegionImpl region = (EntityRegionImpl) factory.buildEntityRegion(person, p, null);
+         assertNotNull(factory.getTypeOverrides().get(person));
+         assertTrue(factory.getDefinedConfigurations().contains(person));
+         AdvancedCache cache = region.getCache();
+         Configuration cacheCfg = cache.getCacheConfiguration();
+         assertEquals(EvictionStrategy.LRU, cacheCfg.eviction().strategy());
+         assertEquals(3000, cacheCfg.expiration().wakeUpInterval());
+         assertEquals(10000, cacheCfg.eviction().maxEntries());
+         assertEquals(60000, cacheCfg.expiration().lifespan());
+         assertEquals(30000, cacheCfg.expiration().maxIdle());
+      } finally {
+         factory.stop();
+      }
+   }",1.0,4.0,3.333333333333333,java,30,1,Test,Scalabrino
+133,"@Test
+	public void testAcceptsUnresolvedPropertyTypesIfATargetEntityIsExplicitlySet() {
+		Session s = openSession();
+		Transaction tx = s.beginTransaction();
+		Gene item = new Gene();
+		s.persist( item );
+		s.flush();
+		tx.rollback();
+		s.close();
+	}",3.0,5.0,4.555555555555555,java,10,1,Test,Scalabrino
+134,"@Test
+	@TestForIssue( jiraKey = ""HHH-4685"" )
+	public void testOneToManyEmbeddableBiDirectionalDotNotationInMappedBy() throws Exception {
+		// Section 11.1.26
+		// The ManyToOne annotation may be used within an embeddable class to specify a relationship from the embeddable
+		// class to an entity class. If the relationship is bidirectional, the non-owning OneToMany entity side must use the
+		// mappedBy element of the OneToMany annotation to specify the relationship field or property of the embeddable field
+		// or property on the owning side of the relationship. The dot (""."") notation syntax must be used in the mappedBy
+		// element to indicate the relationship attribute within the embedded attribute. The value of each identifier used
+		// with the dot notation is the name of the respective embedded field or property.
+		Session s;
+		s = openSession();
+		s.getTransaction().begin();
+		Employee e = new Employee();
+		JobInfo job = new JobInfo();
+		job.setJobDescription( ""Sushi Chef"" );
+		ProgramManager pm = new ProgramManager();
+		Collection<Employee> employees = new ArrayList<Employee>();
+		employees.add(e);
+		pm.setManages( employees );
+		job.setPm(pm);
+		e.setJobInfo( job );
+		s.persist( e );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.getTransaction().begin();
+		e = (Employee) s.get( e.getClass(), e.getId() );
+		assertEquals( ""same job in both directions"", 
+			e.getJobInfo().getJobDescription(),
+			e.getJobInfo().getPm().getManages().iterator().next().getJobInfo().getJobDescription()  );
+		s.getTransaction().commit();
+		s.close();
+	}",3.0,5.0,3.7777777777777777,java,27,1,Test,Scalabrino
+135,"@Test
+	public void testAssociationRelatedAnnotations() throws Exception {
+		XMLContext context = buildContext( ""org/hibernate/test/annotations/reflection/orm.xml"" );
+
+		Field field = Administration.class.getDeclaredField( ""defaultBusTrip"" );
+		JPAOverriddenAnnotationReader reader = new JPAOverriddenAnnotationReader( field, context );
+		assertNotNull( reader.getAnnotation( OneToOne.class ) );
+		assertNull( reader.getAnnotation( JoinColumns.class ) );
+		assertNotNull( reader.getAnnotation( PrimaryKeyJoinColumns.class ) );
+		assertEquals( ""pk"", reader.getAnnotation( PrimaryKeyJoinColumns.class ).value()[0].name() );
+		assertEquals( 5, reader.getAnnotation( OneToOne.class ).cascade().length );
+		assertEquals( FetchType.LAZY, reader.getAnnotation( OneToOne.class ).fetch() );
+		assertEquals( ""test"", reader.getAnnotation( OneToOne.class ).mappedBy() );
+
+		context = buildContext(
+				""org/hibernate/test/annotations/reflection/metadata-complete.xml""
+		);
+		field = BusTrip.class.getDeclaredField( ""players"" );
+		reader = new JPAOverriddenAnnotationReader( field, context );
+		assertNotNull( reader.getAnnotation( OneToMany.class ) );
+		assertNotNull( reader.getAnnotation( JoinColumns.class ) );
+		assertEquals( 2, reader.getAnnotation( JoinColumns.class ).value().length );
+		assertEquals( ""driver"", reader.getAnnotation( JoinColumns.class ).value()[0].name() );
+		assertNotNull( reader.getAnnotation( MapKey.class ) );
+		assertEquals( ""name"", reader.getAnnotation( MapKey.class ).name() );
+
+		field = BusTrip.class.getDeclaredField( ""roads"" );
+		reader = new JPAOverriddenAnnotationReader( field, context );
+		assertNotNull( reader.getAnnotation( ManyToMany.class ) );
+		assertNotNull( reader.getAnnotation( JoinTable.class ) );
+		assertEquals( ""bus_road"", reader.getAnnotation( JoinTable.class ).name() );
+		assertEquals( 2, reader.getAnnotation( JoinTable.class ).joinColumns().length );
+		assertEquals( 1, reader.getAnnotation( JoinTable.class ).inverseJoinColumns().length );
+		assertEquals( 2, reader.getAnnotation( JoinTable.class ).uniqueConstraints()[0].columnNames().length );
+		assertNotNull( reader.getAnnotation( OrderBy.class ) );
+		assertEquals( ""maxSpeed"", reader.getAnnotation( OrderBy.class ).value() );
+	}",1.0,4.0,2.6666666666666665,java,34,1,Test,Scalabrino
+136,"@Test
+	@TestForIssue(jiraKey = ""HHH-4699"")
+	@SkipForDialect(value = { Oracle8iDialect.class, AbstractHANADialect.class }, jiraKey = ""HHH-8516"",
+			comment = ""HHH-4699 was specifically for using a CHAR, but Oracle/HANA do not handle the 2nd query correctly without VARCHAR. "")
+	public void testTrimmedEnumChar() throws SQLException {
+		// use native SQL to insert, forcing whitespace to occur
+		final Session s = openSession();
+        final Connection connection = ((SessionImplementor)s).connection();
+        final Statement statement = connection.createStatement();
+        statement.execute(""insert into EntityEnum (id, trimmed) values(1, '"" + Trimmed.A.name() + ""')"");
+        statement.execute(""insert into EntityEnum (id, trimmed) values(2, '"" + Trimmed.B.name() + ""')"");
+
+        s.getTransaction().begin();
+
+        // ensure EnumType can do #fromName with the trimming
+        List<EntityEnum> resultList = s.createQuery(""select e from EntityEnum e"").list();
+        assertEquals( resultList.size(), 2 );
+        assertEquals( resultList.get(0).getTrimmed(), Trimmed.A );
+        assertEquals( resultList.get(1).getTrimmed(), Trimmed.B );
+
+        // ensure querying works
+        final Query query = s.createQuery(""select e from EntityEnum e where e.trimmed=?"");
+        query.setParameter( 0, Trimmed.A );
+        resultList = query.list();
+        assertEquals( resultList.size(), 1 );
+        assertEquals( resultList.get(0).getTrimmed(), Trimmed.A );
+
+		statement.execute( ""delete from EntityEnum"" );
+
+        s.getTransaction().commit();
+        s.close();
+	}",3.0,5.0,3.6666666666666665,java,24,1,Test,Scalabrino
+137,"@Test
+	public void testWithEJB3NamingStrategy() throws Exception {
+		SessionFactory  sf = null;
+		try {
+			AnnotationConfiguration config = new AnnotationConfiguration();
+			config.setNamingStrategy(EJB3NamingStrategy.INSTANCE);
+			config.addAnnotatedClass(A.class);
+			config.addAnnotatedClass(AddressEntry.class);
+			sf = config.buildSessionFactory( serviceRegistry );
+			Mappings mappings = config.createMappings();
+			boolean foundIt = false;
+
+			for ( Iterator iter = mappings.iterateTables(); iter.hasNext();  ) {
+				Table table = (Table) iter.next();
+                log.info(""testWithEJB3NamingStrategy table = "" + table.getName());
+				if ( table.getName().equalsIgnoreCase(""A_ADDRESS"")) {
+					foundIt = true;
+				}
+				// make sure we use A_ADDRESS instead of AEC_address
+				assertFalse(""got table name mapped to: AEC_address (should be A_ADDRESS) which violates JPA-2 spec section 11.1.8 ([OWNING_ENTITY_NAME]_[COLLECTION_ATTRIBUTE_NAME])"",table.getName().equalsIgnoreCase(""AEC_address""));
+			}
+			assertTrue(""table not mapped to A_ADDRESS which violates JPA-2 spec section 11.1.8"",foundIt);
+		}
+		catch( Exception e ) {
+			StringWriter writer = new StringWriter();
+			e.printStackTrace(new PrintWriter(writer));
+            log.debug(writer.toString());
+			fail(e.getMessage());
+		} finally {
+			if( sf != null ){
+				sf.close();
+			}
+		}
+	}",2.0,5.0,3.0,java,32,4,Test,Scalabrino
+138,"@Test
+	@SkipForDialects( {
+			@SkipForDialect( value = { HSQLDialect.class }, comment = ""The used join conditions does not work in HSQLDB. See HHH-4497."" ), 
+			@SkipForDialect( value = { SQLServer2005Dialect.class } ),
+			@SkipForDialect( value = { Oracle8iDialect.class }, comment = ""Oracle/DB2 do not support 'substring' function"" ),
+			@SkipForDialect( value = { DB2Dialect.class }, comment = ""Oracle/DB2 do not support 'substring' function"" ) } )
+	public void testManyToOneFromNonPkToNonPk() throws Exception {
+		// also tests usage of the stand-alone @JoinFormula annotation (i.e. not wrapped within @JoinColumnsOrFormulas)
+		Session s = openSession();
+		Transaction tx = s.beginTransaction();
+
+        Product kit = new Product();
+        kit.id = 1;
+        kit.productIdnf = ""KIT"";
+        kit.description = ""Kit"";
+        s.persist(kit);
+
+        Product kitkat = new Product();
+        kitkat.id = 2;
+        kitkat.productIdnf = ""KIT_KAT"";
+        kitkat.description = ""Chocolate"";
+        s.persist(kitkat);
+
+        s.flush();
+        s.clear();
+
+        kit = (Product) s.get(Product.class, 1);
+        kitkat = (Product) s.get(Product.class, 2);
+        System.out.println(kitkat.description);
+        assertNotNull(kitkat);
+        assertEquals(kit, kitkat.getProductFamily());
+        assertEquals(kit.productIdnf, kitkat.getProductFamily().productIdnf);
+        assertEquals(""KIT_KAT"", kitkat.productIdnf.trim());
+        assertEquals(""Chocolate"", kitkat.description.trim());
+
+        tx.rollback();
+		s.close();
+    }",1.0,5.0,3.7777777777777777,java,32,1,Test,Scalabrino
+140,"@Test
+	public void testUpdateParentOneChildDiffCollectionDiffChild() {
+		CollectionListeners listeners = new CollectionListeners( sessionFactory() );
+		ParentWithCollection parent = createParentWithOneChild( ""parent"", ""child"" );
+		Child oldChild = ( Child ) parent.getChildren().iterator().next();
+		listeners.clear();
+		assertEquals( 1, parent.getChildren().size() );
+		Session s = openSession();
+		Transaction tx = s.beginTransaction();
+		parent = ( ParentWithCollection ) s.get( parent.getClass(), parent.getId() );
+		if ( oldChild instanceof Entity ) {
+			oldChild = ( Child ) s.get( oldChild.getClass(), ( ( Entity ) oldChild).getId() );
+		}
+		Collection oldCollection = parent.getChildren();
+		parent.newChildren( createCollection() );
+		Child newChild = parent.addChild( ""new1"" );
+		tx.commit();
+		s.close();
+		int index = 0;
+		if ( ( (PersistentCollection) oldCollection ).wasInitialized() ) {
+			checkResult( listeners, listeners.getInitializeCollectionListener(), parent, oldCollection, index++ );
+		}
+		if ( oldChild instanceof ChildWithBidirectionalManyToMany ) {
+			ChildWithBidirectionalManyToMany oldChildWithManyToMany = ( ChildWithBidirectionalManyToMany ) oldChild;
+			if ( ( ( PersistentCollection ) oldChildWithManyToMany.getParents() ).wasInitialized() ) {
+				checkResult( listeners, listeners.getInitializeCollectionListener(), oldChildWithManyToMany, index++ );
+			}
+		}
+		checkResult( listeners, listeners.getPreCollectionRemoveListener(), parent, oldCollection, index++ );
+		checkResult( listeners, listeners.getPostCollectionRemoveListener(), parent, oldCollection, index++ );
+		if ( oldChild instanceof ChildWithBidirectionalManyToMany ) {
+			checkResult( listeners, listeners.getPreCollectionUpdateListener(), ( ChildWithBidirectionalManyToMany ) oldChild, index++ );
+			checkResult( listeners, listeners.getPostCollectionUpdateListener(), ( ChildWithBidirectionalManyToMany ) oldChild, index++ );
+			checkResult( listeners, listeners.getPreCollectionRecreateListener(), ( ChildWithBidirectionalManyToMany ) newChild, index++ );
+			checkResult( listeners, listeners.getPostCollectionRecreateListener(), ( ChildWithBidirectionalManyToMany ) newChild, index++ );
+		}
+		checkResult( listeners, listeners.getPreCollectionRecreateListener(), parent, index++ );
+		checkResult( listeners, listeners.getPostCollectionRecreateListener(), parent, index++ );
+		checkNumberOfResults( listeners, index );
+	}",1.0,4.0,2.4444444444444446,java,40,6,Test,Scalabrino
+142,"@Test
+	public void testCascadeBasedBuild() {
+		EntityPersister ep = (EntityPersister) sessionFactory().getClassMetadata(Message.class);
+		CascadeStyleLoadPlanBuildingAssociationVisitationStrategy strategy = new CascadeStyleLoadPlanBuildingAssociationVisitationStrategy(
+				CascadingActions.MERGE,
+				sessionFactory(),
+				LoadQueryInfluencers.NONE,
+				LockMode.NONE
+		);
+		LoadPlan plan = MetamodelDrivenLoadPlanBuilder.buildRootEntityLoadPlan( strategy, ep );
+		assertFalse( plan.hasAnyScalarReturns() );
+		assertEquals( 1, plan.getReturns().size() );
+		Return rtn = plan.getReturns().get( 0 );
+		EntityReturn entityReturn = ExtraAssertions.assertTyping( EntityReturn.class, rtn );
+		assertNotNull( entityReturn.getFetches() );
+		assertEquals( 1, entityReturn.getFetches().length );
+		Fetch fetch = entityReturn.getFetches()[0];
+		EntityFetch entityFetch = ExtraAssertions.assertTyping( EntityFetch.class, fetch );
+		assertNotNull( entityFetch.getFetches() );
+		assertEquals( 0, entityFetch.getFetches().length );
+
+		LoadPlanTreePrinter.INSTANCE.logTree( plan, new AliasResolutionContextImpl( sessionFactory() ) );
+	}",2.0,4.0,3.111111111111111,java,22,1,Test,Scalabrino
+145,"@Test
+	public void testExceptionHandling() {
+		Session session = openSession();
+		SessionImplementor sessionImpl = (SessionImplementor) session;
+		boolean caught = false;
+		try {
+			PreparedStatement ps = sessionImpl.getTransactionCoordinator().getJdbcCoordinator().getStatementPreparer()
+					.prepareStatement( ""select count(*) from NON_EXISTENT"" );
+			sessionImpl.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().execute( ps );
+		}
+		catch ( JDBCException ok ) {
+			caught = true;
+		}
+		finally {
+			session.close();
+		}
+
+		assertTrue( ""The connection did not throw a JDBCException as expected"", caught );
+	}",3.0,5.0,3.888888888888889,java,18,2,Test,Scalabrino
+159,"@Test
+    public void shouldReturnOnlyTheNamedDataPoints() throws Throwable {
+        SpecificDataPointsSupplier supplier = new SpecificDataPointsSupplier(new TestClass(TestClassWithNamedDataPoints.class));
+
+        List<PotentialAssignment> assignments = supplier.getValueSources(signature(""methodWantingAllNamedStrings""));
+        List<String> assignedStrings = getStringValuesFromAssignments(assignments);
+
+        assertEquals(4, assignedStrings.size());
+        assertThat(assignedStrings, hasItems(""named field"", ""named method"", ""named single value"", ""named single method value""));
+    }",3.0,5.0,3.6666666666666665,java,8,1,Test,Scalabrino
+160,"@Test
+    public void throwTimeoutExceptionOnSecondCallAlthoughFirstCallThrowsException()
+            throws Throwable {
+        thrown.expectMessage(""test timed out after 100 milliseconds"");
+        try {
+            evaluateWithException(new RuntimeException());
+        } catch (Throwable expected) {
+        }
+        evaluateWithWaitDuration(TIMEOUT + 50);
+    }",4.0,5.0,4.333333333333333,java,10,2,Test,Scalabrino
+161,"@Test
+    public void stackTraceContainsRealCauseOfTimeout() throws Throwable {
+        StuckStatement stuck = new StuckStatement();
+        FailOnTimeout stuckTimeout = new FailOnTimeout(stuck, TIMEOUT);
+        try {
+            stuckTimeout.evaluate();
+            // We must not get here, we expect a timeout exception
+            fail(""Expected timeout exception"");
+        } catch (Exception timeoutException) {
+            StackTraceElement[] stackTrace = timeoutException.getStackTrace();
+            boolean stackTraceContainsTheRealCauseOfTheTimeout = false;
+            boolean stackTraceContainsOtherThanTheRealCauseOfTheTimeout = false;
+            for (StackTraceElement element : stackTrace) {
+                String methodName = element.getMethodName();
+                if (""theRealCauseOfTheTimeout"".equals(methodName)) {
+                    stackTraceContainsTheRealCauseOfTheTimeout = true;
+                }
+                if (""notTheRealCauseOfTheTimeout"".equals(methodName)) {
+                    stackTraceContainsOtherThanTheRealCauseOfTheTimeout = true;
+                }
+            }
+            assertTrue(
+                    ""Stack trace does not contain the real cause of the timeout"",
+                    stackTraceContainsTheRealCauseOfTheTimeout);
+            assertFalse(
+                    ""Stack trace contains other than the real cause of the timeout, which can be very misleading"",
+                    stackTraceContainsOtherThanTheRealCauseOfTheTimeout);
+        }
+    }",2.0,5.0,3.555555555555556,java,28,5,Test,Scalabrino
+162,"@Test
+	public void testQueryCacheModes() {
+		EntityManager em = getOrCreateEntityManager();
+		Query jpaQuery = em.createQuery( ""from SimpleEntity"" );
+		AbstractQueryImpl hibQuery = (AbstractQueryImpl) ( (HibernateQuery) jpaQuery ).getHibernateQuery();
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_STORE_MODE, CacheStoreMode.USE );
+		assertEquals( CacheStoreMode.USE, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.NORMAL, hibQuery.getCacheMode() );
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_STORE_MODE, CacheStoreMode.BYPASS );
+		assertEquals( CacheStoreMode.BYPASS, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.GET, hibQuery.getCacheMode() );
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_STORE_MODE, CacheStoreMode.REFRESH );
+		assertEquals( CacheStoreMode.REFRESH, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.REFRESH, hibQuery.getCacheMode() );
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_RETRIEVE_MODE, CacheRetrieveMode.BYPASS );
+		assertEquals( CacheRetrieveMode.BYPASS, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_RETRIEVE_MODE ) );
+		assertEquals( CacheStoreMode.REFRESH, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.REFRESH, hibQuery.getCacheMode() );
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_STORE_MODE, CacheStoreMode.BYPASS );
+		assertEquals( CacheRetrieveMode.BYPASS, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_RETRIEVE_MODE ) );
+		assertEquals( CacheStoreMode.BYPASS, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.IGNORE, hibQuery.getCacheMode() );
+
+		jpaQuery.setHint( AvailableSettings.SHARED_CACHE_STORE_MODE, CacheStoreMode.USE );
+		assertEquals( CacheRetrieveMode.BYPASS, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_RETRIEVE_MODE ) );
+		assertEquals( CacheStoreMode.USE, jpaQuery.getHints().get( AvailableSettings.SHARED_CACHE_STORE_MODE ) );
+		assertEquals( CacheMode.PUT, hibQuery.getCacheMode() );
+	}",1.0,4.0,2.6666666666666665,java,27,1,Test,Scalabrino
+163,"@Test
+	public void testRestrictedCorrelationNoExplicitSelection() {
+		CriteriaBuilder builder = entityManagerFactory().getCriteriaBuilder();
+		EntityManager em = getOrCreateEntityManager();
+		em.getTransaction().begin();
+
+		CriteriaQuery<Order> criteria = builder.createQuery( Order.class );
+		Root<Order> orderRoot = criteria.from( Order.class );
+		criteria.select( orderRoot );
+		// create correlated subquery
+		Subquery<Customer> customerSubquery = criteria.subquery( Customer.class );
+		Root<Order> orderRootCorrelation = customerSubquery.correlate( orderRoot );
+		Join<Order, Customer> orderCustomerJoin = orderRootCorrelation.join( ""customer"" );
+		customerSubquery.where( builder.like( orderCustomerJoin.<String>get( ""name"" ), ""%Caruso"" ) );
+		criteria.where( builder.exists( customerSubquery ) );
+		em.createQuery( criteria ).getResultList();
+
+		em.getTransaction().commit();
+		em.close();
+	}",2.0,3.0,2.888888888888889,java,17,1,Test,Scalabrino
+165,"@Test
+	public void testModFlagProperties() {
+		assertEquals(
+				TestTools.makeSet( ""comp1_MOD"" ),
+				TestTools.extractModProperties(
+						getCfg().getClassMapping(
+								""org.hibernate.envers.test.entities.components.ComponentTestEntity_AUD""
+						)
+				)
+		);
+	}",3.0,5.0,4.333333333333333,java,11,1,Test,Scalabrino
+166,"@Test
+	public void testHistoryOfEdIng2() {
+		SetOwnedEntity ed1 = getEntityManager().find( SetOwnedEntity.class, ed1_id );
+		SetOwnedEntity ed2 = getEntityManager().find( SetOwnedEntity.class, ed2_id );
+
+		SetOwningEntity rev1 = getAuditReader().find( SetOwningEntity.class, ing2_id, 1 );
+		SetOwningEntity rev2 = getAuditReader().find( SetOwningEntity.class, ing2_id, 2 );
+		SetOwningEntity rev3 = getAuditReader().find( SetOwningEntity.class, ing2_id, 3 );
+		SetOwningEntity rev4 = getAuditReader().find( SetOwningEntity.class, ing2_id, 4 );
+		SetOwningEntity rev5 = getAuditReader().find( SetOwningEntity.class, ing2_id, 5 );
+
+		assert rev1.getReferences().equals( Collections.EMPTY_SET );
+		assert rev2.getReferences().equals( TestTools.makeSet( ed1, ed2 ) );
+		assert rev3.getReferences().equals( TestTools.makeSet( ed1, ed2 ) );
+		assert rev4.getReferences().equals( TestTools.makeSet( ed1, ed2 ) );
+		assert rev5.getReferences().equals( TestTools.makeSet( ed1, ed2 ) );
+	}",3.0,5.0,3.6666666666666665,java,15,1,Test,Scalabrino
+167,"@Test
+	public void testTernaryMap() {
+		final TernaryMapEntity ternaryMap = new TernaryMapEntity();
+		ternaryMap.setId( ternaryMapId );
+		ternaryMap.getMap().put( intEntity1, stringEntity1 );
+		ternaryMap.getMap().put( new IntTestPrivSeqEntity( 2, intEntity2.getId() ) , new StrTestPrivSeqEntity( ""Value 2"", stringEntity2.getId() ) );
+
+		TernaryMapEntity entity = getAuditReader().find( TernaryMapEntity.class, ternaryMapId, 15 );
+
+		Assert.assertEquals( ternaryMap.getMap(), entity.getMap() );
+
+		ternaryMap.getMap().clear();
+		ternaryMap.getMap().put( intEntity1, stringEntity1 );
+		ternaryMap.getMap().put( intEntity2, stringEntity2 );
+
+		entity = getAuditReader().find( TernaryMapEntity.class, ternaryMapId, 16 );
+
+		Assert.assertEquals( ternaryMap.getMap(), entity.getMap() );
+
+		List queryResult = getAuditReader().createQuery().forRevisionsOfEntity( TernaryMapEntity.class, false, true )
+				.add( AuditEntity.id().eq( ternaryMapId ) )
+				.add( AuditEntity.revisionType().eq( RevisionType.DEL ) )
+				.getResultList();
+		Object[] objArray = (Object[]) queryResult.get( 0 );
+
+		Assert.assertEquals( 17, getRevisionNumber( objArray[1] ) );
+
+		entity = (TernaryMapEntity) objArray[0];
+		Assert.assertEquals( ternaryMap.getMap(), entity.getMap() );
+	}",1.0,4.0,2.7777777777777777,java,22,1,Test,Scalabrino
+168,"@Test
+	@Priority(10)
+	public void initData() {
+		EntityManager em = getEntityManager();
+
+		// Revision 1
+		em.getTransaction().begin();
+		country = Country.of( 123, ""Germany"" );
+		em.persist( country );
+		em.getTransaction().commit();
+
+	}",3.0,5.0,4.555555555555555,java,9,1,Test,Scalabrino
+173,"private void registeredPutWithInterveningRemovalTest(
+         final boolean transactional, final boolean removeRegion)
+         throws Exception {
+      withCacheManager(new CacheManagerCallable(
+            TestCacheManagerFactory.createCacheManager(false)) {
+         @Override
+         public void call() {
+            PutFromLoadValidator testee = new PutFromLoadValidator(cm,
+                  transactional ? tm : null,
+                  PutFromLoadValidator.NAKED_PUT_INVALIDATION_PERIOD);
+            try {
+               if (transactional) {
+                  tm.begin();
+               }
+               testee.registerPendingPut(KEY1);
+               if (removeRegion) {
+                  testee.invalidateRegion();
+               } else {
+                  testee.invalidateKey(KEY1);
+               }
+
+               boolean lockable = testee.acquirePutFromLoadLock(KEY1);
+               try {
+                  assertFalse(lockable);
+               }
+               finally {
+                  if (lockable) {
+                     testee.releasePutFromLoadLock(KEY1);
+                  }
+               }
+            } catch (Exception e) {
+               throw new RuntimeException(e);
+            }
+         }
+      });
+   }",1.0,4.0,2.7777777777777777,java,35,7,Test,Scalabrino
+175,"@Test
+	@TestForIssue( jiraKey = ""HHH-2277"")
+	public void testLoadEntityWithEagerFetchingToKeyManyToOneReferenceBackToSelf() {
+		sessionFactory().getStatistics().clear();
+
+		// long winded method name to say that this is a test specifically for HHH-2277 ;)
+		// essentially we have a bidirectional association where one side of the
+		// association is actually part of a composite PK.
+		//
+		// The way these are mapped causes the problem because both sides
+		// are defined as eager which leads to the infinite loop; if only
+		// one side is marked as eager, then all is ok.  In other words the
+		// problem arises when both pieces of instance data are coming from
+		// the same result set.  This is because no ""entry"" can be placed
+		// into the persistence context for the association with the
+		// composite key because we are in the process of trying to build
+		// the composite-id instance
+		Session s = openSession();
+		s.beginTransaction();
+		Customer cust = new Customer( ""Acme, Inc."" );
+		Order order = new Order( new Order.Id( cust, 1 ) );
+		cust.getOrders().add( order );
+		s.save( cust );
+		s.getTransaction().commit();
+		s.close();
+
+		s = openSession();
+		s.beginTransaction();
+		try {
+			cust = ( Customer ) s.get( Customer.class, cust.getId() );
+		}
+		catch( OverflowCondition overflow ) {
+			fail( ""get()/load() caused overflow condition"" );
+		}
+		s.delete( cust );
+		s.getTransaction().commit();
+		s.close();
+	}",2.0,5.0,4.0,java,24,1,Test,Scalabrino
+176,"@Test
+	public void testNoChildren() throws Exception {
+		reader = getReader( Entity2.class, ""field1"", ""element-collection.orm1.xml"" );
+		assertAnnotationPresent( ElementCollection.class );
+		assertAnnotationNotPresent( OrderBy.class );
+		assertAnnotationNotPresent( OrderColumn.class );
+		assertAnnotationNotPresent( MapKey.class );
+		assertAnnotationNotPresent( MapKeyClass.class );
+		assertAnnotationNotPresent( MapKeyTemporal.class );
+		assertAnnotationNotPresent( MapKeyEnumerated.class );
+		assertAnnotationNotPresent( MapKeyColumn.class );
+		assertAnnotationNotPresent( MapKeyJoinColumns.class );
+		assertAnnotationNotPresent( MapKeyJoinColumn.class );
+		assertAnnotationNotPresent( Column.class );
+		assertAnnotationNotPresent( Temporal.class );
+		assertAnnotationNotPresent( Enumerated.class );
+		assertAnnotationNotPresent( Lob.class );
+		assertAnnotationNotPresent( AttributeOverride.class );
+		assertAnnotationNotPresent( AttributeOverrides.class );
+		assertAnnotationNotPresent( AssociationOverride.class );
+		assertAnnotationNotPresent( AssociationOverrides.class );
+		assertAnnotationNotPresent( CollectionTable.class );
+		assertAnnotationNotPresent( Access.class );
+		ElementCollection relAnno = reader.getAnnotation( ElementCollection.class );
+		assertEquals( FetchType.LAZY, relAnno.fetch() );
+		assertEquals( void.class, relAnno.targetClass() );
+	}",3.0,5.0,3.555555555555556,java,27,1,Test,Scalabrino
+177,"@Test
+	public void testMultipleMapKeyAttributeOverrides() throws Exception {
+		reader = getReader( Entity3.class, ""field1"", ""element-collection.orm11.xml"" );
+		assertAnnotationPresent( ElementCollection.class );
+		assertAnnotationNotPresent( MapKey.class );
+		assertAnnotationNotPresent( MapKeyClass.class );
+		assertAnnotationNotPresent( MapKeyTemporal.class );
+		assertAnnotationNotPresent( MapKeyEnumerated.class );
+		assertAnnotationNotPresent( MapKeyColumn.class );
+		assertAnnotationNotPresent( MapKeyJoinColumns.class );
+		assertAnnotationNotPresent( MapKeyJoinColumn.class );
+		assertAnnotationNotPresent( AttributeOverride.class );
+		assertAnnotationPresent( AttributeOverrides.class );
+		AttributeOverrides overridesAnno = reader
+				.getAnnotation( AttributeOverrides.class );
+		AttributeOverride[] overrides = overridesAnno.value();
+		assertEquals( 2, overrides.length );
+		assertEquals( ""field1"", overrides[0].name() );
+		assertEquals( """", overrides[0].column().name() );
+		assertFalse( overrides[0].column().unique() );
+		assertTrue( overrides[0].column().nullable() );
+		assertTrue( overrides[0].column().insertable() );
+		assertTrue( overrides[0].column().updatable() );
+		assertEquals( """", overrides[0].column().columnDefinition() );
+		assertEquals( """", overrides[0].column().table() );
+		assertEquals( 255, overrides[0].column().length() );
+		assertEquals( 0, overrides[0].column().precision() );
+		assertEquals( 0, overrides[0].column().scale() );
+		assertEquals( ""field2"", overrides[1].name() );
+		assertEquals( ""col1"", overrides[1].column().name() );
+		assertTrue( overrides[1].column().unique() );
+		assertFalse( overrides[1].column().nullable() );
+		assertFalse( overrides[1].column().insertable() );
+		assertFalse( overrides[1].column().updatable() );
+		assertEquals( ""int"", overrides[1].column().columnDefinition() );
+		assertEquals( ""table1"", overrides[1].column().table() );
+		assertEquals( 50, overrides[1].column().length() );
+		assertEquals( 2, overrides[1].column().precision() );
+		assertEquals( 1, overrides[1].column().scale() );
+	}",1.0,4.0,2.888888888888889,java,40,1,Test,Scalabrino
+178,"@Test
+    public void testExplicitPropertyAccessAnnotationsWithHibernateStyleOverride() throws Exception {
+        AnnotationConfiguration cfg = new AnnotationConfiguration();
+        Class<?> classUnderTest = Course3.class;
+        cfg.addAnnotatedClass( classUnderTest );
+        cfg.addAnnotatedClass( Student.class );
+        SessionFactoryImplementor factory = (SessionFactoryImplementor) cfg.buildSessionFactory( serviceRegistry );
+        EntityTuplizer tuplizer = factory.getEntityPersister( classUnderTest.getName() )
+                .getEntityMetamodel()
+                .getTuplizer();
+        assertTrue(
+                ""Field access should be used."",
+                tuplizer.getIdentifierGetter() instanceof DirectPropertyAccessor.DirectGetter
+        );
+
+        assertTrue(
+                ""Property access should be used."",
+                tuplizer.getGetter( 0 ) instanceof BasicPropertyAccessor.BasicGetter
+        );
+		factory.close();
+    }",2.0,4.0,3.2222222222222223,java,20,1,Test,Scalabrino
+179,"@Test
+	@TestForIssue( jiraKey = ""HHH-7309"" )
+	public void testInsertUpdateEntity_NaturalIdCachedAfterTransactionSuccess() {
+		
+		Session session = openSession();
+		session.getSessionFactory().getStatistics().clear();
+		session.beginTransaction();
+		Another it = new Another( ""it"");
+		session.save( it );    // schedules an InsertAction
+		it.setSurname(""1234""); // schedules an UpdateAction, without bug-fix
+		// this will re-cache natural-id with identical key and at same time invalidate it
+		session.flush();
+		session.getTransaction().commit();
+		session.close();
+		
+		session = openSession();
+		session.beginTransaction();
+		it = (Another) session.bySimpleNaturalId(Another.class).load(""it"");
+		assertNotNull(it);
+		session.delete(it);
+		session.getTransaction().commit();
+		assertEquals(""In a strict access strategy we would excpect a hit here"", 1, session.getSessionFactory().getStatistics().getNaturalIdCacheHitCount());
+	}",1.0,4.0,3.2222222222222223,java,20,1,Test,Scalabrino
+180,"@Test
+	@Resources(annotatedClasses = {
+			SubclassOfSingleTableInheritance.class,
+			SingleEntity.class,
+			RootOfSingleTableInheritance.class,
+			OtherSubclassOfSingleTableInheritance.class,
+			SubclassOfSubclassOfSingleTableInheritance.class
+	})
+	public void testNoPolymorphism() {
+		EntityBinding noInheritanceEntityBinding = getEntityBinding( SingleEntity.class );
+		assertTrue( ""SingleEntity should be a root entity"", noInheritanceEntityBinding.isRoot() );
+		assertNull( noInheritanceEntityBinding.getSuperEntityBinding() );
+		assertSame( noInheritanceEntityBinding, getRootEntityBinding( SingleEntity.class ) );
+		assertFalse( noInheritanceEntityBinding.isPolymorphic() );
+		assertFalse( noInheritanceEntityBinding.hasSubEntityBindings() );
+		assertEquals( 0, noInheritanceEntityBinding.getSubEntityBindingClosureSpan() );
+		assertFalse( noInheritanceEntityBinding.getPostOrderSubEntityBindingClosure().iterator().hasNext() );
+		assertFalse( noInheritanceEntityBinding.getPreOrderSubEntityBindingClosure().iterator().hasNext() );
+		Set<AttributeBinding> directAttributeBindings = new HashSet<AttributeBinding>();
+		for ( AttributeBinding attributeBinding : noInheritanceEntityBinding.attributeBindings() ) {
+			assertTrue( directAttributeBindings.add( attributeBinding ) );
+		}
+		assertEquals( 1, directAttributeBindings.size() );
+		assertSame(
+				noInheritanceEntityBinding.getHierarchyDetails().getEntityIdentifier().getValueBinding(),
+				directAttributeBindings.iterator().next()
+		);
+		assertEquals( 1, noInheritanceEntityBinding.getAttributeBindingClosureSpan() );
+		Iterator<AttributeBinding> iterator = noInheritanceEntityBinding.attributeBindings().iterator();
+		assertTrue( iterator.hasNext() );
+		assertSame( noInheritanceEntityBinding.getHierarchyDetails().getEntityIdentifier().getValueBinding(), iterator.next() );
+		assertFalse( iterator.hasNext() );
+		iterator = noInheritanceEntityBinding.getAttributeBindingClosure().iterator();
+		assertTrue( iterator.hasNext() );
+		assertSame( noInheritanceEntityBinding.getHierarchyDetails().getEntityIdentifier().getValueBinding(), iterator.next() );
+		assertFalse( iterator.hasNext() );
+		iterator =  noInheritanceEntityBinding.getSubEntityAttributeBindingClosure().iterator();
+		assertTrue( iterator.hasNext() );
+		assertSame( noInheritanceEntityBinding.getHierarchyDetails().getEntityIdentifier().getValueBinding(), iterator.next() );
+		assertFalse( iterator.hasNext() );
+	}",1.0,4.0,2.333333333333333,java,41,1,Test,Scalabrino
+181,"@Test
+	@Resources(annotatedClasses = {
+			SubclassOfSingleTableInheritance.class,
+			SingleEntity.class,
+			RootOfSingleTableInheritance.class,
+			OtherSubclassOfSingleTableInheritance.class,
+			SubclassOfSubclassOfSingleTableInheritance.class
+	})
+	public void testPreOrderRootSubEntityClosure() {
+		EntityBinding rootEntityBinding = getEntityBinding( RootOfSingleTableInheritance.class );
+		EntityBinding subclassEntityBinding = getEntityBinding( SubclassOfSingleTableInheritance.class );
+		EntityBinding otherSubclassEntityBinding = getEntityBinding( OtherSubclassOfSingleTableInheritance.class );
+		EntityBinding subclassOfSubclassEntityBinding = getEntityBinding( SubclassOfSubclassOfSingleTableInheritance.class );
+		// need to figure out the order of direct subclasses, since it's indeterminate
+		Iterator<EntityBinding> directEntityBindingIterator = rootEntityBinding.getDirectSubEntityBindings().iterator();
+		boolean isSubclassEntityBindingFirst = subclassEntityBinding == directEntityBindingIterator.next();
+		assertEquals( 3, rootEntityBinding.getSubEntityBindingClosureSpan() );
+		Iterator<EntityBinding> subEntityBindingIterator = rootEntityBinding.getPreOrderSubEntityBindingClosure().iterator();
+		assertTrue( subEntityBindingIterator.hasNext() );
+		if ( isSubclassEntityBindingFirst ) {
+			assertSame( subclassEntityBinding, subEntityBindingIterator.next() );
+			assertTrue( subEntityBindingIterator.hasNext() );
+			assertSame( subclassOfSubclassEntityBinding, subEntityBindingIterator.next() );
+			assertTrue( subEntityBindingIterator.hasNext() );
+			assertSame( otherSubclassEntityBinding, subEntityBindingIterator.next() );
+		}
+		else {
+			assertSame( otherSubclassEntityBinding, subEntityBindingIterator.next() );
+			assertTrue( subEntityBindingIterator.hasNext() );
+			assertSame( subclassEntityBinding, subEntityBindingIterator.next() );
+			assertTrue( subEntityBindingIterator.hasNext() );
+			assertSame( subclassOfSubclassEntityBinding, subEntityBindingIterator.next() );
+		}
+		assertFalse( subEntityBindingIterator.hasNext() );
+	}",2.0,4.0,2.555555555555556,java,34,1,Test,Scalabrino
+185,"@Test
+	public void testRevisionsCounts() {
+		assertEquals(
+				Arrays.asList( 1, 2, 3, 4 ), getAuditReader().getRevisions(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing1_id
+		)
+		);
+		assertEquals(
+				Arrays.asList( 1, 2, 4 ), getAuditReader().getRevisions(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing2_id
+		)
+		);
+
+		assertEquals(
+				Arrays.asList( 1, 3, 4 ), getAuditReader().getRevisions(
+				ParentOwnedIndexedListJoinColumnBidirectionalRefEdEntity.class,
+				ed1_id
+		)
+		);
+		assertEquals(
+				Arrays.asList( 1, 2, 4 ), getAuditReader().getRevisions(
+				ParentOwnedIndexedListJoinColumnBidirectionalRefEdEntity.class,
+				ed2_id
+		)
+		);
+		assertEquals(
+				Arrays.asList( 1, 2, 3, 4 ), getAuditReader().getRevisions(
+				ParentOwnedIndexedListJoinColumnBidirectionalRefEdEntity.class,
+				ed3_id
+		)
+		);
+	}",3.0,5.0,3.888888888888889,java,33,1,Test,Scalabrino
+186,"@Test
+	public void testHistoryOfIng2() {
+		ParentOwnedIndexedListJoinColumnBidirectionalRefEdEntity ed2 = getEntityManager().find(
+				ParentOwnedIndexedListJoinColumnBidirectionalRefEdEntity.class,
+				ed2_id
+		);
+
+		ChildIndexedListJoinColumnBidirectionalRefIngEntity rev1 = getAuditReader().find(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing2_id,
+				1
+		);
+		ChildIndexedListJoinColumnBidirectionalRefIngEntity rev2 = getAuditReader().find(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing2_id,
+				2
+		);
+		ChildIndexedListJoinColumnBidirectionalRefIngEntity rev3 = getAuditReader().find(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing2_id,
+				3
+		);
+		ChildIndexedListJoinColumnBidirectionalRefIngEntity rev4 = getAuditReader().find(
+				ChildIndexedListJoinColumnBidirectionalRefIngEntity.class,
+				ing2_id,
+				4
+		);
+
+		assertEquals( rev1.getReferences().size(), 0 );
+
+		assertEquals( rev2.getReferences().size(), 1 );
+		assertEquals( rev2.getReferences().get( 0 ), ed2 );
+
+		assertEquals( rev3.getReferences().size(), 1 );
+		assertEquals( rev3.getReferences().get( 0 ), ed2 );
+
+		assertEquals( rev4.getReferences().size(), 0 );
+	}",2.0,4.0,3.555555555555556,java,33,1,Test,Scalabrino
+187,"@Test
+	public void testObtainEntityNameAssociationWithEntityNameAndNotAuditedModeInNewSession() {
+		//force a new session and AR
+		forceNewSession();
+
+		loadDataOnSessionAndAuditReader();
+
+		checkEntities();
+
+		checkEntityNames();
+
+	}",3.0,5.0,4.444444444444445,java,7,1,Test,Scalabrino
+188,"@Test
+	@Priority(10)
+	public void initData() {
+		EntityManager em = getEntityManager();
+
+		EmbeddableListEntity1 ele1 = new EmbeddableListEntity1();
+
+		// Revision 1 (ele1: initially 1 element in both collections)
+		em.getTransaction().begin();
+		ele1.getComponentList().add( c3_1 );
+		em.persist( ele1 );
+		em.getTransaction().commit();
+
+		// Revision (still 1) (ele1: removing non-existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().remove( c3_2 );
+		em.getTransaction().commit();
+
+		// Revision 2 (ele1: adding one element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().add( c3_2 );
+		em.getTransaction().commit();
+
+		// Revision 3 (ele1: adding one existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().add( c3_1 );
+		em.getTransaction().commit();
+
+		// Revision 4 (ele1: removing one existing element)
+		em.getTransaction().begin();
+		ele1 = em.find( EmbeddableListEntity1.class, ele1.getId() );
+		ele1.getComponentList().remove( c3_2 );
+		em.getTransaction().commit();
+
+		ele1_id = ele1.getId();
+
+		em.close();
+	}",3.0,5.0,3.888888888888889,java,28,1,Test,Scalabrino
+189,"@Test
+	@Priority(10)
+	public void initData() {
+		EntityManager em = getEntityManager();
+
+		// Revision 1
+		em.getTransaction().begin();
+		PropertyOverrideEntity propertyEntity = new PropertyOverrideEntity( ""data 1"", 1, ""data 2"" );
+		em.persist( propertyEntity );
+		em.getTransaction().commit();
+		propertyEntityId = propertyEntity.getId();
+
+		// Revision 2
+		em.getTransaction().begin();
+		TransitiveOverrideEntity transitiveEntity = new TransitiveOverrideEntity( ""data 1"", 1, ""data 2"", 2, ""data 3"" );
+		em.persist( transitiveEntity );
+		em.getTransaction().commit();
+		transitiveEntityId = transitiveEntity.getId();
+
+		// Revision 3
+		em.getTransaction().begin();
+		AuditedSpecialEntity auditedEntity = new AuditedSpecialEntity( ""data 1"", 1, ""data 2"" );
+		em.persist( auditedEntity );
+		em.getTransaction().commit();
+		auditedEntityId = auditedEntity.getId();
+
+		propertyTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.PropertyOverrideEntity_AUD""
+		).getTable();
+		transitiveTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.TransitiveOverrideEntity_AUD""
+		).getTable();
+		auditedTable = getCfg().getClassMapping(
+				""org.hibernate.envers.test.integration.superclass.auditoverride.AuditedSpecialEntity_AUD""
+		).getTable();
+	}",2.0,5.0,3.555555555555556,java,29,1,Test,Scalabrino
+192,"@Test
+	public void testOrphanDelete() {
+		Session session = openSession();
+		Transaction t = session.beginTransaction();
+		Product prod = new Product( ""Widget"" );
+		Part part = new Part( ""Widge"", ""part if a Widget"" );
+		MapKey mapKey = new MapKey( ""Top"" );
+		prod.getParts().put( mapKey, part );
+		Part part2 = new Part( ""Get"", ""another part if a Widget"" );
+		prod.getParts().put( new MapKey( ""Bottom"" ), part2 );
+		session.persist( prod );
+		t.commit();
+		session.close();
+
+		sessionFactory().getCache().evictEntityRegion(Product.class);
+		sessionFactory().getCache().evictEntityRegion(Part.class);
+
+		session = openSession();
+		t = session.beginTransaction();
+		prod = (Product) session.get(Product.class, ""Widget"");
+		assertTrue( Hibernate.isInitialized( prod.getParts() ) );
+		part = (Part) session.get(Part.class, ""Widge"");
+		prod.getParts().remove(mapKey);
+		t.commit();
+		session.close();
+
+		sessionFactory().getCache().evictEntityRegion( Product.class );
+		sessionFactory().getCache().evictEntityRegion(Part.class);
+
+		session = openSession();
+		t = session.beginTransaction();
+		prod = (Product) session.get(Product.class, ""Widget"");
+		assertTrue( Hibernate.isInitialized( prod.getParts() ) );
+		assertNull( prod.getParts().get(new MapKey(""Top"")));
+		assertNotNull( session.get(Part.class, ""Get"") );
+		session.delete( session.get(Product.class, ""Widget"") );
+		t.commit();
+		session.close();
+	}",2.0,4.0,3.111111111111111,java,35,1,Test,Scalabrino
+199,"@Test
+	public void testChildIdColumnName() {
+		Assert.assertEquals(
+				""other_id"",
+				((Column) getCfg()
+						.getClassMapping(
+								""org.hibernate.envers.test.integration.inheritance.joined.primarykeyjoin.ChildPrimaryKeyJoinEntity_AUD""
+						)
+						.getKey().getColumnIterator().next()).getName()
+		);
+	}",3.0,5.0,3.6666666666666665,java,11,1,Test,Scalabrino
+200,"@After
+	public void cleanup() {
+		b.setC( null );
+		b.setD( null );
+		b.getGCollection().remove( g );
+
+		c.getBCollection().remove( b );
+		c.getDCollection().remove( d );
+
+		d.getBCollection().remove( b );
+		d.setC( null );
+		d.setE( null );
+		d.getFCollection().remove( f );
+
+		e.getDCollection().remove( d );
+		e.setF( null );
+
+		f.setD( null );
+		f.getECollection().remove( e );
+		f.setG( null );
+
+		g.setB( null );
+		g.getFCollection().remove( f );
+
+		Session s = openSession();
+		s.getTransaction().begin();
+		b = ( B ) s.merge( b );
+		c = ( C ) s.merge( c );
+		d = ( D ) s.merge( d );
+		e = ( E ) s.merge( e );
+		f = ( F ) s.merge( f );
+		g = ( G ) s.merge( g );
+		s.delete( f );
+		s.delete( g );
+		s.delete( b );
+		s.delete( d );
+		s.delete( e );
+		s.delete( c );
+		s.getTransaction().commit();
+		s.close();
+	}",1.0,5.0,3.2222222222222223,java,35,1,Test,Scalabrino

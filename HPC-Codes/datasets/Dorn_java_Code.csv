@@ -1,0 +1,2638 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+101,"		long logoId = 0;
+
+		Group group = null;
+
+		try {
+			group = getGroup();
+
+			if (!group.isStagingGroup()) {
+				return logoId;
+			}
+		}
+		catch (Exception e) {
+			return logoId;
+		}
+
+		Group liveGroup = group.getLiveGroup();
+
+		LayoutSet liveLayoutSet = null;
+
+		if (isPrivateLayout()) {
+			liveLayoutSet = liveGroup.getPrivateLayoutSet();
+		}
+		else {
+			liveLayoutSet = liveGroup.getPublicLayoutSet();
+		}
+
+		return liveLayoutSet.getLogoId();
+	}
+
+	@Override
+	public String getSettings() {
+		if (_settingsProperties == null) {
+			return super.getSettings();
+		}
+		else {
+			return _settingsProperties.toString();
+		}
+	}
+
+	public UnicodeProperties getSettingsProperties() {
+		if (_settingsProperties == null) {
+			_settingsProperties = new UnicodeProperties(true);
+
+			try {
+				_settingsProperties.load(super.getSettings());
+			}
+			catch (IOException ioe) {
+				_log.error(ioe, ioe);
+			}
+		}
+",2.0,5.0,3.6666667461395264,java,40,5,Code,Dorn
+103,"			DB db = DBFactoryUtil.getDB();
+
+			Thread currentThread = Thread.currentThread();
+
+			ClassLoader classLoader = currentThread.getContextClassLoader();
+
+			String tablesSQL = StringUtil.read(
+				classLoader,
+				""com/liferay/portal/tools/sql/dependencies/portal-tables.sql"");
+
+			String indexesSQL = StringUtil.read(
+				classLoader,
+				""com/liferay/portal/tools/sql/dependencies/indexes.sql"");
+
+			String indexesProperties = StringUtil.read(
+				classLoader,
+				""com/liferay/portal/tools/sql/dependencies/indexes.properties"");
+
+			db.updateIndexes(
+				tablesSQL, indexesSQL, indexesProperties, _dropIndexes);
+		}
+		catch (Exception e) {
+			_log.error(e, e);
+		}
+	}
+
+	public void upgradeProcess(int buildNumber) throws UpgradeException {
+		if (buildNumber == ReleaseInfo.getBuildNumber()) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(
+					""Skipping upgrade process from "" + buildNumber + "" to "" +
+						ReleaseInfo.getBuildNumber());
+			}
+
+			return;
+		}
+
+		String[] upgradeProcessClassNames = getUpgradeProcessClassNames(
+			PropsKeys.UPGRADE_PROCESSES);
+
+		if (upgradeProcessClassNames.length == 0) {
+			upgradeProcessClassNames = getUpgradeProcessClassNames(
+				PropsKeys.UPGRADE_PROCESSES + StringPool.PERIOD + buildNumber);
+
+			if (upgradeProcessClassNames.length == 0) {
+				if (_log.isInfoEnabled()) {
+					_log.info(
+						""Upgrading from "" + buildNumber + "" to "" +
+							ReleaseInfo.getBuildNumber() + "" is not supported"");
+				}
+",1.0,5.0,3.2340426445007324,java,39,1,Code,Dorn
+104,"
+	public SetServerManagerContextPathCommand( IRemoteServerWorkingCopy server, String serverManagerContextPath ) {
+		super( server, ""Set Server Manager Context Path"" );
+		this.serverManagerContextPath = serverManagerContextPath;
+	}
+
+	public void execute() {
+		oldServerManagerContextPath = server.getServerManagerContextPath();
+		server.setServerManagerContextPath( serverManagerContextPath );
+	}
+",1.0,5.0,3.080357074737549,java,8,2,Code,Dorn
+105,"			try {
+				if (selenium.isVisible(""//section"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.632478713989258,java,9,2,Code,Dorn
+106,"		createGroup(model, ""websites"", parameter_group);
+
+		
+		return model;
+	}
+	
+	private static BasicPluginConfigModel createInstallationConfigGroup(final JythonPlugin plugin, final JythonPluginCore core, final JythonPluginInitialiser jpi, final BasicPluginConfigModel parent, final boolean init_ok) {
+		BasicPluginConfigModel model = core.plugin_interface.getUIManager().createBasicPluginConfigModel(parent.getSection(), ""azjython.install"");
+		addJythonStatusParameter(init_ok, core, model, false);
+		
+		// Things to disable upon installing Jython.
+		final List disable_on_install = new ArrayList();
+
+		// We reuse this multiple times to store parameters in a group.
+		ArrayList parameter_group = new ArrayList();
+		
+		LabelParameter lp = model.addLabelParameter2(""azjython.config.auto_config.info"");
+		final ActionParameter start_param = model.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.start"");
+		final ActionParameter stop_param = model.addActionParameter2(""azjython.blank"", ""azjython.config.auto_config.stop"");
+		start_param.setEnabled(!init_ok);
+		stop_param.setEnabled(false);
+				
+		parameter_group.add(lp);
+		parameter_group.add(start_param);
+		parameter_group.add(stop_param);
+		disable_on_install.add(start_param);
+		disable_on_install.add(stop_param);
+		createGroup(model, ""auto_config"", parameter_group);
+				
+		final DirectoryParameter dm = model.addDirectoryParameter2(""jython.path"", ""azjython.config.jythonpath"", """");
+		disable_on_install.add(dm);
+		parameter_group.add(dm);
+					
+		ActionParameter am = model.addActionParameter2(""azjython.config.install"", ""azjython.config.install.action"");
+		disable_on_install.add(am);
+		parameter_group.add(am);
+		
+		final ParameterListener auto_install_listener = new ParameterListener() {
+			public void parameterChanged(Parameter p) {
+				boolean installed = jpi.installJython(true);
+				if (installed) {
+					for (int i=0; i < disable_on_install.size(); i++) {
+						((Parameter)disable_on_install.get(i)).setEnabled(false);
+					}
+				}
+			}
+		};
+		
+		am.addListener(auto_install_listener);
+		am.setEnabled(!init_ok);
+",1.0,5.0,3.54347825050354,java,37,3,Code,Dorn
+108,"		return listenerID;
+	}
+
+	public String getMessageID() {
+		return messageID;
+	}
+
+	public String getOperationID() {
+		return operationID;
+	}
+
+	protected long getSequenceNo() {
+		return lSequenceNo;
+	}
+
+	protected void setSequenceNo(long sequenceNo) {
+		lSequenceNo = sequenceNo;
+	}
+
+	public String toString() {
+		String paramString = parameters.toString();
+		return ""PlaformMessage {""
+				+ ""cn""
+				+ contentNetworkID
+				+ "", ""
+				+ lSequenceNo
+				+ "", ""
+				+ messageID
+				+ "", ""
+				+ listenerID
+				+ "", ""
+				+ operationID
+				+ "", ""
+				+ (paramString.length() > 32767 ? paramString.substring(0, 32767)
+						: paramString) + ""}"";
+	}
+
+	public String toShortString() {
+		return (requiresAuthorization ? ""AUTH: "" : """") + getMessageID() + "".""
+				+ getListenerID() + ""."" + getOperationID();
+	}
+
+	/**
+	 * @return
+	 *
+	 * @since 3.1.1.1
+	 */
+	public boolean sendAZID() {
+		return sendAZID;
+	}
+",1.0,5.0,3.039823055267334,java,38,9,Code,Dorn
+109,"		else if (RUBY.getValue().equals(value)) {
+			return RUBY;
+		}
+
+		throw new IllegalArgumentException(""Invalid value "" + value);
+	}
+
+	public String getValue() {
+		return _value;
+	}
+",1.0,5.0,3.7136929035186768,java,8,2,Code,Dorn
+111,"
+			sendRedirect(actionRequest, actionResponse);
+		}
+		catch (Exception e) {
+			if (e instanceof PrincipalException) {
+				SessionErrors.add(actionRequest, e.getClass().getName());
+
+				setForward(actionRequest, ""portlet.sites_admin.error"");
+			}
+			else {
+				throw e;
+			}
+		}
+	}
+
+	@Override
+	public ActionForward render(
+			ActionMapping mapping, ActionForm form, PortletConfig portletConfig,
+			RenderRequest renderRequest, RenderResponse renderResponse)
+		throws Exception {
+
+		try {
+			ActionUtil.getGroup(renderRequest);
+			ActionUtil.getRole(renderRequest);
+
+			Role role = (Role)renderRequest.getAttribute(WebKeys.ROLE);
+
+			if (role != null) {
+				String name = role.getName();
+
+				if (name.equals(RoleConstants.ORGANIZATION_USER) ||
+					name.equals(RoleConstants.SITE_MEMBER)) {
+
+					throw new NoSuchRoleException();
+				}
+			}
+		}
+		catch (Exception e) {
+			if (e instanceof NoSuchGroupException ||
+				e instanceof NoSuchRoleException ||
+				e instanceof PrincipalException) {
+
+				SessionErrors.add(renderRequest, e.getClass().getName());
+
+				return mapping.findForward(""portlet.sites_admin.error"");
+			}
+			else {
+				throw e;
+			}
+		}
+",1.0,5.0,3.324110746383667,java,40,2,Code,Dorn
+112,"		float trialFitness = posFitnesses[solutionPosID];
+
+		if(trialFitness BETTER_THAN fitnesses[solutionPosID])
+		{
+			posBetter = true;
+			bias = 0.2f*bias + 0.4f*(dif+bias);
+		}
+		else
+		{
+			trialFitness = negFitnesses[solutionPosID];
+			if(trialFitness BETTER_THAN fitnesses[solutionPosID])
+			{
+				negBetter = true;
+				bias = bias - 0.4f*(dif+bias);
+			}
+		}
+
+		if(posBetter || negBetter)
+		{
+			successes[solutionPosID]++;
+			fails[solutionPosID] = 0;
+			biases[solutionPosID] = bias;
+			fitnesses[solutionPosID] = trialFitness;
+			
+		}
+		else
+		{
+			successes[solutionPosID] = 0;
+			fails[solutionPosID]++;
+		}
+",1.0,5.0,3.46399998664856,java,27,3,Code,Dorn
+115,"		    	
+		    	String	temp = """";
+		    	
+		    	for (int i=0;i<library_path.length();i++){
+		    		
+		    		char	c = library_path.charAt(i);
+		    		
+		    		if ( c != '""' ){
+		    			
+		    			temp += c;
+		    			
+		    		}else{
+		    			
+		    			changed	= true;
+		    		}
+		    	}
+		    	
+		    	library_path	= temp;
+		    	
+		    		// remove trailing separator chars if they exist as they stuff up
+		    		// the following ""
+		    	
+		    	while( library_path.endsWith(File.separator)){
+		    	
+		    		changed = true;
+		    		
+		    		library_path = library_path.substring( 0, library_path.length()-1 );
+		    	}
+		    	
+		    	if ( changed ){
+",1.0,5.0,3.4590163230896,java,15,3,Code,Dorn
+116,"		return (Address)message.get(_ADDRESS);
+	}
+
+	public static ClusterLink getClusterLink() {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return null;
+		}
+
+		return _clusterLink;
+	}
+
+	public static List<Address> getLocalTransportAddresses() {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return Collections.emptyList();
+		}
+
+		return _clusterLink.getLocalTransportAddresses();
+	}
+
+	public static List<Address> getTransportAddresses(Priority priority) {
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+
+			return Collections.emptyList();
+		}
+
+		return _clusterLink.getTransportAddresses(priority);
+	}
+
+	public static boolean isForwardMessage(Message message) {
+		return message.getBoolean(CLUSTER_FORWARD_MESSAGE);
+	}
+
+	public static void sendMulticastMessage(
+		Message message, Priority priority) {
+
+		if ((_clusterLink == null) || !_clusterLink.isEnabled()) {
+			if (_log.isWarnEnabled()) {
+				_log.warn(""ClusterLinkUtil has not been initialized"");
+			}
+",1.0,5.0,3.4110169410705566,java,38,13,Code,Dorn
+117,"				}
+			}
+		}
+	}
+	
+	protected int
+	isBuddy(
+		Peer		peer )
+	{
+		String	peer_ip = peer.getIp();
+",1.0,5.0,3.1290323734283447,java,9,1,Code,Dorn
+118,"		Category category );
+		
+  /**
+   * A category has been removed from the CategoryManager
+   * @param category Category that was removed
+   */  
+	public void
+	categoryRemoved(
+		Category category );
+",1.0,5.0,2.045871496200561,java,4,1,Code,Dorn
+119,"
+/**
+ * @author Brian Wing Shun Chan
+ */
+public class PluginUtil {
+
+	public static <P extends Plugin> List<P> restrictPlugins(
+			List<P> plugins, long companyId, long userId)
+		throws SystemException {
+
+		List<P> visiblePlugins = new ArrayList<P>(plugins.size());
+
+		for (P plugin : plugins) {
+			PluginSetting pluginSetting =
+				PluginSettingLocalServiceUtil.getPluginSetting(
+					companyId, plugin.getPluginId(), plugin.getPluginType());
+
+			if (pluginSetting.isActive() &&
+				pluginSetting.hasPermission(userId)) {
+
+				visiblePlugins.add(plugin);
+			}
+		}
+
+		return visiblePlugins;
+	}
+
+	public static <P extends Plugin> List<P> restrictPlugins(
+			List<P> plugins, User user)
+		throws SystemException {
+",1.0,5.0,3.054621934890747,java,19,4,Code,Dorn
+122,"package org.bouncycastle.jce;
+
+import java.util.Enumeration;
+
+import org.bouncycastle.asn1.x9.X962NamedCurves;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.jce.spec.ECNamedCurveParameterSpec;
+
+/**
+ * a table of locally supported named curves.
+ */
+public class ECNamedCurveTable
+{
+    /**
+     * return a parameter spec representing the passed in named
+     * curve. The routine returns null if the curve is not present.
+     * 
+     * @param name the name of the curve requested
+     * @return a parameter spec for the curve, null if it is not available.
+     */
+    public static ECNamedCurveParameterSpec getParameterSpec(
+        String  name)
+    {
+        X9ECParameters  ecP = X962NamedCurves.getByName(name);
+        if (ecP == null)
+        {
+            return null;
+        }
+
+        return new ECNamedCurveParameterSpec(
+                                        name,
+                                        ecP.getCurve(),
+                                        ecP.getG(),
+                                        ecP.getN(),
+                                        ecP.getH(),
+                                        ecP.getSeed());
+
+    }
+
+    /**
+     * return an enumeration of the names of the available curves.
+     *
+     * @return an enumeration of the names of the available curves.
+     */
+    public static Enumeration getNames()
+    {
+        return X962NamedCurves.getNames();
+    }
+",1.0,5.0,3.171428680419922,java,27,3,Code,Dorn
+123,"package net.sourceforge.squirrel_sql.client.gui.db;
+
+import javax.swing.JFrame;
+
+import net.sourceforge.squirrel_sql.client.ApplicationArguments;
+import net.sourceforge.squirrel_sql.client.gui.db.aliasproperties.ConnectionPropertiesPanel;
+
+public class ConnectionPropertiesPanelTestUI {
+
+	
+	
+    /**
+     * @param args
+     */
+    public static void main(String[] args) {
+        ApplicationArguments.initialize(new String[] {});
+        
+        
+        final JFrame frame = new JFrame(""Test ConnectionPropertiesPanel"");
+
+        SQLAliasConnectionProperties props = new SQLAliasConnectionProperties();
+        
+        ConnectionPropertiesPanel panel = new ConnectionPropertiesPanel(props);
+        
+        frame.getContentPane().add(panel);
+        frame.setSize(500,300);
+        frame.setVisible(true);
+        
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+",1.0,5.0,3.935483932495117,java,14,1,Code,Dorn
+124,"				if (selenium.isVisible(
+							""//td[@id='cke_contents__19_editor']/iframe"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.865079402923584,java,9,2,Code,Dorn
+125,"/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.sharepoint.methods;
+
+import com.liferay.portal.sharepoint.ResponseElement;
+import com.liferay.portal.sharepoint.SharepointRequest;
+import com.liferay.portal.sharepoint.SharepointStorage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * @author Bruno Farache
+ */
+public class UncheckoutDocumentMethodImpl extends BaseMethodImpl {
+
+	public String getMethodName() {
+		return _METHOD_NAME;
+	}
+
+	@Override
+	public String getRootPath(SharepointRequest sharepointRequest) {
+		return sharepointRequest.getParameterValue(""document_name"");
+	}
+
+	@Override
+	protected List<ResponseElement> getElements(
+			SharepointRequest sharepointRequest)
+		throws Exception {
+
+		List<ResponseElement> elements = new ArrayList<ResponseElement>();
+
+		SharepointStorage storage = sharepointRequest.getSharepointStorage();
+
+		elements.add(storage.getDocumentTree(sharepointRequest));
+
+		return elements;
+	}
+",1.0,5.0,3.011857748031616,java,23,3,Code,Dorn
+126,"	getLeecherCount();
+	
+		/**
+		 * Gives access to the number of peers that have failed NAT checks, 0 if NAT checking
+		 * is disabled.
+		 * @return
+		 */
+	
+	public int
+	getBadNATCount();
+",1.0,5.0,3.661157131195069,java,3,1,Code,Dorn
+127,"			""8"", ""com.liferay.portlet.calendar"",
+			new String[] {""ADD_EVENT"", ""EXPORT_ALL_EVENTS""});
+
+		updatePortletPermissions(
+			""20"", ""com.liferay.portlet.documentlibrary"",
+			new String[] {""ADD_FOLDER""});
+
+		updatePortletPermissions(
+			""31"", ""com.liferay.portlet.imagegallery"",
+			new String[] {""ADD_FOLDER""});
+
+		updatePortletPermissions(
+			""15"", ""com.liferay.portlet.journal"",
+			new String[] {
+				""ADD_ARTICLE"", ""ADD_FEED"", ""ADD_STRUCTURE"", ""ADD_TEMPLATE"",
+				""APPROVE_ARTICLE""
+			});
+
+		updatePortletPermissions(
+			""19"", ""com.liferay.portlet.messageboards"",
+			new String[] {""ADD_CATEGORY"", ""BAN_USER""});
+
+		updatePortletPermissions(
+			""25"", ""com.liferay.portlet.polls"", new String[] {""ADD_QUESTION""});
+
+		updatePortletPermissions(
+			""34"", ""com.liferay.portlet.shopping"",
+			new String[] {""ADD_CATEGORY"", ""MANAGE_COUPONS"", ""MANAGE_ORDERS""});
+
+		updatePortletPermissions(
+			""98"", ""com.liferay.portlet.softwarecatalog"",
+			new String[] {""ADD_FRAMEWORK_VERSION"", ""ADD_PRODUCT_ENTRY""});
+
+		updatePortletPermissions(
+			""99"", ""com.liferay.portlet.tags"",
+			new String[] {""ADD_ENTRY"", ""ADD_VOCABULARY""});
+
+		updatePortletPermissions(
+			""36"", ""com.liferay.portlet.wiki"", new String[] {""ADD_NODE""});
+	}
+
+	protected Object[] getLayout(long plid) throws Exception {
+		Connection con = null;
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+
+		try {
+			con = DataAccess.getConnection();
+
+			ps = con.prepareStatement(_GET_LAYOUT);
+",1.0,5.0,3.475806474685669,java,38,1,Code,Dorn
+128,"package net.sourceforge.squirrel_sql.plugins.graph;
+
+import java.awt.*;
+
+public class ConnectionPoints
+{
+   Point[] points;
+   boolean pointsAreLeftOfWindow;
+
+",1.0,5.0,3.121951103210449,java,6,1,Code,Dorn
+129,"						""_2_announcementsTypetestEmailCheckbox"");
+
+				if (testEmailChecked) {
+					label = 6;
+
+					continue;
+				}
+
+				selenium.clickAt(""_2_announcementsTypetestEmailCheckbox"",
+					RuntimeVariables.replace(""""));
+",1.0,5.0,4.1479997634887695,java,7,1,Code,Dorn
+130,"	public void setCompanyId(long companyId);
+
+	/**
+	 * Returns the user ID of this meetups registration.
+	 *
+	 * @return the user ID of this meetups registration
+	 */
+	public long getUserId();
+
+	/**
+	 * Sets the user ID of this meetups registration.
+	 *
+	 * @param userId the user ID of this meetups registration
+	 */
+	public void setUserId(long userId);
+
+	/**
+	 * Returns the user uuid of this meetups registration.
+	 *
+	 * @return the user uuid of this meetups registration
+	 * @throws SystemException if a system exception occurred
+	 */
+	public String getUserUuid() throws SystemException;
+
+	/**
+	 * Sets the user uuid of this meetups registration.
+	 *
+	 * @param userUuid the user uuid of this meetups registration
+	 */
+	public void setUserUuid(String userUuid);
+",1.0,5.0,3.1875,java,5,1,Code,Dorn
+131,"		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		_events.add(new EventImpl(name.getLocalPart(), name, value));
+	}
+
+	public void setEvent(String name, Serializable value) {
+		if (name == null) {
+			throw new IllegalArgumentException();
+		}
+
+		setEvent(new QName(getDefaultNamespace(), name), value);
+	}
+
+	public void setPortletMode(PortletMode portletMode)
+		throws PortletModeException {
+
+		if (_redirectLocation != null) {
+			throw new IllegalStateException();
+		}
+
+		if (!_portletRequestImpl.isPortletModeAllowed(portletMode)) {
+			throw new PortletModeException(portletMode.toString(), portletMode);
+		}
+
+		try {
+			_portletMode = PortalUtil.updatePortletMode(
+				_portletName, _user, _layout, portletMode,
+				_portletRequestImpl.getHttpServletRequest());
+",1.0,5.0,4.171875,java,23,3,Code,Dorn
+132,"			_instance._disconnect();
+		}
+	}
+
+	public static void send(String to, String msg) {
+		_instance._send(to, msg);
+	}
+
+	public void update(Observable obs, Object obj) {
+		_connecting = false;
+",1.0,5.0,3.251908302307129,java,8,1,Code,Dorn
+133,"				WorkflowConstants.CONTEXT_ENTRY_CLASS_NAME));
+
+		if (workflowContext.containsKey(
+				WorkflowConstants.CONTEXT_ENTRY_CLASS_PK)) {
+
+			kaleoInstanceToken.setClassPK(
+				GetterUtil.getLong(
+					(String)workflowContext.get(
+						WorkflowConstants.CONTEXT_ENTRY_CLASS_PK)));
+		}
+",1.0,5.0,3.705660343170166,java,8,1,Code,Dorn
+134,"/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.workflow.kaleo.runtime.util;
+
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.service.ServiceContext;
+import com.liferay.portal.workflow.kaleo.model.KaleoInstanceToken;
+import com.liferay.portal.workflow.kaleo.model.KaleoTaskInstanceToken;
+import com.liferay.portal.workflow.kaleo.runtime.ExecutionContext;
+import com.liferay.portal.workflow.kaleo.service.KaleoInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.service.KaleoTaskInstanceTokenLocalServiceUtil;
+import com.liferay.portal.workflow.kaleo.util.WorkflowContextUtil;
+
+import java.io.Serializable;
+
+import java.util.Map;
+",1.0,5.0,2.7649402618408203,java,12,1,Code,Dorn
+135,"
+		long fileEntryTypeId = ParamUtil.getLong(
+			serviceContext, ""fileEntryTypeId"", -1L);
+		Map<String, Fields> fieldsMap = getFieldsMap(
+			serviceContext, fileEntryTypeId);
+
+		DLFileEntry dlFileEntry = dlFileEntryLocalService.updateFileEntry(
+			userId, fileEntryId, sourceFileName, mimeType, title, description,
+			changeLog, majorVersion, fileEntryTypeId, fieldsMap, null, is, size,
+			serviceContext);
+",1.0,5.0,3.8793773651123047,java,8,1,Code,Dorn
+136,"	 */
+	public UserFinder getUserFinder() {
+		return userFinder;
+	}
+
+	/**
+	 * Sets the user finder.
+	 *
+	 * @param userFinder the user finder
+	 */
+	public void setUserFinder(UserFinder userFinder) {
+		this.userFinder = userFinder;
+	}
+
+	/**
+	 * Returns the asset entry local service.
+	 *
+	 * @return the asset entry local service
+	 */
+	public AssetEntryLocalService getAssetEntryLocalService() {
+		return assetEntryLocalService;
+	}
+
+	/**
+	 * Sets the asset entry local service.
+	 *
+	 * @param assetEntryLocalService the asset entry local service
+	 */
+	public void setAssetEntryLocalService(
+		AssetEntryLocalService assetEntryLocalService) {
+		this.assetEntryLocalService = assetEntryLocalService;
+	}
+
+	/**
+	 * Returns the asset entry remote service.
+	 *
+	 * @return the asset entry remote service
+	 */
+	public AssetEntryService getAssetEntryService() {
+		return assetEntryService;
+	}
+
+	/**
+	 * Sets the asset entry remote service.
+	 *
+	 * @param assetEntryService the asset entry remote service
+	 */
+	public void setAssetEntryService(AssetEntryService assetEntryService) {
+		this.assetEntryService = assetEntryService;
+	}
+",1.0,5.0,2.878048896789551,java,19,6,Code,Dorn
+137,"public abstract class AliasAction extends SquirrelAction
+{
+   /** Logger for this class. */
+   private static ILogger s_log =
+      LoggerController.createLogger(DeleteAliasAction.class);
+   /** Internationalized strings for this class. */
+   private static final StringManager s_stringMgr =
+       StringManagerFactory.getStringManager(DeleteAliasAction.class);
+
+   public AliasAction(IApplication app)
+   {
+      super(app);
+   }
+
+   protected void moveToFrontAndSelectAliasFrame()
+   {
+      IApplication app = getApplication();
+      AliasesListInternalFrame tw = app.getWindowManager().getAliasesListInternalFrame();
+      tw.moveToFront();
+      try
+      {
+         tw.setSelected(true);
+      }
+      catch (PropertyVetoException ex)
+      {
+            //i18n[DeleteAliasAction.error.selectingwindow=Error selecting window]
+         s_log.error(s_stringMgr.getString(""DeleteAliasAction.error.selectingwindow""), ex);
+      }
+   }
+",1.0,5.0,4.127572059631348,java,24,3,Code,Dorn
+138,"		DownloadListener	l )
+	{
+	}
+
+	public void 
+	addCompletionListener(
+		DownloadCompletionListener l ) 
+	{
+		notSupported();
+	}
+	
+	public void 
+	removeCompletionListener(
+		DownloadCompletionListener l ) 
+	{
+		notSupported();
+	}
+	
+	public void
+	addTrackerListener(
+		DownloadTrackerListener	l )
+	{
+	}
+
+	public void 
+	addTrackerListener(
+		DownloadTrackerListener l, 
+		boolean immediateTrigger)
+	{
+	}
+  
+	public void
+	removeTrackerListener(
+		DownloadTrackerListener	l )
+	{
+	}
+
+	public void
+	addDownloadWillBeRemovedListener(
+		DownloadWillBeRemovedListener	l )
+	{
+		notSupported();
+	}
+
+	public void
+	removeDownloadWillBeRemovedListener(
+		DownloadWillBeRemovedListener	l )
+	{
+		notSupported();
+	}
+",1.0,5.0,3.401639461517334,java,43,7,Code,Dorn
+139," */
+public class AuthTokenWrapper implements AuthToken {
+
+	public AuthTokenWrapper(AuthToken authToken) {
+		_authToken = authToken;
+		_originalAuthToken = authToken;
+	}
+
+	public void check(HttpServletRequest request) throws PortalException {
+		_authToken.check(request);
+	}
+
+	public String getToken(HttpServletRequest request) {
+		return _authToken.getToken(request);
+	}
+
+	public String getToken(
+		HttpServletRequest request, long plid, String portletId) {
+
+		return _authToken.getToken(request, plid, portletId);
+	}
+
+	public void setAuthToken(AuthToken authToken) {
+		if (authToken == null) {
+			_authToken = _originalAuthToken;
+		}
+		else {
+			_authToken = authToken;
+		}
+	}
+",1.0,5.0,3.07112979888916,java,23,6,Code,Dorn
+140,"		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+
+	public static void testCounterIncrement_Rollback()
+		throws RemoteException {
+		try {
+			PortalServiceUtil.testCounterIncrement_Rollback();
+		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+
+	public static void testDeleteClassName() throws RemoteException {
+		try {
+			PortalServiceUtil.testDeleteClassName();
+		}
+		catch (Exception e) {
+			_log.error(e, e);
+
+			throw new RemoteException(e.getMessage());
+		}
+	}
+",1.0,5.0,3.5742971897125244,java,25,5,Code,Dorn
+141,"	public long getClassPK();
+
+	/**
+	 * Sets the class p k of this expando row.
+	 *
+	 * @param classPK the class p k of this expando row
+	 */
+	public void setClassPK(long classPK);
+
+	public boolean isNew();
+",1.0,5.0,3.207792282104492,java,3,1,Code,Dorn
+142,"
+		Date createDate = getCreateDate();
+
+		if (createDate != null) {
+			passwordPolicyCacheModel.createDate = createDate.getTime();
+		}
+		else {
+			passwordPolicyCacheModel.createDate = Long.MIN_VALUE;
+		}
+
+		Date modifiedDate = getModifiedDate();
+
+		if (modifiedDate != null) {
+			passwordPolicyCacheModel.modifiedDate = modifiedDate.getTime();
+		}
+		else {
+			passwordPolicyCacheModel.modifiedDate = Long.MIN_VALUE;
+		}
+
+		passwordPolicyCacheModel.defaultPolicy = getDefaultPolicy();
+
+		passwordPolicyCacheModel.name = getName();
+
+		String name = passwordPolicyCacheModel.name;
+
+		if ((name != null) && (name.length() == 0)) {
+			passwordPolicyCacheModel.name = null;
+		}
+
+		passwordPolicyCacheModel.description = getDescription();
+",1.0,5.0,3.5319149494171143,java,21,3,Code,Dorn
+143,"				if (selenium.isVisible(
+							""link=Web Content Display Permissions Page"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.3836207389831543,java,9,2,Code,Dorn
+144,"		throws com.liferay.portal.kernel.exception.PortalException,
+			com.liferay.portal.kernel.exception.SystemException;
+
+	public void deleteEntry(long entryId)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public java.util.List<com.liferay.portlet.bookmarks.model.BookmarksEntry> getEntries(
+		long groupId, long folderId, int start, int end)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public java.util.List<com.liferay.portlet.bookmarks.model.BookmarksEntry> getEntries(
+		long groupId, long folderId, int start, int end,
+		com.liferay.portal.kernel.util.OrderByComparator orderByComparator)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getEntriesCount(long groupId, long folderId)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public com.liferay.portlet.bookmarks.model.BookmarksEntry getEntry(
+		long entryId)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getFoldersEntriesCount(long groupId,
+		java.util.List<java.lang.Long> folderIds)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public java.util.List<com.liferay.portlet.bookmarks.model.BookmarksEntry> getGroupEntries(
+		long groupId, int start, int end)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public java.util.List<com.liferay.portlet.bookmarks.model.BookmarksEntry> getGroupEntries(
+		long groupId, long userId, int start, int end)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getGroupEntriesCount(long groupId)
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getGroupEntriesCount(long groupId, long userId)
+		throws com.liferay.portal.kernel.exception.SystemException;
+",1.0,5.0,2.778260946273804,java,40,1,Code,Dorn
+147,"public class PluginGlobalPreferencesTab implements IGlobalPreferencesPanel {
+
+    protected PluginQueryTokenizerPreferencesPanel _prefs = null;
+
+    private JScrollPane _myscrolledPanel;
+
+    private String _title = null;
+    
+    private String _hint = null;
+    
+    public PluginGlobalPreferencesTab(PluginQueryTokenizerPreferencesPanel prefsPanel) {
+        _myscrolledPanel = new JScrollPane(prefsPanel);
+        _prefs = prefsPanel;
+    }
+
+    public void initialize(IApplication app) {
+        /* Do Nothing */
+    }
+
+    public void uninitialize(IApplication app) {
+        /* Do Nothing */
+    }
+
+    public void applyChanges() {
+        if (_prefs != null) {
+            _prefs.applyChanges();
+        }
+    }
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see net.sourceforge.squirrel_sql.client.util.IOptionPanel#getTitle()
+     */
+    public String getTitle() {
+        return _title;
+    }
+
+    public void setTitle(String title) {
+        this._title = title;
+    }
+    
+    /*
+     * (non-Javadoc)
+     * 
+     * @see net.sourceforge.squirrel_sql.client.util.IOptionPanel#getHint()
+     */
+    public String getHint() {
+        return _hint;
+    }
+",1.0,5.0,3.439655065536499,java,27,8,Code,Dorn
+148,"			layoutRevision.setCreateDate(serviceContext.getCreateDate(now));
+			layoutRevision.setModifiedDate(serviceContext.getModifiedDate(now));
+			layoutRevision.setLayoutSetBranchId(
+				oldLayoutRevision.getLayoutSetBranchId());
+			layoutRevision.setParentLayoutRevisionId(
+				oldLayoutRevision.getLayoutRevisionId());
+			layoutRevision.setHead(false);
+			layoutRevision.setLayoutBranchId(layoutBranchId);
+			layoutRevision.setPlid(oldLayoutRevision.getPlid());
+			layoutRevision.setPrivateLayout(
+				oldLayoutRevision.isPrivateLayout());
+			layoutRevision.setName(name);
+			layoutRevision.setTitle(title);
+			layoutRevision.setDescription(description);
+			layoutRevision.setKeywords(keywords);
+			layoutRevision.setRobots(robots);
+			layoutRevision.setTypeSettings(typeSettings);
+
+			if (iconImage) {
+				layoutRevision.setIconImage(iconImage);
+				layoutRevision.setIconImageId(iconImageId);
+			}
+
+			layoutRevision.setThemeId(themeId);
+			layoutRevision.setColorSchemeId(colorSchemeId);
+			layoutRevision.setWapThemeId(wapThemeId);
+			layoutRevision.setWapColorSchemeId(wapColorSchemeId);
+			layoutRevision.setCss(css);
+			layoutRevision.setStatus(WorkflowConstants.STATUS_DRAFT);
+			layoutRevision.setStatusDate(serviceContext.getModifiedDate(now));
+",1.0,5.0,3.65350866317749,java,28,1,Code,Dorn
+149,"				selenium.clickAt(""link=Search All Users"",
+					RuntimeVariables.replace(""Search All Users""));
+				selenium.waitForPageToLoad(""30000"");
+				loadRequiredJavaScriptModules();
+
+				boolean advancedVisible = selenium.isVisible(
+						""link=Advanced \u00bb"");
+
+				if (!advancedVisible) {
+					label = 3;
+",1.0,5.0,2.4827585220336914,java,8,1,Code,Dorn
+150,"		return _dataType;
+	}
+
+	public int getPrecision()
+	{
+		return _precision;
+	}
+
+	public String getLiteralPrefix()
+	{
+		return _literalPrefix;
+	}
+
+	public String getLiteralSuffix()
+	{
+		return _literalSuffix;
+	}
+
+	public String getCreateParams()
+	{
+		return _createParams;
+	}
+
+    /**
+     * @see java.lang.Object#hashCode()
+     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = super.hashCode();
+        result = prime * result + (_autoIncrement ? 1231 : 1237);
+        return result;
+    }
+
+    /**
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!super.equals(obj))
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        final DataTypeInfo other = (DataTypeInfo) obj;
+        if (!getSimpleName().equals(other.getSimpleName()))
+            return false;
+        return true;
+    }
+",1.0,5.0,3.101214647293091,java,38,11,Code,Dorn
+151,"
+package org.gudy.azureus2.pluginsimpl.local.update;
+
+/**
+ * @author parg
+ *
+ */
+
+import java.io.*;
+
+import org.gudy.azureus2.platform.PlatformManager;
+import org.gudy.azureus2.platform.PlatformManagerCapabilities;
+import org.gudy.azureus2.platform.PlatformManagerFactory;
+import org.gudy.azureus2.plugins.update.*;
+
+import org.gudy.azureus2.core3.util.*;
+import org.gudy.azureus2.core3.internat.MessageText;
+import org.gudy.azureus2.core3.logging.*;
+
+import com.aelitis.azureus.core.update.AzureusRestarter;
+import com.aelitis.azureus.core.update.AzureusRestarterFactory;
+
+public class 
+UpdateInstallerImpl
+	implements UpdateInstaller
+{
+		// change these and you'll need to change the Updater!!!!
+	
+	protected static final String	UPDATE_DIR 	= ""updates"";
+	protected static final String	ACTIONS		= ""install.act"";
+	
+	protected static AEMonitor	class_mon 	= new AEMonitor( ""UpdateInstaller:class"" );
+
+	private UpdateManagerImpl	manager;
+	private File				install_dir;
+	
+	protected static void
+	checkForFailedInstalls(
+		UpdateManagerImpl	manager )
+	{
+		try{
+			File	update_dir = new File( manager.getUserDir() + File.separator + UPDATE_DIR );
+			
+			File[]	dirs = update_dir.listFiles();
+			
+			if ( dirs != null ){
+				
+				boolean	found_failure = false;
+				
+				String	files = """";
+",1.0,5.0,3.6064257621765137,java,30,1,Code,Dorn
+153,"		throws PortalException, SystemException {
+
+		for (PollsQuestion question :
+				pollsQuestionPersistence.findByGroupId(groupId)) {
+
+			deleteQuestion(question);
+		}
+	}
+
+	public PollsQuestion getQuestion(long questionId)
+		throws PortalException, SystemException {
+
+		return pollsQuestionPersistence.findByPrimaryKey(questionId);
+	}
+
+	public List<PollsQuestion> getQuestions(long groupId)
+		throws SystemException {
+
+		return pollsQuestionPersistence.findByGroupId(groupId);
+	}
+
+	public List<PollsQuestion> getQuestions(long groupId, int start, int end)
+		throws SystemException {
+
+		return pollsQuestionPersistence.findByGroupId(groupId, start, end);
+	}
+
+	public int getQuestionsCount(long groupId) throws SystemException {
+		return pollsQuestionPersistence.countByGroupId(groupId);
+	}
+",1.0,5.0,2.2674896717071533,java,21,5,Code,Dorn
+154,"	public String get(Object key) {
+		String value = null;
+
+		if (key != null) {
+			FacesContext facesContext = FacesContext.getCurrentInstance();
+
+			Locale locale = facesContext.getViewRoot().getLocale();
+
+			if (locale == null) {
+				locale = facesContext.getApplication().getDefaultLocale();
+			}
+
+			value = LanguageUtil.get(locale, key.toString());
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(
+					""{locale="" + locale + "", key="" + key + "", value="" + value);
+			}
+		}
+
+		return value;
+	}
+
+	public boolean isEmpty() {
+		throw new UnsupportedOperationException();
+	}
+
+	public Set<String> keySet() {
+		throw new UnsupportedOperationException();
+	}
+",1.0,5.0,3.3958332538604736,java,22,6,Code,Dorn
+155,"		testSuite.addTestSuite(AddPortletMBTest.class);
+		testSuite.addTestSuite(AddMBCategoryTest.class);
+		testSuite.addTestSuite(AddMBMessage1Tag1Test.class);
+		testSuite.addTestSuite(AddMBMessage2Tag2Test.class);
+		testSuite.addTestSuite(AddMBMessage3Tag3Test.class);
+		testSuite.addTestSuite(AddMBMessageATagTest.class);
+		testSuite.addTestSuite(AddMBMessageBTagTest.class);
+		testSuite.addTestSuite(AddMBMessageCTagTest.class);
+		testSuite.addTestSuite(SearchTagsTest.class);
+		testSuite.addTestSuite(ViewTagsTest.class);
+",1.0,5.0,3.543209791183472,java,10,1,Code,Dorn
+156,"		throws InstanceNotFoundException, MBeanRegistrationException {
+
+		synchronized (_objectNameCache) {
+			ObjectName objectName = _objectNameCache.get(objectNameCacheKey);
+
+			if (objectName == null) {
+				_mBeanServer.unregisterMBean(defaultObjectName);
+			}
+			else {
+				_objectNameCache.remove(objectNameCacheKey);
+",1.0,5.0,3.531496047973633,java,8,1,Code,Dorn
+158,"	
+	public long
+	getInterval();
+	
+	public long
+	getMinInterval();
+	
+	public int
+	getTimeUntilNextUpdate();
+",1.0,5.0,2.6763484477996826,java,6,1,Code,Dorn
+160,"/**
+ * Created on Sep 19, 2008
+ *
+ * Copyright 2008 Vuze, Inc.  All rights reserved.
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; version 2 of the License only.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307  USA 
+ */
+ 
+package org.gudy.azureus2.plugins.download;
+
+/**
+ * For registering columns, menus, etc with a datasource
+ * @author TuxPaper
+ * @created Sep 19, 2008
+ *
+ */
+public interface DownloadTypeIncomplete
+{
+
+",1.0,5.0,3.686991930007935,java,3,1,Code,Dorn
+161,"
+	/**
+	 * Sets the org group permission finder.
+	 *
+	 * @param orgGroupPermissionFinder the org group permission finder
+	 */
+	public void setOrgGroupPermissionFinder(
+		OrgGroupPermissionFinder orgGroupPermissionFinder) {
+		this.orgGroupPermissionFinder = orgGroupPermissionFinder;
+	}
+",1.0,5.0,3.934426307678223,java,4,1,Code,Dorn
+162,"		com.liferay.portal.service.ServiceContext serviceContext)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			com.liferay.portal.kernel.exception.SystemException {
+		try {
+			MethodKey methodKey = new MethodKey(LayoutSetPrototypeServiceUtil.class.getName(),
+					""updateLayoutSetPrototype"",
+					_updateLayoutSetPrototypeParameterTypes4);
+
+			MethodHandler methodHandler = new MethodHandler(methodKey,
+					layoutSetPrototypeId, nameMap, description, active,
+					layoutsUpdateable, serviceContext);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception e) {
+				if (e instanceof com.liferay.portal.kernel.exception.PortalException) {
+					throw (com.liferay.portal.kernel.exception.PortalException)e;
+				}
+
+				if (e instanceof com.liferay.portal.kernel.exception.SystemException) {
+					throw (com.liferay.portal.kernel.exception.SystemException)e;
+				}
+
+				throw new com.liferay.portal.kernel.exception.SystemException(e);
+			}
+
+			return (com.liferay.portal.model.LayoutSetPrototype)returnObj;
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException se) {
+			_log.error(se, se);
+
+			throw se;
+		}
+	}
+
+	public static com.liferay.portal.model.LayoutSetPrototype updateLayoutSetPrototype(
+		HttpPrincipal httpPrincipal, long layoutSetPrototypeId,
+		java.lang.String settings)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			com.liferay.portal.kernel.exception.SystemException {
+		try {
+			MethodKey methodKey = new MethodKey(LayoutSetPrototypeServiceUtil.class.getName(),
+					""updateLayoutSetPrototype"",
+					_updateLayoutSetPrototypeParameterTypes5);
+
+			MethodHandler methodHandler = new MethodHandler(methodKey,
+					layoutSetPrototypeId, settings);
+",1.0,5.0,3.280632495880127,java,41,4,Code,Dorn
+163,"/**
+ * Copyright (c) 2000-2012 Liferay, Inc. All rights reserved.
+ *
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ *
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+package com.liferay.portal.kernel.messaging.proxy;
+
+import java.io.Serializable;
+
+/**
+ * @author Micha Kiener
+ * @author Michael C. Han
+ * @author Brian Wing Shun Chan
+ */
+public class ProxyResponse implements Serializable {
+
+	public Exception getException() {
+		return _exception;
+	}
+
+	public Object getResult() {
+		return _result;
+	}
+
+	public boolean hasError() {
+		if (_exception != null) {
+			return true;
+		}
+		else {
+			return false;
+		}
+	}
+
+	public void setException(Exception exception) {
+		_exception = exception;
+	}
+
+	public void setResult(Object result) {
+		_result = result;
+	}
+",1.0,5.0,2.612021923065185,java,23,6,Code,Dorn
+164,"				continue;
+				
+			}else if ( c == '\\' ){
+				
+				escape = true;
+				
+				continue;
+			}
+			
+			if ( c == '""' || c == '\'' && ( i == 0 || chars[ i-1 ] != '\\' )){
+				
+				if ( quote == ' ' ){
+						
+					bit_contains_quotes = true;
+					
+					quote = c;
+					
+				}else if ( quote == c ){
+										
+					quote = ' ';
+					
+				}else{
+					
+					bit += c;
+				}
+			}else{
+				
+				if ( quote == ' ' ){
+					
+					if ( c == ' ' ){
+",1.0,5.0,4.021505355834961,java,17,4,Code,Dorn
+165,"		}
+	}
+
+	public void addBar_Rollback(java.lang.String text)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		MethodHandler methodHandler = new MethodHandler(_addBar_RollbackMethodKey17,
+				ClpSerializer.translateInput(text));
+
+		try {
+			_classLoaderProxy.invoke(methodHandler);
+		}
+		catch (Throwable t) {
+			if (t instanceof com.liferay.portal.kernel.exception.SystemException) {
+				throw (com.liferay.portal.kernel.exception.SystemException)t;
+			}
+
+			if (t instanceof RuntimeException) {
+				throw (RuntimeException)t;
+			}
+			else {
+				throw new RuntimeException(t.getClass().getName() +
+					"" is not a valid exception"");
+			}
+		}
+	}
+
+	public com.liferay.testtransaction.model.Bar addBar_Success(
+		java.lang.String text)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		Object returnObj = null;
+
+		MethodHandler methodHandler = new MethodHandler(_addBar_SuccessMethodKey18,
+				ClpSerializer.translateInput(text));
+
+		try {
+			returnObj = _classLoaderProxy.invoke(methodHandler);
+		}
+		catch (Throwable t) {
+			if (t instanceof com.liferay.portal.kernel.exception.SystemException) {
+				throw (com.liferay.portal.kernel.exception.SystemException)t;
+			}
+
+			if (t instanceof RuntimeException) {
+				throw (RuntimeException)t;
+			}
+			else {
+				throw new RuntimeException(t.getClass().getName() +
+					"" is not a valid exception"");
+			}
+		}
+",1.0,5.0,2.747422695159912,java,43,4,Code,Dorn
+166,"public class SWTSkinPropertiesImpl
+	extends SkinPropertiesImpl
+	implements SWTSkinProperties
+{
+	private static Map colorMap = new LightHashMap();
+
+	/**
+	 * @param skinPath
+	 * @param mainSkinFile
+	 */
+	public SWTSkinPropertiesImpl(ClassLoader classLoader, String skinPath, String mainSkinFile) {
+		super(classLoader, skinPath, mainSkinFile);
+	}
+
+	/**
+	 * 
+	 */
+	public SWTSkinPropertiesImpl() {
+		super();
+	}
+
+	// @see com.aelitis.azureus.ui.swt.skin.SWTSkinProperties#getColor(java.lang.String)
+	public Color getColor(String sID) {
+		Color color;
+		if (colorMap.containsKey(sID)) {
+			return (Color) colorMap.get(sID);
+		}
+
+		try {
+			int[] rgb = getColorValue(sID);
+			if (rgb[0] > -1) {
+				color = ColorCache.getColor(Utils.getDisplay(), rgb[0], rgb[1], rgb[2]);
+			} else {
+				color = ColorCache.getColor(Utils.getDisplay(), getStringValue(sID));
+			}
+		} catch (Exception e) {
+			//				IMP.getLogger().log(LoggerChannel.LT_ERROR,
+			//						""Failed loading color : color."" + colorNames[i]);
+			color = null;
+		}
+
+		colorMap.put(sID, color);
+
+		return color;
+	}
+
+	public void clearCache() {
+		super.clearCache();
+		colorMap.clear();
+	}
+",1.0,5.0,2.7513227462768555,java,33,7,Code,Dorn
+168,"	 */
+	public void setGadgetKey(String gadgetKey);
+
+	/**
+	 * Returns the service name of this o auth token.
+	 *
+	 * @return the service name of this o auth token
+	 */
+	@AutoEscape
+	public String getServiceName();
+",1.0,5.0,2.7647058963775635,java,3,1,Code,Dorn
+169,"    }
+
+    abstract void encode(DEROutputStream out)
+        throws IOException;
+
+    public String toString()
+    {
+      return ""#""+new String(Hex.encode(string));
+    }
+",1.0,5.0,3.830687761306762,java,7,1,Code,Dorn
+170,"      _app = app;
+   }
+
+
+	protected void paintComponent(Graphics g)
+	{
+		setPreferredSize(getRequiredSize());
+		super.paintComponent(g);
+	}
+
+	public void remove(Component comp)
+	{
+		if (comp != null)
+		{
+			comp.removeComponentListener(_listener);
+         super.remove(comp);
+		}
+		revalidate();
+		repaint();
+	}
+
+	protected void addImpl(Component comp, Object constraints, int index)
+	{
+		if (comp != null)
+		{
+			comp.addComponentListener(_listener);
+			revalidate();
+		}
+		super.addImpl(comp, constraints, index);
+	}
+",1.0,5.0,3.7277228832244873,java,26,5,Code,Dorn
+171,"
+		for (KaleoTimer model : models) {
+			soapModels.add(toSoapModel(model));
+		}
+
+		return soapModels.toArray(new KaleoTimerSoap[soapModels.size()]);
+	}
+
+	public KaleoTimerSoap() {
+	}
+",1.0,5.0,3.450777292251587,java,7,2,Code,Dorn
+172,"import net.sourceforge.squirrel_sql.fw.util.ICommand;
+import net.sourceforge.squirrel_sql.fw.util.Resources;
+import net.sourceforge.squirrel_sql.fw.util.StringManager;
+import net.sourceforge.squirrel_sql.fw.util.StringManagerFactory;
+import net.sourceforge.squirrel_sql.plugins.refactoring.commands.AddAutoIncrementCommand;
+
+public class AddAutoIncrementAction extends AbstractRefactoringAction
+{
+	private static final long serialVersionUID = -5316665324698095673L;
+
+	/**
+	 * Internationalized strings for this class.
+	 */
+	private static final StringManager s_stringMgr =
+		StringManagerFactory.getStringManager(AddAutoIncrementAction.class);
+
+	private static interface i18n
+	{
+		String ACTION_PART = s_stringMgr.getString(""AddAutoIncrementAction.actionPart"");
+
+		String OBJECT_PART = s_stringMgr.getString(""Shared.tableObject"");
+
+		String SINGLE_OBJECT_MESSAGE =
+			s_stringMgr.getString(""Shared.singleObjectMessage"", OBJECT_PART, ACTION_PART);
+	}
+
+	public AddAutoIncrementAction(final IApplication app, final Resources rsrc)
+	{
+		super(app, rsrc);
+	}
+",1.0,5.0,3.59375,java,21,1,Code,Dorn
+174,"				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+
+		selenium.clickAt(""//div[@title='Knowledge Base Article']/p/a"",
+			RuntimeVariables.replace(""Add""));
+",1.0,5.0,2.585106372833252,java,8,1,Code,Dorn
+175,"import com.liferay.portal.model.User;
+import com.liferay.portal.security.permission.ActionKeys;
+import com.liferay.portal.service.base.EmailAddressServiceBaseImpl;
+import com.liferay.portal.service.permission.CommonPermissionUtil;
+
+import java.util.List;
+
+/**
+ * @author Brian Wing Shun Chan
+ * @author Alexander Chow
+ */
+public class EmailAddressServiceImpl extends EmailAddressServiceBaseImpl {
+
+	public EmailAddress addEmailAddress(
+			String className, long classPK, String address, int typeId,
+			boolean primary)
+		throws PortalException, SystemException {
+
+		CommonPermissionUtil.check(
+			getPermissionChecker(), className, classPK, ActionKeys.UPDATE);
+
+		return emailAddressLocalService.addEmailAddress(
+			getUserId(), className, classPK, address, typeId, primary);
+	}
+
+	public void deleteEmailAddress(long emailAddressId)
+		throws PortalException, SystemException {
+
+		EmailAddress emailAddress = emailAddressPersistence.findByPrimaryKey(
+			emailAddressId);
+
+		CommonPermissionUtil.check(
+			getPermissionChecker(), emailAddress.getClassNameId(),
+			emailAddress.getClassPK(), ActionKeys.UPDATE);
+
+		emailAddressLocalService.deleteEmailAddress(emailAddressId);
+	}
+
+	public EmailAddress getEmailAddress(long emailAddressId)
+		throws PortalException, SystemException {
+
+		EmailAddress emailAddress = emailAddressPersistence.findByPrimaryKey(
+			emailAddressId);
+
+		CommonPermissionUtil.check(
+			getPermissionChecker(), emailAddress.getClassNameId(),
+			emailAddress.getClassPK(), ActionKeys.VIEW);
+
+		return emailAddress;
+	}
+",1.0,5.0,3.510204076766968,java,33,3,Code,Dorn
+176,"/**
+ * @author Brian Wing Shun Chan
+ */
+public class DBUpgradeTags528TestSuite extends BaseTestSuite {
+
+	public static Test suite() {
+		TestSuite testSuite = new TestSuite();
+
+		testSuite.addTest(LoginTests.suite());
+		testSuite.addTest(TagsTestPlan.suite());
+",1.0,5.0,3.327777862548828,java,5,1,Code,Dorn
+177,"		find.append(""\\s*</array>.*"");
+		value.append(""\n\t\t\t"");
+		
+		String match = ""(?s)(<key>"" + key + ""</key>\\s*<array>)(.*?)(</array>)"";
+		
+		setValue(find.toString(),match,value.toString());
+	}
+	
+	private boolean 
+	isValuePresent(
+		String match )
+	
+		throws IOException
+	{
+		String fileContent = getFileContent();
+		
+		//System.out.println(""Searching for:\n"" + match);
+		return fileContent.matches(match);
+	}
+	
+
+	/**
+	 * 
+	 * @param find the regex expression to find if the value is already present
+	 * @param match the regex expression that will match for the replace, it needs to capture 3 groups, the 2nd one being replaced by value
+	 * @param value the value that replaces the 2nd match group
+	 */
+	private void 
+	setValue(
+		String find,
+		String match,
+		String value)
+	
+		throws IOException
+	{
+		String fileContent = getFileContent();
+		
+		if( !isValuePresent(find)) {
+			//System.out.println(""Changing "" +plistFile);
+			fileContent = fileContent.replaceFirst(match, ""$1""+value + ""$3"");
+			setFileContent(fileContent);
+			touchFile();
+		}
+	}
+	
+	private String 
+	getFileContent()
+		throws IOException
+	{
+		FileReader fr = null;
+",1.0,5.0,3.8212289810180655,java,32,3,Code,Dorn
+179,"import org.eclipse.sapphire.modeling.annotations.Type;
+import org.eclipse.sapphire.modeling.annotations.ValidFileSystemResourceType;
+import org.eclipse.sapphire.modeling.xml.annotations.XmlBinding;
+
+/**
+ * @author Gregory Amerson
+ */
+@GenerateImpl
+public interface IPortalPropertiesFile extends IModelElement
+{
+",1.0,5.0,3.269461154937744,java,6,1,Code,Dorn
+180,"					PropsKeys.XUGGLER_ENABLED, PropsValues.XUGGLER_ENABLED) ||
+				_hasAudio(fileVersion)) {
+
+				return;
+			}
+
+			if (_isGeneratePreview(fileVersion)) {
+				File file = null;
+
+				if (fileVersion instanceof LiferayFileVersion) {
+					try {
+						LiferayFileVersion liferayFileVersion =
+							(LiferayFileVersion)fileVersion;
+
+						file = liferayFileVersion.getFile(false);
+					}
+					catch (UnsupportedOperationException uoe) {
+					}
+				}
+
+				if (file == null) {
+					InputStream inputStream = fileVersion.getContentStream(
+						false);
+
+					FileUtil.write(audioTempFile, inputStream);
+
+					file = audioTempFile;
+				}
+
+				try {
+					_generateAudioXuggler(fileVersion, file, previewTempFile);
+				}
+				catch (Exception e) {
+					_log.error(e, e);
+				}
+			}
+		}
+		catch (NoSuchFileEntryException nsfee) {
+		}
+		finally {
+			_fileVersionIds.remove(fileVersion.getFileVersionId());
+
+			FileUtil.delete(audioTempFile);
+			FileUtil.delete(previewTempFile);
+		}
+	}
+
+	private void _generateAudioXuggler(
+			FileVersion fileVersion, File srcFile, File destFile)
+		throws Exception {
+",1.0,5.0,3.5606937408447266,java,40,6,Code,Dorn
+181,"		public LiferayDecorationsProvider(IRuntime adaptableObject) {
+			// runtime = adaptableObject;
+		}
+
+		public ImageDescriptor getIcon() {
+			return LiferayServerUIPlugin.imageDescriptorFromPlugin(
+				LiferayServerUIPlugin.PLUGIN_ID, ""icons/e16/server.png"" );
+		}
+
+	}
+",1.0,5.0,2.818713426589966,java,7,2,Code,Dorn
+182,"import com.liferay.portal.kernel.exception.PortalException;
+
+/**
+ * @author Alexander Chow
+ */
+public class LockException extends PortalException {
+
+	public LockException() {
+		super();
+	}
+",1.0,5.0,3.3518519401550293,java,5,1,Code,Dorn
+183,"		calendarImpl.setCalendarId(getCalendarId());
+		calendarImpl.setGroupId(getGroupId());
+		calendarImpl.setCompanyId(getCompanyId());
+		calendarImpl.setUserId(getUserId());
+		calendarImpl.setUserName(getUserName());
+		calendarImpl.setCreateDate(getCreateDate());
+		calendarImpl.setModifiedDate(getModifiedDate());
+		calendarImpl.setResourceBlockId(getResourceBlockId());
+		calendarImpl.setCalendarResourceId(getCalendarResourceId());
+		calendarImpl.setName(getName());
+		calendarImpl.setDescription(getDescription());
+		calendarImpl.setColor(getColor());
+		calendarImpl.setDefaultCalendar(getDefaultCalendar());
+
+		calendarImpl.resetOriginalValues();
+
+		return calendarImpl;
+	}
+
+	public int compareTo(Calendar calendar) {
+		int value = 0;
+
+		value = getName().compareTo(calendar.getName());
+
+		if (value != 0) {
+			return value;
+		}
+
+		return 0;
+	}
+",1.0,5.0,3.6809816360473633,java,24,2,Code,Dorn
+184,"     */
+    public void init(CipherParameters params)
+        throws IllegalArgumentException;
+
+    /**
+     * Return the name of the algorithm the MAC implements.
+     *
+     * @return the name of the algorithm the MAC implements.
+     */
+    public String getAlgorithmName();
+
+    /**
+     * Return the block size for this cipher (in bytes).
+     *
+     * @return the block size for this cipher in bytes.
+     */
+	public int getMacSize();
+
+    /**
+     * add a single byte to the mac for processing.
+     *
+     * @param in the byte to be processed.
+     * @exception IllegalStateException if the MAC is not initialised.
+     */
+	public void update(byte in)
+        throws IllegalStateException;
+
+    /**
+     * @param in the array containing the input.
+     * @param inOff the index in the array the data begins at.
+     * @param len the length of the input starting at inOff.
+     * @exception IllegalStateException if the MAC is not initialised.
+     * @exception DataLengthException if there isn't enough data in in.
+     */
+	public void update(byte[] in, int inOff, int len)
+        throws DataLengthException, IllegalStateException;
+
+    /**
+     * Compute the final statge of the MAC writing the output to the out
+     * parameter.
+     * <p>
+     * doFinal leaves the MAC in the same state it was after the last init.
+     *
+     * @param out the array the MAC is to be output to.
+     * @param outOff the offset into the out buffer the output is to start at.
+     * @exception DataLengthException if there isn't enough space in out.
+     * @exception IllegalStateException if the MAC is not initialised.
+     */
+	public int doFinal(byte[] out, int outOff)
+        throws DataLengthException, IllegalStateException;
+",1.0,5.0,3.306748390197754,java,10,1,Code,Dorn
+185,"	{
+		DHTNATPuncher puncher = plugin.getDHT().getNATPuncher();
+		
+		if ( puncher == null ){
+			
+			return( null );
+		}
+		
+		return( puncher.punch( ""Tunnel"", contact, null, null ));
+	}
+",1.0,5.0,3.801204919815064,java,7,1,Code,Dorn
+186,"			WebKeys.MOBILE_DEVICE_RULES_RULE_EDITOR_JSP, editorJSP);
+
+		long ruleGroupId = BeanParamUtil.getLong(
+			rule, renderRequest, ""ruleGroupId"");
+
+		MDRRuleGroup ruleGroup = MDRRuleGroupServiceUtil.getRuleGroup(
+			ruleGroupId);
+
+		renderRequest.setAttribute(
+			WebKeys.MOBILE_DEVICE_RULES_RULE_GROUP, ruleGroup);
+
+		return mapping.findForward(""portlet.mobile_device_rules.edit_rule"");
+	}
+
+	@Override
+	public void serveResource(
+			ActionMapping mapping, ActionForm form, PortletConfig portletConfig,
+			ResourceRequest resourceRequest, ResourceResponse resourceResponse)
+		throws Exception {
+
+		long ruleId = ParamUtil.getLong(resourceRequest, ""ruleId"");
+
+		if (ruleId > 0) {
+			MDRRule rule = MDRRuleServiceUtil.fetchRule(ruleId);
+
+			resourceRequest.setAttribute(
+				WebKeys.MOBILE_DEVICE_RULES_RULE, rule);
+		}
+
+		String type = ParamUtil.getString(resourceRequest, ""type"");
+",1.0,5.0,3.3388888835906982,java,21,1,Code,Dorn
+187,"            {
+               continue;
+            }
+
+            SchemaLoadInfo schemaLoadInfo = new SchemaLoadInfo(addStringArrays(tableTypes, viewTypes));
+            schemaLoadInfo.schemaName = _schemaDetails[i].getSchemaName();
+            schemaLoadInfo.tableTypes = new String[0];
+
+            if(SQLAliasSchemaDetailProperties.SCHEMA_LOADING_ID_DONT_LOAD !=_schemaDetails[i].getTable())
+            {
+               schemaLoadInfo.tableTypes = addStringArrays(schemaLoadInfo.tableTypes, tableTypes);
+            }
+
+            if(SQLAliasSchemaDetailProperties.SCHEMA_LOADING_ID_DONT_LOAD !=_schemaDetails[i].getView())
+            {
+               schemaLoadInfo.tableTypes = addStringArrays(schemaLoadInfo.tableTypes, viewTypes);
+            }
+
+            if(SQLAliasSchemaDetailProperties.SCHEMA_LOADING_ID_DONT_LOAD !=_schemaDetails[i].getProcedure())
+            {
+               schemaLoadInfo.loadProcedures = true;
+            }
+            else
+            {
+               schemaLoadInfo.loadProcedures = false;
+
+            }
+
+            schemaLoadInfos.add(schemaLoadInfo);
+         }
+",1.0,5.0,2.7909605503082275,java,24,3,Code,Dorn
+188,"
+    private com.sap.engine.services.dc.wsgate.Option[] options;
+
+    public Deploy() {
+    }
+
+    public Deploy(
+           com.sap.engine.services.dc.wsgate.ArchiveFile[] archiveFiles,
+           com.sap.engine.services.dc.wsgate.Option[] options) {
+           this.archiveFiles = archiveFiles;
+           this.options = options;
+    }
+
+
+    /**
+     * Gets the archiveFiles value for this Deploy.
+     * 
+     * @return archiveFiles
+     */
+    public com.sap.engine.services.dc.wsgate.ArchiveFile[] getArchiveFiles() {
+        return archiveFiles;
+    }
+
+
+    /**
+     * Sets the archiveFiles value for this Deploy.
+     * 
+     * @param archiveFiles
+     */
+    public void setArchiveFiles(com.sap.engine.services.dc.wsgate.ArchiveFile[] archiveFiles) {
+        this.archiveFiles = archiveFiles;
+    }
+
+    public com.sap.engine.services.dc.wsgate.ArchiveFile getArchiveFiles(int i) {
+        return this.archiveFiles[i];
+    }
+
+    public void setArchiveFiles(int i, com.sap.engine.services.dc.wsgate.ArchiveFile _value) {
+        this.archiveFiles[i] = _value;
+    }
+
+
+    /**
+     * Gets the options value for this Deploy.
+     * 
+     * @return options
+     */
+    public com.sap.engine.services.dc.wsgate.Option[] getOptions() {
+        return options;
+    }
+",1.0,5.0,2.916201114654541,java,24,7,Code,Dorn
+189,"
+/**
+ * @author Peter Shin
+ * @author Brian Wing Shun Chan
+ */
+public class AdminActivityKeys {
+
+	public static final int ADD_KB_ARTICLE = 1;
+
+	public static final int ADD_KB_COMMENT = 5;
+",1.0,5.0,3.337278127670288,java,3,1,Code,Dorn
+190,"/**
+* <p>Title: sqsc-isqlj</p>
+* <p>Description: SquirrelSQL plugin for iSqlJ</p>
+* <p>Copyright: Copyright (c) 2003 Stathis Alexopoulos</p>
+* @author Stathis Alexopoulos stathis@rege.org
+* <br>
+* <br>
+* <p>
+*    This file is part of sqsc-isqlj.
+* </p>
+* <br>
+* <p>
+*    sqsc-isqlj is free software; you can redistribute it and/or modify
+*    it under the terms of the GNU Lesser General Public License as published by
+*    the Free Software Foundation; either version 2 of the License, or
+*    (at your option) any later version.
+*
+*    Foobar is distributed in the hope that it will be useful,
+*    but WITHOUT ANY WARRANTY; without even the implied warranty of
+*    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+*    GNU Lesser General Public License for more details.
+*
+*    You should have received a copy of the GNU Lesser General Public License
+*    along with Foobar; if not, write to the Free Software
+*    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+* </p>
+*/
+
+import net.sourceforge.squirrel_sql.client.plugin.IPlugin;
+import net.sourceforge.squirrel_sql.client.plugin.PluginResources;
+",1.0,5.0,3.9076087474823,java,2,1,Code,Dorn
+195,"			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public PortletURL getURLExport(
+			LiferayPortletRequest liferayPortletRequest,
+			LiferayPortletResponse liferayPortletResponse)
+		throws Exception;
+
+	public String getUrlTitle();
+",1.0,5.0,2.7633135318756104,java,8,1,Code,Dorn
+196,"
+      JPanel pnlName = new JPanel(new BorderLayout());
+
+		// i18n[graph.name=Name]
+      JLabel lblName = new JLabel(s_stringMgr.getString(""graph.name""));
+      pnlName.add(lblName, BorderLayout.WEST);
+      txtName = new JTextField();
+      pnlName.add(txtName, BorderLayout.CENTER);
+
+      pnlEdit.add(pnlName);
+",1.0,5.0,3.1277778148651123,java,6,1,Code,Dorn
+197,"		StringBundler sb = new StringBundler(17);
+
+		sb.append(""{resourcePermissionId="");
+		sb.append(resourcePermissionId);
+		sb.append("", companyId="");
+		sb.append(companyId);
+		sb.append("", name="");
+		sb.append(name);
+		sb.append("", scope="");
+		sb.append(scope);
+		sb.append("", primKey="");
+		sb.append(primKey);
+		sb.append("", roleId="");
+		sb.append(roleId);
+		sb.append("", ownerId="");
+		sb.append(ownerId);
+		sb.append("", actionIds="");
+		sb.append(actionIds);
+		sb.append(""}"");
+
+		return sb.toString();
+	}
+
+	public ResourcePermission toEntityModel() {
+		ResourcePermissionImpl resourcePermissionImpl = new ResourcePermissionImpl();
+
+		resourcePermissionImpl.setResourcePermissionId(resourcePermissionId);
+		resourcePermissionImpl.setCompanyId(companyId);
+
+		if (name == null) {
+			resourcePermissionImpl.setName(StringPool.BLANK);
+		}
+		else {
+			resourcePermissionImpl.setName(name);
+		}
+
+		resourcePermissionImpl.setScope(scope);
+
+		if (primKey == null) {
+			resourcePermissionImpl.setPrimKey(StringPool.BLANK);
+		}
+		else {
+			resourcePermissionImpl.setPrimKey(primKey);
+		}
+
+		resourcePermissionImpl.setRoleId(roleId);
+		resourcePermissionImpl.setOwnerId(ownerId);
+		resourcePermissionImpl.setActionIds(actionIds);
+
+		resourcePermissionImpl.resetOriginalValues();
+",1.0,5.0,3.4833333492279053,java,41,1,Code,Dorn
+200,"/*
+ * Copyright (C) 2007 Rob Manning
+ * manningr@users.sourceforge.net
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ */
+package net.sourceforge.squirrel_sql.plugins.dbdiff;
+
+import net.sourceforge.squirrel_sql.client.session.ISession;
+import net.sourceforge.squirrel_sql.fw.sql.IDatabaseObjectInfo;
+
+/**
+ * This is implemented in order to pass needed info along to diff executor.
+ */
+public interface SessionInfoProvider
+{
+
+	public void setSourceSession(ISession session);
+
+	public ISession getSourceSession();
+
+	public IDatabaseObjectInfo[] getSourceSelectedDatabaseObjects();
+
+	public IDatabaseObjectInfo[] getDestSelectedDatabaseObjects();
+
+	public void setDestSelectedDatabaseObjects(IDatabaseObjectInfo[] infos);
+
+	public void setSourceSelectedDatabaseObjects(IDatabaseObjectInfo[] infos);
+
+	public void setDestSession(ISession session);
+
+	public ISession getDestSession();
+
+	/**
+	 * @return the scriptFileManager
+	 */
+	public IScriptFileManager getScriptFileManager();
+",1.0,5.0,3.780104637145996,java,14,1,Code,Dorn
+201,"		String[]	labels,
+		String	 	defaultValue );
+
+	/**
+	 * 
+	 * @param key
+	 * @param resource_name
+	 * @param encoding_type
+	 * @param defaultValue
+	 * @return
+	 * @since 2.1.0.2
+	 */
+	public PasswordParameter
+	addPasswordParameter2(
+		String 		key,
+		String 		resource_name,
+		int			encoding_type,		// see PasswordParameter.ET_ constants
+		byte[]	 	defaultValue );		// plain default value
+
+	/**
+	 * 
+	 * @param key
+	 * @param resource_name
+	 * @param defaultValue
+	 * @return
+	 * @since 2.1.0.2
+	 */
+	public IntParameter
+	addIntParameter2(
+		String 		key,
+		String 		resource_name,
+		int	 		defaultValue );
+
+	/**
+	 * 
+	 * @param key
+	 * @param resource_name
+	 * @param defaultValue
+	 * @param min_value Minimum allowed value
+	 * @param max_value Maximum allowed value
+	 * @return
+	 * @since 3.0.3.5
+	 */
+	public IntParameter
+	addIntParameter2(
+		String 		key,
+		String 		resource_name,
+		int	 		defaultValue,
+		int         min_value,
+		int         max_value);
+",1.0,5.0,3.734999895095825,java,20,1,Code,Dorn
+202,"				sql = _SQL_SELECT_SCPRODUCTVERSION.concat(SCProductVersionModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query q = session.createQuery(sql);
+
+				if (orderByComparator == null) {
+					list = (List<SCProductVersion>)QueryUtil.list(q,
+							getDialect(), start, end, false);
+
+					Collections.sort(list);
+				}
+				else {
+					list = (List<SCProductVersion>)QueryUtil.list(q,
+							getDialect(), start, end);
+				}
+			}
+			catch (Exception e) {
+				throw processException(e);
+			}
+			finally {
+				if (list == null) {
+					FinderCacheUtil.removeResult(finderPath, finderArgs);
+				}
+				else {
+					cacheResult(list);
+",1.0,5.0,3.0753769874572754,java,25,3,Code,Dorn
+206,"
+		String emailMessageAddedSubjectPrefix = getParameter(
+			actionRequest, ""emailMessageAddedSubjectPrefix"");
+		String emailMessageAddedBody = getParameter(
+			actionRequest, ""emailMessageAddedBody"");
+
+		if (Validator.isNull(emailMessageAddedSubjectPrefix)) {
+			SessionErrors.add(actionRequest, ""emailMessageAddedSubjectPrefix"");
+		}
+		else if (Validator.isNull(emailMessageAddedBody)) {
+			SessionErrors.add(actionRequest, ""emailMessageAddedBody"");
+		}
+	}
+
+	protected void validateEmailMessageUpdated(ActionRequest actionRequest)
+		throws Exception {
+
+		String emailMessageUpdatedSubjectPrefix = getParameter(
+			actionRequest, ""emailMessageUpdatedSubjectPrefix"");
+		String emailMessageUpdatedBody = getParameter(
+			actionRequest, ""emailMessageUpdatedBody"");
+
+		if (Validator.isNull(emailMessageUpdatedSubjectPrefix)) {
+			SessionErrors.add(
+				actionRequest, ""emailMessageUpdatedSubjectPrefix"");
+		}
+		else if (Validator.isNull(emailMessageUpdatedBody)) {
+			SessionErrors.add(actionRequest, ""emailMessageUpdatedBody"");
+		}
+	}
+",1.0,5.0,3.016042709350586,java,25,5,Code,Dorn
+207,"/**
+ * @author Brian Wing Shun Chan
+ */
+public class UnitConverterTestPlan extends BaseTestSuite {
+
+	public static Test suite() {
+		TestSuite testSuite = new TestSuite();
+
+		testSuite.addTest(PortletTestPlan.suite());
+		testSuite.addTest(UnitTestPlan.suite());
+",1.0,5.0,3.1666667461395264,java,5,1,Code,Dorn
+208,"
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PortalClassLoaderUtil;
+import com.liferay.portal.kernel.util.SortedProperties;
+import com.liferay.portal.util.PropsUtil;
+import com.liferay.portal.util.PropsValues;
+
+import java.util.Enumeration;
+import java.util.Properties;
+",2.0,5.0,4.189188957214356,java,8,1,Code,Dorn
+211,"public class ComponentTag extends BaseComponentTag {
+
+	protected void setAttributes(HttpServletRequest request) {
+		Map<String, Object> options = getOptions();
+		HashMap<String, Object> optionsJSON = new HashMap<String, Object>();
+
+		_proccessAttributes(options, optionsJSON);
+
+		super.setAttributes(request);
+
+		setNamespacedAttribute(request, ""options"", options);
+		setNamespacedAttribute(request, ""optionsJSON"", optionsJSON);
+	}
+
+	private boolean _isEventAttribute(String key) {
+		Matcher afterMatcher = _EVENT_AFTER_REGEX.matcher(key);
+		Matcher onMatcher = _EVENT_ON_REGEX.matcher(key);
+
+		return (afterMatcher.find() || onMatcher.find());
+	}
+
+	private boolean _isValidAttribute(String key) {
+		List<String> excludeAttributes = Collections.EMPTY_LIST;
+
+		if (getExcludeAttributes() != null) {
+			excludeAttributes = Arrays.asList(
+				getExcludeAttributes().split(StringPool.COMMA));
+		}
+
+		return !(excludeAttributes.contains(key) ||
+			key.equals(_DYNAMIC_ATTRIBUTES));
+	}
+
+	private void _proccessAttributes(Map<String, Object> options,
+		Map<String, Object> newOptions) {
+
+		Map<String, String> afterEventOptionsMap =
+			new HashMap<String, String>();
+
+		Map<String, String> onEventOptionsMap =	new HashMap<String, String>();
+
+		for (String key : options.keySet()) {
+			if (!_isValidAttribute(key)) {
+				continue;
+			}
+
+			Object value = options.get(key);
+
+			String originalKey =
+				ReservedAttributeUtil.getOriginalName(getName(), key);
+",1.0,5.0,2.7650272846221924,java,35,6,Code,Dorn
+213,"   */
+  public ICMPEchoPacket(ICMPEchoPacket packet) {
+    super(packet);
+  }
+
+
+  public int getICMPHeaderByteLength() {
+    return 8;
+  }
+
+",1.0,5.0,3.745192289352417,java,6,2,Code,Dorn
+214,"	public java.util.List<com.liferay.portlet.polls.model.PollsVote> getQuestionVotes(
+		long questionId, int start, int end)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		return _pollsVoteLocalService.getQuestionVotes(questionId, start, end);
+	}
+
+	public int getQuestionVotesCount(long questionId)
+		throws com.liferay.portal.kernel.exception.SystemException {
+		return _pollsVoteLocalService.getQuestionVotesCount(questionId);
+	}
+",1.0,5.0,3.9718310832977295,java,9,2,Code,Dorn
+216,"package org.gudy.azureus2.countrylocator.statisticsProviders;
+
+import java.util.Map;
+
+import org.gudy.azureus2.plugins.peers.Peer;
+
+/**
+ * IStatisticsProvider (see {@link #getStatistics(Peer[])})
+ * 
+ * @author gooogelybear
+ * @author free_lancer
+ */
+public interface IStatisticsProvider {
+		
+	/**
+	 * Calculates stats values for a column in the stats table. <br />
+	 * 
+	 * @param peers the peers for which the stats will be calculated
+	 * @return A map indexed by country code which contains the stats values as values
+	 */
+	public Map getStatistics(Peer[] peers);
+	
+	public String getName();
+	
+	/**
+	 * 
+	 * @return The measurement unit used for the stats values, e.g. ""kB/s""
+	 */
+	public String getUnit();
+",1.0,5.0,3.1449999809265137,java,7,1,Code,Dorn
+218,"			try {
+				if (selenium.isElementPresent(""link=Control Panel"")) {
+					break;
+				}
+			}
+			catch (Exception e) {
+			}
+
+			Thread.sleep(1000);
+		}
+",1.0,5.0,3.1020407676696777,java,9,2,Code,Dorn
+221,"    PrimaryKeyInfo() {
+        super(null, null, null, null, null);
+    }
+    
+    /**
+     * Create a new PrimaryKeyInfo object.
+     * 
+     * @param catalog catalog name
+     * @param schema schema name
+     * @param aColumnName the name of the column that either by itself or along
+     *                    with others form(s) a unique index value for a single
+     *                    row in a table. 
+     * @param aKeySequence sequence number within primary key
+     * @param aPrimaryKeyName the name of the primary key
+     * @param md
+     */
+	public PrimaryKeyInfo(String catalog, 
+                   String schema,
+                   String aTableName,
+                   String aColumnName, 
+                   short aKeySequence, 
+                   String aPrimaryKeyName,
+                   ISQLDatabaseMetaData md)
+	{
+		super(catalog, schema, aPrimaryKeyName, DatabaseObjectType.PRIMARY_KEY, md);
+        columnName = aColumnName;
+        tableName = aTableName;
+        keySequence = aKeySequence;
+	}
+
+    /**
+     * @param columnName The columnName to set.
+     */
+    public void setColumnName(String columnName) {
+        this.columnName = columnName;
+    }
+
+    /**
+     * @return Returns the columnName.
+     */
+    public String getColumnName() {
+        return columnName;
+    }
+
+    /**
+     * @param keySequence The keySequence to set.
+     */
+    public void setKeySequence(short keySequence) {
+        this.keySequence = keySequence;
+    }
+",1.0,5.0,3.160221099853516,java,25,5,Code,Dorn

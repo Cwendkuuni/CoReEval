@@ -1,393 +1,0 @@
-
->>> Starting Evaluation
-Dataset: Scalabrino | Language: java | Code Type: code
-LLM: deepseek-local | Prompt: ZSL | Experience: JUNIOR
-Prompt Group: templates-2
-Temperature: 0.1 | Top-p: 0.5 | Iterations: 1
---------------------------------------------------------------------------------
-[Scalabrino/java/code] Iteration 1:   0%|          | 0/124 [00:00<?, ?it/s]2025-05-12 16:41:29.103691: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
-2025-05-12 16:41:29.111442: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-E0000 00:00:1747060889.118526 4083753 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-E0000 00:00:1747060889.120460 4083753 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-W0000 00:00:1747060889.126140 4083753 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
-W0000 00:00:1747060889.126151 4083753 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
-W0000 00:00:1747060889.126152 4083753 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
-W0000 00:00:1747060889.126153 4083753 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
-2025-05-12 16:41:29.128300: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-[Scalabrino/java/code] Iteration 1:   1%|          | 1/124 [00:03<06:46,  3.31s/it][Scalabrino/java/code] Iteration 1:   2%|▏         | 2/124 [00:03<03:22,  1.66s/it][Scalabrino/java/code] Iteration 1:   2%|▏         | 3/124 [00:04<02:20,  1.16s/it][Scalabrino/java/code] Iteration 1:   3%|▎         | 4/124 [00:05<01:58,  1.01it/s][Scalabrino/java/code] Iteration 1:   4%|▍         | 5/124 [00:05<01:36,  1.23it/s][Scalabrino/java/code] Iteration 1:   5%|▍         | 6/124 [00:06<01:50,  1.07it/s][Scalabrino/java/code] Iteration 1:   6%|▌         | 7/124 [00:07<01:33,  1.26it/s][Scalabrino/java/code] Iteration 1:   6%|▋         | 8/124 [00:07<01:23,  1.39it/s][Scalabrino/java/code] Iteration 1:   7%|▋         | 9/124 [00:08<01:15,  1.52it/s][Scalabrino/java/code] Iteration 1:   8%|▊         | 10/124 [00:08<01:09,  1.63it/s][Scalabrino/java/code] Iteration 1:   9%|▉         | 11/124 [00:09<01:06,  1.70it/s][Scalabrino/java/code] Iteration 1:  10%|▉         | 12/124 [00:09<01:02,  1.78it/s][Scalabrino/java/code] Iteration 1:  10%|█         | 13/124 [00:10<01:00,  1.84it/s][Scalabrino/java/code] Iteration 1:  11%|█▏        | 14/124 [00:10<00:58,  1.89it/s][Scalabrino/java/code] Iteration 1:  12%|█▏        | 15/124 [00:11<01:12,  1.50it/s][Scalabrino/java/code] Iteration 1:  13%|█▎        | 16/124 [00:12<01:06,  1.62it/s][Scalabrino/java/code] Iteration 1:  14%|█▎        | 17/124 [00:12<01:02,  1.71it/s][Scalabrino/java/code] Iteration 1:  15%|█▍        | 18/124 [00:13<00:59,  1.77it/s][Scalabrino/java/code] Iteration 1:  15%|█▌        | 19/124 [00:13<00:57,  1.84it/s][Scalabrino/java/code] Iteration 1:  16%|█▌        | 20/124 [00:14<00:57,  1.82it/s][Scalabrino/java/code] Iteration 1:  17%|█▋        | 21/124 [00:14<00:55,  1.86it/s][Scalabrino/java/code] Iteration 1:  18%|█▊        | 22/124 [00:15<00:54,  1.88it/s][Scalabrino/java/code] Iteration 1:  19%|█▊        | 23/124 [00:16<00:52,  1.91it/s][Scalabrino/java/code] Iteration 1:  19%|█▉        | 24/124 [00:16<00:51,  1.93it/s]🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 1 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 2 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 3 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 4 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 5 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 6 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 7 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 8 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 9 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 10 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 11 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 13 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 14 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 15 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 16 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 18 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 19 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 20 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 21 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 22 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 25 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 27 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 28 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 29 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-[Scalabrino/java/code] Iteration 1:  20%|██        | 25/124 [00:17<00:50,  1.96it/s][Scalabrino/java/code] Iteration 1:  21%|██        | 26/124 [00:17<00:49,  1.98it/s][Scalabrino/java/code] Iteration 1:  22%|██▏       | 27/124 [00:17<00:48,  1.99it/s][Scalabrino/java/code] Iteration 1:  23%|██▎       | 28/124 [00:18<00:47,  2.00it/s][Scalabrino/java/code] Iteration 1:  23%|██▎       | 29/124 [00:18<00:47,  2.01it/s][Scalabrino/java/code] Iteration 1:  24%|██▍       | 30/124 [00:19<00:54,  1.73it/s][Scalabrino/java/code] Iteration 1:  25%|██▌       | 31/124 [00:20<00:51,  1.80it/s][Scalabrino/java/code] Iteration 1:  26%|██▌       | 32/124 [00:20<00:49,  1.86it/s][Scalabrino/java/code] Iteration 1:  27%|██▋       | 33/124 [00:21<00:49,  1.85it/s][Scalabrino/java/code] Iteration 1:  27%|██▋       | 34/124 [00:21<00:47,  1.88it/s][Scalabrino/java/code] Iteration 1:  28%|██▊       | 35/124 [00:22<00:47,  1.86it/s][Scalabrino/java/code] Iteration 1:  29%|██▉       | 36/124 [00:23<00:54,  1.61it/s][Scalabrino/java/code] Iteration 1:  30%|██▉       | 37/124 [00:23<00:50,  1.71it/s][Scalabrino/java/code] Iteration 1:  31%|███       | 38/124 [00:24<00:55,  1.54it/s][Scalabrino/java/code] Iteration 1:  31%|███▏      | 39/124 [00:24<00:51,  1.65it/s][Scalabrino/java/code] Iteration 1:  32%|███▏      | 40/124 [00:25<00:48,  1.72it/s][Scalabrino/java/code] Iteration 1:  33%|███▎      | 41/124 [00:26<00:48,  1.70it/s][Scalabrino/java/code] Iteration 1:  34%|███▍      | 42/124 [00:26<00:45,  1.78it/s][Scalabrino/java/code] Iteration 1:  35%|███▍      | 43/124 [00:27<00:45,  1.80it/s][Scalabrino/java/code] Iteration 1:  35%|███▌      | 44/124 [00:28<00:53,  1.49it/s][Scalabrino/java/code] Iteration 1:  36%|███▋      | 45/124 [00:28<00:49,  1.58it/s][Scalabrino/java/code] Iteration 1:  37%|███▋      | 46/124 [00:29<00:46,  1.69it/s][Scalabrino/java/code] Iteration 1:  38%|███▊      | 47/124 [00:29<00:43,  1.79it/s][Scalabrino/java/code] Iteration 1:  39%|███▊      | 48/124 [00:30<00:41,  1.85it/s][Scalabrino/java/code] Iteration 1:  40%|███▉      | 49/124 [00:30<00:39,  1.88it/s]Error with snippet_id 30 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 31 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 32 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 33 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 34 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 36 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 37 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 38 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 39 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 40 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 41 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 42 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 43 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 44 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 45 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 46 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 47 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 48 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 49 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 50 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 51 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 52 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 54 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 55 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 58 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-[Scalabrino/java/code] Iteration 1:  40%|████      | 50/124 [00:31<00:43,  1.69it/s][Scalabrino/java/code] Iteration 1:  41%|████      | 51/124 [00:32<00:48,  1.49it/s][Scalabrino/java/code] Iteration 1:  42%|████▏     | 52/124 [00:32<00:44,  1.62it/s][Scalabrino/java/code] Iteration 1:  43%|████▎     | 53/124 [00:33<00:41,  1.70it/s][Scalabrino/java/code] Iteration 1:  44%|████▎     | 54/124 [00:33<00:39,  1.78it/s][Scalabrino/java/code] Iteration 1:  44%|████▍     | 55/124 [00:34<00:37,  1.85it/s][Scalabrino/java/code] Iteration 1:  45%|████▌     | 56/124 [00:35<00:43,  1.58it/s][Scalabrino/java/code] Iteration 1:  46%|████▌     | 57/124 [00:35<00:41,  1.62it/s][Scalabrino/java/code] Iteration 1:  47%|████▋     | 58/124 [00:36<00:38,  1.71it/s][Scalabrino/java/code] Iteration 1:  48%|████▊     | 59/124 [00:36<00:36,  1.77it/s][Scalabrino/java/code] Iteration 1:  48%|████▊     | 60/124 [00:37<00:35,  1.82it/s][Scalabrino/java/code] Iteration 1:  49%|████▉     | 61/124 [00:37<00:34,  1.85it/s][Scalabrino/java/code] Iteration 1:  50%|█████     | 62/124 [00:38<00:33,  1.85it/s][Scalabrino/java/code] Iteration 1:  51%|█████     | 63/124 [00:38<00:32,  1.88it/s][Scalabrino/java/code] Iteration 1:  52%|█████▏    | 64/124 [00:39<00:31,  1.89it/s][Scalabrino/java/code] Iteration 1:  52%|█████▏    | 65/124 [00:39<00:30,  1.90it/s][Scalabrino/java/code] Iteration 1:  53%|█████▎    | 66/124 [00:40<00:30,  1.92it/s][Scalabrino/java/code] Iteration 1:  54%|█████▍    | 67/124 [00:40<00:29,  1.94it/s][Scalabrino/java/code] Iteration 1:  55%|█████▍    | 68/124 [00:41<00:28,  1.93it/s][Scalabrino/java/code] Iteration 1:  56%|█████▌    | 69/124 [00:41<00:28,  1.92it/s][Scalabrino/java/code] Iteration 1:  56%|█████▋    | 70/124 [00:42<00:27,  1.94it/s][Scalabrino/java/code] Iteration 1:  57%|█████▋    | 71/124 [00:42<00:27,  1.93it/s][Scalabrino/java/code] Iteration 1:  58%|█████▊    | 72/124 [00:43<00:26,  1.94it/s][Scalabrino/java/code] Iteration 1:  59%|█████▉    | 73/124 [00:43<00:26,  1.95it/s]🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 59 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 60 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 61 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 62 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 63 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 64 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 65 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 66 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 67 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 70 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 73 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 74 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 76 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 84 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 95 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 100 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 102 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 103 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 104 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 105 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 106 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 107 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 108 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 109 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-[Scalabrino/java/code] Iteration 1:  60%|█████▉    | 74/124 [00:44<00:25,  1.97it/s][Scalabrino/java/code] Iteration 1:  60%|██████    | 75/124 [00:44<00:24,  1.97it/s][Scalabrino/java/code] Iteration 1:  61%|██████▏   | 76/124 [00:45<00:24,  1.97it/s][Scalabrino/java/code] Iteration 1:  62%|██████▏   | 77/124 [00:45<00:23,  1.98it/s][Scalabrino/java/code] Iteration 1:  63%|██████▎   | 78/124 [00:46<00:23,  1.96it/s][Scalabrino/java/code] Iteration 1:  64%|██████▎   | 79/124 [00:46<00:22,  1.97it/s][Scalabrino/java/code] Iteration 1:  65%|██████▍   | 80/124 [00:47<00:22,  1.92it/s][Scalabrino/java/code] Iteration 1:  65%|██████▌   | 81/124 [00:47<00:22,  1.93it/s][Scalabrino/java/code] Iteration 1:  66%|██████▌   | 82/124 [00:48<00:21,  1.96it/s][Scalabrino/java/code] Iteration 1:  67%|██████▋   | 83/124 [00:48<00:20,  1.96it/s][Scalabrino/java/code] Iteration 1:  68%|██████▊   | 84/124 [00:49<00:20,  1.94it/s][Scalabrino/java/code] Iteration 1:  69%|██████▊   | 85/124 [00:50<00:19,  1.95it/s][Scalabrino/java/code] Iteration 1:  69%|██████▉   | 86/124 [00:50<00:19,  1.91it/s][Scalabrino/java/code] Iteration 1:  70%|███████   | 87/124 [00:51<00:19,  1.94it/s][Scalabrino/java/code] Iteration 1:  71%|███████   | 88/124 [00:52<00:27,  1.33it/s][Scalabrino/java/code] Iteration 1:  72%|███████▏  | 89/124 [00:53<00:25,  1.38it/s][Scalabrino/java/code] Iteration 1:  73%|███████▎  | 90/124 [00:53<00:22,  1.53it/s][Scalabrino/java/code] Iteration 1:  73%|███████▎  | 91/124 [00:54<00:20,  1.63it/s][Scalabrino/java/code] Iteration 1:  74%|███████▍  | 92/124 [00:54<00:20,  1.59it/s][Scalabrino/java/code] Iteration 1:  75%|███████▌  | 93/124 [00:55<00:18,  1.71it/s][Scalabrino/java/code] Iteration 1:  76%|███████▌  | 94/124 [00:55<00:16,  1.79it/s][Scalabrino/java/code] Iteration 1:  77%|███████▋  | 95/124 [00:56<00:15,  1.83it/s][Scalabrino/java/code] Iteration 1:  77%|███████▋  | 96/124 [00:56<00:14,  1.87it/s][Scalabrino/java/code] Iteration 1:  78%|███████▊  | 97/124 [00:57<00:14,  1.85it/s]Error with snippet_id 110 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 111 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 112 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 113 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 114 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 115 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 116 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 117 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 118 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 119 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 120 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 121 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 122 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 123 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 125 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 126 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 132 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 139 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 141 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 143 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 144 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 146 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 147 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 148 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-[Scalabrino/java/code] Iteration 1:  79%|███████▉  | 98/124 [00:57<00:13,  1.88it/s][Scalabrino/java/code] Iteration 1:  80%|███████▉  | 99/124 [00:58<00:13,  1.84it/s][Scalabrino/java/code] Iteration 1:  81%|████████  | 100/124 [00:58<00:12,  1.89it/s][Scalabrino/java/code] Iteration 1:  81%|████████▏ | 101/124 [00:59<00:12,  1.88it/s][Scalabrino/java/code] Iteration 1:  82%|████████▏ | 102/124 [01:00<00:13,  1.60it/s][Scalabrino/java/code] Iteration 1:  83%|████████▎ | 103/124 [01:00<00:12,  1.67it/s][Scalabrino/java/code] Iteration 1:  84%|████████▍ | 104/124 [01:01<00:11,  1.73it/s][Scalabrino/java/code] Iteration 1:  85%|████████▍ | 105/124 [01:01<00:10,  1.77it/s][Scalabrino/java/code] Iteration 1:  85%|████████▌ | 106/124 [01:02<00:09,  1.83it/s][Scalabrino/java/code] Iteration 1:  86%|████████▋ | 107/124 [01:03<00:11,  1.49it/s][Scalabrino/java/code] Iteration 1:  87%|████████▋ | 108/124 [01:03<00:09,  1.62it/s][Scalabrino/java/code] Iteration 1:  88%|████████▊ | 109/124 [01:04<00:08,  1.72it/s][Scalabrino/java/code] Iteration 1:  89%|████████▊ | 110/124 [01:04<00:07,  1.80it/s][Scalabrino/java/code] Iteration 1:  90%|████████▉ | 111/124 [01:05<00:06,  1.86it/s][Scalabrino/java/code] Iteration 1:  90%|█████████ | 112/124 [01:05<00:06,  1.88it/s][Scalabrino/java/code] Iteration 1:  91%|█████████ | 113/124 [01:06<00:05,  1.86it/s][Scalabrino/java/code] Iteration 1:  92%|█████████▏| 114/124 [01:06<00:05,  1.88it/s][Scalabrino/java/code] Iteration 1:  93%|█████████▎| 115/124 [01:07<00:04,  1.90it/s][Scalabrino/java/code] Iteration 1:  94%|█████████▎| 116/124 [01:07<00:04,  1.90it/s][Scalabrino/java/code] Iteration 1:  94%|█████████▍| 117/124 [01:08<00:03,  1.88it/s][Scalabrino/java/code] Iteration 1:  95%|█████████▌| 118/124 [01:08<00:03,  1.91it/s][Scalabrino/java/code] Iteration 1:  96%|█████████▌| 119/124 [01:09<00:02,  1.87it/s][Scalabrino/java/code] Iteration 1:  97%|█████████▋| 120/124 [01:10<00:02,  1.87it/s][Scalabrino/java/code] Iteration 1:  98%|█████████▊| 121/124 [01:10<00:01,  1.89it/s]Error with snippet_id 149 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 150 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 151 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 152 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 153 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 154 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 155 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 156 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 157 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 158 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 164 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 169 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 170 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 171 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 172 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 174 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 182 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 183 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 184 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 190 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 191 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 193 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 194 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 195 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-[Scalabrino/java/code] Iteration 1:  98%|█████████▊| 122/124 [01:11<00:01,  1.92it/s][Scalabrino/java/code] Iteration 1:  99%|█████████▉| 123/124 [01:11<00:00,  1.93it/s][Scalabrino/java/code] Iteration 1: 100%|██████████| 124/124 [01:12<00:00,  1.92it/s][Scalabrino/java/code] Iteration 1: 100%|██████████| 124/124 [01:12<00:00,  1.72it/s]
-Error with snippet_id 196 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 197 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-🔧 Initialisation de DeepSeek local...
-🔧 Using device: cuda
-Error with snippet_id 198 (iteration 1): The current `device_map` had weights offloaded to the disk. Please provide an `offload_folder` for them. Alternatively, make sure you have `safetensors` installed if the model you are using offers the weights in this format.
-
-✅ All evaluations completed.

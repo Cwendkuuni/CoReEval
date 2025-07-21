@@ -33,13 +33,6 @@ def query_llm_model(model: str, prompt: str, temperature: float, top_p: float) -
     elif model == "scalabrino":
         from llm_manager.scalabrino_model import query_llm
 
-
-        
-    
-    
-            
-    # elif model == "mistral-local":
-    #     from llm_manager.llm_local_mistral import query_llm
     else:
         raise ValueError(f"Unsupported model: {model}")
 
