@@ -1,147 +1,136 @@
-# From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators
+# CoReEval – HPC Variant for Local Models
 
-Welcome to **CoReEval** – _Code Readability Evaluation Framework_, a comprehensive and reproducible benchmark introduced in our ICSE submission:
+**From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
 
-> **From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
-> _(Anonymous authors – under review)_
-
-This repository provides all artifacts necessary to **evaluate, reproduce and extend** our large-scale study on **code readability using LLMs**, comparing models' judgments to those of humans and existing models.
+This folder provides a high-performance implementation of our readability evaluation pipeline using **open-source LLMs deployed locally on a computing cluster (HPC)** with SLURM scheduling.
 
 ---
 
 ## Datasets
 
-We rely on **three publicly available datasets** from prior work on code readability:
+We use the same human-annotated datasets as in the main project:
 
-- **Buse and Weimer (2009)**
-Learning a Metric for Code Readability, 
-➤ Java snippets rated by human annotators.
-IEEE Transactions on Software Engineering, vol. 36(4), pp. 546–558.
+- **Buse and Weimer (2009)** 
+  _Learning a Metric for Code Readability_ 
+  ➤ Java code snippets with readability scores 
+  _IEEE TSE_
 
+- **Dorn (2012)** 
+  _A General Software Readability Model_ 
+  ➤ Code snippets in Java, Python, and CUDA 
+  _MCS Thesis_
 
-- **Dorn (2012)**
-A General Software Readability Model, 
-➤ Multi-language code snippets (Java, Python, CUDA) with human ratings.
-MCS Thesis, University of Virginia.
+- **Scalabrino et al. (2018)** 
+  _A Comprehensive Model for Code Readability_ 
+  ➤ Java production and test code with extended features 
+  _Journal of Software: Evolution and Process (JSEP)_
 
-- **Scalabrino et al. (2018)**
-A Comprehensive Model for Code Readability, 
-➤ Java production and test code with extended readability features.
-Journal of Software: Evolution and Process, vol. 30(6), e1958.
-
-
-All `.csv` and `.json` files are available under:
-
-```
-Datasets/
-├── Buse_java_Code.csv / .json
-├── Dorn_{java,python,cuda}_{Code,Test}.csv / .json
-├── Scalabrino_java_{Code,Test}.csv / .json
-```
+All `.csv` and `.json` versions are provided in [`datasets/`](./datasets/).
 
 ---
 
-## Project Overview
+## Prompt System
 
-We explore how Large Language Models (LLMs) assess code readability across three languages (Java, Python, CUDA) and two code types (test and production). Our study compares:
-- **LLMs' self-assigned scores**
-- **Human annotations**
-- **An automated readability model (Scalabrino et al.)**
+Prompt templates are grouped as follows:
 
-We further analyze **reasoning patterns**, **sentiment**, and **semantic clusters** to better understand how LLMs judge code.
+- `templates` → generic prompting
+- `templates-2` → developer-guided prompting
 
-<p align="center">
-  <img src="approach_overview.png" alt="Approach Overview" width="700"/>
-</p>
+Each contains prompts tailored for `junior` and `senior` personas.
 
 ---
 
-## Repository Structure
+## Supported Local Models
 
-```
-CoReEval/
-├── API-Models-Codes/           # Inference with Claude, GPT-4o, Mistral, Deepseek (via API)
-├── Local-Models-Codes/         # Inference with HuggingFace models locally (PC)
-├── Local-Models-HPC-Codes/     # Same as above, adapted for HPC clusters
-├── Datasets/                   # Clean readability datasets used in all evaluations (Snippet + Human evaluation)
-├── Prompts_Used/               # All prompts used (code readability evaluation, sentiment, aspect, clustering)
-├── Reasoning_Analysis_Scripts/ # Scripts for analysis: RQ1–RQ3
-├── Results/                    # CSV and figures used in the paper (RQ1, RQ2, RQ3)
-├── Results_Outputs/            # Raw outputs of LLMs (organized by prompt group, model, etc.)
-├── approach_overview.pdf/png   # Paper illustration of our pipeline
-├── README.md                   # (this file)
-├── requirements.txt            # Global dependencies (additional per variant)
-```
+All models are integrated via Hugging Face `transformers` and run locally on multi-GPU nodes:
+
+- `Deepseek LLM 7B Chat`
+- `Falcon 3 7B Instruct`
+- `Gemma 7B IT`
+- `Mistral 7B Instruct (v0.3)`
+- `Phi-3 Mini`
+- `Qwen2.5 7B Instruct`
+
+Each model is configured in [`llm_manager/`](./llm_manager) and selected via `llm_selector.py`.
 
 ---
 
-## Available Variants
+## Cluster Usage (SLURM)
 
-Each code variant is self-contained, with its own `main.py`, launcher scripts, and environment file.
+Batch runs are orchestrated through bash launchers under [`Launchers/`](./Launchers), specifically tailored for SLURM-based clusters.
 
-| Directory                  | Models Supported                                           | Execution     |
-|---------------------------|------------------------------------------------------------|----------------|
-| `API-Models-Codes/`       | GPT-4o, Claude, Gemini, Deepseek, Mistral (via API)        | Standard PC    |
-| `Local-Models-Codes/`     | Deepseek, Falcon, Gemma, Mistral, Phi, Qwen (HuggingFace) | Standard PC    |
-| `Local-Models-HPC-Codes/` | Same as above                                              | HPC Cluster    |
+### Launcher folders:
 
-Each variant supports:
-- 2 developer profiles (junior, senior)
-- 4 prompting strategies (ZSL, FSL, CoT, ToT)
-- 3 languages × 2 code types
-- 3 top-p × 3 temperature × 3 iterations
+- `Generic-Prompts/launcher_<model>-local.sh` 
+  → For standard prompts (`templates`)
+
+- `Developper-Guided-Prompts/launcher_2_<model>-local.sh` 
+  → For human-centric prompts (`templates-2`)
+
+---
+
+## Example: SLURM Job (Generic Prompt)
+
+```bash
+#!/bin/bash -l
+#SBATCH --job-name=deepseek-local_t1
+#SBATCH --output=Logs-Local/templates/deepseek-local_run_%j.out
+#SBATCH --error=Logs-Local/templates/deepseek-local_run_%j.err
+#SBATCH --partition=gpu
+#SBATCH --cpus-per-task=28
+#SBATCH --gpus-per-task=4
+#SBATCH --time=2-00:00:00
+
+python3 main.py \
+  --dataset Dorn \
+  --language python \
+  --code_type Code \
+  --llm deepseek-local \
+  --prompt cot \
+  --experience junior \
+  --temperature 0.5 \
+  --top_p 0.75 \
+  --iterations 3
+```
+
+Each launcher loops over all dataset files, decoder settings, prompts, personas, and iterations.
+Completed outputs are skipped based on file presence in `Results_Outputs/`.
 
 ---
 
 ## Installation
 
-```bash
-# Create and activate a virtual environment (optional)
-python3 -m venv venv
-source venv/bin/activate
+Each script assumes a virtual environment is configured:
 
-# Install dependencies
+```bash
+python3 -m venv ~/environments/llm_hpc_env
+source ~/environments/llm_hpc_env/bin/activate
 pip install -r requirements.txt
 ```
 
-Each subdirectory also includes its own `requirements.txt` file with specific dependencies.
+Make sure the `transformers` cache and model weights are locally available on the HPC node.
 
 ---
 
-## Quick Start (API models)
+## Output Format
 
-```bash
-cd API-Models-Codes
-python main.py \
-  --dataset Dorn \
-  --language java \
-  --code_type code \
-  --llm gpt-4o \
-  --prompt cot \
-  --experience senior \
-  --temperature 0.5 \
-  --top_p 0.75
+Each run produces structured `.json` files in:
+
+```
+Results_Outputs/templates[2]/{PROFILE}/{DATASET}/{LANGUAGE}/{CODE_TYPE}/{LLM}/{PROMPT}/{TOP_P}/{TEMP}/Iteration-{k}/snippet_id-xxx_output-it-k.json
 ```
 
-Batch launchers are available under:
-- `Launchers/Generic-Prompts/`
-- `Launchers/Developper-Guided-Prompts/`
+Each file contains:
+
+```json
+{
+  "score": "14",
+  "reasoning": "...",
+  "groundtruth_score": 2.7649,
+  "normalized_score": 3.5,
+  "likert_category": "neutral"
+}
+```
 
 ---
 
-## Results and Reproducibility
-
-- All evaluation results (LLM, human, Scalabrino) are stored under `Results_Outputs/`
-- Aggregated metrics and visualizations are in `Results/`
-- Detailed reasoning analyses are in `Reasoning_Analysis_Scripts/`
-
----
-
-## 📄 Citation
-
-> **From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
-> _Anonymous authors (ICSE submission 2025)_
-
----
-
-Feel free to open an issue if you encounter any problem or wish to contribute.

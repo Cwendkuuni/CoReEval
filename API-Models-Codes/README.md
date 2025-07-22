@@ -93,7 +93,7 @@ Each launcher handles multiple combinations and prevents recomputation if output
 
 ---
 
-## 🔧 Main Script
+## Main Script
 
 The core execution logic is in [`main.py`](./main.py), which handles:
 
@@ -111,3 +111,27 @@ Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
+
+---
+
+## Output Format
+
+Each run produces structured `.json` files in:
+
+```
+Results_Outputs/templates[2]/{PROFILE}/{DATASET}/{LANGUAGE}/{CODE_TYPE}/{LLM}/{PROMPT}/{TOP_P}/{TEMP}/Iteration-{k}/snippet_id-xxx_output-it-k.json
+```
+
+Each file contains:
+
+```json
+{
+  "score": "14",
+  "reasoning": "...",
+  "groundtruth_score": 2.7649,
+  "normalized_score": 3.5,
+  "likert_category": "neutral"
+}
+```
+
+---

@@ -118,3 +118,27 @@ pip install -r requirements.txt
 ```
 
 Ensure you have a compatible GPU environment and have downloaded the Hugging Face model weights locally.
+
+---
+
+## Output Format
+
+Each run produces structured `.json` files in:
+
+```
+Results_Outputs/templates[2]/{PROFILE}/{DATASET}/{LANGUAGE}/{CODE_TYPE}/{LLM}/{PROMPT}/{TOP_P}/{TEMP}/Iteration-{k}/snippet_id-xxx_output-it-k.json
+```
+
+Each file contains:
+
+```json
+{
+  "score": "14",
+  "reasoning": "...",
+  "groundtruth_score": 2.7649,
+  "normalized_score": 3.5,
+  "likert_category": "neutral"
+}
+```
+
+---
