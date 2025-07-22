@@ -1,4 +1,4 @@
-# launcher_2_llama.py – Lance toutes les évaluations (templates-2) pour LLaMA (robuste avec CURRENT_ITERATION)
+# launcher_llama_2_clean.py – Automated evaluation launcher for LLAMA (prompt group: templates-2)
 
 import os
 import json
@@ -13,13 +13,11 @@ OUTPUT_DIR = Path("Results_Outputs") / PROMPT_GROUP
 LOGS_DIR = f"Logs-API/{PROMPT_GROUP}"
 LLM = "llama"
 
-
-
 PROMPTS = ["zsl", "fsl", "cot", "tot"]
 EXPERIENCES = ["junior", "senior"]
 TOP_P_VALUES = [0.5, 0.75, 1.0]
 TEMPERATURE_VALUES = [0.1, 0.5, 1.0]
-ITERATIONS = 2
+ITERATIONS = 5
 
 os.makedirs(LOGS_DIR, exist_ok=True)
 
@@ -70,23 +68,23 @@ def main():
                 json_files = list(output_dir.glob(f"snippet_id-*output-it-{iteration}.json"))
 
                 if len(json_files) >= expected_count:
-                    print(f"[✔️] Skipping: {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration} → already {len(json_files)} files")
+                    print(f"[[SKIPPED]] Skipping: {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration} → already {len(json_files)} files")
                     continue
 
                 log_file = build_logfile(dataset, language, code_type, prompt, experience, top_p, temperature, iteration)
                 cmd = build_command(dataset, language, code_type, prompt, experience, temperature, top_p, iteration)
 
-                print(f"[🚀] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
+                print(f"[[LAUNCH]] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
                 with open(log_file, "w") as logf:
                     result = subprocess.run(cmd, shell=True, stdout=logf, stderr=logf)
                     if result.returncode != 0:
-                        print(f"❌ Error: see {log_file}")
+                        print(f"[ERROR] Error: see {log_file}")
                     else:
-                        print(f"✅ Completed: {log_file}")
+                        print(f"[DONE] Completed: {log_file}")
 
                 total_runs += 1
 
-    print(f"\n🎉 All evaluations completed → {total_runs} total runs.")
+    print(f"\n[SUMMARY] All evaluations completed → {total_runs} total runs.")
 
 if __name__ == "__main__":
     main()

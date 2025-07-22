@@ -1,4 +1,4 @@
-# launcher_mistral.py – Lance toutes les évaluations pour le modèle mistral (robuste)
+# launcher_mistral_clean.py – Automated evaluation launcher for MISTRAL (prompt group: templates)
 
 import os
 import subprocess
@@ -62,23 +62,23 @@ def main():
                 existing_files = list(output_dir.glob(f"snippet_id-*_output-it-{iteration}.json"))
 
                 if len(existing_files) >= expected_snippets:
-                    print(f"[✔️] Skipping {dataset}/{prompt}/{experience} Iteration {iteration} → {len(existing_files)} files found")
+                    print(f"[[SKIPPED]] Skipping {dataset}/{prompt}/{experience} Iteration {iteration} → {len(existing_files)} files found")
                     continue
 
                 log_file = build_logfile(LLM, dataset, language, code_type, prompt, experience, top_p, temperature, iteration)
                 cmd = build_command(LLM, dataset, language, code_type, prompt, experience, temperature, top_p, iteration)
 
-                print(f"[🚀] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
+                print(f"[[LAUNCH]] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
                 with open(log_file, "w") as logf:
                     result = subprocess.run(cmd, shell=True, stdout=logf, stderr=logf)
                     if result.returncode != 0:
-                        print(f"❌ Error: see {log_file}")
+                        print(f"[ERROR] Error: see {log_file}")
                     else:
-                        print(f"✅ Completed: {log_file}")
+                        print(f"[DONE] Completed: {log_file}")
 
                 total_runs += 1
 
-    print(f"\n🎉 Done! Total runs completed: {total_runs}")
+    print(f"\n[SUMMARY] Done! Total runs completed: {total_runs}")
 
 if __name__ == "__main__":
     main()

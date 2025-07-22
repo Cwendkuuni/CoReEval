@@ -1,26 +1,24 @@
-# run_llms_local_seq.py — Lancer les LLMs locaux séquentiellement par configuration
+# launcher_llama3_local.py – Entry point to launch LLAMA3-LOCAL evaluations (prompt group: templates-2)
 
 import os
 import subprocess
 from pathlib import Path
 from itertools import product
 
-# === Paramètres ===
+# Global configuration
 DATASETS_DIR = "datasets"
 OUTPUT_BASE = "Results_Outputs"
 LOGS_BASE = "Logs-Local"
-TEMPLATE_GROUP = "templates-2"  # à changer si besoin (ex: "templates")
+TEMPLATE_GROUP = "templates-2"
 
 LLMS = ["llama3-local"]
 PROMPTS = ["zsl", "fsl", "cot", "tot"]
 EXPERIENCES = ["junior", "senior"]
 TOP_P_VALUES = [0.5, 0.75, 1.0]
 TEMPERATURE_VALUES = [0.1, 0.5, 1.0]
-#ITERATIONS = 5
+ITERATIONS = 5
 
-ITERATIONS = 3
-
-# === Dossiers ===
+# Directory setup
 LOGS_DIR = os.path.join(LOGS_BASE, TEMPLATE_GROUP)
 OUTPUT_DIR = os.path.join(OUTPUT_BASE, TEMPLATE_GROUP)
 os.makedirs(LOGS_DIR, exist_ok=True)
@@ -50,7 +48,7 @@ def build_command(llm, dataset, language, code_type, prompt, experience, tempera
 def build_logfile(llm, dataset, language, code_type, prompt, experience, top_p, temperature, iteration):
     return os.path.join(LOGS_DIR, f"{llm}_{dataset}_{language}_{code_type}_{prompt}_{experience}_p{top_p}_t{temperature}_it{iteration}.log")
 
-# === Script principal ===
+# Main execution loop
 def main():
     json_files = list(Path(DATASETS_DIR).glob("*.json"))
     total_runs = 0
@@ -69,18 +67,19 @@ def main():
                 log_file = build_logfile(llm, dataset, language, code_type, prompt, experience, top_p, temperature, iteration)
                 cmd = build_command(llm, dataset, language, code_type, prompt, experience, temperature, top_p)
 
-                print(f"[\u23f3] {llm} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temperature={temperature} | it={iteration}")
+                print(f"[RUNNING] {llm} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temperature={temperature} | it={iteration}")
 
                 with open(log_file, "w") as logf:
                     result = subprocess.run(cmd, shell=True, stdout=logf, stderr=logf)
                     if result.returncode != 0:
-                        print(f"❌ Échec pour {llm} — voir {log_file}")
+                        print(f"[ERROR] Failure for {llm} — see {log_file}")
                     else:
-                        print(f"✅ Terminé : {llm} (itération {iteration})")
+                        print(f"[DONE] Completed: {llm} (iteration {iteration})")
 
                 total_runs += 1
 
-    print(f"\n🎉 Exécution terminée pour {total_runs} runs.")
+    print(f"\n[SUMMARY] Execution completed for {total_runs} runs.")
 
 if __name__ == "__main__":
     main()
+

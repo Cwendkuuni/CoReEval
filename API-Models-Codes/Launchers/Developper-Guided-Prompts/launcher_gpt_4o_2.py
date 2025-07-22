@@ -1,4 +1,4 @@
-# launcher_2_gpt_4o.py – Lance toutes les évaluations (templates-2) pour GPT-4o (robuste avec CURRENT_ITERATION)
+# launcher_gpt_4o_2_clean.py – Automated evaluation launcher for GPT_4O (prompt group: templates-2)
 
 import os
 import json
@@ -17,7 +17,7 @@ PROMPTS = ["zsl", "fsl", "cot", "tot"]
 EXPERIENCES = ["junior", "senior"]
 TOP_P_VALUES = [0.5, 0.75, 1.0]
 TEMPERATURE_VALUES = [0.1, 0.5, 1.0]
-ITERATIONS = 1
+ITERATIONS = 5
 
 os.makedirs(LOGS_DIR, exist_ok=True)
 
@@ -34,8 +34,6 @@ def get_expected_count(dataset, language, code_type):
 
 def build_output_dir(dataset, language, code_type, prompt, experience, top_p, temperature, iteration):
     return OUTPUT_DIR / experience.upper() / dataset / language / code_type / LLM.upper() / prompt.upper() / str(top_p) / str(temperature) / f"Iteration-{iteration}"
-
-
 
 def build_command(dataset, language, code_type, prompt, experience, temperature, top_p, iteration):
     return f"""CURRENT_ITERATION={iteration} python3 main.py \
@@ -70,23 +68,23 @@ def main():
                 json_files = list(output_dir.glob(f"snippet_id-*output-it-{iteration}.json"))
 
                 if len(json_files) >= expected_count:
-                    print(f"[✔️] Skipping: {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration} → already {len(json_files)} files")
+                    print(f"[[SKIPPED]] Skipping: {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration} → already {len(json_files)} files")
                     continue
 
                 log_file = build_logfile(dataset, language, code_type, prompt, experience, top_p, temperature, iteration)
                 cmd = build_command(dataset, language, code_type, prompt, experience, temperature, top_p, iteration)
 
-                print(f"[🚀] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
+                print(f"[[LAUNCH]] {LLM} | {dataset} | {language} | {code_type} | {prompt} | {experience} | top_p={top_p} | temp={temperature} | it={iteration}")
                 with open(log_file, "w") as logf:
                     result = subprocess.run(cmd, shell=True, stdout=logf, stderr=logf)
                     if result.returncode != 0:
-                        print(f"❌ Error: see {log_file}")
+                        print(f"[ERROR] Error: see {log_file}")
                     else:
-                        print(f"✅ Completed: {log_file}")
+                        print(f"[DONE] Completed: {log_file}")
 
                 total_runs += 1
 
-    print(f"\n🎉 All evaluations completed → {total_runs} total runs.")
+    print(f"\n[SUMMARY] All evaluations completed → {total_runs} total runs.")
 
 if __name__ == "__main__":
     main()
