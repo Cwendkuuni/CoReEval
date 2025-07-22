@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Fails. Code is in a `case` block, not a method. Arrange, Act, and Assert steps are completely mixed. 2. Test Names: Fails. No descriptive name, only a `case 2:` label. 3. Assertions: Poor. Assertions are scattered. The custom `for` loop with `fail(\"timeout\")` is a complex and unreadable wait. 4. Test Code Size: Poor. Logic is convoluted, using `continue` with a `label`, a major readability anti-pattern. 5. Test Purpose Clarity: Fails. The `case` structure and confusing control flow make the goal impossible to understand. 6. Fixture Simplicity: Poor. Setup is intertwined with test logic.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

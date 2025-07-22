@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code structure uses a logical if-else if chain, ensuring a natural top-down reading flow. Its purpose\u2014mapping property names to column representations\u2014is clear, aided by descriptive constants. Nesting is shallow (maximum 2 levels). Inline actions are generally one per line. However, code length is a concern; the extensive use of `propertyName.equals()` in the if-else if chain makes it verbose. A switch statement (if applicable) or a map-based dispatch could offer better conciseness. Additionally, some validation logic (e.g., `!memberPersister.hasIndex()`, `cols.length!=1`) is repeated across multiple branches, slightly reducing overall conciseness.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

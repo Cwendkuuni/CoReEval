@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code structure is tangled; the empty catch block illogically swallows exceptions, a severe anti-pattern. This creates a disorganized reading flow, as the consequence of an error is hidden. The goal is ambiguous because this failure path is not defined, making the polling logic's behavior unpredictable. The code is also moderately nested within a try block, which is likely inside an unseen loop, adding to the complexity and reducing readability.",
+  "groundtruth_score": 3.383620739,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

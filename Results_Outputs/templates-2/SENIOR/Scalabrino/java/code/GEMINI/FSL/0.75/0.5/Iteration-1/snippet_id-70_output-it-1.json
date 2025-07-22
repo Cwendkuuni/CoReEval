@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Logical structure, flat nesting, and clear goal. Code length is acceptable, but ternary null-checks (e.g., `a!=null?!a.equals(b):b!=null`) are dense and less readable than `Objects.equals`. Multiple inline actions (`if...return;`) are used for guard clauses, which is common but slightly reduces line-by-line clarity. Reading flow is mostly sequential but affected by the dense conditions and inline returns.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

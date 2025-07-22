@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure is logical (try-catch), but the `if`'s intent is tangled by the ambiguous `getSqlTypeCode()` call. Nesting is flat (max 2 levels). Method goal is initially clear from its name, but the `if (getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode)` condition (recursive call? field access?) obscures the precise logic, making it ambiguous. Length is concise. Multiple inline actions exist (e.g., `type.sqlTypes()[getTypeIndex()]`, `if` condition calls). Reading flow is significantly disrupted by the ambiguous `if`, requiring pause and interpretation.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

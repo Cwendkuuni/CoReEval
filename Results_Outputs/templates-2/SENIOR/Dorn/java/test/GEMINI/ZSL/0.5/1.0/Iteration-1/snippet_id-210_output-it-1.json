@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Lacks Arrange-Act-Assert structure; it's a long procedural script. The single assertion is buried mid-script, uses an opaque variable (`RuntimeVariables.replace`), and a brittle XPath, obscuring intent. The code is verbose due to custom `Thread.sleep` loops, a known anti-pattern. The test's purpose is unclear, mixing navigation, search, and multiple actions, failing to test one distinct thing. The initial wait loop is a complex and fragile setup.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

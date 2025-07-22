@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical; uses try-finally for lock management. Nesting: Flat; minimal nesting. Understandable Goal: Clear; Javadoc and naming are explicit. Code Length: Concise; appropriate for its function. Inline Actions: Mostly one per line, but the CAS `for` loops are dense, packing multiple operations (get, compare, conditional CAS, re-get) into their headers, which impacts readability. Reading Flow: Natural overall (lock-update-unlock), but the compact CAS loops can disrupt flow for readers unfamiliar with this specific concurrency idiom, requiring careful parsing.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

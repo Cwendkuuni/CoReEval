@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is logical with the use of synchronization for thread safety. However, the code is tangled due to the presence of multiple exceptions and the need to manage objectNameCache. Nesting is moderate with the use of a single nested block. The purpose is clear as it unregisters an MBean. The code length is concise but could be shorter by removing the unnecessary `synchronized` block if the objectNameCache is thread-safe. Inline actions are minimal, and the reading flow is natural.",
+  "groundtruth_score": 3.531496048,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

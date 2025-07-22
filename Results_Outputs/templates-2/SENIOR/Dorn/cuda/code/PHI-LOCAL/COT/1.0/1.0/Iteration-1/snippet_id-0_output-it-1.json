@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Kernel structure is somewhat organized but includes a mix of GPU and CPU code (curandState as a global handle). Nesting is acceptable; however, the 'if' check involving macros (#ifdef MAXIMIZE) and 'BETTER_THAN' makes understanding GPU threading flow difficult. Code length is reasonable, and inline actions are well-done apart from kernel's mixed CUDA and C-style code. Reading flow is hindered by undefined operators and overarching C-style conditional logic on GPU thread synchronization. 20 as the max score represents very clear, readable, and GPU-centric code.",
+  "groundtruth_score": 3.6666667461,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Mostly logical for char types (escape, quote, other). Complex quote condition `(c=='\"'||c=='\\''&&...)` tangles logic due to operator precedence/asymmetry.\n2. Nesting: Reaches 3 levels; slightly deep for a short snippet, impacting clarity.\n3. Goal: Likely string tokenization with quotes/escapes. Vars help. Complex quote logic & incomplete final `else` obscure some rules.\n4. Length: Concise operations. Snippet is brief. Not unnecessarily long.\n5. Inline Actions: Good; one action per line generally.\n6. Flow: Top-down. `continue` is standard. Complex conditions, inconsistent formatting, and abrupt end of logic in final `else` disrupt flow.",
+  "groundtruth_score": 4.0215053558,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

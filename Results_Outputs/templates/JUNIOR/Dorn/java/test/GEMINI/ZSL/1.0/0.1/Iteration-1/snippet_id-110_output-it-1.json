@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code readability is low. It heavily relies on 'magic string' locators (XPath, link text) making element identification difficult without context. Custom wait loops using `for(;;)`, `Thread.sleep`, and empty `catch` blocks are complex, verbose, error-prone, and obscure intent compared to modern explicit waits. Lack of comments hinders understanding the test purpose. Repetitive code blocks (wait loops, method calls) reduce clarity.",
+  "groundtruth_score": 3.992307663,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

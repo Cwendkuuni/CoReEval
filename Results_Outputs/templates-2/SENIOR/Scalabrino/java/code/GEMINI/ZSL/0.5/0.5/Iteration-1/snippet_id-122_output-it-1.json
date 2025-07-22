@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure is logical (setup, tooltip logic, delegation). Goal is clear (update tooltips, delegate). Inline actions are mostly fine. However, nesting is deep (3 levels for tooltips: `if{if{if{}}}`), significantly harming reading flow. Code length is impacted by this nesting and repeated `getJComponent()` calls within conditions, which also disrupt flow. The code could be more concise and flatter by extracting `getJComponent()` to a variable and potentially refactoring the nested conditions.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

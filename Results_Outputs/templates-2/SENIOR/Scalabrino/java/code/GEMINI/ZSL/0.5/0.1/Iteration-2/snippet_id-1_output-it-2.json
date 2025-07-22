@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; the method creates a new thread to run a test, with a `try-finally` block ensuring `runFinished` is called, which is a sound approach. 2. Nesting: Moderately nested (4 levels: method > anonymous class > run method > try block). While common for this Java idiom, it's not 'flat'. 3. Goal: Clear; the method aims to run a test asynchronously and ensure cleanup, which is evident from names and structure. 4. Length: Concise; the code is appropriately sized for defining and starting a thread with error handling. 5. Inline Actions: Good; actions like thread creation, `test.run`, and `t.start` are on separate or clearly delineated lines. 6. Flow: Natural; the sequence of defining thread logic, then starting it, and the `try-finally` pattern are standard and easy to follow.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

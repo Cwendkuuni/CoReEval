@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code has a logical structure and a clear goal: fetch, sort, and cache data. Nesting is shallow and reading flow is sequential. However, readability is moderately impacted by several factors. The manual `Collections.sort(list)` is a code smell, suggesting an inefficient query. The logic in the `finally` block, which handles both cache removal on failure and caching on success, feels tangled and hurts the overall reading flow and structure.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

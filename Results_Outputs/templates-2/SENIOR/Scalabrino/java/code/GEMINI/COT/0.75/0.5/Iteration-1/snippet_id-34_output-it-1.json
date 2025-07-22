@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Structure: Logical (init check, loop, build string). \n2. Nesting: Shallow block nesting (2 levels), but complex ternary operators create dense, implicitly nested logic within single lines.\n3. Goal: Clear; Javadoc and method name `selectString` effectively communicate intent of SQL select string generation.\n4. Length: Method length is acceptable, but individual lines for `next`, `entitySuffix`, `collectionSuffix` are very dense with logic.\n5. Inline Actions: Multiple complex actions per line are prevalent in variable assignments using ternaries (e.g., `next`, `entitySuffix`), harming clarity.\n6. Flow: Generally top-down, but dense lines with complex ternaries and the multi-argument `selectFragment` call disrupt smooth reading, requiring re-parsing.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Logical structure (null check, try-catch) and flat nesting. Clear goal ('releaseStatement') and concise length. Readability is notably reduced by the long chained method call `((SessionImplementor)session)...release(ps)`, which crams multiple conceptual actions (cast, gets, release) onto one line, violating 'Inline Actions' and hindering 'Reading Flow'. Ignoring `Throwable` is a common but debatable practice.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

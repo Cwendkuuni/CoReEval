@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical with standard patterns (conditional SQL setup, try-catch-finally). Nesting is flat. Goal of data retrieval/caching is mostly clear, but the boolean 'false' in QueryUtil.list, the specific `Collections.sort` logic when SQL might already imply order, and the missing session.close() in `finally` introduce some ambiguity and disrupt an otherwise natural reading flow. Code is concise with one action per line.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

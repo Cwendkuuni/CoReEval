@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Kernel `de_selection` is well-named and uses `__shared__` memory with `__syncthreads` clearly. Thread indexing is standard. High-level comments aid understanding. However, readability is reduced by: missing name for the first kernel, inconsistent formatting (e.g., switch/case), very dense ternary expressions in the crossover logic, and the apparent incompleteness of the `de_selection` kernel. These factors make the code harder to quickly parse and verify.",
+  "groundtruth_score": 2.6404957771,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

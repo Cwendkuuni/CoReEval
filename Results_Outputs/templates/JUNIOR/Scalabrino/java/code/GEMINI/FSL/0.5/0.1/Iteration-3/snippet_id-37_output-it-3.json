@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Naming (`getSqlTypeCode`, `mapping`) and indentation are good. Structure is standard (try-catch). Lacks comments, especially for the `if` condition's purpose (checking against a presumed existing value) and the dense chained call `getValue().getType().sqlTypes(...)`. The `if` condition itself (`getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`) is suboptimal due to a redundant call to `getSqlTypeCode()` and reliance on auto-unboxing, slightly obscuring intent. Exception messages use verbose string concatenation.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

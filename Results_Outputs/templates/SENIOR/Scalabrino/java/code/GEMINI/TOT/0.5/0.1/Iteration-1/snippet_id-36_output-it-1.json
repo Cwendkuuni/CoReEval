@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Initial checks and naming are adequate. However, the main return statement's deeply nested ternaries for name, schema, and catalog comparison make it extremely hard to read and maintain. More critically, this complexity introduces a potential NullPointerException when comparing non-quoted schemas or catalogs if the table's corresponding field is null while the local field is not. This bug, combined with severe lack of clarity and no comments, makes the code risky.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

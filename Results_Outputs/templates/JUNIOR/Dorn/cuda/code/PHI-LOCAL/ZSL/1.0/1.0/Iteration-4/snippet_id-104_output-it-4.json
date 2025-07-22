@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The kernel has a clear name and a consistent formatting convention. Device constant (`__constant__`) is used correctly for shared arrays. ThreadIdx, BlockDim, and blockIdx.x are appropriately utilized. However, it lacks a descriptive comment for the purpose of the backprojecting process, and the calculation for 'sum_attenuation' does not specify its variable name (it could be `sum_attenuation_per_row`). More descriptive variable names could enhance readability. Complexity is moderate given the nested for-loops. Memories are accessed with shared and global indices, though synchronization is simply an implicit barrier. No explicit sync calls needed due to a single return statement.",
+  "groundtruth_score": 2.6045198441,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

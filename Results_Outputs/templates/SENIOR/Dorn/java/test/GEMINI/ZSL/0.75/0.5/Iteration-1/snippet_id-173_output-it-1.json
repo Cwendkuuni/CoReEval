@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code readability is low due to complex, brittle XPath locators, magic strings/numbers (e.g., 'li[4]', '30000'), and hardcoded paths. Structure suffers from duplicated wait loops using `Thread.sleep` instead of explicit waits. Empty catch blocks swallow exceptions, hiding potential issues. Lack of comments and unclear purpose of `RuntimeVariables.replace` further reduce clarity. Overall difficult to understand and maintain.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

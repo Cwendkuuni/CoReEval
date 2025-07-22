@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical `try-finally` but CAS `for` loops are an indirect structural choice for min/max. Nesting: Flat (good). Goal: Clear from Javadoc/names. Length: Concise, but `for` loops are overly dense. Inline Actions: `for` loop headers pack multiple actions (init, complex CAS condition, update), violating one-action-per-line. Reading Flow: The `for` loops as spin-waits are unnatural for simple min/max updates, hindering quick comprehension.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

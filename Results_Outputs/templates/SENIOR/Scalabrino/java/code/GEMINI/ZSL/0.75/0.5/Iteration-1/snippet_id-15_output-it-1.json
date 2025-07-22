@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code uses mostly clear names (args, filterSpec) and correct indentation. Readability is hampered by deep conditional nesting, especially for '--filter' parsing which handles two forms (`--filter=` and `--filter val`) intricately. Multiple return points within the loop (`--`, non-option) and a `break` statement complicate control flow. The complete absence of comments makes understanding the complex logic and the method's exact contract difficult. High complexity.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

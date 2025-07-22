@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Readability is mediocre. **Nesting** is flat (2 levels) and **Code Length** is concise. However, the recursive call `getSqlTypeCode()` within its `if` condition severely degrades readability. It makes the **Code Structure**'s internal logic tangled and the **Understandable Goal** highly ambiguous, strongly suggesting a bug. This recursion also disrupts the **Reading Flow**, making it unnatural. Additionally, `type.sqlTypes(mapping)[getTypeIndex()]` and the `if` condition itself pack multiple **Inline Actions**, reducing clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

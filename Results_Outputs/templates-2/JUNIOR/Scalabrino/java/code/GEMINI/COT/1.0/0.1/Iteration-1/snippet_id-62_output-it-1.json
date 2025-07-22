@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical; uses a standard try-finally block for locking. Method's internal steps are sequential updates. (3/3)\n2. Nesting: Flat; only one level of nesting for the try block. The compact for-loops don't add block nesting. (3/3)\n3. Goal: Clear; Javadoc and method/parameter names effectively communicate the purpose of updating statistics. (4/4)\n4. Length: Concise; the method is short and achieves its goal without verbosity. (3/3)\n5. Inline Actions: Poor; the `for` loops are very dense, packing multiple conceptual operations (get, compare, conditional CAS, re-get) into single lines, violating 'one action per line'. (1/4)\n6. Flow: Disrupted; the `for` loops are idiomatic CAS spin-waits, not typical iterative loops. This requires recognizing a specific pattern, hindering a natural, top-down reading flow for many. (2/3)",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

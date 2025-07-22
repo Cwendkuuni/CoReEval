@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Kernel readability is very low. Key issues: 1. Cryptic, non-descriptive variable names (e.g., b0-b15, p0-p15) obscure logic and data flow. 2. The complex kernel logic is encapsulated within a C macro, significantly reducing clarity and making debugging challenging. 3. Use of obscure preprocessor token pasting (`incrementCounters##length##Multi`) severely harms maintainability. 4. Lack of comments for intricate operations. While a separate host data copy function is clear, the kernel's opacity dominates the assessment.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming (e.g., `executionMinTime`), structure (try-finally), and indentation. Javadoc is clear. Inline comment explains locking. However, the `for` loops using `compareAndSet` for min/max, while a valid concurrent pattern, are dense and significantly reduce immediate readability for those unfamiliar with such CAS idioms, making the core update logic harder to quickly grasp.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal (attribute binding) is clear, nesting is flat, and most lines have one action. Code length is acceptable. However, the two 'if' conditions for 'customPersisterClassName' create tangled logic. The second condition can overwrite the first or execute when the first doesn't, based on subtle null/empty string differences. This significantly impacts code structure (logical vs. tangled) and reading flow (natural vs. disorganized).",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

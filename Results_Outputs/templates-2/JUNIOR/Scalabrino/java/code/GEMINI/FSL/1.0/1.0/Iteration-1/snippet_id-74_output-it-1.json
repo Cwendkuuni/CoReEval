@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Clear goal (equals method). Structure is critically flawed: missing `other==null` check and object comparison logic (e.g., `a.equals(b)` if `a` is null) risks NPEs. Code is tangled by a massive `return` statement. Block nesting is shallow. Code is unnecessarily long due to verbose field comparisons. Multiple inline actions (early returns, many operations per line in `return`). Reading flow is very disorganized and logic is error-prone.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

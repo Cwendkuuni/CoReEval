@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical: it defines an intermediate variable (`collectionPersister`) then delegates to another method. Nesting is flat, with no control flow nesting. The understandable goal is fairly clear from the descriptive method name, aiming to retrieve sub-attributes. Code length is concise, with few statements. However, inline actions are dense: multiple chained method calls and casts occur within single statements (the variable assignment and the arguments to `getSingularSubAttributes`). This density hinders the reading flow, requiring careful parsing of each complex expression and the validity of casts.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

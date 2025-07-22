@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: the first part clearly initializes, reads SQL, and updates DB; the second part (`upgradeProcess`) systematically checks upgrade conditions. Goals are understandable due to descriptive names (`tablesSQL`, `updateIndexes`, `upgradeProcess`) and clear conditional logic. Code is concise, avoiding verbosity. Inline actions are respected (e.g., `DB db = DBFactoryUtil.getDB();`). Reading flow is natural, top-down. Nesting is mostly flat (1-2 levels), but `upgradeProcess` has a 3-level deep `if` for logging, which is a minor point against perfect flatness.",
+  "groundtruth_score": 3.2340426445,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

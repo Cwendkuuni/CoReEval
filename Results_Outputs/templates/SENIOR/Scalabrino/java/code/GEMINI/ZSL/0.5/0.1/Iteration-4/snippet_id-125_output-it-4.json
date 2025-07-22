@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Good naming (e.g., `currThreadException`, `stuckThread`) and structure. Indentation is clear. Logic for primary timeout and optional 'stuck thread' is mostly understandable. However, the method name `createTimeoutException` is misleading as it has a significant side effect (`thread.interrupt()`). Lack of comments for the 'stuck thread' logic (`fLookForStuckThread`) also impacts readability. The 'f' prefix for fields is a minor style point.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical; the `if` statement clearly structures the conditional logic.\n2. Nesting: Block nesting is flat (single `if` level), which is good. Expression nesting within the `setClassPK` argument is present but managed with line breaks.\n3. Understandable Goal: Clear; the code aims to set `classPK` on `kaleoInstanceToken` from `workflowContext` if the key exists.\n4. Code Length: Concise; it achieves its goal without unnecessary lines. The formatting of nested calls is appropriate.\n5. Inline Actions: Mostly one conceptual step per line. However, `(String)workflowContext.get(...)` combines a `get` and a `cast`. The `setClassPK` argument, though broken down, effectively chains multiple operations (get, cast, convert to long).\n6. Reading Flow: Natural for the `if` structure. The nested calls in the argument, despite formatting, require more careful parsing than simple sequential statements, slightly impacting the smoothest flow.",
+  "groundtruth_score": 3.7056603432,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

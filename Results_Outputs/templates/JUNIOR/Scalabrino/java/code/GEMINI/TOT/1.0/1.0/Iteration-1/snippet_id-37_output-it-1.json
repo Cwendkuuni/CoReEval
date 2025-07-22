@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The core readability issue is the `if` condition: recursive calls to `getSqlTypeCode()` and an illogical `!= null` check on its `int` return type. This likely indicates a severe bug (e.g., infinite recursion) or deep confusion, making the intended logic obscure and error-prone. Other minor issues: verbose Hibernate type qualification, dense array access, undeclared `name` variable (assumed field), and generic Exception catching. Lack of comments exacerbates clarity issues.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

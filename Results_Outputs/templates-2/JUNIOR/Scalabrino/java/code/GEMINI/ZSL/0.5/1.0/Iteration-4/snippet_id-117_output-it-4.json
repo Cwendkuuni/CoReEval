@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code's goal (mHEX_DIGIT) is clear and its structure (switch for char ranges) is logical. Reading flow is natural for a lexer rule. However, readability is reduced by multiple variable declarations and assignments on a single line (e.g., `int _ttype; Token _token=null; int _begin=text.length();`), violating 'one action per line'. Nesting is deeper than necessary due to an extraneous outer block and blocks within switch cases. Code length is acceptable, though minorly impacted by the extra blocks.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

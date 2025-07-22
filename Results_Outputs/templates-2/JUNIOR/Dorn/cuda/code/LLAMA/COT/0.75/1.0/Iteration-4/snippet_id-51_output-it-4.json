@@ -1,0 +1,7 @@
+{
+  "score": 14,
+  "reasoning": "Kernel structure is logical (1/5), with separate functions for different block sizes. However, the use of a switch statement with many cases reduces readability. Nesting is generally flat (2/5), but there are some nested if statements. The kernel's goal is clear (3/5), but the purpose of the device code is not explicitly stated. Code length is unnecessarily verbose (2/5) due to the switch statement. Inline actions are mostly single GPU actions per line (2/5), but there are some exceptions. Reading flow is generally natural (4/5), but the indexing can be disorganized at times.",
+  "groundtruth_score": 1.7327935696,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Code structure is logical: getters are grouped, followed by standard `hashCode`/`equals` methods. Nesting is flat, with `equals` using shallow, sequential `if` statements. The goal of each method is clear (standard getters, `hashCode`/`equals` overrides). Code length is concise; methods are short and to the point. Inline actions are mostly one statement per line; `equals` uses common `if (condition) return;` for guard clauses, which is a readable idiom. Reading flow is natural, aided by standard Java patterns, Javadoc, and early exits in `equals`.",
+  "groundtruth_score": 3.1012146473,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

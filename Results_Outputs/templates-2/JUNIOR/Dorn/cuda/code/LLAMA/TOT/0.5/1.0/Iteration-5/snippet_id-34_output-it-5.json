@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Kernel structure is clear, but nesting is deeply nested due to multiple CUDA_SAFE_CALLs. Understandable goal is clear, but code length is verbose due to repeated cudaMemcpyToSymbol calls. Inline actions are mostly single GPU action per line, but some lines have multiple actions. Reading flow is somewhat disorganized due to indexing and texture binding. Overall, the code is readable but could be improved with more concise and organized structure.",
+  "groundtruth_score": 2.6091954708,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

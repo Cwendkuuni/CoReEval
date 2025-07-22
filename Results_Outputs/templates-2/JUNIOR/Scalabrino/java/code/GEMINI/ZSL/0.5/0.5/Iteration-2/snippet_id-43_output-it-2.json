@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Code Structure: Logical high-level branching (ANY_EVENT vs specific types), but becomes tangled due to repeated `instanceof` checks and handler calls within different conditional paths. 2. Nesting: Moderately deep with three `if` levels, reducing flatness. 3. Understandable Goal: The method's purpose of dispatching events to typed listeners is very clear. 4. Code Length: Unnecessarily long due to repetition of event handling logic for similar listener/event type combinations. 5. Inline Actions: Good; actions are generally confined to single lines, aiding immediate comprehension. 6. Reading Flow: Disorganized; the nested conditions and the somewhat redundant logic between `ANY_EVENT` handling and specific event type range checks make the flow less natural to follow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

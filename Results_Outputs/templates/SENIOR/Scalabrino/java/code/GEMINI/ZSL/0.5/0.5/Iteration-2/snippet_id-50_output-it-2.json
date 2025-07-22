@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good naming (e.g., `targetAdded`, `rowItem`) and standard indentation. However, readability is impacted by nested loops, two boolean flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) for state control which can be hard to track, and a very dense line for `rowItem` retrieval involving casting and chained calls. The presence of commented-out code and absence of explanatory comments for complex logic or flag purposes also detract. Object identity comparison (`==`) for `rowItem` and `target` might be an issue.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code structure is logical for event handling (if/else), but `invokeLater` adds a layer. Nesting is very deep (up to 6 levels in `Runnable`), harming readability. Goal is partially clear via comments, but `TODO`s and incorrect string comparison (`==` for Strings) cause ambiguity. Length is moderate but inflated by duplicated logic. Multiple actions per line (casting, iteration, chaining) reduce clarity. Flow is disorganized by deep nesting, `invokeLater`, and ambiguities.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

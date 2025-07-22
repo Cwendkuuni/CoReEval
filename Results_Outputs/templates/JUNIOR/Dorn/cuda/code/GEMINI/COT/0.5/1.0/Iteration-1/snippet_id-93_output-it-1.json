@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Code readability is extremely low. Step 1: Naming is poor; variables like `b0` to `b15` are cryptic and uninformative. Step 2: The structure is terrible; using a multi-line macro for complex kernel logic is fragile and hard to debug. A struct should encapsulate the `b0-b15` state. Step 3: Formatting is inconsistent, especially the `else` block and function argument alignment. Step 4: There are no comments. Step 5: Cognitive complexity is very high due to long parameter lists.",
+  "groundtruth_score": 1.962962985,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

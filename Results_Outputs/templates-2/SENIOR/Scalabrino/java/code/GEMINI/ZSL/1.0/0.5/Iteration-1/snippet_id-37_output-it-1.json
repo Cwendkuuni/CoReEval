@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Code Structure: Logical, with a clear try-catch block separating main logic and error handling. (Good)\n2. Nesting: Flat, with only one level of try-catch and an inner if, keeping it easy to follow. (Good)\n3. Understandable Goal: Method name `getSqlTypeCode` is clear. However, the `if` condition's recursive `getSqlTypeCode()` calls are highly ambiguous and appear flawed, obscuring the intended check's logic. (Poor)\n4. Code Length: Concise and to the point. (Good)\n5. Inline Actions: The `if` line (`if ( getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode )`) contains recursive calls that make its action nonsensical and very hard to parse. Other lines are acceptable. (Poor)\n6. Reading Flow: Severely disrupted by the illogical `if` condition, which requires significant effort to decipher and casts doubt on correctness. Other parts flow well. (Poor)",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

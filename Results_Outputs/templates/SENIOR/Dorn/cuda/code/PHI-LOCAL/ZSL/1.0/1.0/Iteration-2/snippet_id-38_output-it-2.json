@@ -1,0 +1,7 @@
+{
+  "score": 7,
+  "reasoning": "The given CUDA kernel code presents a well-organized implementation with clear kernel naming, formatted code, and relevant GPU-specific comments. It demonstrates an understanding of GPU memory access patterns with the use of shared memory and global memory, and the loop for iteration over the steps has explicit thread and block indices, enhancing readability. However, there are some areas where the code could benefit from further readability improvements. The `charset_offset`, for example, could be defined outside loops to avoid recalculating it. Also, the use of global memory can be avoided for performance tuning. Synchronization comments are minimal, and more comprehensive documentation and explanations of the cryptographic algorithm could improve understanding. The naming conventions are consistent, and there is appropriate abstraction of hardware constants.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

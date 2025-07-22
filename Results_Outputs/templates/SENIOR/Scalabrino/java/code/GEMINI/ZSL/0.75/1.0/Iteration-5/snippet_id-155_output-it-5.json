@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low. Deeply nested `if` statements (up to 4 levels) and very short, non-descriptive variable names like `nod` and `comp` make the logic exceptionally hard to follow. Frequent static calls to `Model.getFacade()` increase cognitive load and coupling. A redundant `else if (encloser == null)` check and an awkwardly formatted/placed comment add to the confusion. The method seems to handle two distinct tasks, likely violating SRP and further complicating understanding.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

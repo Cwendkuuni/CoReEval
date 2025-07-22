@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low. Cryptic variable names ('pce', 'eo', 'me') obscure intent. The event handling logic (using 'pce.getOldValue()', 'pce.getNewValue()', 'oldOwned.contains(eo)') is confusing for 'vetoableChange' without clear event semantics. The series of independent 'if' conditions for 'removeNode'/'removeEdge' is verbose, repetitive, and its behavior for overlapping types is unclear. Absence of comments and use of raw 'Vector' further hinder comprehension.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `schemaLoadInfo`, `addStringArrays`). Step 2: Structure is significantly hampered by confusing `tableTypes` re-initialization (set in constructor, then immediately to `new String[0]`, then re-populated) and verbose boolean assignment for `loadProcedures`. Step 3: Indentation is mostly consistent within blocks, but formatting has issues like `if(condition)` (no space) and `!=_variable` (no space), and an unusual initial `{ continue; }` block style. Step 4: Complete absence of comments to explain the non-trivial logic, especially the `tableTypes` handling. Step 5: Moderate complexity for the snippet size due to multiple conditional assignments and the convoluted `tableTypes` data flow.",
+  "groundtruth_score": 2.7909605503,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

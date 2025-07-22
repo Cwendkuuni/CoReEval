@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Step 1: Naming is mostly clear (`getResultSet`, `selection`), but `st`, `rs` are common but terse abbreviations, and `autodiscovertypes` (parameter) deviates from Java camelCase convention. Step 2: Structure includes a good try-catch block, but the deeply chained call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` significantly harms readability and violates the Law of Demeter. Step 3: Indentation and formatting are consistent and clear. Step 4: A relevant Javadoc comment explains the method's purpose well. Step 5: Method length is short and its internal cyclomatic complexity is low. The primary detractor is the long chained call.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

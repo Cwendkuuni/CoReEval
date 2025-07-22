@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; initial guard clauses followed by main event processing loop and switch statement. This is a standard and clear approach for XML event parsing.\n2. Nesting: Moderate at 3 levels (method -> while -> switch -> case body). This is acceptable and common for event dispatch logic, not excessively deep.\n3. Goal: Clearly understandable; the method name `getElementText()` and the logic to accumulate characters, CDATA, and entity references make the purpose evident.\n4. Code Length: Fairly concise for the functionality it provides, handling multiple XML event types and including necessary error checks. It is not unnecessarily long.\n5. Inline Actions: Good; most lines perform a single clear action (e.g., variable assignment, method call, throwing an exception), which aids comprehension.\n6. Reading Flow: Natural for an event-driven parser. It progresses from setup/validation, through a loop processing events, to returning the accumulated result.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

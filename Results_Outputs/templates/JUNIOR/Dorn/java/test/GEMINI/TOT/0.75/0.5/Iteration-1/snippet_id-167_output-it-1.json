@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code follows a basic sequence but has low readability. Key issues: high repetition of `waitForPageToLoad` and `loadRequiredJavaScriptModules`; use of magic numbers for timeouts ('30000', '90'); brittle hardcoded string locators (e.g., '_125_keywords'). A custom polling loop with a problematic empty catch block obscures errors and is less clear than standard explicit waits. The complete absence of comments further reduces clarity and maintainability.",
+  "groundtruth_score": 3.3825137615,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

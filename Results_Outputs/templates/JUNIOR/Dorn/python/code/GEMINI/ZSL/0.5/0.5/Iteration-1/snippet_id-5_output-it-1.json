@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Overall good readability with clear structure (imports, constant, functions), sensible naming (e.g., `sel_count`, `TITLE`), and comments aiding understanding. The `main` function logically handles Scribus contexts and errors (ImportError, WrongFrameTypeError). The `wordsplit` function, while functional, uses a less direct regex approach (`re.split` then `re.match` instead of `re.findall`), slightly increasing complexity and reducing idiomatic clarity. Minor Python 2 syntax (`print \"...\"`) and a stray semicolon are noted.",
+  "groundtruth_score": 3.3513512611,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

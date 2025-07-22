@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Well-structured with mostly clear names (e.g., `createTimeoutException`) & good indentation. Logic for stuck threads is clear. Negatives: dated Hungarian notation ('fTimeout'), no comments for 'fLookForStuckThread' or the significant side effect 'thread.interrupt()' in a 'create' method, which harms predictability. Low complexity. Readable, but comments & avoiding side effects in creation methods would enhance clarity.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

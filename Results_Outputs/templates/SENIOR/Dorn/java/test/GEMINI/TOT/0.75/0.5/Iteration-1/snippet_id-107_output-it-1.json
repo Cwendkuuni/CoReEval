@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code has extremely poor readability. The control flow is convoluted due to a switch-case with fall-through and a goto-like 'continue' statement. It employs severe anti-patterns: a manual wait loop with a dangerous empty catch block and Thread.sleep. The extensive use of hardcoded, brittle XPath locators instead of abstractions like a Page Object Model makes the test's intent unclear and incredibly difficult to maintain or debug.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming is mixed; some clear (DEVICE_HashTable), some generic for crypto (b0-b15, a-e), token pasting in `incrementCounters##length##Multi` reduces clarity. Step 2: Structure is poor; snippet starts mid-statement (argument list `b0...; \\`), making it incomplete & confusing. Trailing `}}` suggests unusual block closure. Step 3: Indentation is consistent. Step 4: Critical lack of comments for complex cryptographic code. Step 5: High complexity due to crypto operations, token pasting, and especially the `checkHashMultiSHA1` call with an excessive ~27 parameters, severely harming readability and maintainability.",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

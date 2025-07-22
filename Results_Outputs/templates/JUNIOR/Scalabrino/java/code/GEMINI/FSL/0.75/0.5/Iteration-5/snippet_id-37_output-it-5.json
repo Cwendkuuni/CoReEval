@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Good indentation and mostly clear naming (e.g., `sqlTypeCode`). However, the recursive call to `getSqlTypeCode()` within its `if` condition is highly confusing, strongly suggests a bug (potential StackOverflowError or flawed logic), and severely impairs readability and understanding of this check. Absence of comments for `getTypeIndex()` or this conditional logic further hinders clarity. Exception handling is structured clearly.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

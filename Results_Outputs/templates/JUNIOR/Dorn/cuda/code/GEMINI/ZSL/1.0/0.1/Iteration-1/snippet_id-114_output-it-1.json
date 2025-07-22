@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel readability is low due to extremely long, undifferentiated argument lists (e.g., b0-b15, p0-p15), making data flow hard to trace. Kernel structure is partly obscured by the `CUDA_SSHA_KERNEL_CREATE` macro and `incrementCounters##length##Multi`. GPU-specific comments on thread strategy or memory access within the kernel loop are absent. While `copySSHADataToConstant` is clear, the core kernel logic's complexity and argument passing style are major drawbacks.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Variable names (e.g., `sqlTypeCode`) and structure (try-catch) are acceptable. Indentation appears correct. However, readability is significantly impacted by: 1. The dense, uncommented chained call `type.sqlTypes(mapping)[getTypeIndex()]`. 2. The `if` condition `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` is confusing due to the repeated, ambiguously-named `getSqlTypeCode()` call, obscuring validation logic. 3. Complete absence of comments for these non-obvious parts. 4. Exception message string concatenation is verbose.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

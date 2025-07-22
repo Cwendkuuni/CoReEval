@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Implied `try-catch` in loop is logical for polling, but missing `try`/loop keywords makes fragment initially tangled. 2. Nesting: Loop->Try->If (2-3 levels) is acceptable, not deep. 3. Goal: Clear - wait for Selenium element (`isVisible`), `break` loop, `sleep` pause. Empty `catch` implies error suppression. 4. Length: Concise statements; XPath is data. 5. Inline Actions: Single primary action/line. 6. Flow: Natural for polling: check->break->catch->sleep.",
+  "groundtruth_score": 3.8650794029,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: iterates listeners, lazily creates event, notifies. Goal is very clear from method name ('fireTreeStructureChanged') and Javadoc. Length is concise for its functionality. Nesting is moderate with 3 levels (for > if > if), not perfectly flat. The line '((TreeModelListener)listeners[i+1]).treeStructureChanged(e)' combines array access, casting, and a method call, deviating from 'one action per line'. Reading flow is natural, aided by comments explaining reverse iteration.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

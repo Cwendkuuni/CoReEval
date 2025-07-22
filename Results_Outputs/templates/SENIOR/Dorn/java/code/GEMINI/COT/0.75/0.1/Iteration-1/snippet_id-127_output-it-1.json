@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `updatePortletPermissions`, `getLayout`). `plid` is terse but potentially common in context; `con`, `ps`, `rs` are standard. Step 2: Structure involves a repetitive block of calls, which is organized. The `getLayout` method has a standard JDBC try-block structure. Snippet is incomplete. Step 3: Indentation is mostly consistent, though array initializers for `String[]` vary in formatting (some single-line, some multi-line). Step 4: The critical issue is the complete lack of comments. Numerous 'magic' string literals (IDs like \"8\", \"20\", permission names like \"ADD_EVENT\") make their purpose and context obscure without domain knowledge, severely hindering comprehension. Step 5: Method complexity for the visible parts is low; the repetitive calls increase length but not logical complexity. The absence of comments is the primary detractor from readability.",
+  "groundtruth_score": 3.4758064747,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

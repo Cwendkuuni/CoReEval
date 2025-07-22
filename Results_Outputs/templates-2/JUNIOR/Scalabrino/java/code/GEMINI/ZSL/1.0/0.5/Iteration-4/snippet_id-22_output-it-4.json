@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical, using a try-catch block and a switch statement effectively. Nesting is shallow (2-3 levels), promoting easy comprehension. The goal\u2014extracting constraint names from SQLExceptions based on SQL states\u2014is very clear from the method signature and switch cases. Code length is concise and appropriate. Some lines combine multiple actions (e.g., `Integer.valueOf(JdbcExceptionHelper.extractSqlState(sqle))`, `return extractUsingTemplate(...)`), slightly deviating from the 'one action per line' ideal, but common in Java. The reading flow is natural, progressing through SQL state checks.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

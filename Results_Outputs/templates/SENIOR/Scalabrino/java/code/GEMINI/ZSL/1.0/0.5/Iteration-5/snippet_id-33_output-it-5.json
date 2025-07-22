@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good Javadoc, structure, and indentation. Naming is mostly clear (`st`, `rs` are short but common). Main issue: the long chained call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)` obscures data origin and implies high coupling, significantly impacting readability (Law of Demeter violation). The `if` condition logic is also a bit dense. Overall, readable but could be much clearer by breaking the chain.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

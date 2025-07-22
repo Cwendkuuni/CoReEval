@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code readability is poor. It heavily relies on brittle, index-based XPath locators (e.g., `//div[8]/div/div/ul/li[1]`) which are hard to understand without inspecting the UI. Magic strings and numbers (e.g., `90`, `1000`, user names) obscure intent. Custom wait loops with `Thread.sleep` and empty `catch(Exception)` are bad practice. Lacks comments and clear test structure (like Arrange-Act-Assert). Overall clarity is very low.",
+  "groundtruth_score": 2.9604520798,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

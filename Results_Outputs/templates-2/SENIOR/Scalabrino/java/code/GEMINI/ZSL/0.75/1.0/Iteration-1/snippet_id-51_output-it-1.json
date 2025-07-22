@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code Structure: Logical (iterates actions, clear if/else-if/else for states). Nesting: Flat (max 2 levels: loop + conditional). Understandable Goal: Clear (saves shortcuts to config per Javadoc/name). Code Length: Unnecessarily long due to repeated `newActions[i]` (7x) and `oldAction.getKey()` (3x); extracting these to local variables would improve conciseness. Inline Actions: Good, one main action per statement line. Reading Flow: Natural but slightly disorganized; repetition in long conditions hinders smooth parsing.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

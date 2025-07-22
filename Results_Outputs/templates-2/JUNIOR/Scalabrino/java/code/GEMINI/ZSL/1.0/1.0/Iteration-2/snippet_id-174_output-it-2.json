@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code Structure is logical: it overrides a method, calls super, then uses a builder pattern for configuration. Nesting: an anonymous class introduces a level, but it's not deeply nested, remaining relatively flat overall. Understandable Goal is clear: to integrate a custom `EventListener` (`CustomLoadListener`) into the bootstrap process. Code Length is somewhat verbose due to anonymous class boilerplate and multiple interface methods, but not unnecessarily long as the core logic is concise. Inline Actions are mostly one action per line; the fluent API chain `serviceRegistry.getService(...).prependListeners(...)` is a common, readable pattern. Reading Flow is natural, following a standard override pattern and logical delegation within the integrator methods.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

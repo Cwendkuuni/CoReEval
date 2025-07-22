@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Goal is clear from name/Javadoc and structure is logical (cache-check, try, fallback). However, readability is reduced by deep nesting (if -> try-catch -> while -> try-catch). This makes the code long and disrupts the reading flow by hiding the core fallback logic inside an exception block. A helper method for the class loader loop would improve flatness and conciseness.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

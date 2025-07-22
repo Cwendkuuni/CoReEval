@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Host-side launcher. Naming: 'd_', '_gpu', '_kernel' good; 'et_' prefix unclear; 'jont_hist' typo. Formatting: consistent. Comments: minimal, one commented-out line. Memory: `float **` for device arrays passed as `*d_array_X` to kernel is unusual for simple cases, potentially confusing without context of memory ownership/management. Grid/block setup: standard, but `BLOCK` macro undefined in snippet. Kernel code absent, limiting full scope.",
+  "groundtruth_score": 2.9637305737,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

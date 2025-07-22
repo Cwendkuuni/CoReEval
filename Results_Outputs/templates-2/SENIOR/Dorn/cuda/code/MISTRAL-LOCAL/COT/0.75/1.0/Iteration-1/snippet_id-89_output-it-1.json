@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Kernel Structure: The kernel is logically organized with clear GPU memory management, symbol binding, and texture binding operations. However, there are multiple bind operations which could be grouped for better readability. (7/20) \n 2. Nesting: The code is not deeply nested, with only a single level of nesting for the CUDA_SAFE_CALL functions. (2/20) \n 3. Understandable Goal: The purpose of the kernel is clear as it calculates the voxel-based NMI gradient. (4/4) \n 4. Code Length: The code is concise and avoids unnecessarily verbose operations. (4/4) \n 5. Inline Actions: The code performs one action per line, making it easy to read and understand. (4/4) \n 6. Reading Flow: The thread/block indexing is clear and follows a natural logic flow. (1/4) \n Total: 16/20",
+  "groundtruth_score": 3.9411764145,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

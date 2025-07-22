@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low due to a highly confusing recursive call to `getSqlTypeCode()` within its own `if` statement. The condition `getSqlTypeCode() != null` is problematic as the method returns a primitive `int` (which cannot be null), suggesting a significant logical flaw or typo. This critical issue, coupled with no comments to explain the logic and abstract names like `getValue()` and `getTypeIndex()`, severely hinders comprehension.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

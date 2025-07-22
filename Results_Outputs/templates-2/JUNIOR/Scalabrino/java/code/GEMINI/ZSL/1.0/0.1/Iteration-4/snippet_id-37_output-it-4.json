@@ -1,0 +1,7 @@
+{
+  "score": "11/20",
+  "reasoning": "Code structure is logical (try-catch) and nesting is flat. Code length is concise. These are positive. However, readability is severely impacted by the `if` condition: `getSqlTypeCode()` calls itself recursively. This makes the check's purpose highly ambiguous (potentially dead code) and creates a disorganized reading flow. The exception message also uses this recursive call. Additionally, `type.sqlTypes(mapping)[getTypeIndex()]` combines multiple actions, slightly reducing line-level clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

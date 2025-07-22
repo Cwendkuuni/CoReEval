@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Opaque macros `MD5_CUDA_KERNEL_CREATE_LONG` hide kernel definitions, critically impairing assessment of kernel clarity, organization, complexity, memory access, and indexing. The `copyMD5DataToConstant` function is mostly readable (clear name, `cudaMemcpyToSymbol` usage) but has an unused parameter & a magic number (8192). Lack of macro definition makes overall CUDA-specific readability low as core logic is obscured.",
+  "groundtruth_score": 2.9330544472,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

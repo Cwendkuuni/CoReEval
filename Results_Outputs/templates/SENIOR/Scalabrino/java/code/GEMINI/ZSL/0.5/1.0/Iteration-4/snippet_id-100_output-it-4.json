@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from extremely long method chains violating Law of Demeter (e.g., `session.getTransactionCoordinator()...`), deep coupling with Hibernate internals via casting (`SessionImplementor`), and lack of comments for complex low-level JDBC operations. Magic SQL strings and a broadly ignored exception further reduce clarity and maintainability. While indentation is good and some names are clear, overall cognitive load is very high.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

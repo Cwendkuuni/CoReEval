@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Structure: Logic for `--filter` variants is tangled with general parsing; broad try-catch adds overhead. Nesting: Severe (6 levels) is the primary readability barrier. Understandable Goal: The method's high-level purpose, `parseOptions`, is clear. Code Length: Appears inflated due to nesting and complex branching. Inline Actions: `filter.intersect(...)` line is dense. Reading Flow: Heavily impacted by deep nesting, `++i` side-effects, `break`, and multiple early returns.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

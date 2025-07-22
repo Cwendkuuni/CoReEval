@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good structure: clear kernel names (e.g., `KernelComputeStatusHiddenUnitsRBM`), conditional kernel launches based on `MAX_THREADS_PER_BLOCK`, and dynamic shared memory indicated. Formatting is consistent. However, readability is significantly hampered by a complete lack of comments, making it hard to understand GPU-specific logic like the `rnd` pointer arithmetic or the exact roles of generic launch parameters (`dimIJ`, `dimJI`) and variables (`I`, `J`).",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

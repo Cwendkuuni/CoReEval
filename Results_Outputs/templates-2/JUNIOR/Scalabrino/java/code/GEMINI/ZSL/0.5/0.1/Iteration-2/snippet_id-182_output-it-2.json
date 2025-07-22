@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is logical (append, conditional append, super call). Nesting is flat (one 'if' level). Goal (`applyRootReturnSelectFragments`) is somewhat clear, but internal framework-specific calls make the exact purpose less obvious without context. Length is concise. Inline actions are poor: multiple nested method calls within arguments (e.g., `getQueryableCollection().selectFragment(...)`) hinder readability. Reading flow is sequential but disrupted by these dense inline actions.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

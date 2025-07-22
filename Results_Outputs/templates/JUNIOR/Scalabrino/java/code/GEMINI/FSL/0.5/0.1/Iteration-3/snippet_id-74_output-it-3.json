@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Very long return statement with numerous chained conditions severely hinders readability and verification. Field names like `_null` are ambiguous. Critical: potential NullPointerExceptions in object comparisons (e.g., `_boolean.equals` if `this._boolean` is null) and `custom` array access due to unsafe null handling. Lacks useful comments; contains commented-out code. Indentation is mostly adequate. Overall clarity is very low due to density, length, and serious bugs.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

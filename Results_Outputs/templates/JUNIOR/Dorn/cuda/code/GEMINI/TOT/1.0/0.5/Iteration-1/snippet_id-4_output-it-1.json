@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code demonstrates a basic Host-to-Device and Device-to-Host CUDA memory copy. Positives include the use of a `TRANSFER_SIZE` macro, clear naming for `devPtr`, generally good indentation, and error checking for memory allocations. However, readability and quality are significantly undermined by critical memory leaks (missing `free(backPtr)` and `cudaFree(devPtr)`). The variable name `backPtr` is vague. Explanatory comments are absent, and large, unexplained commented-out `mlock`/`munlock` blocks hinder understanding, making the code feel incomplete and less trustworthy.",
+  "groundtruth_score": 2.5422222614,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

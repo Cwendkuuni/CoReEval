@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure is mostly logical (try-catch) but the `if` condition's logic is tangled. Nesting is good (flat). The method's overall goal is suggested by its name, but the `if` condition's purpose is highly ambiguous due to repeated `getSqlTypeCode()` calls (recursive? confusing field?), severely impacting clarity. Length is concise. Some lines (`type.sqlTypes(...)[...]`, `if` condition) have multiple inline actions. Reading flow is disorganized by the ambiguous `if`.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical, processing current thread then optionally a stuck one. Nesting: Flat (max 1 level). Understandable Goal: Mostly clear (creates exception), but `thread.interrupt()` side effect isn't obvious from name `createTimeoutException`, making purpose slightly ambiguous. Code Length: Concise. Inline Actions: Mostly 1/line; standard ternary/inline creations. Reading Flow: Natural, but unexpected `thread.interrupt()` can disrupt expectation of a pure 'create' method.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Kernel logic is simple, with efficient row-wise memory access for `Output` and `attrib_center`. Standard thread indexing for `idny`. However, the host wrapper `KernelCenterAttribution` is critically incomplete (missing kernel launch), severely impacting overall readability and utility. Kernel variables `idnx`, `bx`, `by` are unused, adding clutter. No GPU-specific comments explain design or assumptions. Formatting is consistent.",
+  "groundtruth_score": 2.8670520782,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

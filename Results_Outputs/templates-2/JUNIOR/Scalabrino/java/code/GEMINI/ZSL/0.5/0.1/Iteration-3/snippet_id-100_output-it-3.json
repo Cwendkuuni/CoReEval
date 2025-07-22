@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is logical at a high level (session, DDL) but tangled internally by deep, repetitive API calls. Nesting is acceptable (3 levels). The goal (schema setup) is clear. However, code length is unnecessarily long due to these verbose chains (e.g., `...getTransactionCoordinator().getJdbcCoordinator()...`). Inline actions are singular but their complexity makes lines hard to parse. This severely disrupts reading flow, making the logic feel disorganized.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

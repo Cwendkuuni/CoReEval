@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Implements a CUDA reduction. Naming (`tid`, `smem`) is somewhat idiomatic; `EMUSYNC` is opaque without definition/comment. Reduction logic is standard. Readability severely hit by: inconsistent indentation, dense single-line `if`s with chained assignments, and no comments. This makes it hard to follow for non-experts in this specific pattern or the `EMUSYNC` macro, and difficult to maintain.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The method benefits from a very descriptive name and generally good indentation. A specific comment clarifies one complex condition. However, readability is significantly hampered by long, chained method calls (e.g., `persistenceContext.getSession().getFactory()...`), which increase coupling and cognitive load. Repetitive invocations of `getPersister()` and casting `persistenceContext.getSession()` further clutter the code. The structure uses sequential checks, which is functional.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Kernel/device names (e.g., `CUDA_MD4_Search_##length`, `DEVICE_Hashes`) are reasonably clear. Thread indexing is standard. Use of shared memory (`sharedCharset`) is good. However, readability is severely hampered by high complexity: numerous similar local variables (p0-p15, b0-b15) and extremely long parameter lists for helper functions, making calls difficult to parse. Lacks GPU-specific comments. Macro usage (`##length`) adds indirection. Formatting of long calls is poor.",
+  "groundtruth_score": 2.4959015846,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

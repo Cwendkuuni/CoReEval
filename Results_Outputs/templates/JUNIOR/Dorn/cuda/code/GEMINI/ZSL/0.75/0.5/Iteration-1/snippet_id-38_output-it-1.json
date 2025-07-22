@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Readability is critically low. The entire kernel is in a preprocessor macro, hindering analysis and debugging. The use of 21 individual integer variables (b0-b15, a-e) instead of arrays or structs creates extremely long, unmanageable function calls. The complete lack of comments for a complex cryptographic algorithm with magic numbers makes the code cryptic and exceptionally difficult to maintain or understand without significant reverse-engineering effort.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

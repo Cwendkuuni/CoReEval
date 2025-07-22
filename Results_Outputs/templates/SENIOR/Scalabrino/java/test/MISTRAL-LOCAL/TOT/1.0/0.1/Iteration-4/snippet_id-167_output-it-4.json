@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code follows a consistent structure with clear method and variable naming, appropriate use of comments, and proper indentation. However, the use of raw types in the map put operations (IntTestPrivSeqEntity, StrTestPrivSeqEntity) could be replaced with generic types for better readability. The ternaryMap.getMap().clear(); and ternaryMap.getMap().put( intEntity1, stringEntity1 ); followed by ternaryMap.getMap().put( intEntity2, stringEntity2 ); could be combined into a single putAll() operation for improved readability. The queryResult.get(0) cast to Object[] and then cast again to TernaryMapEntity could be simplified with a single cast. Overall, the code is readable but could benefit from some refactoring for increased clarity.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

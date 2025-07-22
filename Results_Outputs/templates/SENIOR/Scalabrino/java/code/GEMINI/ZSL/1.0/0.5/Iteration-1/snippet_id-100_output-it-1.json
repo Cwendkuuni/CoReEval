@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code heavily uses internal Hibernate APIs via long, repetitive method chains, violating Law of Demeter and reducing clarity. Naming (`st`) is minimal. Lack of comments explaining the complex operations (dropping/creating table via internals) and the ignored exception further hinder readability. Highly coupled to specific implementation details, making it brittle and hard to understand without deep framework knowledge.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

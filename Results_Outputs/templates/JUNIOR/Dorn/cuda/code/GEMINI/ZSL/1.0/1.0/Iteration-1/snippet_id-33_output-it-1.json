@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Kernel naming (e.g., `KernelComputeStatusHiddenUnitsRBM`) and problem-size-based kernel selection (`connections > MAX_THREADS_PER_BLOCK`) are good CUDA practices. However, overall readability is significantly diminished by: 1) A complete lack of GPU-specific comments for kernel launches or pointer logic. 2) Obscure kernel configuration parameters (`dimIJ`, `dimJI`). 3) Complex pointer arithmetic for `rnd` without explanation. These factors make CUDA-specific aspects hard to grasp quickly.",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

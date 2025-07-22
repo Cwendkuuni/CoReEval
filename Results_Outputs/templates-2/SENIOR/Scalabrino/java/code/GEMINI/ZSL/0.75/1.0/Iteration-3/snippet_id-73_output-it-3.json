@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; method creates a dedicated thread for test execution with cleanup.\n2. Nesting: Moderate (4 levels with anonymous Thread & try-finally); could be flatter with lambdas but acceptable.\n3. Goal: Clear; `runTest` aims to execute a test asynchronously and ensure `runFinished` is called.\n4. Length: Reasonably concise; anonymous class syntax adds some verbosity common in older Java.\n5. Inline Actions: Good; generally one distinct action per line.\n6. Flow: Natural; defines thread behavior, then starts it. `try-finally` ensures proper execution order.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

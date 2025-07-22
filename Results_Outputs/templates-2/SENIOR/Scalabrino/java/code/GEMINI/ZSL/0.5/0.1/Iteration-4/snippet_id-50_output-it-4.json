@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Guarded logic is good, but nested loops for target/row matching add complexity. Nesting: 4 levels deep (if/for/if/for/if) significantly impacts ease of reading. Goal: Clear - updates UI selection from `targetAdded` event. Length: Concise for its operations. Inline Actions: Mostly one per line, but `rowItem` retrieval is a dense chain of calls. Flow: Top-down, but hindered by deep nesting, state flags (`updatingSelection`, `updatingSelectionViaTreeSelection`), and complex `rowItem` access.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

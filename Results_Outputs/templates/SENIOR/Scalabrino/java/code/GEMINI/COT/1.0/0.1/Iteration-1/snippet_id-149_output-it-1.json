@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `getElementCollection`, `annotationList`, `elementsForProperty`). Method names like `getFetchType` are descriptive. `ad` is short but acceptable for `AnnotationDescriptor` in local scope. Step 2: The structure involves iterating elements and processing 'element-collection' types via a long sequence of method calls within an 'if' block. This part is dense. Step 3: Indentation and formatting are consistent and follow standard Java conventions. Step 4: Comments are excellent; the Javadoc provides crucial context from JPA specifications, and an inline comment clarifies a specific logic. Step 5: The method `getElementCollection` is long. While its cyclomatic complexity is low, the sheer number of sequential calls within the 'if' block makes it cognitively dense. Overall: Strong on naming, formatting, and comments. The main readability concern is the length and density of the primary processing block, which could benefit from further decomposition.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

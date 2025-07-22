@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The experts agree this code has poor readability. Issues: extremely long method chains (((SessionImplementor)session).getTransactionCoordinator()...) repeated 3 times with no extraction to variables; deeply nested structure with anonymous inner class; empty catch block ignores exceptions without explanation; SQL statements embedded as strings; and excessive line length. The code's purpose (setting up a test database) is somewhat clear, but implementation is convoluted.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

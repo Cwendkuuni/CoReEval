@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `sourceTexture`, `_d`/`_h` suffixes for device/host). `B1`/`G1` are terse but common. (3.5/4)\nStep 2: Code structure is logical: setup (texture binding, matrix prep), kernel launch, and cleanup. Operations are grouped well. (4/4)\nStep 3: Indentation is mostly consistent, but readability is reduced by multiple statements on one line (e.g., `float4 *var;CUDA_SAFE_CALL(...)`) and a condensed `if-else` without braces. (2/4)\nStep 4: Comments are sparse. A key comment `//Bind positionField to texture` is repeated and misleadingly applied to `sourceTexture` and `maskTexture` bindings, significantly harming clarity. (1/4)\nStep 5: The snippet's length is manageable. Complexity is moderate, typical for CUDA resource setup and kernel launch, not overly convoluted. (3/4)",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

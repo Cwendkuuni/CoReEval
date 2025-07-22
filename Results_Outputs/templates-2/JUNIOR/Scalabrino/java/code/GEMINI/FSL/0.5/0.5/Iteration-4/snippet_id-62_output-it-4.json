@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Clear goal (Javadoc/name). Logical structure (try-finally for lock) and shallow nesting. Code is concise. Main readability challenge: the `for` loops for atomic min/max updates are extremely dense. They pack multiple actions (init, complex condition with CAS, update) into single lines with empty bodies. This severely impacts 'Inline Actions' (many ops in one statement) and makes 'Reading Flow' for these lines non-trivial, despite being an efficient pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

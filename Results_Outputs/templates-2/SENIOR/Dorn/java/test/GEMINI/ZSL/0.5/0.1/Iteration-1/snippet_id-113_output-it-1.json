@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Lacks Arrange-Act-Assert structure; it's just a sequence of actions. No test name is visible. Assertions are absent, making the test's goal unknown; `fail(\"timeout\")` is a poor wait mechanism, not a verification. Code is verbose due to manual `Thread.sleep` loops instead of a concise explicit wait. Fixtures are complex and fragile, using long, brittle XPath locators that obscure the purpose and are hard to maintain.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

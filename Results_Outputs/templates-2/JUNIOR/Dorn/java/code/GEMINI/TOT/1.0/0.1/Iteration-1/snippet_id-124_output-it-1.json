@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The consensus is that the code has very low readability. The primary issue is the empty `catch (Exception e)` block, which creates a tangled **Code Structure** by swallowing all exceptions. This leads to a disorganized **Reading Flow**, as the code's behavior on failure is completely hidden, making its **Understandable Goal** ambiguous. While the intent appears to be a wait loop, the implementation is brittle and difficult to debug. The moderate **Nesting** also slightly detracts from clarity.",
+  "groundtruth_score": 3.8650794029,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

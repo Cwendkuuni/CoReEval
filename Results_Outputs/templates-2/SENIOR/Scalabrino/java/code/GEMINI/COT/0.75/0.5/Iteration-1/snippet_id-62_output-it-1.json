@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Code Structure: Logical try-finally. `readLock` for updates is unusual; its comment on interaction with unseen `getExecutionAvgTime()` could be clearer, potentially causing minor confusion about the lock's specific role beyond standard R/W lock behavior. 2. Nesting: Flat (single try-finally). 3. Understandable Goal: Method's goal is clear from Javadoc, parameters, and variable names. 4. Code Length: Concise. 5. Inline Actions: CAS `for` loops are dense, packing multiple operations (get, compare, conditional set, re-get) into their headers with empty bodies; this is less direct than a `while` loop. Other lines correctly have one action. 6. Reading Flow: Mostly natural; the compact `for`-loop CAS idiom requires careful parsing, momentarily interrupting flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

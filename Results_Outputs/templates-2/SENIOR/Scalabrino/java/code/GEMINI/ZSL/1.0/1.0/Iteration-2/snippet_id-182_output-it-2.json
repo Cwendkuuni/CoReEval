@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical, following an override pattern. Nesting is shallow (one `if`). The goal, applying select fragments, is clear from the method name and context. Code length is concise. However, readability is impacted by multiple inline actions within single lines, especially in `appendSelectClauseFragment` calls where arguments are derived from long chains of method calls (e.g., `getQueryableCollection().selectFragment(...)`). This makes the reading flow dense, though still mostly sequential.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "The code has poor kernel structure with macro-based generation (CUDA_SSHA_KERNEL_CREATE) hiding implementation details. Excessive parameter passing (16 b-variables, 16 p-variables) creates readability issues. The SHA transform and hash checking functions lack clear thread/block organization. Function calls with numerous parameters make the code flow difficult to follow and overly verbose.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

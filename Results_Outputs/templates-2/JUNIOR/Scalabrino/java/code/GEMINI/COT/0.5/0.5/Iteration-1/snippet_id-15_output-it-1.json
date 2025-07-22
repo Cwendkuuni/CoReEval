@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Logical overall (arg iteration), but the `--filter` logic is tangled within the main loop, reducing structural clarity.\n2. Nesting: Extremely deep (up to 6 levels for `--filter` value), a major impediment to readability.\n3. Understandable Goal: Clear; `parseOptions` and argument patterns (`--`, `--filter`) clearly define its command-line parsing role.\n4. Code Length: Moderate. Not excessively long, but its density due to nested logic makes it feel less concise.\n5. Inline Actions: Mostly good; one main action per line. The complex filter update is a single logical step.\n6. Reading Flow: Disorganized. Deeply nested conditionals for `--filter`, multiple exit points (returns, break) make the logic difficult to follow.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "The code is structurally broken and un-runnable. A standalone function call `dlg.exec_()` at the top will cause a `NameError`. The `install` function references `on_error`, which is not defined. This illogical ordering and the missing definitions make the overall logic impossible to follow. While some naming is clear (e.g., Qt slots) and some docstrings exist, the fundamental structural flaws make the code exceptionally confusing and unreadable.",
+  "groundtruth_score": 3.5084745884,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical (cache check, default load, fallback loop, then cache). Untangled.\n2. Nesting: Moderate (4 levels: if->outer catch->while->inner try), slightly reduces clarity.\n3. Goal: Clear (Javadoc/name `loadBundle`); code implements its stated purpose of loading a bundle with fallbacks.\n4. Length: Concise for its functionality (caching, multi-attempt loading, logging).\n5. Inline Actions: Good; mostly one distinct action per line. String operations are standard and clear.\n6. Flow: Natural due to early return and logical steps; nested try-catch in loop is complex but follows a common pattern.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

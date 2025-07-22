@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code uses standard CUDA patterns (shared memory for `vd`/`vr`/`hd`/`hr`, `__syncthreads()`). However, readability is severely hampered by extremely short, non-descriptive variable names (e.g., `vd`, `hr`, `dat`, `rec`, `e`, `i`, `j`, `s`). Lack of comments explaining data, algorithm, or GPU-specific optimizations (like the `threadIdx.x == 0` load) further obscures intent. Formatting is adequate.",
+  "groundtruth_score": 2.586206913,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

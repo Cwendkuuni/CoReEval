@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Logical if-else if structure and shallow nesting (max 2 levels) make control flow easy to follow. The goal is clear: map property names to SQL. Inline actions are good (one per line). Reading flow is natural. However, code length is impacted by repetition of guard clauses (e.g., `!hasIndex()`, `cols.length!=1`) across multiple branches, reducing conciseness, though each branch's logic remains simple.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

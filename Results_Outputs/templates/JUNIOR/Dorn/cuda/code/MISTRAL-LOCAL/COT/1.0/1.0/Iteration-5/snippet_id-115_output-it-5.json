@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code names variables intuitively (e.g. numBlocks, activeBlock_texture) and uses meaningful function names (cudaBindTexture). The structure is divided into distinct sections, but the copying of sform transformation matrix could be encapsulated into a single function. Indentation and formatting style are consistent. Comments are present and relevant, describing the purpose of the textures and memory allocation. The function length and overall complexity could be improved by refactoring the repetition of CUDA_SAFE_CALL and memory allocation for targetValues and resultValues. The use of magic numbers like 65335 and 65535 without proper documentation may lead to future maintenance issues.",
+  "groundtruth_score": 2.0051021576,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

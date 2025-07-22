@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Goal: Clear (method name `mHEX_DIGIT` & char cases). Structure: Logical for a lexer; ANTLR conventions (`_ttype`) standard for context. Nesting: Moderate (4 levels), but visually deepened by redundant `{}` around the `switch` statement and within `case` blocks. Length: Unnecessarily long due to verbose `switch` (individual char cases, could use ranges or helper) & unused `_saveIndex`. Inline Actions: Poor; `int _ttype; Token _token=null; int _begin=text.length();` significantly packs multiple declarations/assignment. Flow: Impeded by the multi-action line and `switch` verbosity; ANTLR specifics may also slow unfamiliar readers.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

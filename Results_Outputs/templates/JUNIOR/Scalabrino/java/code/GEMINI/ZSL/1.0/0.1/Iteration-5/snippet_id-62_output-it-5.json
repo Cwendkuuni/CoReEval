@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear names (e.g., `executionMinTime`) & Javadoc. Good structure with `try-finally` for locks. Comments explain locking strategy. Main readability challenge: dense spin-wait CAS loops for min/max. While efficient for concurrency, their empty bodies & complex conditions are harder to parse for those unfamiliar with this advanced pattern, impacting immediate clarity. 'Context switch' comment is a performance note, not a logic clarifier.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

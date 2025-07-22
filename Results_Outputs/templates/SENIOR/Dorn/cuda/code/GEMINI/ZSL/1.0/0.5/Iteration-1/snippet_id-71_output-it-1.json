@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear variable names (e.g., `realPosition`, `c_SourceDim`) and logical per-thread workflow. Texture fetches (`tex1Dfetch`, `tex3D`) and `tid` usage are standard and understandable. Matrix transformation is explicit but verbose; minor formatting issues in its layout. The bounds check condition is long. GPU-specific comments are present but could elaborate on memory access strategies (e.g., indirect writes via `maskTexture`, texture for matrix data) for enhanced clarity.",
+  "groundtruth_score": 3.5999999046,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

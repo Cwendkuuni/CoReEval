@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical flow (initialize result, conditional check, process if true, return result). Not tangled.\n2. Nesting: Reaches 3 levels (`if` > `while` > loop body). The `if (ends == null)` guard helps, but core logic is somewhat deep for method size.\n3. Understandable Goal: Clear; method name `getInEdges` and use of `AssociationEnds`, `getAssociation` clearly indicate fetching related model elements.\n4. Code Length: Concise; the method is short and focused on its specific task.\n5. Inline Actions: Good; primarily one distinct action (assignment, method call, adding to collection) per line.\n6. Reading Flow: Natural; logic proceeds sequentially. The early return for `ends == null` is a standard guard. Use of raw `Vector` and lack of generics slightly reduce modern readability.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

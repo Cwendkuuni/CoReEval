@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code uses brittle `Thread.sleep` in manual timeout loops instead of explicit waits. An empty catch block dangerously swallows exceptions, hiding potential errors. Hardcoded locators ('link=...', '//a[@id=...]') and strings ('More') reduce maintainability. Lacks comments explaining intent. Structure mixes actions and waits poorly, with repetitive logic. Indentation seems inconsistent in snippet. Overall clarity is low due to anti-patterns.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

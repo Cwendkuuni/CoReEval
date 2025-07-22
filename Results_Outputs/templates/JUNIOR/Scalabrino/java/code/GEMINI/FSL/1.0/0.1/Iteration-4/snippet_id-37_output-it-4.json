@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Good indentation and some clear variable names. However, the `if` condition is highly problematic: `getSqlTypeCode()` appears to call itself recursively, and its `!= null` check is confusing for a method returning `int`. This suggests a bug or critical naming ambiguity, severely harming readability, especially with no comments to clarify intent. Error handling structure is standard.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

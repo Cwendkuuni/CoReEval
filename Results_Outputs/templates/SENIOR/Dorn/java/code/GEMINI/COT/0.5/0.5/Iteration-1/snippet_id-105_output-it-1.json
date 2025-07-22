@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Indentation is good. However, readability is severely hampered by a critical empty catch block that silently swallows all exceptions, making debugging very difficult. Naming is fair (`selenium`, `isVisible`), but `1000` is a magic number. The complete absence of comments, especially to justify the empty catch or explain the sleep duration, is a major deficiency. The use of `Thread.sleep` for polling is also a concern for robustness and clarity compared to explicit waits.",
+  "groundtruth_score": 3.632478714,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

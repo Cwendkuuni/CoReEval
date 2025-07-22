@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Test Structure is poor; it uses a verbose try-catch block for exception testing instead of a modern `assertThrows`, obscuring the Act and Assert. The first test combines Act/Assert inside a loop. Test Names are mixed; `testGetValueAt` is generic, while `testGetValueAt_InvalidColumn` is better. Assertions are unclear due to the try-catch-fail pattern. Test code size is verbose for the exception test. Purpose is discernible but clouded by the implementation.",
+  "groundtruth_score": 3.3154761791,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

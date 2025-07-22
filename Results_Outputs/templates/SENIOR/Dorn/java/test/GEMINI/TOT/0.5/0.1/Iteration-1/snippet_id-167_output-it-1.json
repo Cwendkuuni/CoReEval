@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code has very low readability. It uses brittle, uncommented XPath locators and magic numbers (e.g., '30000') instead of named constants. The structure lacks abstraction, with repetitive calls. The most critical issue is a custom wait implemented with a confusing infinite 'for' loop and an empty catch block that dangerously swallows exceptions, making the test's logic and failure modes unclear and hard to maintain.",
+  "groundtruth_score": 3.3825137615,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

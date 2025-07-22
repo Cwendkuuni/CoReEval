@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Logical structure (try-finally for lock). Flat nesting (one level). Clear goal (Javadoc, method name, params). Concise code. However, the `for` loops used for CAS operations, while idiomatic for atomic updates, pack multiple logical steps (get, compare, conditional set, re-get) into their condition/update parts. This deviates from 'one action per line' and makes the reading flow of these specific lines dense, requiring careful parsing.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

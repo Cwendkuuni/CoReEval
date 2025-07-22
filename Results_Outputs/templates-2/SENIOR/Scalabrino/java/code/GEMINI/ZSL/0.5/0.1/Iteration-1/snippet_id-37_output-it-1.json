@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical try-catch structure. Nesting: Excellent, flat (max 2 levels). Understandable Goal: Method goal clear, but the `if` condition's `getSqlTypeCode()` call is ambiguous (is it a field accessor or a recursive call?), obscuring the check's specific intent. Code Length: Concise and appropriate. Inline Actions: `sqlTypeCode` assignment line is dense with multiple operations; `if` condition repeats `getSqlTypeCode()` call. Reading Flow: Mostly natural, but significantly hindered by the ambiguous `getSqlTypeCode()` in the `if` condition, causing confusion.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

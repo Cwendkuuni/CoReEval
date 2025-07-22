@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Good Javadoc and inline comments. Naming is clear (e.g., `executionMinTime`). Structure with `try-finally` for `readLock` is sound. Indentation is correct. The primary readability challenge lies in the dense `for` loops using `compareAndSet` for atomic min/max updates; while a common concurrent pattern, they require careful parsing and reduce immediate clarity compared to simpler conditional logic.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Structure: Logical, processing bidirectional references then other fetches. Nesting: Flat (max 3 levels: for->if->if). Goal: Clear (resolving entity keys and hydrating related entities). Length: Mostly concise; the pattern of recursive `resolveEntityKey` call followed by `hydrateEntityState` is repeated, offering minor conciseness improvement potential. Inline Actions: Good, generally one action per line. Reading Flow: Natural and top-down for recursive processing of entity dependencies.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

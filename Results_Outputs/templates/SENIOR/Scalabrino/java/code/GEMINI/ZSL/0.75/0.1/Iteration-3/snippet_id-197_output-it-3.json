@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code exhibits clear naming (e.g., `resolveEntityKey`, `bidirectionalEntityReference`) and excellent indentation. The structure is logical, processing bidirectional references before other fetches in separate loops. However, readability is moderately impacted by recursive calls to `resolveEntityKey`. The base cases and overall flow of this recursion are not immediately evident from the snippet alone, increasing cognitive load. More comments explaining the recursive strategy and the roles of different `FetchSource` subtypes (`EntityReferenceInitializer`, `CompositeFetch`) would significantly improve clarity. The parameter list is also somewhat long.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

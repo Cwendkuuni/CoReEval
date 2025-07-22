@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Poor CUDA readability as this appears to be sequential C code with PGPLOT graphics, not CUDA. No kernel structure, thread indexing, or GPU-specific elements. Memory allocation uses realloc() instead of cudaMalloc(). The code has multiple nested conditionals and lacks clear GPU execution patterns. Would need complete reimplementation for GPU execution.",
+  "groundtruth_score": 3.4120602608,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Consensus: Score reflects strong **Code Structure** (logical steps: get stack, check stuck thread, create appropriate exception) and **Nesting** (flat, max depth 1 with sequential ifs). **Understandable Goal** is high due to the clear method name `createTimeoutException`. **Code Length** is concise for the operations performed. Readability is moderately impacted by **Inline Actions** (e.g., `fTimeUnit.name().toLowerCase()`, ternary for `stuckThread`, `Arrays.asList` in constructor) not strictly adhering to one action per line. **Reading Flow** is mostly natural, but `thread.interrupt()` introduces a side effect, slightly disorganizing for a method primarily focused on exception creation.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

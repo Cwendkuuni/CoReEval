@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Good indentation and standard try-catch structure. Naming is mostly okay, but `getSqlTypeCode()` (presumably an overloaded getter for a cached value) being called within `getSqlTypeCode(Mapping mapping)` could be confusing; a more distinct name (e.g., `getCachedSqlTypeCode()`) would enhance clarity. The methods `getValue()` and `getTypeIndex()` are opaque without context. Complete absence of comments is a notable drawback. Logic is fairly simple. Minor typo in an error message (\"code's\").",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

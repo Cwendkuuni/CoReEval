@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Test Structure: Follows Arrange-Act-Assert pattern, with setup (Arrange) in the beginning, action (Act) in the doWork block, and assertion (Assert) in the catch block. However, the assertion message could be more descriptive. 2. Test Names: The test name 'testIntegrityViolation' is descriptive but could be more specific to the table and columns involved. 3. Assertions: Clear and readable, but the assertion message could be more descriptive, such as 'Expected ConstraintViolationException when inserting non-existent user_id and group_id into T_MEMBERSHIP table'. 4. Test Code Size: Compact and non-verbose, but the code could be more concise by using a single line for the PreparedStatement. 5. Test Purpose Clarity: The test purpose is clear, but the comment at the top could be integrated into the test name or description for better clarity. 6. Fixture Simplicity: Lightweight and understandable setup code, but the use of doWork and SessionImplementor could be abstracted for better readability.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

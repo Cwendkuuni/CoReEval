@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has excellent formatting, standard structure, and clear Javadoc. Naming is generally good. However, overall clarity and logical coherence are significantly compromised: `_autoIncrement` is used in `hashCode` but not in `equals` (violating contract if part of identity) nor exposed via getter. `equals` only checks `getSimpleName()`, which seems insufficient for `DataTypeInfo`, making the class's identity contract ambiguous and harder to understand.",
+  "groundtruth_score": 3.1012146473,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

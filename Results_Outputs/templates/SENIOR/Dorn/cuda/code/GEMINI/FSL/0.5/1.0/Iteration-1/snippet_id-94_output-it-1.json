@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code is host-side, not a CUDA kernel, limiting evaluation against kernel-centric criteria (naming, organization, GPU memory, threading, sync). It uses CUDA types & `iDivUp` utility. Formatting is fair but includes dense assignments and a stray `#endif`, a major structural flaw making it uncompilable. Comments are general, not GPU-specific. Very low CUDA-specific readability due to absence of kernel code and structural error.",
+  "groundtruth_score": 1.8972972631,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code is well-structured with clear naming conventions, appropriate use of comments, and follows Python's PEP 8 style guide. The TempFiles class is a singleton, which is a good design choice for managing temporary files. The `get_temp_file` function is well-documented and uses the `tempfile` module effectively. However, there's a minor issue with the `cleanup` method not being idempotent, as it could lead to errors if the file doesn't exist when the cleanup is called. Overall, the code is readable and maintainable.",
+  "groundtruth_score": 2.6344537735,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

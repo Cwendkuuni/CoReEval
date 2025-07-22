@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Overall structure (try-finally for lock) is logical, nesting is flat, code length concise, and method goal clear from Javadoc. Readability is severely impacted by the unconventional `for` loops for atomic min/max. These loops cram multiple actions (get, compare, CAS, re-get) into their headers, violating 'one action per line'. This makes their specific goal initially ambiguous and creates an unnatural, disorganized reading flow for these critical operations.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

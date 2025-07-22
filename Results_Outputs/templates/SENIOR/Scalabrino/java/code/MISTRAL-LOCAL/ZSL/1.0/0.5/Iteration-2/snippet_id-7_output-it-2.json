@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code is moderately readable with some issues. Naming is clear, but the method name 'loadBundle' suggests it only loads the bundle, but it also searches for it in multiple class loaders if not found initially. This could be more accurately represented as 'loadOrFindBundle'. The indentation is good, but the try-catch block inside the while loop makes the code harder to follow. A refactored version with separate loading and searching methods would improve readability. Comments are clear and useful, but the code could benefit from Javadoc comments for method and variable explanations.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

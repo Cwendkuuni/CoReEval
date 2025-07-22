@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Score of 6 reflects severe readability issues. The `if` condition, with its `getSqlTypeCode()` call, is critically flawed: checking `int` for `null` is illogical, and a recursive call here is likely a bug or extremely confusing if referring to a field. An undeclared `name` variable, total lack of comments for this complex logic, and generic exception handling (`catch (Exception e)`) further obscure intent. Indentation is good, but core logic is almost indecipherable.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The goal is very understandable due to a clear method name and Javadoc. However, the code structure is tangled: the core fallback logic is misplaced inside a `catch` block, creating a disorganized reading flow. This structural choice leads to deep nesting (`catch` -> `while` -> `try`), which is the primary weakness. The code length and use of inline actions are acceptable, but the flawed structure and nesting significantly reduce readability.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

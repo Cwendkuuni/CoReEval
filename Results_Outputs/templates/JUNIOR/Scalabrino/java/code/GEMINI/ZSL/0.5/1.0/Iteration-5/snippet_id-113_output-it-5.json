@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming (`fromLong`, `longValue`) and simple structure. Javadoc clearly states purpose. Indentation is standard. However, the bit manipulation `(val << N) >> 56` is an indirect way to extract bytes, making the core logic less immediately understandable than a more direct shift (e.g., `val >> M`). This specific pattern, while correct, reduces clarity as it requires more cognitive effort to verify. No comments explain this pattern.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

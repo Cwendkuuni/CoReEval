@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Structure: Logical (try-catch, sequential steps). Nesting: Flat (max 1 level, within try/if). Goal: Clear (Javadoc, method name). Length: Concise for its functionality. Inline Actions: Problematic; multiple chained calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`) on single lines violate 'one action per line'. Reading Flow: Mostly natural, but these long chains slightly disrupt it. Chained calls are the main readability detractor against the given criteria.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

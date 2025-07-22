@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good naming (class, method) and standard indentation. However, readability suffers due to the custom wait loop using `Thread.sleep`, a hardcoded timeout (90s), and an empty `catch` block. This is an anti-pattern; explicit waits are clearer and more reliable. Comments are minimal, lacking explanation for the wait logic. While the basic structure is standard JUnit, the wait implementation significantly harms overall clarity and maintainability.",
+  "groundtruth_score": 3.5699481964,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

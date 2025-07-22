@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Uses anti-patterns like Thread.sleep within manual wait loops (for ;;), making it brittle. An empty catch block dangerously hides potential errors. Magic strings are used for locators ('link=...', '//a[@id=...', 'More') and timeouts ('30000'), reducing maintainability. Lacks comments explaining logic or locators. Indentation is okay, but structure and implementation choices significantly harm readability and robustness. Incomplete snippet.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

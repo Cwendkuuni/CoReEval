@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical method separation (e.g., `addBar_Rollback`), but the identical try-catch block is a redundant structural element repeated across methods. \n2. Nesting: Good; flat with only shallow (one-level) nesting within the catch blocks.\n3. Goal: Clear; method names like `addBar_Success` and `addBar_Rollback` clearly state their purpose.\n4. Length: Methods are individually concise, but verbosity from fully qualified class names (e.g., `com.liferay.portal.kernel.exception.SystemException`) and the repeated, somewhat lengthy exception handling logic makes the code unnecessarily long overall.\n5. Inline Actions: Standard; mostly one distinct action per line, with common chained calls like object creation with parameters.\n6. Flow: Natural within each method (setup, try, catch), but the boilerplate repetition of the error handling logic slightly disrupts a smoother overall reading flow.",
+  "groundtruth_score": 2.7474226952,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

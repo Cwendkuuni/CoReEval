@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Method has clear naming for itself and parameters (`resetRegionUsageState`, `localListener`). Indentation is good, complexity low. `stdName`/`acctName` are acceptable abbreviations. Readability is reduced by: 1) Repetitive calls to listeners, which could be refactored. 2) Critical ambiguity from `getSawRegionModification`/`Access` calls \u2013 if pure getters, this method is misnamed; if they modify state, their names are misleading. Lack of Javadoc or comments exacerbates this.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Consensus score reflects mixed readability. Strengths: Understandable Goal (clear Javadoc/name), flat Nesting, and concise Code Length. Code Structure is logical (lock, try-finally, update sequence). Weaknesses: Inline Actions criterion is heavily violated by the `for` loops used for atomic updates; their headers pack initialization, multiple conditions, a CAS operation, and re-assignment, with an empty body. This makes the Reading Flow for these critical lines unnatural and difficult to parse.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

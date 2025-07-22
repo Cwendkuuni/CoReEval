@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; uses a `switch` for character matching and an `if` for token creation, which is standard for lexer rules. (Logical)\n2. Nesting: Flat; the `switch` statement with `case` blocks results in shallow nesting (2 levels within the method body). (Flat)\n3. Understandable Goal: Clear; the method name `mHEX_DIGIT` and the `case` statements for '0'-'9', 'A'-'F', 'a'-'f' clearly indicate its purpose of recognizing a hexadecimal digit. (Clear)\n4. Code Length: Concise; the method is short and focused on its single responsibility. (Concise)\n5. Inline Actions: Mostly one action per line. However, the line `int _ttype; Token _token=null; int _begin=text.length();` combines multiple declarations and an assignment. (Mostly one, one exception)\n6. Reading Flow: Natural; logic proceeds sequentially from input character check via `switch`, to matching or exception, then to optional token creation. (Natural)",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

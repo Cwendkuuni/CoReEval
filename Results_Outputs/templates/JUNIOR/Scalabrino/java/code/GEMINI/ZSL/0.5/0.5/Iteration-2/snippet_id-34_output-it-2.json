@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Javadoc present. Naming is mixed (`entityAliasCount` clear, `buf` generic). Critical readability flaw: `else` block is severely misaligned, obscuring the main control flow. This, combined with dense logic in the loop (multiple ternaries, complex `selectFragment` call with conditional arguments), makes the code hard to follow and verify. Raw `List` for `associations` and repeated casts are minor concerns. Suffix/alias logic is opaque without context. Overall clarity is low due to structural confusion and density.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

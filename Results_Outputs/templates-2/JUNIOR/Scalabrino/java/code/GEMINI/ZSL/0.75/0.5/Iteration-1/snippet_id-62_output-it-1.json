@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code has a logical structure with a standard try-finally for locking and is flatly nested. Its goal is clearly stated by Javadoc and naming. Code length is concise. However, readability suffers significantly due to the `for` loops used for atomic updates. These loops cram multiple actions (get, compare, conditional set, re-get) into their header with an empty body, violating 'one action per line'. This makes the reading flow unnatural and disorganized for these critical lines, requiring careful parsing of a non-obvious CAS pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

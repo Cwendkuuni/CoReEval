@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure: Core logic is simple, but a redundant outer block and an indirect `do-while(true)` loop structure tangle it. Nesting: Deeper than necessary (4 levels) due to the redundant block. Goal: General purpose (processing statements) is inferable, but the specific condition `_tokenSet_6.member(LA(1))` is ambiguous without parser context. Length: Concise. Inline Actions: Good, one per line. Flow: Disrupted; the `do-while(true)` with a labeled break (`_loop119`) and parser-specific names feel machine-generated and less natural than a direct `while` loop.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

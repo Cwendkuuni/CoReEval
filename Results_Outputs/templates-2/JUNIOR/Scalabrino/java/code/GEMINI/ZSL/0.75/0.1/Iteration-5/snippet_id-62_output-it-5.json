@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal is clear (Understandable Goal) and nesting is flat (Nesting). Code length is concise (Code Length). Structure is logical (Code Structure: lock, try-finally), though the CAS `for` loops can seem tangled. Readability is significantly impacted as these loops make inline actions very dense (Inline Actions: combining checks with `compareAndSet` in conditions) and severely disrupt reading flow (Reading Flow: unconventional `for` with empty body, hard to parse for non-experts).",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: Mostly logical setters, but the two `if`s for `customPersisterClassName` are tangled due to potential conflicting logic and overwrite. Nesting: Flat, with only shallow `if` statements. Goal: Overall clear (attribute binding), but the specific intent of the two `customPersisterClassName` `if`s using different contexts (`currentBindingContext` vs `metadata`) is ambiguous. Length: Concise. Inline Actions: Good, one per line. Flow: Disorganized by the confusing `if` blocks for `customPersisterClassName` under overlapping conditions.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

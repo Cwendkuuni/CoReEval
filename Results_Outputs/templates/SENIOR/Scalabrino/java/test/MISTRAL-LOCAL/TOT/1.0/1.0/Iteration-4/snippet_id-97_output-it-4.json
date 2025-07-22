@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The Java test code is generally well-structured with clear intent, and the use of comments provides context for less familiar parts of the Hibernate API, such as FetchMode.JOIN and ResultChecker. However, the code's readability could improve with more concise variable and method names, such as 'criteria' and 'checker' could be renamed to'studentQuery' and'resultsVerifier', respectively. Additionally, the block of code that checks the enrolments is obscured by the if ( areDynamicNonLazyAssociationsChecked() ) conditional, making it less easily understandable without digging deeper. To enhance readability, this block could be extracted to make it separate from the condition.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code structure is tangled: two similar loops perform counter-intuitive map updates (e.g., an item from `fieldAccessMap` with `AccessType.FIELD` is put into `propertyAccessMap`), making the logic hard to follow. Nesting is flat and good. The goal is partially clear (handle explicit access types per JPA spec) but the specific map operations create ambiguity about the outcome. Code is longer than needed due to significant duplication between the two loops. Inline actions are clear (one per line). Reading flow is disrupted by the confusing map logic and repetition, requiring careful analysis to understand the effects.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code structure is logical, creating exceptions sequentially and handling conditional stuck thread information. Nesting is flat (max 1 level), which is very good for readability. The method's goal\u2014creating a detailed timeout exception\u2014is clear from its name and implementation. Code length is concise and appropriate for its functionality. One line, `return new MultipleFailureException(Arrays.asList(...))`, combines multiple actions (list creation, exception instantiation), which slightly impacts the 'Inline Actions' criterion (preferring one action per line) and makes the 'Reading Flow' slightly less smooth at that point. Overall, it's very readable with minor room for improvement on that single line.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

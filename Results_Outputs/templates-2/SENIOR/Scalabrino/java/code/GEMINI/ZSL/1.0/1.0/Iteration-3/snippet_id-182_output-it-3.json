@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure logical: root select, then conditional many-to-many, then super. Nesting flat: one 'if'. Goal clear: method/param names like 'applyRootReturnSelectFragments' point to SQL building. Length concise. Main issue: Inline Actions. Lines like `selectStatementBuilder.appendSelectClauseFragment(getQueryableCollection().selectFragment(getCollectionReferenceAliases().getCollectionTableAlias(), ...getSuffix()))` pack many getter chains and method calls as arguments into one line. This hurts Reading Flow for complex arguments, despite overall natural method sequence.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

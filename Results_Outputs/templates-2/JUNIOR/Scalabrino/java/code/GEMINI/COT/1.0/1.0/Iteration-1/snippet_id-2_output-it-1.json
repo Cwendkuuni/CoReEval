@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical. The method first attempts to get a constructor, then uses it to instantiate a test, handling errors at each stage. 2. Nesting: Moderate. The main try block contains an if-else, with a nested if, reaching 3 levels of nesting, which is acceptable but not perfectly flat. 3. Understandable Goal: Clear. The method name `createTest` and parameters `theClass`, `name` clearly convey the purpose of creating a test instance. 4. Code Length: Concise. The length is appropriate for handling two constructor types and multiple specific exceptions. 5. Inline Actions: Mostly one action per line. Complex operations (like string concatenation in `warning` calls) are arguments to a single method call. 6. Reading Flow: Natural. The logic proceeds step-by-step from constructor retrieval to instantiation, with early `return` statements for error conditions, making the flow easy to follow.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

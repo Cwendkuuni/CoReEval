@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Good naming (e.g., 'optional' prefix) and standard indentation. Structure is reasonable with nested ifs. A helpful comment explains a complex case. However, readability is significantly impacted by a very long and complex conditional statement (`entityPersister.isInstance(...) && ...`). This condition, with multiple chained method calls and logical ANDs, makes that part of the logic hard to quickly understand. Extracting this condition to a well-named boolean variable or helper method would improve clarity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

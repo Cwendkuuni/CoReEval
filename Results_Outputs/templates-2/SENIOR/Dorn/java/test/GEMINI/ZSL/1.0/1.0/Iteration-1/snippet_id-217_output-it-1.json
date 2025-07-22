@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Test Structure: Fails to apply Arrange-Act-Assert; it's a procedural script fragment with a `case` statement and `continue`. Assertions: A `fail(\"timeout\")` is buried in a loop; the success condition is implicit, not an explicit, readable assertion. Test Code Size: The manual wait loop using `Thread.sleep` is verbose and brittle. Test Purpose Clarity: The specific testing goal is obscured by complex control flow (case, for loop, try-catch).",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

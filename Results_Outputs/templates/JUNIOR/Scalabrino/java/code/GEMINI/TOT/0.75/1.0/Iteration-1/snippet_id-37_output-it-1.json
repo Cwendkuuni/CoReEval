@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Primary issue: The self-referential call `getSqlTypeCode()` within the `if` condition creates severe ambiguity and likely indicates a bug (e.g., infinite recursion), making the logic extremely hard to follow. Lack of comments for this complex logic, use of an external variable `name` (class field), and catching generic `Exception` further reduce readability. Minor typo in error message ('code's').",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

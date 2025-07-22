@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Good: `DEVICE_`/`shared` prefixes clarify memory types; formatting is consistent. Major issues: Extreme parameter counts (20-30+) in `CUDA_MD4` and `checkHashMulti` severely hurt readability and maintainability. Complete lack of comments for GPU-specific logic and macros (e.g., `incrementCounters##length##Multi`) is detrimental. Thread indexing and synchronization clarity cannot be assessed from this snippet.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

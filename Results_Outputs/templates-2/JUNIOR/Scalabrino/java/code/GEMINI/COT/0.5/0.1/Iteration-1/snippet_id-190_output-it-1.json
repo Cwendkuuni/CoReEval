@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; sequential initialization, then operations grouped by local listener, then remote listener, followed by logging. Not tangled.\n2. Nesting: Flat; the method body contains no nested control flow blocks, enhancing simplicity.\n3. Understandable Goal: Clear; the method name `resetRegionUsageState` and the subsequent calls to `getSawRegionModification` and `getSawRegionAccess` on listeners for specific cache names clearly indicate the purpose of resetting or acknowledging region usage.\n4. Code Length: Concise; the method is short. The explicit repetition of calls for two regions and two listeners is not unnecessarily long and maintains clarity for this small scale.\n5. Inline Actions: One action per line; each line performs a single, distinct operation (variable assignment or method call).\n6. Reading Flow: Natural; the code follows a straightforward top-down sequence, making the logic easy to trace.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

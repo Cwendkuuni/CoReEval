@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical try-catch. `getSqlTypeCode()` in `if` (assumed field getter) is slightly confusing due to name overlap. (Good)\nNesting: Excellent, very flat (max 2 levels). (Excellent)\nUnderstandable Goal: Mostly clear: derive and validate SQL type. `getSqlTypeCode()` in `if` creates minor ambiguity without full class context. (Good)\nCode Length: Concise and appropriate for its function. (Very Good)\nInline Actions: `sqlTypeCode` calculation line is dense (multiple operations). `getSqlTypeCode()` called twice in `if`. (Okay)\nReading Flow: Natural top-down. Dense line and `if` condition cause minor pauses. (Good)",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

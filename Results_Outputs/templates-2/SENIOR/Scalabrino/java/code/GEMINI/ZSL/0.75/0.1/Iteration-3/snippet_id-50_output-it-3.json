@@ -1,0 +1,7 @@
+{
+  "score": "10/20",
+  "reasoning": "Code structure starts logically with a guard clause but becomes tangled due to deep nesting (4 levels), which is a major readability issue (Criterion 1, 2). The goal of updating UI selection is partially clear from `targetAdded`, but obscured by flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) and specific types like `Fig`, making it somewhat ambiguous (Criterion 3). Code length is moderate but feels dense due to nesting and verbose lines like `rowItem` retrieval (Criterion 4). Inline actions are mostly fine, with complex assignments formatted over multiple lines (Criterion 5). Reading flow is significantly disrupted by the deep nesting and flag management, making it hard to follow naturally (Criterion 6).",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

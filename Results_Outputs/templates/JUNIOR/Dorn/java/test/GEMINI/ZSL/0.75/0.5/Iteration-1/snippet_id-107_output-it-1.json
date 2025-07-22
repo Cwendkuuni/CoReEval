@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code exhibits poor structure with implied `switch` cases and `goto`-like flow (`label`, `continue`). Heavy use of magic strings (XPath, timeouts, UI text) and complex locators reduces clarity. A custom wait loop using `Thread.sleep` and swallowing exceptions is fragile and complex. Lack of comments and unclear variable names (`label`) further hinder readability. Overall clarity is very low due to these combined factors.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

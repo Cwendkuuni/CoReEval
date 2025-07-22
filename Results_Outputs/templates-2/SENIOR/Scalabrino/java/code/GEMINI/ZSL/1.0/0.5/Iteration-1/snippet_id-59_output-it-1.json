@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Structure is logical (sequential tests) but highly repetitive. Nesting is deep due to chained method calls (e.g., `doTest(buildBasicKey(create(...)))`) within each line. Goal is somewhat clear from the descriptive method name, implying tests of various boolean configurations. Code length is unnecessarily long due to repetition and long individual lines; a data-driven approach would be more concise. Multiple inline actions (`create`, `buildBasicKey`, `doTest`) are performed per line. Reading flow is sequential, but individual lines are dense due to nesting, slowing comprehension.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

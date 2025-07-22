@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code is highly readable. \n1. Code Structure: Logical and clear (get listeners, loop, lazy init event, notify).\n2. Nesting: Acceptable (3 levels: for > if > if for lazy init), not overly complex or tangled.\n3. Understandable Goal: Very clear from the descriptive method name, parameters, and Javadoc.\n4. Code Length: Concise and appropriate for the functionality of dispatching an event.\n5. Inline Actions: Mostly one action per line. Event instantiation is well-formatted across multiple lines for clarity. The notification line `((TreeModelListener) listeners[i + 1]).treeStructureChanged(e)` is slightly dense but a common idiom.\n6. Reading Flow: Natural top-down progression. The reverse loop (`i -= 2`) and type check are standard for `EventListenerList` and aided by comments.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

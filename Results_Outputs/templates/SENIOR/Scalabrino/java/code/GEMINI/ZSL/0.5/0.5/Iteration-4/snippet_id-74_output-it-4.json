@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code exhibits low readability due to critical flaws. Multiple object comparisons (e.g., `_boolean`, `_string`, `_foo`) risk NPEs with the `(a==b) || a.equals(b)` pattern if `a` is null. `custom` array access is unsafe (NPE/IndexOutOfBounds). Final brace indentation is incorrect. Commented-out code and verbose `_bytes` logic (vs `Arrays.equals`) add clutter. Unconventional `_field` naming. Long, dense condition chain.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

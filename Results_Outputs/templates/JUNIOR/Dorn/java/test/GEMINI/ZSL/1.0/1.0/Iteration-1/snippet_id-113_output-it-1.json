@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from very long/complex XPath selectors, making element identification difficult. Uses brittle `Thread.sleep` within busy-wait loops instead of explicit waits. Swallows exceptions (`catch(Exception e){}`), hiding potential errors. Magic numbers (90, 1000) and strings reduce clarity. Wait logic appears duplicated. Lack of comments further hinders readability.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

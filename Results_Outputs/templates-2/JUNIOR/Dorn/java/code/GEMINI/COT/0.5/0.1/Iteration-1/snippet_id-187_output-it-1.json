@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; initializes `schemaLoadInfo` then conditionally populates its fields based on `_schemaDetails[i]`. 2. Nesting: Flat; `if` statements are sequential and not deeply nested (assuming this snippet is within a single loop due to `_schemaDetails[i]` and `continue`). 3. Understandable Goal: Clear; constructs and configures a `SchemaLoadInfo` object, determining which schema elements to load using descriptive constants. 4. Code Length: Concise; appropriate for the task of setting multiple properties. The `if-else` for `loadProcedures` is explicit and clear. 5. Inline Actions: Mostly one action per line. The initialization of `schemaLoadInfo` combines `addStringArrays` and `new`, which is common and readable. 6. Reading Flow: Natural; progresses top-down from initialization to conditional modifications, ending with adding to a list. The `continue` is standard for loop control.",
+  "groundtruth_score": 2.7909605503,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

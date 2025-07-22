@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Kernel `de_selection` and var names are mostly clear. Standard thread indexing (`tid`, `posID`). Algorithmic comments aid high-level understanding. `__syncthreads` in `de_selection` is used appropriately. Major readability issue: the exponential crossover logic is a single, extremely dense conditional expression. Minor: some formatting inconsistencies (switch/case), lacks GPU-specific comments (e.g. `IMUL` rationale, coalescing).",
+  "groundtruth_score": 2.6404957771,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

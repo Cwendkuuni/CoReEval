@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code's goal (`mHEX_DIGIT`) is clear. Its structure is logical for a lexer rule, but a redundant `{}` block around the `switch` adds clutter and unnecessary nesting (4 levels deep: method->block->switch->case). Code length is concise for its task. However, readability suffers significantly from multiple inline actions on the first line (`int _ttype; Token _token=null;...`). This, along with the redundant block, disrupts an otherwise natural reading flow.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

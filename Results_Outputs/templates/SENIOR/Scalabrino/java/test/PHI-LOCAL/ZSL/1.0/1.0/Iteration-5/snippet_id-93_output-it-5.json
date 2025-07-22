@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code uses descriptive method annotations to indicate skipping tests for certain dialects. Method, variable, and class names are relatively clear, though the comments are verbose. Parameterized queries enhance readability and security, but the use of magic numbers (bad user ID and group ID) for assertions may confuse future maintainers.\nGood practice is shown by using try-catch blocks for the expected exception. However, the nested work block and use of 'fail' within a valid block can mislead the reader about the code's purpose. The code uses appropriate JDBC practices to rollback and release resources. Readability could be improved with more meaningful variable names and fewer inline comments.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

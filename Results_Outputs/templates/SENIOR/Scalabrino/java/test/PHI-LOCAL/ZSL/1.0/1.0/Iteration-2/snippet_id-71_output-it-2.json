@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The test code combines both JPQL queries and native SQL to test the handling of the 'like' function with upper case conversions, which is quite a specific and complex scenario. It tests different database dialects, requiring conditional logic based on the dialect to define the query properly. The code is also well-commented explaining the behavior expected for the TimesTenDialect, which contributes to its readability. The variable names are descriptive, such as 'savedA' and 'savedB', indicating what they represent. Methods like 'openSession' or 'getDialect' are assumed to be clearly named elsewhere, making sense within test class context. The test method itself is structured in a conventional unit testing format with setup, execution, and teardown phases, but indentation could be improved for better clarity. Given its well-documented approach and good naming convention, the readability score is above average, with room for structural improvement.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

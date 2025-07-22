@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code structure is tangled by `invokeLater` and repetitive logic in `if/else if`. Nesting is deep (4-5 levels within `Runnable`). Goal is ambiguous due to `TODOs` and a critical `eName == \"string\"` error (should be `.equals()`), which also makes the code misleading. Code is unnecessarily long from repeated `tr` extraction. Reading flow is disorganized by deferred execution, the string comparison error, and repetitive checks.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

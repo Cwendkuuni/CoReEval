@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Code structure is logical, populating a byte array sequentially. Nesting is flat. The goal (long to byte array/binary form) is clear from Javadoc and method name. Code length is concise; unrolling for 8 bytes is efficient and clear. Each line performs a single, distinct byte extraction. Reading flow is natural, processing bytes from MSB to LSB. The bitwise shift pattern `(val << N*8) >> 56` is standard and consistently applied.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

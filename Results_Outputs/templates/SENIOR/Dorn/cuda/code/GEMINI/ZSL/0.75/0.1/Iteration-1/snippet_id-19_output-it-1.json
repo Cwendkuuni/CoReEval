@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Some clarity from `DEVICE_Hashes_32` naming and GPU-specific comments (endian, performance, memory). Formatting is consistent. However, the `goto` significantly impairs kernel organization and readability by disrupting structured control flow. While justified by performance, this makes the code harder to follow. Byte-swap logic is dense. Overall, the `goto` is a major readability concern, pulling down an otherwise somewhat understandable snippet.",
+  "groundtruth_score": 3.0655736923,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

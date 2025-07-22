@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical for `equals`, nesting is flat, goal is clear, and length is concise. Readability is reduced by multiple actions per line (e.g., `if (condition) return;` and especially the complex ternaries for field checks). These ternaries (e.g., `detailId != null ? !detailId.equals(...) : ...`) make inline actions dense by packing multiple logical steps, and they disrupt a natural reading flow compared to alternatives like `Objects.equals`.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

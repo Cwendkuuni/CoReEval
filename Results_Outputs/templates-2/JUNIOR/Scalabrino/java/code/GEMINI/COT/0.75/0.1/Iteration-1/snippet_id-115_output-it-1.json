@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "1. Code Structure: Tangled. It uses a non-idiomatic `do-while(true)` with a labeled `break` and unnecessary braces, where a simple `while` loop would be logical. 2. Nesting: The loop exit logic (`break`) is nested inside an `if-else`, obscuring the termination condition. 3. Understandable Goal: Ambiguous. Names like `caseSList`, `_tokenSet_6`, and `LA(1)` are cryptic, likely from a parser generator, making the purpose unclear. 4. Code Length: Unnecessarily long for its function. 5. Inline Actions: Adheres to one action per line. 6. Reading Flow: Disorganized. The flow is unnatural, forcing a reader to hunt for the `break` statement to understand the loop.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

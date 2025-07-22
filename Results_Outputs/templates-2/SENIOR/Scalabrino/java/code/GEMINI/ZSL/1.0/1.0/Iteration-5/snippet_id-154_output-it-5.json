@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code structure forks logic into `invokeLater`. Nesting is very deep (6 levels). The goal is highly ambiguous due to a likely critical bug (`eName == \"string\"` instead of `.equals()`) and `TODO`s, obscuring intent. Code length is not concise due to repeated logic for 'incoming'/'outgoing'. Multiple inline actions (e.g., casting + method calls) are present. Reading flow is disorganized and halted by nesting and the probable string comparison bug.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

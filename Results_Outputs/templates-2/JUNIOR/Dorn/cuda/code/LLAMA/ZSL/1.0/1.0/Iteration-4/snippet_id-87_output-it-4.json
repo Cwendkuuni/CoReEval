@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The kernel has a clear goal, is concise, and mostly follows a natural flow. However, it has some deeply nested blocks (conditional statements within shared memory), uses multiple actions per line, and may be considered verbose due to long lines and many parameters. The use of extern shared memory declaration ('lg[]') somewhat obscures its purpose. Macros such as 'NUM_INPUTS_OUTPUT_NEURON' improve readability but magic numbers remain. The use of a loop variable ('connection' and 'threadId') simplifies the indexing but logic is moderately complex due to conditional barrier synchronization. Score reduced for moderately poor maintainability due to flawed program structure.",
+  "groundtruth_score": 2.8010752201,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

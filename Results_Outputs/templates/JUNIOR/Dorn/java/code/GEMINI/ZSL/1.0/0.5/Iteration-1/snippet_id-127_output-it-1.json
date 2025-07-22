@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code exhibits good structure and consistent indentation. Method names like `updatePortletPermissions` are clear. However, readability is significantly impacted by numerous 'magic numbers' (e.g., \"8\", \"20\") for portlet IDs; these should be named constants. The almost complete lack of comments explaining the rationale behind specific permission configurations or the purpose of `_GET_LAYOUT` further reduces clarity. JDBC variable names (`con`, `ps`, `rs`) are standard but could be more descriptive for broader audiences.",
+  "groundtruth_score": 3.4758064747,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

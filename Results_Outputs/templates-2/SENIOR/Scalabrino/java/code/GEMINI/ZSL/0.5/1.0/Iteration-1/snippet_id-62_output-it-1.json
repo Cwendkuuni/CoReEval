@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Goal is clear (Javadoc), structure logical (lock/unlock), nesting flat, & code concise. These are strong positives. However, readability is impacted by the `for` loops used for CAS updates. These loops pack multiple actions (init, complex condition with side-effecting CAS, re-fetch) into their headers with empty bodies, violating 'one action per line'. This non-standard loop usage also disrupts natural reading flow, requiring expertise to parse quickly.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

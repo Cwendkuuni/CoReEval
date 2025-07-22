@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code demonstrates a mix of readability issues and good practices. The kernel functions are named clearly, but the `RBM::RandomizeWeights` function has a complex structure with nested loops and conditional compilation, which can be confusing. The `ComputeStatusUnits` function uses a conditional to decide between a large kernel or a small kernel, which is a good practice for managing GPU resources. However, the use of `dimJsamples` and `dimIJ` without prior definition and the lack of inline comments for the random value generation logic reduce readability. Overall, the code shows a moderate level of readability with room for improvement.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

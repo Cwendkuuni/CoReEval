@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; listeners are initialized, then the EventListenerRegistry is obtained, and finally, listeners are registered with it. This is a clear, step-by-step setup.\n2. Nesting: Flat; the code is not deeply nested. All operations occur at the top level of the constructor, enhancing readability.\n3. Understandable Goal: Clear; the class name `CollectionListeners` and the actions performed (initializing and registering various collection event listeners) make the purpose evident.\n4. Code Length: Concise; while there's repetition in listener setup, it's direct and not unnecessarily long for configuring a fixed set of distinct listeners.\n5. Inline Actions: Mostly one action per line. The line `EventListenerRegistry registry = ( (SessionFactoryImplementor) sf ).getServiceRegistry().getService( EventListenerRegistry.class );` combines a cast and multiple method calls, making it dense.\n6. Reading Flow: Natural; the code reads sequentially from listener instantiation to their registration, making the logic easy to follow.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

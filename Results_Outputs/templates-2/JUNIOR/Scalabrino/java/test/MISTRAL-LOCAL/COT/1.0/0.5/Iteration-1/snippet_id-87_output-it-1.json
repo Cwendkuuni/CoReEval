@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: Arrange-Act-Assert usage is clear and consistent. The test data is arranged (`AST ast = doParse(...);`), the action is performed (`assertTrue(new Verifier().verify(ast);`), and the assertion is made (`assertTrue`). 2. Test Names: Descriptive and understandable, as the test method name `testHHH1780` does not provide much information, but the test cases within the method are named appropriately to reflect their purpose. 3. Assertions: Clear and easy to follow, as the `assertTrue` method indicates a boolean expectation. 4. Test Code Size: Compact and concise, the code is well-organized and easy to read. 5. Test Purpose Clarity: Clear purpose for each test, as each test case verifies the inversion of AND and OR operators in HQL queries. 6. Fixture Simplicity: Simple setup code, the test data is created by parsing HQL queries using the `doParse` method, which is a simple and self-explanatory method call.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

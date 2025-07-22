@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Code Structure: Tangled; a large code block for processing and painting icons is duplicated verbatim for two different offenders. A helper method would create a more logical structure. 2. Nesting: Flat; the logic is within a for-loop containing two if-statements, resulting in a maximum nesting depth of 2, which is easy to follow. 3. Understandable Goal: Clear; the Javadoc comment and method name `paintClarifiers` effectively communicate the purpose of displaying visual indicators for ToDoItems. 4. Code Length: Unnecessarily long; the duplication of the ~10 line processing loop significantly increases the method's length without adding new logic. 5. Inline Actions: Good; lines generally perform a single clear action. Chained calls like `Designer.theDesigner().getToDoList()` are standard and resolve to one assignment. 6. Reading Flow: Disorganized; the exact repetition of the processing loop forces the reader to re-evaluate identical logic, disrupting a natural, progressive reading experience.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

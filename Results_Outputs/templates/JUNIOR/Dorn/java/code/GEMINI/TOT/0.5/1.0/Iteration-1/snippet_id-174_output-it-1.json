@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Extremely low readability. The code features a critical anti-pattern: an empty `catch (Exception e) {}` block, which silently discards all exceptions, making debugging nearly impossible. Indentation is severely inconsistent and erratic. No comments explain the ignored exceptions or the `Thread.sleep(1000)`, which itself is a potential code smell. The snippet is also fragmented, adding to comprehension difficulties.",
+  "groundtruth_score": 2.5851063728,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

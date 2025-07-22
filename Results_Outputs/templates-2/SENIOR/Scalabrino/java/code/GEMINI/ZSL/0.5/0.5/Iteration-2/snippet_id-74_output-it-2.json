@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "1. Structure: Tangled by flawed `(A==B)||A.equals(B)` object comparison (NPE risk if A is null & A!=B) and unsafe array access in `custom` (AIOOBE risk). 2. Nesting: Good; `_bytes` part acceptable (max 3 levels), main logic flat. 3. Goal: Clear (equals method comparing fields). 4. Length: Very long, verbose due to flawed/manual patterns; `Objects.equals`/`Arrays.equals` would be concise and safer. Commented code clutters. 5. Inline Actions: Often multiple per line (guards, boolean conditions). 6. Flow: Severely disrupted by error-prone patterns requiring intense scrutiny for NPEs/AIOOBEs, breaking natural reading.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

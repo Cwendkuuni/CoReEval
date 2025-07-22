@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Step 1: Naming is clear (e.g., `realPosition`, `c_ActiveVoxelNumber`, `tid`). Step 2: Structure is sequential and logical. Matrix math is explicit and somewhat verbose (repeated `tex1Dfetch` for matrix rows). Boundary conditions (`voxelPosition.x <= sourceImageSize.x`) are slightly unconventional, potentially affecting quick comprehension without context of texture sampling behavior at edges. Step 3: Indentation is consistent and aids readability, especially for the matrix calculations. Step 4: Comments are present and relevant for initial steps but sparse for boundary checks or texture indexing logic. Step 5: The snippet's length is manageable. Complexity is moderate due to explicit coordinate transformations, multiple texture fetches, and specific boundary checks.",
+  "groundtruth_score": 3.5999999046,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

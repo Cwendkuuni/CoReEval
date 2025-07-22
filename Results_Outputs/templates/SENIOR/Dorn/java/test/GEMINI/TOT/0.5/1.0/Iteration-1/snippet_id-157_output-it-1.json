@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The code suffers from very low readability. It uses long, brittle XPath locators instead of clear IDs. Magic numbers are prevalent (e.g., `30000`, `90`, `2`), obscuring intent. The control flow is confusing, particularly the `label = 2; continue;` statement, which lacks context. The infinite `for` loop is an unclear way to implement a wait. The procedural style lacks modern abstractions like the Page Object Model, making it hard to maintain.",
+  "groundtruth_score": 3.4016394615,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

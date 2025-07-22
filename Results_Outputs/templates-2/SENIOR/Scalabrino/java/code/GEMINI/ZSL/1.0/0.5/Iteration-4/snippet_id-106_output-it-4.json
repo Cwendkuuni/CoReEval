@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical: optimistic lock checks, SQL string selection, then deletion loop. Nesting is shallow (max 2 levels). Goal to delete entity with optimistic locking is clear from name and context. Length is acceptable for its specific task; the initial `if` block for `loadedState` is a bit dense but commented. Inline actions are mostly one per line. Reading flow is natural, aided by comments, though the `loadedState` logic adds some complexity.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

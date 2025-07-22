@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Kernel structure is tangled with multiple function calls (CUDA_GENERIC_MD4, checkDuplicatedHashMultiLong, incrementCounters##length##Multi) within a single block, making it hard to understand (Criteria 1: 2/5). Nesting is relatively flat, but the numerous function calls and long parameter lists make it hard to follow (Criteria 2: 3/5). The kernel's goal is somewhat clear, but the numerous variables and function calls make it ambiguous (Criteria 3: 3/5). Code length is unnecessarily verbose due to the numerous function calls and long parameter lists (Criteria 4: 1/5). Inline actions are mostly single per line, but some lines have multiple actions (Criteria 5: 4/5). Reading flow is disorganized due to the numerous function calls and long parameter lists (Criteria 6: 2/5).",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

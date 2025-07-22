@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code follows consistent naming conventions with descriptive variable and method names, such as 'testQueryCacheModes', 'jpaQuery', 'hibQuery', 'AvailableSettings', 'SHARED_CACHE_STORE_MODE', 'CacheStoreMode', etc. It demonstrates a clear structure with logical flow for testing cache modes. Indentation and formatting style are consistent, making it easy to read the code structure.  Comments are limited, but they are present and relevant to explain the purpose of the tests. The method is well partitioned, with each section testing a specific cache mode, making the code more understandable. However, the method length could be split into smaller ones for better maintainability considering the number of assertions. There is a slight problem with the last test, where changing the 'SHARED_CACHE_STORE_MODE' back to 'USE' and comparing the 'SHARED_CACHE_RETRIEVE_MODE' produces an unexpected result (CacheRetrieveMode.BYPASS instead of CacheRetrieveMode.USE). This inconsistency might make the code less readable for someone unfamiliar with this Hibernate behavior.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

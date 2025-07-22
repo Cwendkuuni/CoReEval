@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical, using a standard try-catch for database operations. Operations within try are sequential. 2. Nesting: Flat, with a maximum of two levels (try -> if), which is good. 3. Understandable Goal: Clear, thanks to the Javadoc and descriptive method name. 4. Code Length: The method itself is concise. However, one line involving `session.get...extract()` is very long due to deep chaining. 5. Inline Actions: Most lines perform one primary action. But, lines with deep method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...extract(st)`) effectively bundle multiple conceptual steps/delegations into one statement, making those lines dense. 6. Reading Flow: Generally sequential and natural, but the deep method chains require more cognitive effort to parse, slightly disrupting an otherwise smooth flow.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

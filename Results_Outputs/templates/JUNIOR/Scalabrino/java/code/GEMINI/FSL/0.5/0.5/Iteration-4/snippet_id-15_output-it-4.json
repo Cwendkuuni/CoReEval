@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Good naming (e.g., `parseOptions`, `filterSpec`) and consistent indentation. Readability is impacted by: 1) Deeply nested conditional logic for '--filter' (up to 4 levels). 2) Complete lack of comments, crucial for understanding the complex filter parsing logic and interactions with external methods (e.g., `copyArray`, `FilterFactories`). 3) Multiple return points and a `break` statement, making control flow harder to trace. 4) Moderate complexity in argument parsing logic.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

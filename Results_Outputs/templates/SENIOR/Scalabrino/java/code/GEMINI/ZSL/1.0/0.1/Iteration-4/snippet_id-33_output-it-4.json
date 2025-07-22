@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code exhibits excellent indentation and a clear Javadoc. Naming is generally good, with minor use of common abbreviations (st, rs). The core logic is straightforward. However, the deeply chained method call (`session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`) significantly impacts readability and maintainability. This 'train wreck' violates the Law of Demeter, obscures data origin, and increases cognitive load, preventing a higher score.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

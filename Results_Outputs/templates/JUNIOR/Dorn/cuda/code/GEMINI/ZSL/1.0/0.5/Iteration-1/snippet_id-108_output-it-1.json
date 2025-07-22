@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel uses `DEVICE_` prefixes, shared memory, and clear thread indexing. However, readability is severely impacted by numerous cryptic variables (e.g., `b0-b15`, `p0-p15`) without comments, obscuring data flow. Long argument lists and opaque function calls further reduce clarity. Token pasting adds complexity. Host code is more readable, but overall kernel comprehension is low.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

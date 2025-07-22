@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Readability is hindered by deeply nested function calls and tightly coupled variables. 2 is subtracted for very deep nesting in CUDA_SAFE_CALL and cudaMemcpyToSymbol. 1 is subtracted for unclear device purpose on first glance, but becomes evident upon closer inspection. -5 due to the long and unclear organization of code due to redundant variables, possible extraction of device binding and texture code into separate instead.",
+  "groundtruth_score": 2.4000000954,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

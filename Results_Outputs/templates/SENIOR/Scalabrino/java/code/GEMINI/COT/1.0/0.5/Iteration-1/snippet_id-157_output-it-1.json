@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming is mostly clear (buildModel, getTarget, target, setSelected), but some constants (ActionSetAssociationEndAggregation...) and static access chains are very verbose. 'kind' is acceptable. Step 2: Structure uses deeply nested if-else statements (4 levels), making logic flow hard to follow; an if-else if chain or switch would be better. Step 3: Indentation is highly inconsistent and incorrect, especially within nested else blocks, severely impacting visual parsing. Step 4: No comments are present to explain the multi-case conditional logic, which would be beneficial. Step 5: Method is short, but its cyclomatic complexity is moderate (around 6) and cognitive complexity is high for its size due to the deep nesting.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

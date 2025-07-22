@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Naming is mostly clear (e.g., `handleFireEvent`). However, the structure suffers from deep nesting and significant repetition of `instanceof` checks and handler calls, especially for module and notation events. Indentation is inconsistent for multi-line method arguments. The absence of comments makes the complex conditional logic (particularly the `ANY_EVENT` handling versus specific event ranges, and how generator events are excluded from `ANY_EVENT`) harder to grasp. High cyclomatic complexity further reduces overall clarity.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

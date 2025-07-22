@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Fast path tangled by `lists.contains(cls)` (likely value-check if `Hashtable`) vs. `get(cls)` (key-based). Search logic clearer.\n2. Nesting: Max 3 levels, manageable.\n3. Understandable Goal: Javadoc clear; `contains` issue obscures if fast path meets goal.\n4. Code Length: Concise for its functionality.\n5. Inline Actions: Good, one action/line.\n6. Reading Flow: Disrupted by `contains` misuse; search part flows better.\nDated `Enumeration` used.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

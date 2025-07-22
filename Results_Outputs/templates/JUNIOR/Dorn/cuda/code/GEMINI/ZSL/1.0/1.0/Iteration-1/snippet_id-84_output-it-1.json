@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code seems to be a macro body, impacting direct readability. `CREATE_SHA1_CH_KERNEL(N)` obscures kernel names & `N`'s role. Absence of comments hinders understanding of GPU-specifics (e.g., `chain_index` derivation, `b15` calc, sync needs) & SHA1 steps. SoA memory access to `OutputArray32` is GPU-efficient but verbose. Helper functions abstract logic. Formatting basic. Moderate readability.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

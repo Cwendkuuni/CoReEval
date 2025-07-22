@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code Structure: Logical, using an anonymous class for an `Integrator` is a common pattern for framework extensions. Nesting: Moderate (3-4 levels) due to the anonymous class and method calls within it. Understandable Goal: Clear, the code aims to register a `CustomLoadListener` for `EventType.LOAD` events. Code Length: Acceptable; the anonymous class adds some boilerplate, but the actual logic within methods is concise. Inline Actions: Mostly one action per line; a chained method call (`getService(...).prependListeners(...)`) is present but is a common and readable fluent API pattern. Reading Flow: Natural, following the method override, builder usage, and then the anonymous class implementation.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

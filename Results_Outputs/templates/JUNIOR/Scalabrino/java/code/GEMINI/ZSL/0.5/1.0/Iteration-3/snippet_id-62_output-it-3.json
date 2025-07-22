@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Good naming, Javadoc, and `try-finally` structure for lock management. Readability is primarily impacted by the dense CAS `for` loops used for min/max updates. While a common high-performance concurrency pattern, they are not immediately clear to all developers and increase cognitive load. The comment 'Less chances for a context switch' is subtle and could be clearer. Overall, moderately readable, requiring familiarity with advanced concurrency idioms.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

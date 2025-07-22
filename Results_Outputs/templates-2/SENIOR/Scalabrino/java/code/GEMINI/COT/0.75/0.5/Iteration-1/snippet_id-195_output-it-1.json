@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical. Initializes a list, checks existing values, applies defaults if missing, then constructs the result. Clear progression. 2. Nesting: Flat. `if` statements are sequential, not deeply nested (maximum one level), enhancing readability. 3. Goal: Clear. The method name `overrideSchemaCatalogByDefault` and the internal logic clearly indicate the intent to add default schema and catalog values if they are not already present. 4. Length: Concise. The code is appropriately sized for its functionality. Boolean flags for `schemaDefined` and `catalogDefined` are explicit but not excessively verbose. 5. Inline Actions: Good. Mostly one distinct action per line. The multi-line `add` calls for `AnnotationValue.createStringValue` improve clarity for complex object creation. 6. Flow: Natural. The sequence of operations, including an early exit condition (`if (schemaDefined && catalogDefined)`), makes the logic straightforward and easy to follow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

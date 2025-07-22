@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Assumes `getSqlTypeCode()` in the `if` calls a no-arg getter for a stored value.\n1. Structure: Logical (calculate, validate against stored, return; standard try-catch).\n2. Nesting: Flat (max 2 levels), very good.\n3. Goal: Clear (calculate SQL type code and ensure consistency with the stored one).\n4. Length: Concise and appropriate.\n5. Inline Actions: The line `type.sqlTypes(mapping)[getTypeIndex()]` is dense. The getter `getSqlTypeCode()` is called twice in the `if` condition; could be optimized by storing its result in a local variable.\n6. Flow: Natural and sequential, easy to follow.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

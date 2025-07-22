@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Initial null/identity checks and naming are clear. However, the main return statement is extremely detrimental to readability. It crams complex conditional logic for three field comparisons (name, schema, catalog), including null checks and case sensitivity toggles, into a single, deeply nested ternary expression. This results in a very long line that is exceptionally difficult to parse, understand, and maintain. Lack of comments for this complex logic further exacerbates the issue. Breaking this down into simpler steps or helper methods would vastly improve clarity.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

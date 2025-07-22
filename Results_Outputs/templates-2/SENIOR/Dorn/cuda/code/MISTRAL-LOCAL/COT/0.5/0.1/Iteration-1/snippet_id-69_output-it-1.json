@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Kernel Structure: The code is organized into multiple GPU kernels (MD4HH, checkHash128LENTLM, storeNTLMPasswords32) and a loop for creating MFN_NTLM_KERNEL1_8LENGTH kernels, which is logical. However, the nested if statements within the main kernel make it less organized. Nesting: The code has a moderate level of nesting, with two levels of if statements, which can make it harder to follow. Understandable Goal: The purpose of the main kernel is to perform MD4 hashing and check for passwords, but the nested if statements and multiple kernels make it less clear. Code Length: The code is concise for the complexity of the task, but the repetition of the MAKE_MFN_NTLM_KERNEL1_8LENGTH kernals makes it less readable. Inline Actions: There are multiple actions per line, which can make the code harder to read. Reading Flow: The thread/block indexing is not disorganized, but the nested if statements can make the flow of the code less natural.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

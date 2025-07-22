@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is logical with sequential early-exit `if`s. Nesting is minimal (flat). Method length is concise. However, the goal (Understandable Goal criterion) is partially obscured: the first `if` block's return `((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes()` seems to contradict the method name `isUnequivocallyNonDirty` if `hasDirtyAttributes` conventionally means 'is dirty'. This makes that branch's logic confusing and impacts Reading Flow. Other branches are clearer. Some lines are long due to multiple parameters/getters (Inline Actions criterion).",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

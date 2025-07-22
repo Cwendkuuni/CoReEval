@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical for a loop processing items; redundant outer braces around the do-while loop add a minor visual tangle without apparent benefit. 2. Nesting: 4 levels deep (method -> redundant block -> do-while -> if). The redundant block unnecessarily increases nesting for the loop's content. 3. Understandable Goal: `caseSList` and `statement()` clearly suggest processing a list of statements. However, `_loop119`, `_tokenSet_6`, and `LA(1)` are parser-specific jargon, reducing general clarity for those unfamiliar with parsing tools. 4. Code Length: Very concise. The method effectively implements its logic in few lines. 5. Inline Actions: Good. Each line primarily performs a single, clear action (e.g., condition check, method call, break). 6. Reading Flow: The `do-while(true)` with an internal `if-else-break` is a standard and fairly natural pattern. The redundant braces and parser-specific names are minor impediments to a universal reading flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

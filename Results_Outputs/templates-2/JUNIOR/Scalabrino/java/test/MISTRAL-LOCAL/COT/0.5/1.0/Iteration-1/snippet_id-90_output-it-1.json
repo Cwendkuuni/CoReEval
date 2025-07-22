@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: Clear Arrange-Act-Assert usage is present, with setup (Arrange) in the first part, Act in the loop where the attributes are retrieved, and Assert in the inner loop where assertEquals and assertTrue are used. However, the naming could be more explicit (e.g., 'assertPoolSettings').\n2. Test Names: The test name 'testHHH6635' is not very descriptive, providing little insight into the test's purpose.\n3. Assertions: Clear and easy to follow, with each assertion testing a specific attribute of the PooledDataSource.\n4. Test Code Size: Compact and concise, but could be improved by extracting the loop into a separate method for better readability.\n5. Test Purpose Clarity: The purpose of the test is to verify the c3p0 settings for a PooledDataSource, but this is not explicitly stated in the test name.\n6. Fixture Simplicity: Simple setup code is used to retrieve the MBeanServer and check for the presence of the PooledDataSource.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

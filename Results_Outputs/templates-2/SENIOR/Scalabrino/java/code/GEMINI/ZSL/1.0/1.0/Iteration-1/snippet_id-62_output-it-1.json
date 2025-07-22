@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "The code structure is logical with its try-finally lock, and nesting is appropriately flat. The overall goal is clear from the Javadoc and variable names. However, readability is severely impacted by the Inline Actions. The two `for` loops are a dense, unconventional way to implement an atomic update, packing complex logic, side effects, and re-initialization into one line. This creates a highly unnatural and disorganized Reading Flow, requiring the reader to stop and decipher the trick.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

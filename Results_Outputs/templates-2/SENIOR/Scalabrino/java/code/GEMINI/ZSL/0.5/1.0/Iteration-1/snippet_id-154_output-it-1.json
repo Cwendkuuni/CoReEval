@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code Structure: Logical for event handling, but `invokeLater` and repeated `tr` extraction introduce tangle. Nesting: Deep (up to 5 levels within the `Runnable`), hindering comprehension. Understandable Goal: A comment clarifies intent, but `eName == \"incoming\"` (a likely bug, should be `.equals()`) and a `TODO` create significant ambiguity. Code Length: Unnecessarily long due to repeated `tr` extraction logic. Inline Actions: Mostly one per line, though some (e.g., `tr` assignment with casting and chained calls) are dense. Reading Flow: Disorganized by `invokeLater`, the critical string comparison error, the `TODO`, and code repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

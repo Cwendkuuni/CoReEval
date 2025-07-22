@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical with if/else. Nesting is shallow (max 2 levels). Length is concise. Inline actions are mostly one per line. However, 'Understandable Goal' and 'Reading Flow' are impacted by `tuple` construction for composite keys: `final String tuple = \"(\" + StringHelper.repeat( \"?\", keyColumnNames.length, \",\" );` appears to miss a ')' , potentially generating incorrect SQL. This makes that logic hard to follow and its purpose/correctness unclear.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

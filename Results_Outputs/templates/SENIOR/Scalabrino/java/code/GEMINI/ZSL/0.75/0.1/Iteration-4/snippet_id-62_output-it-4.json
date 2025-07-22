@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code is generally well-structured with clear naming and good Javadoc. Lock usage, while its full context depends on `getExecutionAvgTime`, is explained by comments, which is crucial. The primary readability drawback lies in the dense, manual CAS `for`-loops for min/max updates; using `AtomicLong::updateAndGet` or `::accumulateAndGet` would significantly enhance clarity. The comment '// Less chances for a context switch' is somewhat superficial.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

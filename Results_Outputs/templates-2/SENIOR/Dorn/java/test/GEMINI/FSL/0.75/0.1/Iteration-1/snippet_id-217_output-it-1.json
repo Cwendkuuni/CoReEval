@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Extremely poor readability. Lacks any discernible test structure (no AAA); it's a procedural script fragment using `case` and `continue`, making the flow impossible to follow. The test's purpose is completely unclear. Assertions are brittle and dangerous, combining a manual `Thread.sleep` loop with an empty `catch` block that hides errors. This code is a classic example of an unmaintainable, brittle UI test.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

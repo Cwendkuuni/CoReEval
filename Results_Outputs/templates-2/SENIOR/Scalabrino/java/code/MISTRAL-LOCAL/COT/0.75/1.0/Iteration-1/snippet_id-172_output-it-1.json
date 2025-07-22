@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is relatively readable but could be improved in several areas:  1. Code Structure (logical vs. tangled): The code is generally logical, but the while loop and its related actions are separated from the rest of the code, making it less clear what the loop is intended for. 2. Nesting (flat vs. deeply nested): The code is moderately nested, with a try-finally block and an if statement. However, the lack of a while loop within the try block makes the code more readable. 3. Understandable Goal (clear vs. ambiguous): The goal of the method is clear - it waits for all execution paths to be ready, performs some actions, and then returns the operations per millisecond. 4. Code Length (concise vs. unnecessarily long): The code is moderately long due to the nested structure and the absence of some methods (query, deleteCached, queryItems, deleteCachedItems) which could be extracted to improve readability. 5. Inline Actions (one action per line vs. multiple): There are multiple actions on some lines, but this is not excessive. 6. Reading Flow (natural vs. disorganized): The flow of the code is natural for the most part, but the separated while loop makes it less intuitive to understand the flow of the method.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Initial null/identity checks are clear. However, the main return statement uses deeply nested ternary operators and combines multiple complex boolean conditions (`name`, `schema`, `catalog` comparisons with quoting logic) using `&&` on effectively one logical line. This makes the core comparison logic extremely difficult to parse, understand, and debug, severely impacting overall readability. Lack of comments exacerbates this. Breaking down the logic is essential.",
+  "groundtruth_score": 2.2222222222,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

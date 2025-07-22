@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Logical `try-finally` structure and flat nesting. Goal of timing an operation is apparent, but the `runs` variable's role in `opsPerMS` is unclear in the active code path as it's not incremented. Length is inflated by extensive comments and logging. Inline actions are good. Reading flow is mostly sequential, but the large commented-out block and static `runs` value for the final calculation reduce overall clarity.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

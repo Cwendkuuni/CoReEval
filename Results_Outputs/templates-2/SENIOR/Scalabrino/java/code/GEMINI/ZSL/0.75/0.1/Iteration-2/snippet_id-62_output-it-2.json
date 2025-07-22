@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical (lock, atomic updates). Nesting: Flat (single try-finally). Goal: Clear (Javadoc, names). Length: Concise; CAS loops are compact. Inline Actions: CAS `for` loops are dense, packing multiple sub-actions (get, compare, set, re-get) into single statements, deviating from one simple action per line. Reading Flow: Mostly natural for those familiar with CAS idioms, but the density of these loops requires careful parsing, slightly disrupting flow. Good for experienced devs.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

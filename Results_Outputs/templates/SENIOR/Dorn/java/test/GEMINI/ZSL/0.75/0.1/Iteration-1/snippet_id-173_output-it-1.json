@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code suffers from poor readability due to extensive use of magic strings and complex, brittle XPath locators instead of meaningful constants or page object patterns. Repetitive wait loops (`for(;;)`, `Thread.sleep`) with swallowed exceptions obscure potential issues and should use explicit waits. Lack of comments, hardcoded paths/timeouts, and unclear element IDs (`_20_...`) further hinder understanding. Structure lacks abstraction.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "This JUnit 3 `suite()` method is a test runner configuration, not a test. It has no test structure (no Arrange-Act-Assert) and zero assertions. The explicit ordering of test classes (`Add...`, `View...`, `TearDown...`) creates a fragile, coupled design with a complex, non-obvious shared fixture. The test purpose is completely obscured by this obsolete, unreadable pattern that violates test isolation.",
+  "groundtruth_score": 2.4468085766,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

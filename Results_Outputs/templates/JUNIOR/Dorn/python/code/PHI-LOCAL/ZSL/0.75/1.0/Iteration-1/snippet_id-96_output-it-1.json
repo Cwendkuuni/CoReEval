@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code has clear naming and comments which explain what each part does. Methods have descriptive names. Indentation is consistent. There is a use of wxPython events, which is appropriate for GUI development. However, there are several minor issues: use of double underscores in method names which might indicate 'private' methods, which isn't enforced in Python; event handlers lack the 'def' keyword, which is a minor syntactic issue; there's a potential issue with 'self.__timer.Stop()' if 'self.__timer' becomes None, but without knowing the full context, this is hard to assess. Overall, the code is fairly readable but could be improved with consistent naming conventions and more descriptive comments.",
+  "groundtruth_score": 3.1122994423,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

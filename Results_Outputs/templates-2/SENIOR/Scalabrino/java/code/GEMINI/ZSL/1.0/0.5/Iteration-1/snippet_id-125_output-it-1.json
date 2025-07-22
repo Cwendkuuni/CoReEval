@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; creates base exception, then conditionally adds stuck thread details. 2. Nesting: Flat; one main `if-else` and a preceding `if`, keeping it shallow. 3. Goal: Clear; `createTimeoutException` method name and logic are unambiguous in purpose. 4. Length: Concise; appropriate for the detail involved in exception creation and thread interruption. 5. Inline Actions: Good; mostly one distinct action per line, with acceptable use of ternary operator and constructor arguments. 6. Flow: Natural; steps are sequential. Interrupting thread inside `if (stackTrace != null)` is a minor point but doesn't break flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

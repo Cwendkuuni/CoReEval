@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is very clear (method `toColumns`, params `alias`, `propertyName`, constants `CollectionPropertyNames.*`). Step 2: Structure uses a long if-else if chain; while logical for dispatching based on `propertyName`, it's verbose for many cases and slightly impacts scannability. Step 3: Indentation and formatting are consistent and excellent. Step 4: Comments are poor; only one commented-out line exists, with no explanatory comments. Step 5: Method is moderately long due to many branches (Cyclomatic Complexity of 8). There's noticeable repetition of guard clauses (e.g., `!memberPersister.hasIndex()`, `cols.length!=1`) and logic for similar property types. Overall, good naming and formatting are offset by the verbose structure, lack of comments, and repetition.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Structure: Logical `try-finally`; active path clear. Commented code adds minor clutter. (Good)\n2. Nesting: Flat (max 2 levels for active code), very readable. (Excellent)\n3. Goal: Ambiguous. `runs` is 0 and not incremented, making `opsPerMS(duration, runs)` result questionable. Large commented section obscures current purpose. (Poor)\n4. Length: Active logic concise. Large commented block increases visual length/cognitive load. (Okay)\n5. Inline Actions: Clear, mostly one action per line. (Excellent)\n6. Flow: Disrupted by commented code. `runs=0` for `opsPerMS` creates logical inconsistency, hindering understanding of the method's output. (Poor-Okay)",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

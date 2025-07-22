@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Naming is poor: `label` is vague, XPaths are unreadable (e.g., `//td[4]/...`), and magic numbers (\"30000\") are used. Structure is problematic: a `case` statement with confusing `label`-based flow control (`label = 3; continue;`) and significant code repetition (waits, module loads). Indentation is inconsistent at the snippet's start. No comments are present, crucial for understanding the cryptic locators and complex logic. Overall complexity is high due to these factors and lack of abstraction.",
+  "groundtruth_score": 2.7991967201,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

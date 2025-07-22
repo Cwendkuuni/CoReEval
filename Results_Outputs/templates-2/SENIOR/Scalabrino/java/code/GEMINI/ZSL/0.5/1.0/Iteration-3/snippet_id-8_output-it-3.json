@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical (init, loop, return). Nesting: Moderate with 3 levels (while->if->if), not ideally flat. Goal: Mostly clear (`evalToString`), but `v`'s type change and re-evaluation within the loop can be confusing. Length: Okay, but loop logic is dense; could be extracted. Inline Actions: Good, one action per line. Reading Flow: Impeded by nested `if`s and sequential `v` reassignments/re-evaluations, making value/type tracking difficult.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code has a tangled structure, inefficiently iterating all posters to find changes. Nesting is deep (`while` > `for` > `if`), and the reading flow is disorganized by a flag variable (`anyInPoster`). The goal is ambiguous due to the complex logic, global state access (`Designer.theDesigner()`), and use of legacy `Vector`/`Enumeration`, which also makes the code unnecessarily long. The `//source?` comment confirms the confusion.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

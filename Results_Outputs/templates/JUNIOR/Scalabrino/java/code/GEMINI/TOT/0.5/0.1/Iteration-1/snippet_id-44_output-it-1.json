@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Good Javadoc explains intent. However, readability is significantly reduced by: 1) The highly ambiguous and likely incorrect `lists.contains(cls)` (should be `containsKey` for map key lookup), a potential bug. 2) Use of raw types (e.g., `Enumeration`). 3) The vague `lists` variable name. These issues obscure implementation details and correctness, despite an otherwise reasonable structure and helpful comments. A minor typo ('noone') exists in Javadoc.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

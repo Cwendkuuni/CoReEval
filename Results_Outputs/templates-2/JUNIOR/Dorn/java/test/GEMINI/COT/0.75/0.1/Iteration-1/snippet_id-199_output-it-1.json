@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Structure: Uses an outdated JUnit 3 suite() pattern; no Arrange-Act-Assert is visible. 2. Names: Suite composition implies a stateful, ordered test flow, a hard-to-follow anti-pattern. 3. Assertions: No assertions are present. 4. Size: Code orchestrates multiple classes, indicating a large, complex test. 5. Purpose: Obscure; runs a sequence of tests instead of testing one thing. 6. Fixture: A dedicated `TearDown` class implies a complex, non-simple fixture.",
+  "groundtruth_score": 2.4468085766,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

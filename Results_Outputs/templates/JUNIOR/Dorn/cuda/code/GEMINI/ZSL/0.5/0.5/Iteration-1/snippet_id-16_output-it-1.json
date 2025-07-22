@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Extensive macro usage (`DUPLICATEDNTLM_CUDA_KERNEL_CREATE_LONG`) completely hides kernel structure, thread indexing, and memory access patterns. Proliferation of generic variables (p0-p47) and extremely long argument lists make data flow untraceable. No comments. While some names hint at CUDA (DEVICE_Hashes_32, sharedBitmap), the core GPU logic is opaque, rendering it nearly unreadable from a CUDA perspective.",
+  "groundtruth_score": 3.0562770367,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

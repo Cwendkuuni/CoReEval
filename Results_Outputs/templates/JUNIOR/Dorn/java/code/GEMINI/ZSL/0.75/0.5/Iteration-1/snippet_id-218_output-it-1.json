@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code attempts to poll for an element. Readability is significantly impaired by: 1. An empty `catch (Exception e)` block, which dangerously swallows all errors, making behavior in failure scenarios opaque. 2. Use of `Thread.sleep(1000)` for synchronization, an unreliable and inefficient practice. 3. The magic string `\"link=Control Panel\"` for a locator. 4. Complete lack of comments, especially to justify the empty catch. While indentation is okay, these issues make the code hard to trust and debug.",
+  "groundtruth_score": 3.1020407677,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

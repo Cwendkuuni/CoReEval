@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The function is moderately readable. There is a clear kernel structure and purpose, with the `reg_getVoxelBasedNMIGradientUsingPW_kernel` launch being the main GPU action. The code length is reasonable, and the inline actions are mostly single GPU actions per line. However, the function has a nested `if` statement (for debugging) and uses some deeply nested GPU code blocks (e.g., in the texture binding calls). The variable names are often unclear and lack descriptive comments, which hinders the readability.",
+  "groundtruth_score": 2.4000000954,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

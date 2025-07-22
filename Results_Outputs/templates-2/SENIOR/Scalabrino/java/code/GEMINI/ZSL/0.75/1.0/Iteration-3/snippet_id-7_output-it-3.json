@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical: guard clause, primary attempt, then a fallback loop. Goal is clear: load a bundle, checking cache and multiple classloaders. Code length is acceptable for this logic. Inline actions are generally one per line. However, nesting is deep (4 levels in the `catch` block's loop with another `try-catch`), which makes the reading flow for error handling complex and less natural, impacting overall readability.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure is tangled by duplicated logic: module/notation event handling appears in both the `ANY_EVENT` branch and specific event range branches. Nesting reaches 3 levels, reducing flatness. Goal (event dispatch) is mostly clear, but `ANY_EVENT` casting is slightly ambiguous. Length is impacted by this repetition, making it less concise. Inline actions are good. Reading flow is disorganized by the nested conditions and duplicated pathways for event handling.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

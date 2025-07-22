@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "The code shows poor readability due to several CUDA-specific issues: (1) Kernel structure is obfuscated by macro-based generation; (2) Excessive parameter passing with 16+ variables in each function call; (3) Unclear thread/block organization; (4) Verbose function calls with repetitive parameters; (5) Multiple operations packed into SHA_TRANSFORM; (6) Poor memory access patterns not clearly documented. The macro-based kernel creation obscures the actual parallel execution model.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

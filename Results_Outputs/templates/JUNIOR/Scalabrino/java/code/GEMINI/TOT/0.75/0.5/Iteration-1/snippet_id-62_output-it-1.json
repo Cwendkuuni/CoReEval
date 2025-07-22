@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Strengths: Descriptive naming, clear Javadoc, correct indentation, and proper `try-finally` for lock management. Atomic variables are used for thread-safe updates. Weakness: The `for` loops implementing Compare-And-Set (CAS) for min/max are a compact but advanced concurrency pattern. Their density and unconventional loop structure significantly reduce immediate clarity for developers not deeply familiar with such idioms, making the core update logic harder to parse quickly.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

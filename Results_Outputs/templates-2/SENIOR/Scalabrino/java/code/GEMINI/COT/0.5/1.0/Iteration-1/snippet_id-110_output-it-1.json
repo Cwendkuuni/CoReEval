@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical. Loop executes actions; `try-finally` for item & overall cleanup.\n2. Nesting: Moderate. `try-finally` in `for`, `if` in outer `finally` (2 levels).\n3. Goal: Clear. Javadoc/name match `execute()` in loop.\n4. Length: Concise for complex ops (exec, cleanup, batch).\n5. Inline Actions: Mostly 1/line. `toArray` dense but standard. Chained calls are single logical units.\n6. Flow: Natural: exec -> item cleanup -> overall cleanup -> batch. Comments clarify.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The readability is low due to poor CUDA-specific coordination. There are no kernel/device function indicators and comments don't clarify GPU-specific aspects. Use of goto breaks structured flow, impacting readability. Memory access patterns and block/thread indexing are absent, making it hard to understand execution path. Endian comment and loop logic are unclear, significantly reducing readability.",
+  "groundtruth_score": 3.0655736923,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

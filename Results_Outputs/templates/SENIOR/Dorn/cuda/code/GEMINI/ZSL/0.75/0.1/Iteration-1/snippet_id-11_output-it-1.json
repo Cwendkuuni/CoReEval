@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Macros `SH`/`SVW` obscure shared memory indexing; their differing access patterns (`sh[C][R]` vs `svw[R][C]`) & commented-out alternatives lack explanation, hindering understanding of memory layout optimizations. The `KERNEL` macro hides the standard kernel signature. Absence of any comments, especially for these CUDA-specific choices and terse variable names (`n,m,r`), severely impacts readability. Kernel body, thread indexing, and synchronization are missing, limiting full assessment.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical: gets listeners, iterates, notifies. Lazy event initialization is clear and well-placed. No tangled logic.\n2. Nesting: 3 levels (for > if > if). Not perfectly flat, but the nesting is shallow, common for such logic, and manageable.\n3. Goal: Clear. Excellent Javadoc, descriptive method name (`fireTreeStructureChanged`), and standard parameters make the purpose unambiguous.\n4. Length: Concise. The method is appropriately short for its functionality, without unnecessary lines or verbosity.\n5. Inline Actions: Mostly one action per line. The line `((TreeModelListener) listeners[i + 1]).treeStructureChanged(e);` combines casting and a method call, which is a common Java idiom and generally readable.\n6. Flow: Natural. The code reads top-to-bottom. The reverse loop (`i -= 2`) is specific to `EventListenerList` (processing type/listener pairs) but is a standard pattern in this context, and the comment \"Process the listeners last to first\" aids understanding.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

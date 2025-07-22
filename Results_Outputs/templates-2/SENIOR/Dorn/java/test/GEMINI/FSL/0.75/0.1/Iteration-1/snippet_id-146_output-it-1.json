@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "Extremely poor readability. Lacks a test name and any discernible Arrange-Act-Assert structure. The core logic is hidden inside brittle `for` loops with `Thread.sleep` and empty `catch` blocks, which is a major anti-pattern. The test's purpose is unclear without deep inspection, and assertions are implicit and convoluted (e.g., `fail(\"timeout\")`). This procedural script is verbose and hard to maintain.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

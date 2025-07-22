@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code has clear variable and method names, such as `displayTileCursor`, `tile`, `canvasX`, `canvasY`, `currentMode`, `ViewMode`, `getSelectedTile`, `getX`, `getY`, `getCursor`. However, `Position` and `TerrainCursor` could be more descriptive. The structure is generally organized, but the absence of a closing bracket for the `if (currentMode == ViewMode.VIEW_TERRAIN_MODE)` statement might confuse some developers. Indentation is consistent, but the missing space after the opening curly brace of the `if (selectedTilePos.getX() == tile.getX() && selectedTilePos.getY() == tile.getY())` block makes it less readable. Comments are absent, which makes understanding the purpose of the method harder. Method length is manageable, but the overall complexity could be reduced by moving the `Position selectedTilePos = gui.getSelectedTile();` check outside the inner `if` statement. This would also allow for early return, improving readability.",
+  "groundtruth_score": 3.3553719008,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

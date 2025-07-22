@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The provided CUDA source code demonstrates a moderately readable structure.  1. Kernel Structure: Logical organization of kernels as separate functions and kernel launch configuration is clear. However, having two kernels within the class and nested within functions could potentially lead to confusion. Score: 4  2. Nesting: Nesting in the provided source code is minimal, with only nested function definitions and minor nested if-statements. Score: 5  3. Understandable Goal: Kernel/device purpose is reasonably clear as the functions are named appropriately. However, understanding the high-level goal may require some familiarity with the RBM class and its purpose. Score: 3.5  4. Code Length: The kernels are concise, which is a positive aspect. However, the main function is relatively long due to the conditional launch of kernels based on the size of connections, resulting in less readability. Score: 3.5  5. Inline Actions: Single GPU action per line is not strictly adhered to, with some lines containing multiple operations. However, this is manageable and not overly complex. Score: 4  6. Reading Flow: The flow of GPU logic is somewhat disorganized due to the conditional kernel launch. The indexing used within the kernels is relatively straightforward, but the combination of both large and small kernels makes the overall flow less intuitive. Score: 2",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

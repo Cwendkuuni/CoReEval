@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Structure: tangled by the `if`'s recursive `getSqlTypeCode()` calls, otherwise logical. Nesting: good, max 2 levels. Goal: ambiguous due to the `if`'s recursive calls obscuring the check's intent. Length: concise. Inline Actions: `type.sqlTypes(...)[...]` is dense; `if` has multiple confusing recursive calls on one line. Flow: disorganized, severely disrupted by the confusing `if` condition.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

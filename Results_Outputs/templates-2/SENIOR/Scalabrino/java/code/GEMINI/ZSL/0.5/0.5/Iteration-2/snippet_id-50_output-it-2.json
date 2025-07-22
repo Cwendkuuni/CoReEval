@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Structure tangled by state flags (`updatingSelection`, `updatingSelectionViaTreeSelection`). Nesting is very deep (5 levels: if->for->if->for->if), severely harming readability. Goal (update UI selection) moderately clear. Length acceptable but dense due to nesting. Inline actions mostly one per line, though `rowItem` retrieval is complex. Reading flow disorganized by deep nesting & flags.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": 6,
+  "reasoning": "The test code lacks clarity and structure. It uses a while loop with a switch statement containing a single case, which is confusing. The for loop inside the case has no termination condition and uses a brittle timeout of 90 seconds. The exception handling is also problematic, as it silently catches all exceptions without re-throwing or logging them. The method calls and variable names could be more descriptive. The use of Thread.sleep is generally discouraged in favor of more robust synchronization methods. Comments are missing to explain the purpose and logic of the test. However, the code does use some whitespace and indentation, which improves readability.",
+  "groundtruth_score": 2.8064515591,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `updateListener`), but `pce` (PropertyChangeEvent) and `obj` (event source) are terse; more descriptive names like `event` and `eventSource` would improve clarity. Step 2: The structure uses nested `if` statements logically for event filtering and handling. Conditions are somewhat complex and dense (e.g., `obj == modelElement && \"stereotype\".equals(pce.getPropertyName())`). Step 3: Indentation and formatting are consistent and follow common Java conventions, enhancing readability. Step 4: Relevant inline comments (`// new stereotype`, `// removed stereotype`) clarify the purpose of specific blocks. However, there's no Javadoc for the public method. Step 5: The method is short, which is good. Its complexity is moderate due to the nested conditions. Overall, good readability with minor areas for improvement in naming and condition clarity.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

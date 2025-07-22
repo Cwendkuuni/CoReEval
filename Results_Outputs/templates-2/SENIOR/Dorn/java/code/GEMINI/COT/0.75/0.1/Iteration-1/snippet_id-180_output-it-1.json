@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code Structure is tangled with multiple nested try-catch blocks and if-statements. Nesting is very deep (4+ levels), making logic hard to follow. The goal is somewhat clear (generate audio preview), but empty catch blocks create ambiguity by hiding failures, which is a major anti-pattern. The code is unnecessarily long due to this nesting. The Reading Flow is disorganized; swallowed exceptions break the logical path, forcing a reader to guess the program's state.",
+  "groundtruth_score": 3.5606937408,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

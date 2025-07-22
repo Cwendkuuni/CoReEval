@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Readability is hampered by significant code duplication in polling loops, which use `Thread.sleep` inefficiently. Critical empty `catch` blocks obscure errors. Magic numbers (e.g., 90, 30000, 1000) and absence of comments reduce clarity. Repetitive `loadRequiredJavaScriptModules()` calls add noise. While the sequence of Selenium actions is somewhat followable, these structural and anti-pattern issues severely impact maintainability and overall readability.",
+  "groundtruth_score": 3.992307663,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Consensus: Code Structure is logical (lock, try-finally) but the CAS `for` loops are internally tangled. Nesting is flat. Understandable Goal is clear for the method, though the CAS update logic within loops is obscure. Code Length is concise. Inline Actions criterion is poorly met by the `for` loops, which pack multiple complex operations and conditions into their headers. This significantly disrupts Reading Flow for these critical updates, making them hard to follow without expertise.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

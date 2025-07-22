@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The code uses a highly confusing `while/switch` structure with a meaningless 'label' variable, obfuscating control flow. It implements a brittle, custom wait loop with `Thread.sleep()` instead of a standard utility. A critical empty `catch` block dangerously swallows exceptions, hiding potential errors. Poor naming and a lack of comments further degrade clarity. These combined anti-patterns result in extremely low readability and maintainability.",
+  "groundtruth_score": 3.5418326855,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

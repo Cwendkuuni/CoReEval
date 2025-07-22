@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Indentation is correct and the main method name `resetRegionUsageState` is clear. However, readability suffers due to: 1. Misleading listener method names (`getSawRegionModification`): 'get' implies a returned value, but it's ignored, causing confusion if they modify state. 2. Repetitive structure: Blocks of similar calls for each listener and region name could be refactored for conciseness. 3. Lack of comments: No Javadoc or inline comments to clarify listener interactions. Abbreviations `stdName`/`acctName` are minor. Low cyclomatic complexity, but cognitive load from unclear names.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

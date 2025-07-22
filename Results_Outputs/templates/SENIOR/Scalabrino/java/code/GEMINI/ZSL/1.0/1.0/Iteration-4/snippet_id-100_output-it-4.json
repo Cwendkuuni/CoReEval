@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Extremely long method chains accessing Hibernate internals (e.g., `session.getTransactionCoordinator()...`) severely violate Law of Demeter, making logic convoluted. Lack of comments for ignored exception & DDL ops via internal APIs obscures intent. Casting to `SessionImplementor` adds coupling. Indentation good, but overall clarity low due to opaque internal API usage.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

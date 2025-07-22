@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Step 1: Naming clarity is poor for variables `eo` and `me`, obscuring their purpose. Step 2: Code structure suffers from a confusing core condition (`oldOwned.contains(pce.getNewValue())`) for add/remove logic and a highly repetitive, long if-chain for type checking, which should be refactored (e.g., by grouping conditions or using a dispatch map/polymorphism). Use of raw `Vector` is dated. Step 3: Indentation and formatting are consistent and good. Step 4: There are no comments, which are critically needed to explain the unclear variable names and the complex logic. Step 5: Method complexity is high due to the numerous conditional branches in the if-chain and the confusing central logic, despite moderate length.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

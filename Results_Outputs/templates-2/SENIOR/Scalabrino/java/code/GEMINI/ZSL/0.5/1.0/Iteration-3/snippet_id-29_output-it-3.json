@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; checks for non-entity/special cases first (returning false), then invalid states (throwing exception), then confirms entity (returning true). 2. Nesting: Flat; only one level of nesting for a specific logging side-effect, not obscuring main logic. 3. Goal: Clear; `isEntityClassType` accurately reflects the function of identifying processable entities, aided by comments. 4. Length: Concise; focused on its task without unnecessary verbosity. 5. Inline Actions: Mostly one per line. The initial `if` combines multiple `OR` conditions, which is dense but a common pattern. 6. Flow: Natural; early `return false` and `throw` simplify subsequent logic, making the path to `return true` clear. Overall high readability, minor density in the first conditional.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

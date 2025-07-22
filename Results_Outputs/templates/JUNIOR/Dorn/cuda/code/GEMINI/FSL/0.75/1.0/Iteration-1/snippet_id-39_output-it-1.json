@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Clear use of CUDA memory APIs (`cudaMalloc`, `cudaMemcpy`) and good device pointer naming (`devPtr`). Formatting is mostly consistent. Relevant GPU-specific comments (pinned memory). Readability slightly reduced by missing `cudaFree` (obscures full resource lifecycle) and `cudaMemcpy` error checks. Snippet is host-side, so kernel-specific metrics largely N/A.",
+  "groundtruth_score": 1.7100840807,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

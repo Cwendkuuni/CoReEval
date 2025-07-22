@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: No clear Arrange-Act-Assert. The core logic is a complex wait loop, blurring the Act and Assert steps.\n2. Test Names: `testViewCoupon` is completely misleading; the code checks for a 'Communities' link, not a coupon.\n3. Assertions: Uses a `fail(\"timeout\")` in a custom loop instead of a clear, standard assertion.\n4. Test Code Size: The wait loop is verbose and brittle.\n5. Test Purpose Clarity: Extremely unclear due to the contradictory name and implementation.\n6. Fixture Simplicity: The setup is complex and fragile due to the custom `for` loop wait with `Thread.sleep`.",
+  "groundtruth_score": 3.4795918465,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

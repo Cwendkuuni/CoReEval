@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Structure: Logical; uses a new thread for `test.run` with a `try-finally` ensuring `runFinished` is called. Not tangled.\n2. Nesting: 4 levels (method->anon class->run->try). Manageable for this threading pattern, though not perfectly flat.\n3. Goal: Clear; method name `runTest` and actions (async test execution, cleanup) are unambiguous.\n4. Length: Concise; appropriate for creating/starting a thread with a simple task. Not verbose.\n5. Inline Actions: Good; distinct operations like `t.start()` and `test.run()` are on separate lines.\n6. Flow: Natural; defines thread task, starts thread; `try-finally` within thread is standard, easy to follow.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

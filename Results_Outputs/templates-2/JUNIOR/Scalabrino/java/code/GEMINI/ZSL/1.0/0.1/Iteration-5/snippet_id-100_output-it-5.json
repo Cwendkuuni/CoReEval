@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Structure: Logical high-level (session, Work anonymous class), but internal calls within `execute` are tangled. 2. Nesting: Moderate (3 levels due to anonymous class & try-catch), not ideally flat. 3. Goal: High-level (DB DDL) clear from SQL, but specific API chains are ambiguous, obscuring low-level purpose. 4. Length: Lines with chained calls are excessively long. 5. Inline Actions: Chains mean multiple 'get' actions per line. 6. Flow: Disrupted by long, complex chained calls and casts.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

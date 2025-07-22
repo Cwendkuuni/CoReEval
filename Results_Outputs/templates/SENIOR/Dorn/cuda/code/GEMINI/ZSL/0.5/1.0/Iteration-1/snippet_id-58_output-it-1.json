@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Uses non-standard `KERNEL` macro, hindering immediate CUDA recognizability. Kernel signature is a single long line. Formatting is inconsistent (e.g., operator spacing like `blockIdx.x*blockDim.x`). Parameter naming conventions are mixed (`Sample`, `output`, `scaling_factor`). No comments are present. Positives include standard 2D thread indexing (`idnx`, `idny`) and the use of `d` prefix for device pointers (e.g., `dCenters`). Incompleteness limits full assessment of memory patterns, overall complexity, and synchronization.",
+  "groundtruth_score": 3.4603173733,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code has a clear kernel structure with a single launch of 'reg_getVoxelBasedNMIGradientUsingPW_kernel'. The nesting is flat, with no deeply nested blocks. The purpose of the kernel and device variables is understandable. However, the code length is unnecessarily verbose due to the repeated 'CUDA_SAFE_CALL' and 'cudaMemcpyToSymbol' calls. The inline actions are mostly single per line, but some lines have multiple actions. The reading flow is generally natural, but the disorganized indexing in the texture binding section disrupts the flow. Overall, the code is readable but can be improved by reducing verbosity and improving indexing organization.",
+  "groundtruth_score": 2.4000000954,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

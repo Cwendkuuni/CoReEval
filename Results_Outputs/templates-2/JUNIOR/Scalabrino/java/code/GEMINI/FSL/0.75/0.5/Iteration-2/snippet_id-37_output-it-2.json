@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Logical structure (try-catch, if validation) and flat nesting (2 levels) are good. Goal (get SQL type code, validate) is clear, length concise. However, key lines involve multiple operations: `sqlTypeCode` assignment chains several calls/accesses, and the `if` condition calls `getSqlTypeCode()` twice. This density of actions per line slightly hinders reading flow. Assumes the no-arg `getSqlTypeCode()` in the `if` is a stable field getter.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

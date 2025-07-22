@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Goal is very clear (Javadoc, names). Structure is logical (try-finally for lock). Nesting is shallow. Code is concise. However, the CAS `for` loops pack multiple complex actions into their headers with empty bodies, significantly impacting 'Inline Actions'. These specialized, dense loops also disrupt a 'Natural Reading Flow' for many readers, despite helpful comments.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical with a clear try-finally block and grouped atomic updates. Nesting is flat, enhancing readability. The goal is understandable, aided by Javadoc and clear naming. Code length is concise. However, inline actions are an issue: the `for` loops used for min/max updates pack multiple operations (initial get, comparison, conditional CAS, and re-get on failure) into their headers. This significantly impacts reading flow, making it unnatural and challenging for developers unfamiliar with this specific, dense CAS retry pattern, despite its conciseness and efficiency.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

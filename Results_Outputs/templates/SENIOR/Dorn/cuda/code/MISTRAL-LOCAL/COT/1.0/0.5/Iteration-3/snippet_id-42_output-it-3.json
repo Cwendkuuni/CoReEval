@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code is well-organized with clear function and variable names, such as `setup_kernel`, `findBestFitness`, `g_fitnesses`, and `g_globalBestFitness`. The use of templates for the `findBestFitness` function is a good practice for reusability.  The code is modular, with separate header files for utilities, reductions, and IOptimizer. This promotes code readability and maintainability.  The indentation is consistent, and the formatting style is generally clean. However, the `reduceToMax` and `reduceToMin` functions are defined elsewhere, which could be improved by including their definitions in the same file for better readability.  Comments are present and relevant, explaining the purpose of the code sections and important variables. The use of `#ifdef MAXIMIZE` is a good practice for code modularity.  The function length is manageable, but the `findBestFitness` function could be split into smaller functions for better readability, especially considering its length and complexity. This would make each function more focused and easier to understand.",
+  "groundtruth_score": 4.0447154045,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical; event-driven selection update with a control flag (`updatingSelection`).\n2. Nesting: Fair; 4 levels deep (if->for->if->for->if), which adds some complexity to follow.\n3. Understandable Goal: Clear; the method `targetAdded` and its logic clearly aim to update UI selection based on new targets.\n4. Code Length: Concise; approximately 20 active lines, appropriate for its functionality.\n5. Inline Actions: Mostly one action per line, but the `rowItem` assignment line (`Object rowItem = ((DefaultMutableTreeNode)...`) chains multiple calls and a cast, reducing its immediate clarity.\n6. Reading Flow: Mostly natural and sequential, but the nested loops and the aforementioned complex `rowItem` line slightly disrupt a smooth reading experience.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

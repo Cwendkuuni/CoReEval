@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Low readability (4/20). Unclear field names (e.g., `_null`, `_zero`). A massive, complex return statement obscures logic. Indentation is poor and inconsistent, especially in the `_bytes` comparison block. Commented-out code adds clutter. Critically, object comparison logic like `(A == B) || (A.equals(B))` and array access in `custom` field comparison are prone to NPEs or AIOOBEs, indicating severe quality issues and making the code untrustworthy. High cognitive load.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

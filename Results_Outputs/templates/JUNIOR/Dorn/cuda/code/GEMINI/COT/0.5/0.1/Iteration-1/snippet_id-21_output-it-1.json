@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming clarity is mixed (`sdata` vague, `EMUSYNC` undefined macro). `smem`, `tid`, `mySum`, `blockSize` are acceptable CUDA idioms. Step 2: The code structure implements a common parallel reduction, but its organization into single, dense lines per `if` statement (combining assignments, `min` calls, and `EMUSYNC`) severely hinders readability. Step 3: While block indentation seems consistent, this internal line formatting is very poor. Step 4: The complete absence of comments is a major issue for understanding CUDA-specific shared memory and synchronization logic. Step 5: This density artificially increases cognitive complexity despite the short length of the snippet.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

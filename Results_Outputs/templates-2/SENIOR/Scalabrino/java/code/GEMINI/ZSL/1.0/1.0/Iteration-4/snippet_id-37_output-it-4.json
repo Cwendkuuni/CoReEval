@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code structure is tangled by a recursive call to `getSqlTypeCode()` within its own `if` condition and for an exception message. This is likely a bug causing StackOverflow, making the `if` check's goal ambiguous and severely disrupting reading flow. Positively, nesting is flat, code length concise, and inline actions are mostly singular. However, the recursive logic is a critical flaw for readability and correctness.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

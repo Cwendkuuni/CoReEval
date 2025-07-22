@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure is logical with a try-catch, nesting is flat (max 2 levels), and the goal is clear from Javadoc/name. Method length is concise. However, readability is reduced by multiple inline actions on single lines due to long method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`). This violates 'one action per line', making these specific lines dense and harder to parse quickly, which slightly impacts the reading flow for those segments. The overall reading flow remains sequential.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

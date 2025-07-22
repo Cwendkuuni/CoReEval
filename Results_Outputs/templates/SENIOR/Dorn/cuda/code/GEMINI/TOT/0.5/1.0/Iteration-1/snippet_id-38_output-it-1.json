@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code readability is low. Primary issues: 1) Extremely poor naming for numerous intermediate variables (e.g., b0-b15), making data flow hard to track. 2) Complete absence of comments to explain complex cryptographic logic or variable purposes. 3) Use of a large macro to define the kernel obscures the function signature and structure. 4) High density of operations and function calls with many arguments. Confusing function name 'LoadMD5Registers...' in SHA1 context.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

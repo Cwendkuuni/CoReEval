@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Readability is hampered by the magic string `_58_login` for an element ID and the magic number `90` for timeout, both lacking context or constants. The `for(;;)` loop combined with `Thread.sleep()` for polling is less clear than dedicated Selenium wait utilities. The broad `catch (Exception e)` block that does nothing is poor practice, even if intended for polling. Lack of comments explaining the wait mechanism or element purpose further reduces clarity. Class/method naming is adequate.",
+  "groundtruth_score": 3.3535354137,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

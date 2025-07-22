@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Naming is mostly clear (e.g., `executionMinTime`), though method `executed` is vague. Structure is sound with `try-finally` for locks. Indentation is consistent. Good Javadoc and helpful inline comments explain concurrency choices (read lock, AtomicLongs). Method is short, but the CAS `for` loops (`for(...; cond && !compareAndSet(...); ...);`) are dense and increase cognitive load for those unfamiliar with this atomic update pattern.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

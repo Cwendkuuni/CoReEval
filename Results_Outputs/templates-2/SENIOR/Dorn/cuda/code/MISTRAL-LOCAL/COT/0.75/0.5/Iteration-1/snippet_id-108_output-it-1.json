@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code exhibits a semi-readable structure.  1. Kernel Structure: The kernel is logically organized into separate functions for the main kernel and the helper function `copyDCCDataToConstant`. However, the main kernel is deeply nested, which can make it harder to follow the logic.  2. Nesting: The main kernel is deeply nested, with multiple nested loops and function calls, which can make it difficult to understand the flow of the code.  3. Understandable Goal: The purpose of the main kernel is clear, as it performs MD5 hashing and checks for password matches. The helper function is also clear in its purpose of copying shared variables to the host.  4. Code Length: The code is concise, but the deep nesting makes it seem longer and more complex than it needs to be.  5. Inline Actions: Each line generally contains a single action, which is good for readability.  6. Reading Flow: The thread/block indexing is clear, but the deep nesting can make it difficult to follow the logic flow.  Overall, the code is readable but could benefit from refactoring to reduce nesting and improve the flow of the main kernel.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

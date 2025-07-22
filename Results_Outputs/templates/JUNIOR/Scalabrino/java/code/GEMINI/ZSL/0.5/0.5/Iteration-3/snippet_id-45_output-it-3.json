@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming is generally clear (e.g., `getTypes`). Structure is a standard lazy-init pattern with correct indentation. Complexity is low. However, readability is significantly hampered by the use of raw `Vector` (a legacy, non-type-safe collection) instead of a generic `List`. This makes type inference harder and the code less robust. The Javadoc comment is too generic, and initialization is verbose. Overall, clear flaws despite understandable intent.",
+  "groundtruth_score": 4.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Primary issues are extremely verbose, deeply nested method chains (e.g., `((SessionImplementor)session)...getStatementPreparer().createStatement()`) and casting to `SessionImplementor`, severely hampering readability and indicating tight coupling with internal APIs. An uncommented ignored exception further reduces clarity. These factors significantly increase cognitive load, making the code hard to understand and maintain despite generally acceptable naming and good indentation.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

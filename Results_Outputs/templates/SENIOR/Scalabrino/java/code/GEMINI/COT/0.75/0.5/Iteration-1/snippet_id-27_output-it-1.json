@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Step 1: Naming (e.g., method name, map names) is generally clear in isolation. Step 2: The two-loop structure is simple, but the internal logic is highly confusing. Properties from one map (e.g., `fieldAccessMap`) annotated for a specific access type (e.g., `FIELD`) are then added to the *other* map (`propertyAccessMap`), which seems contradictory. Step 3: Indentation and formatting are excellent and consistent. Step 4: Comments reference the JPA spec, but their stated intent (e.g., 'use field access') appears to be contradicted by subsequent code actions, making them misleading. Debug logs in `else` blocks are also confusingly worded/placed relative to conditions. Step 5: The method is short and cyclomatic complexity is low, but cognitive complexity is high due to the unclear logic, making the method's overall purpose very difficult to discern.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

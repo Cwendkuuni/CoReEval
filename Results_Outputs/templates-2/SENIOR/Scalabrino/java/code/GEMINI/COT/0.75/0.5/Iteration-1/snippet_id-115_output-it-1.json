@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Structure: Tangled. `do-while(true)/if-else-break` is an indirect way to loop, and the unnecessary outer block adds clutter. 2. Nesting: Deep (3 levels: method -> block -> do-while -> if) for what is simple iteration logic. 3. Goal: Clear; the method aims to process a list of statements as long as a token condition holds. 4. Length: Unnecessarily long due to the verbose loop structure and the extra block, compared to a simple `while` loop. 5. Inline Actions: Good; distinct actions like `statement()` and `break` are on separate lines. 6. Flow: Disorganized. The `do-while(true)/break` pattern, the `_loop119` label (where `break;` would suffice), and the extra block disrupt a natural top-down reading flow that a standard `while` loop would offer.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

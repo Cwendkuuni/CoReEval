@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Variable names (`realPosition`, `c_SourceDim`) and `tid` usage are clear. Texture fetches (`tex1Dfetch`, `tex3D`) are explicit. Comments explain some steps. However, readability is reduced by verbose matrix transformation (repeated `tex1Dfetch` for matrix rows) and repeated `tex1Dfetch` for `maskTexture`. Boundary check logic is a bit lengthy and its bounds (-1 to size inclusive) could be clarified. Minor formatting issue with `else`.",
+  "groundtruth_score": 3.5999999046,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

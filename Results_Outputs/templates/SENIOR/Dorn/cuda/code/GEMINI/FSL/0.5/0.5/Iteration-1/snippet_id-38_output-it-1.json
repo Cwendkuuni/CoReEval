@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel definition via macro severely hinders readability & analysis. Misleading 'MD5' in function names for a SHA1 kernel. Output memory writes (AoS) are likely uncoalesced, impacting performance. Shared memory usage lacks explicit `__syncthreads()` after `copySingleCharsetToShared`, risking race conditions. No GPU-specific comments. High complexity from opaque functions & numerous state variables. Thread indexing is a rare clear point.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

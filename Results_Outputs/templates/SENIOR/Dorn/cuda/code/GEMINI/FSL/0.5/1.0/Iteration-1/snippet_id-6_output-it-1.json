@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel name 'RobustLearning' is clear. Signature is very long (11 parameters), increasing cognitive load. Crucially, no thread/block indexing is visible; shared memory initialization (`rms = *rmsF`) is thus inefficient (redundant global reads) or its intended single-thread execution is unstated. Complete absence of comments further hinders understanding. Formatting is consistent. Overall readability is low due to critical omissions.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

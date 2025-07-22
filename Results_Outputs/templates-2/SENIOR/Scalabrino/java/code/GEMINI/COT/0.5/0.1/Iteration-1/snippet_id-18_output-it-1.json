@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; constructor calls `super()` then performs a series of related `registerFunction` calls. Not tangled.\n2. Nesting: Flat; all `registerFunction` calls are at the same level within the constructor, no deep nesting.\n3. Understandable Goal: Clear; the Javadoc and method name indicate it's constructing a `PostgresPlusDialect` by registering specific SQL functions.\n4. Code Length: Long due to the number of functions registered, but each line is concise. The length stems from data, not verbosity.\n5. Inline Actions: One primary action (`registerFunction`) per line, with arguments clearly part of that action.\n6. Reading Flow: Natural and sequential; easy to follow the list of registrations due to the consistent pattern.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

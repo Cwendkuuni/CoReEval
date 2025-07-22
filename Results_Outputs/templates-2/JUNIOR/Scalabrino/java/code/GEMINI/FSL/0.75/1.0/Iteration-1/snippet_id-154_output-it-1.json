@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is logical for UI updates via `invokeLater`. Nesting is moderate (4 levels). Goal is clouded: comments help, but `eName == \"incoming\"` (string identity bug) and a `TODO` create critical ambiguity about purpose. Length is acceptable, with minor repetition. Inline actions are mostly good (one per line). Reading flow is poor due to `invokeLater`'s asynchronicity, the string comparison bug, and duplicated logic.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

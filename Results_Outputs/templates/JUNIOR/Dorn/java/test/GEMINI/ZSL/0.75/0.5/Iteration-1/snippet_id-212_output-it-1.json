@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Clear class/method naming and good indentation. However, readability is reduced by the busy-wait loop using `Thread.sleep` instead of modern explicit waits, which is inefficient and less clear. Catching generic `Exception` obscures potential errors. Lack of comments explaining the wait logic or the magic string 'link=Wiki Test Page' hinders understanding. Basic structure is fine, but implementation details are suboptimal.",
+  "groundtruth_score": 3.5699481964,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

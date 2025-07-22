@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "1. Structure: Logical `if-else if` for `eName`; `invokeLater` adds a structural layer. 2. Nesting: Deep (up to 5 levels in `run()`), significantly harming readability. 3. Goal: High-level goal stated in comment, but critically undermined by `eName == \"incoming\"` (should be `.equals()`), making the implemented logic ambiguous and likely incorrect. TODOs add further uncertainty. 4. Length: Moderate; repetition in collection access (`trCollection`) could be refactored. 5. Inline Actions: Mostly one per line, though `tr = ((Collection) trCollection).iterator().next();` is dense. 6. Flow: Severely disorganized by `invokeLater`, deep nesting, the critical `eName == \"...\"` comparison error, and TODOs.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

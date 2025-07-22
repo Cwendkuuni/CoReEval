@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "1. Structure: Tangled by confusing recursive `getSqlTypeCode()` call in `if` (likely bug, potential StackOverflowError). 2. Nesting: Flat (good). 3. Goal: Ambiguous; `if` condition's recursive self-check is unclear and obscures intent. 4. Length: Concise. 5. Inline Actions: Multiple actions/line (e.g., `getValue().getType()`, `type.sqlTypes()[getTypeIndex()]`) reduce clarity. 6. Flow: Severely disorganized by the recursive `if`, hindering comprehension. Generic `Exception` catch is a minor flaw.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

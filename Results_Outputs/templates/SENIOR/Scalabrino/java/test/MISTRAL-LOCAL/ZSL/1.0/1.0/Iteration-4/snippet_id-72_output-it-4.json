@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code has clear variable and method names, however, the naming convention for the compositeIdId instance 'useForGet' is not semantically descriptive. The structure is good with proper indentation and use of whitespace, but comments could be added to provide more context and improve readability. The inclusion of Jira key in the test method is helpful for traceability. The use of raw SQL in the test case adds complexity and could potentially cause issues with maintainability. The use of query.uniqueResult() and s.get(CompositeIdId.class, useForGet) suggests a lack of understanding of Hibernate's object-relational mapping, as Hibernate's criteria API or HQL would be more appropriate for dealing with composite keys.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

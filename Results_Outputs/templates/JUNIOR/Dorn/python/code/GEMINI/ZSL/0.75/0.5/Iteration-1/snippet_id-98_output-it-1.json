@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Naming is unclear (e.g., `textobj`, `i`). The core logic within the `while` loop is complex and hard to follow, relying on obscure functions with side effects (`selectText`, `deleteText`). The algorithm manipulates text in-place via index juggling, which is error-prone and difficult to reason about. The function's name `quote` is misleading as the empty constants cause it to remove quotes, not add or replace them. Lack of comments on the complex parts hurts clarity.",
+  "groundtruth_score": 4.1128206253,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

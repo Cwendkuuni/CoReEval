@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code has a clear goal of setting up and executing a CUDA kernel for image resampling. However, it suffers from tangled logic, with multiple unrelated tasks (texture binding, memory allocation, and kernel launch) mixed together. The code is also verbose, with many repeated CUDA_SAFE_CALL statements. The nesting is relatively flat, but the reading flow is disrupted by the interleaving of different tasks. The use of single-line actions is generally good, but some lines are quite long and complex. Overall, the code could benefit from refactoring to separate different tasks and improve readability.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

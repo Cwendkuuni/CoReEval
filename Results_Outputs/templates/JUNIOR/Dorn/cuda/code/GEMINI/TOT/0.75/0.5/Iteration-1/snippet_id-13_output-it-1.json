@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code benefits from clear indentation, helpful comments (including an external reference), and well-defined structs. Naming is generally adequate, though `_bk` in `c_invViewMatrix_bk` is obscure. Key weaknesses impacting readability are the incompleteness of `intersectBox` (no return, output parameters `tnear`/`tfar` are not assigned values), which obscures its full purpose. Additionally, nested `fmaxf` calls are dense, and a potential division by zero for `invR` is unhandled.",
+  "groundtruth_score": 3.1203320026,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

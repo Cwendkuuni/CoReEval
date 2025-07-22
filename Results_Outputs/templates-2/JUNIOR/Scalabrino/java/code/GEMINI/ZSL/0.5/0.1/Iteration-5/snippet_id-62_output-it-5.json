@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal is clear (Javadoc, naming), nesting minimal (Nesting: Flat), length concise (Code Length: Concise). Structure is logical for concurrency (lock, try-finally). However, the `for` loops for atomic updates are a key readability issue: they pack multiple complex actions and conditions into their header with an empty body (Inline Actions: Multiple), making this part feel tangled (Code Structure: Tangled loops). This significantly disrupts natural reading flow for those unfamiliar with CAS loop idioms (Reading Flow: Disorganized).",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

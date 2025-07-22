@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical for event dispatch. Nesting is shallow (max 2 levels within the loop). Goal is very clear due to comprehensive Javadoc and descriptive naming. Code length is concise for its functionality. One line `((TreeModelListener)listeners[i+1]).treeStructureChanged(e)` combines array access, casting, and a method call, deviating from 'one action per line'. Reading flow is mostly natural; the `i-=2` loop is specific to `EventListenerList`'s paired storage, potentially requiring context (hinted by `@see` and comments) for full clarity.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Step 1: Variable names (`executionMinTime`, `rows`) are clear. Method name `executed` is slightly vague; `recordExecutionStats` would be more descriptive. Step 2: Structure is robust with proper `try-finally` lock handling and standard CAS patterns for atomic updates. Step 3: Indentation is consistent, and formatting, including single-line CAS loops, is acceptable for this idiom. Step 4: Comments are excellent; Javadoc is clear, and inline comments provide crucial context for the concurrency strategy. Step 5: Method is concise. Complexity stems from concurrent primitives and CAS loops, which are standard for experienced developers and well-managed here.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

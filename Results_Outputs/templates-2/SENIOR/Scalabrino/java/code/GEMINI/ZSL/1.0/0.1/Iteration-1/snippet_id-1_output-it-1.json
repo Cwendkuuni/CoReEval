@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical, using a new thread and `try-finally` for test execution and cleanup. However, nesting reaches 5 levels for core logic (method -> anonymous class -> run method -> try -> statement), which is not flat. The goal to run a test asynchronously is clear. Code length is concise for the task. Inline actions are mostly one per line. Reading flow is natural for this threading pattern, but the nesting depth slightly hinders overall ease of reading.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

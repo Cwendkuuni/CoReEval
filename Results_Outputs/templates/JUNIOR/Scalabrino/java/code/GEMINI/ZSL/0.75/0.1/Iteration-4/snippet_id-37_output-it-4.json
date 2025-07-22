@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Naming is generally clear (e.g., `sqlTypeCode`, `mapping`). Structure uses a standard try-catch. Indentation is correct. However, there are no comments, which would clarify the `if` condition's intent. Complexity is moderate: method call chains exist, and the `if` condition (`getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode`) is dense, calls `getSqlTypeCode()` twice, and its logic isn't immediately obvious. The `name` variable in the catch block is undeclared in this snippet, impacting self-contained clarity. Overall, while somewhat understandable, these factors reduce readability.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

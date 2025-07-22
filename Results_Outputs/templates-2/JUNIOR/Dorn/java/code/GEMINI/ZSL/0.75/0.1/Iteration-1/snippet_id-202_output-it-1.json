@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical with a standard try-catch-finally for DB ops. Nesting is moderate (3 levels). Goal (data retrieval/caching) is clear. Length is concise. Inline actions are good (one per line). Reading flow is mostly natural. However, the interaction between `orderByComparator`, the `sql` string (whose full formation context isn't visible), and the conditional in-memory `Collections.sort` versus relying on `QueryUtil.list` for ordering could be more explicit, slightly impacting clarity.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code's goal is clear due to Javadoc and naming; nesting is shallow (one loop with internal ifs); and inline actions are generally singular. However, readability is significantly reduced by two nearly identical `for` loops. This duplication makes the code structure tangled (especially with the `iconX` variable being modified in the first loop and its updated value used in the second), unnecessarily increases code length, and creates a disorganized reading flow. Refactoring this repeated logic would be a major improvement.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

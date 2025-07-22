@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Understandable Goal is severely compromised by a `TODO` (\"Is this comparison correct?\") and a critical bug using `==` for string comparison (`eName == \"incoming\"`), creating ambiguity. Nesting is deep (4+ levels within `invokeLater`'s `Runnable`). Code Structure is tangled and Code Length unnecessarily increased by significant repetition in the \"incoming\"/\"outgoing\" logic. Reading Flow is disorganized due to these issues and deferred execution. While Inline Actions are generally good, the overall logic is difficult to follow and trust.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

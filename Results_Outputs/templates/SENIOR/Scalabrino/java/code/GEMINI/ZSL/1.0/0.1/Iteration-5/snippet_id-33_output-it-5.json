@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code has good Javadoc, clear indentation, and a generally understandable flow. However, readability is significantly impacted by a long chained method call (`session...extract(st)`), which obscures dependencies (Law of Demeter violation) and increases cognitive load. Parameter 'autodiscovertypes' has inconsistent casing. The `PreparedStatement` is not guaranteed to be released if non-SQLExceptions occur, making resource management less clear.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

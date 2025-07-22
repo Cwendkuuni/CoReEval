@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Structure: Logical loop/conditionals. `oldAction.getKey()` usage is tangled: potentially unsafe (NPE if `oldAction` is null) or redundant over `newActions[i].getKey()`. 2. Nesting: Flat (for-loop, inner if-else-if), good. 3. Goal: Clear from Javadoc/name (`saveShortcuts`). 4. Length: Unnecessarily long due to repeated `newActions[i].get...()` and `Configuration.makeKey()` calls; local variables would improve. 5. Inline Actions: Good, one main action/line. 6. Reading Flow: Natural `for-if-else` structure, but verbosity in conditions and the `oldAction.getKey()` issue impede smooth parsing.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical flow (notify, decide/execute flush, complete, close). Not tangled. 2. Nesting: Flat; `if` blocks are shallow (max 1 level). 3. Understandable Goal: Clear; method name `beforeTransactionCommit` aligns with internal actions. 4. Code Length: Concise; effectively ~10 lines of logic, no unnecessary verbosity. 5. Inline Actions: Mostly one action per line. The boolean `flush` assignment has a complex expression, though well-formatted over two lines, slightly impacting this. 6. Reading Flow: Natural top-down. The `flush` calculation requires a brief pause to parse, but overall logic is clear and organized.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

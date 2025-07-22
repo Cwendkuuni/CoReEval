@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code is nearly unreadable due to the entire kernel being defined within a preprocessor macro, a severe anti-pattern. It lacks any comments, making the complex cryptographic logic opaque. Functions use excessively long argument lists for state (b0-b15) instead of structs, harming clarity. Memory access for output is strided, not coalesced, a major performance and readability flaw. Confusing function names (`LoadMD5...` in a SHA1 kernel) add to the difficulty.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

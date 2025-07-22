@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code structure is logical. Nesting is shallow for control flow (one 'if') but deep for method call arguments (e.g., `A(B(C(),D()))`), reducing flatness. Goal is fairly clear from names. Method length is concise, but lines are long due to chained calls. Multiple inline actions (method calls) occur per statement to build arguments, impacting clarity. Reading flow is mostly natural for the overall structure but hindered by parsing these dense, chained argument calls.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

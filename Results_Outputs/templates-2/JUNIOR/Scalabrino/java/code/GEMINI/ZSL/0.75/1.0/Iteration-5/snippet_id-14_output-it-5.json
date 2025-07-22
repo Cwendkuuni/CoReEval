@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical with clear validation phases (super call, conditional check, data gathering, two validation loops). Nesting is manageable (max 3 levels). The goal of validating @Parameter annotations is clear from method name and error messages. Code length is adequate for its tasks, though error message strings are verbose. Inline actions are mostly singular; however, `each.getField().getAnnotation(Parameter.class).value()` is dense. Reading flow is natural. Repetition of `annotatedFieldsByParameter.size()` and the dense expression slightly reduce peak readability.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

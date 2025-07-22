@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code has reasonable structure, indentation, and some acceptable variable names (sysTime, leastSignificantBits). However, readability is significantly hampered by complex, uncommented bit manipulation (e.g., `loBits[0] &= 0x3f; loBits[0] |= ((byte)2 << (byte)6);`) and byte array operations. Magic numbers (0x3f, 6, 2) lack explanation. Excessive `System.out.println` calls used for debugging clutter the core logic. Relies on undefined external helpers (`BytesHelper`, `Helper`).",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

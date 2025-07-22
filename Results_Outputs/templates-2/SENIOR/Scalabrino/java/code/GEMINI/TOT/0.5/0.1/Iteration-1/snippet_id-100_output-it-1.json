@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Consensus: Very low readability. Code structure is tangled, lines are excessively long, and reading flow is disorganized due to deep, repetitive Hibernate API chains (e.g., `((SessionImplementor)session).getTransactionCoordinator().getJdbcCoordinator()...`). Nesting is moderate (anonymous class) but overshadowed by chaining. Inline actions are single but overly complex. The only clear aspect is the goal (drop/create table via SQL). Significant refactoring needed.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

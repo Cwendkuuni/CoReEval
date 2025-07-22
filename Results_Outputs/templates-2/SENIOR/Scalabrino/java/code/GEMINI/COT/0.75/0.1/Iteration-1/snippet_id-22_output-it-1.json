@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. Uses a `try-catch` for parsing `sqlState` and a `switch` to handle different SQL error codes, a clear pattern. 2. Nesting: Flat. Only two levels of nesting (try block, then switch statement), easily manageable. 3. Understandable Goal: Clear. Method name `extractConstraintName`, `SQLException` parameter, and comments for SQL states clearly define the purpose. 4. Code Length: Concise. The method is short and directly addresses its functionality. 5. Inline Actions: `sqlState` initialization combines 3 actions (method call, valueOf, assignment); `return` lines combine method calls and returning. While not strictly one action per line, it's acceptable and common for this level of complexity. 6. Reading Flow: Natural. Execution flows from SQL state extraction to a `switch` with clear cases and fallbacks (`default`, `catch`), making it easy to follow.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

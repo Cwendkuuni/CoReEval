@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical flow (creates base exception, conditionally adds stacktrace/interrupts, then conditionally wraps with stuck thread info). 2. Nesting: Flat (max 1 level of actual nesting with simple if/if-else), promoting easy comprehension. 3. Understandable Goal: Clear (method name `createTimeoutException` accurately reflects its purpose). 4. Code Length: Concise and appropriate for the operations performed. 5. Inline Actions: Some lines combine multiple actions (e.g., ternary for `stuckThread`; `return new MultipleFailureException(Arrays.asList(...))`), deviating from one action per line. 6. Reading Flow: Mostly natural, but the dense lines with multiple actions (ternary, complex return) require more parsing effort, slightly impacting the otherwise smooth flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical (init, loop, typed-event handling). 2. Nesting: Good (2-3 levels, `while->switch`). 3. Goal: `getElementText` implies returning text. Throwing exception on `END_ELEMENT` (via `default` case) to terminate is an ambiguous way to achieve this goal for a 'get' method. 4. Length: Concise for XML event processing. 5. Inline Actions: Clear, mostly one per line. 6. Flow: Top-down, but using an exception for normal control flow (element end) is disorganized.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

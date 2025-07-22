@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; sequential field assignments to `passwordPolicyCacheModel`.\n2. Nesting: Flat; `if/else` blocks are only 1-level deep, avoiding deep nesting.\n3. Goal: Clear; the purpose is to populate `passwordPolicyCacheModel` fields, applying transformations and default values.\n4. Length: Mostly concise. Date handling logic is repeated; `name` check (`length()==0`) is slightly verbose versus `isEmpty()`. Not unnecessarily long.\n5. Inline Actions: Adheres to one main action/assignment per line. Compound `if` conditions are standard.\n6. Flow: Natural top-down. The sequence of `name` assignment then re-reading it for a check is a minor awkwardness but overall logic is easy to follow.",
+  "groundtruth_score": 3.5319149494,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

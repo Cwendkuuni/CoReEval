@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code heavily relies on verbose, repeated calls to Hibernate internal APIs (e.g., `getTransactionCoordinator().getJdbcCoordinator()`), making it brittle, hard to understand, and violating encapsulation. Casting to `SessionImplementor` is a strong indicator of problematic design. Absence of comments, especially for the ignored exception and the unusual JDBC execution path, further degrades readability. While indentation is correct, the core logic is obscure and high-risk.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

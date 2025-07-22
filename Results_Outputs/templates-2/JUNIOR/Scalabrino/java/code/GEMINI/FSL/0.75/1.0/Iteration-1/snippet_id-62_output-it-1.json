@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Logical structure (`try-finally`) and flat nesting. Goal is clear (Javadoc, naming); length is concise. However, the `for` loops for CAS operations are extremely dense, packing multiple complex actions (get, compare, CAS, re-get) into their single-line headers, severely impacting 'Inline Actions'. This specialized, non-obvious pattern also makes 'Reading Flow' unnatural and hard to follow for these critical lines.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

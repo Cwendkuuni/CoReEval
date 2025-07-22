@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Structure: Logical (get listeners, loop, check type, lazy init event, fire). Nesting: Acceptable (3 levels: for > if > if for event creation), not overly deep for the scope. Goal: Very clear from Javadoc & method name. Length: Concise. Inline Actions: Mostly 1/line; event firing line `((Cast)arr[i+1]).method()` is dense but a common, readable idiom. Flow: Natural for event dispatch; `EventListenerList`'s paired structure (i-=2, listeners[i]/[i+1]) is standard for this API.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

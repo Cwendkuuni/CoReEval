@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical (if-else, loop). Ternary expressions for variable initialization add some density but overall structure is sound.\n2. Nesting: Flat; maximum nesting is 3 levels (else -> for -> if), which is good and avoids deep indentation.\n3. Understandable Goal: Clear; Javadoc and method/variable names (e.g., `selectString`, `associations`, `selectFragment`) strongly indicate SQL select clause generation.\n4. Code Length: Method is moderately concise in lines of code, but some individual lines are long and dense due to complex ternaries.\n5. Inline Actions: Weakest aspect; lines initializing `next`, `entitySuffix`, `collectionSuffix` use ternary operators that pack multiple conditions and assignments, reducing clarity.\n6. Reading Flow: Generally sequential (setup, loop, process item, append). However, the dense ternary expressions and the long parameter list for `selectFragment` require careful parsing, disrupting a smooth top-down flow.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

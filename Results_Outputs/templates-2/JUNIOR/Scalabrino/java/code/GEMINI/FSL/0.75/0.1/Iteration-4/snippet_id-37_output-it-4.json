@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: try-catch is logical, but `if` logic is tangled by confusing `getSqlTypeCode()` calls (recursive or poorly named field getter?). Nesting: good (flat, 2 levels). Goal: partly clear from method name, but `if` condition's validation purpose is ambiguous due to these calls. Length: concise. Inline Actions: `type.sqlTypes(...)[...]` and `if` condition involve multiple operations. Flow: disorganized by the confusing `if`.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

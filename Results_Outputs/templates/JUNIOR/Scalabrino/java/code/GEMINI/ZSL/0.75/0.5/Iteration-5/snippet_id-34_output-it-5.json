@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Method has good Javadoc and mostly clear names (e.g., `entityAliasCount`). Indentation is adequate. However, readability is significantly impacted by high cyclomatic and cognitive complexity: multiple dense ternary operators for variable initialization (e.g., `next`, `entitySuffix`) and within the `selectFragment` call's arguments. Logic for alias counting and suffix determination is intertwined and hard to parse. Reliance on external class members (`suffixes`) not passed as parameters, and casting in the loop, further obscure local logic. Inline comments for these complex sections are missing.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

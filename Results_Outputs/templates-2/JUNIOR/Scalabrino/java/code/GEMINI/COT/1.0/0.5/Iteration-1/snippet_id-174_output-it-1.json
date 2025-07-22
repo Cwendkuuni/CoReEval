@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical. Uses override, builder pattern, and an anonymous inner class for `Integrator`, a standard Java pattern for this task.\n2. Nesting: Moderately nested. The anonymous inner class creates 3-4 levels of nesting (method -> class -> method -> call). This is not flat, impacting readability by this specific criterion.\n3. Understandable Goal: Clear. Method name (`prepareBootstrapRegistryBuilder`) and the core action of adding a `CustomLoadListener` clearly indicate the purpose.\n4. Code Length: Concise. The code effectively defines and registers the integrator. The anonymous class is compact for its functionality.\n5. Inline Actions: Good. Mostly one logical action per line. The method chain `serviceRegistry.getService(...).prependListeners(...)` is a common fluent API style representing a single operation.\n6. Reading Flow: Natural. The setup sequence is logical. The integrator's logic is self-contained, though the anonymous class forms a nested block within the main method's flow.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

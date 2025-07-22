@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure is mostly logical but the `anyInPoster` check within nested loops is a bit tangled. Nesting reaches 2-3 levels (while->for->if), impacting flatness. Goal (update UI for removed items per poster) is fairly clear, though the `//source?` comment adds slight ambiguity. Code length is concise. Inline actions are good (one per line). Reading flow is somewhat disorganized by the nested loops, `continue` statement, and repetitive `Designer.theDesigner()` calls. Use of `Vector`/`Enumeration` also slightly hinders modern readability.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

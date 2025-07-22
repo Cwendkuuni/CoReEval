@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical: direct lookup then search with caching. Goal is very clear via Javadoc and method name. Inline actions are mostly singular. However, nesting reaches 3 levels (while->for->if), tangling the core search logic and impeding reading flow. Code length is increased by older Java idioms (Enumeration, manual loops), making it less concise than modern alternatives. Overall readable, but nesting and verbosity are main drawbacks.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

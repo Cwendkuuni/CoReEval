@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical: factory init, then provider registration. Nesting is flat. The goal is clear from Javadoc and code. However, readability is reduced by a commented-out code fragment *within* an active assignment line (`NotationName name = /*...*/`). This makes that line unnecessarily long, clutters inline actions by mixing active and commented code on one logical statement, and disrupts the reading flow. Other lines adhere well to one action per line. Overall flow is sequential but that one line is a notable blemish.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Logical high-level (session, work, close), but tangled by deep internal calls (e.g., `((SessionImplementor)session).getTrans...`).\n2. Nesting: Moderate (anonymous class, try-catch).\n3. Understandable Goal: Clear (recreate 'Point' table).\n4. Code Length: Unnecessarily long due to verbose chained calls for DB operations.\n5. Inline Actions: Core DB op lines are single actions but made overly complex by deep chaining.\n6. Reading Flow: Disorganized; severely hampered by long chained calls & casts.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

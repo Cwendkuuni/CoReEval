@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure (logical vs. tangled): The overall structure of the code is logical, as it performs a SQL query to retrieve and sort SCProductVersion objects. However, some nested logic (e.g., creating queries conditionally based on 'orderByComparator') could be extracted into separate functions to improve readability. 2. Nesting (flat vs. deeply nested): The code is mostly flat, but the nested if-else structure for creating queries could be refactored to improve readability. 3. Understandable Goal (clear vs. ambiguous): The code's goal is clear: retrieve a list of SCProductVersion objects sorted in a specific order, either unsorted or sorted based on the 'orderByComparator' parameter. However, the use of QueryUtil and FinderCacheUtil could be documened for clarity. 4. Code Length (concise vs. unnecessarily long): The code is concise given the task it performs, but some long variable names (e.g., _SQL_SELECT_SCPRODUCTVERSION) could be simplified. 5. Inline Actions (one action per line vs. multiple): The number of actions per line is reasonable. 6. Reading Flow (natural vs. disorganized): The code flows naturally from opening a session, creating a query, executing it, and processing the results. The final 'finally' block for caching or removing results may disrupt the flow slightly, as it is not directly related to the main query execution.",
+  "groundtruth_score": 3.0753769875,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

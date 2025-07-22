@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical (try-catch for external calls/validation); nesting is flat (max 2 levels: try -> if). The understandable goal (get/validate SQL type code) is clear; code length is concise. Readability is primarily reduced by multiple inline actions: the line `type.sqlTypes(mapping)[getTypeIndex()]` is dense, combining method calls and array access. Additionally, `getSqlTypeCode()` is called twice within the `if` condition, which could be optimized. These factors make the reading flow slightly less smooth and direct than ideal.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

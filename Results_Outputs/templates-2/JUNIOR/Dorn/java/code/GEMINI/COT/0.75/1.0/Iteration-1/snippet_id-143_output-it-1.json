@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical for polling (implied `try-if-catch-sleep` sequence). Empty `catch` is a structural flaw, tangling error handling. The snippet's leading `}` (closing an assumed `try`) is only confusing due to incompleteness. (Logical but flawed)\n2. Nesting: Flat; the `if` block is the only significant logical nesting. (Flat)\n3. Goal: Clear for success path (wait for UI element visibility then break). Ambiguous for error conditions due to the silent, overly broad `catch (Exception e)`. (Clear primary, ambiguous error handling)\n4. Length: Concise; the logic is expressed directly without unnecessary verbosity. (Concise)\n5. Inline Actions: One distinct action per line. Method arguments are formatted across lines for readability, not multiple actions. (One action/line)\n6. Flow: Natural for polling's success path (check, break, sleep). Error handling flow is disorganized and hidden by the silent `catch`. (Natural success, disorganized error flow)",
+  "groundtruth_score": 3.383620739,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

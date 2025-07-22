@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "**Code Structure** is tangled due to two large, nearly identical blocks of code, one processing `getOwner()` and the other `this`. **Nesting** is good and flat, with a single loop containing if-statements (max 2 levels). The **Understandable Goal** (displaying ToDo item indicators) is made clear by Javadoc and method name, but the repetition slightly obscures if the processing for 'owner' vs 'this' has subtle intended differences. **Code Length** is unnecessarily long because the core logic is duplicated. **Inline Actions** are generally good, with most lines performing a single clear action. The **Reading Flow** is disorganized; encountering the same logic block twice forces re-evaluation and disrupts natural comprehension.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

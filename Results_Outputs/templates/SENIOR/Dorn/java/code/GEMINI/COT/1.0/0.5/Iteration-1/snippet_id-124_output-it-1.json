@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Step 1: Naming of Java identifiers (`selenium`, `isVisible`, `e`) is clear. However, the XPath string contains `_19_`, suggesting a potentially dynamic and less readable/maintainable locator. Step 2: The structure is problematic. An empty `catch (Exception e)` block silently swallows all exceptions, which is a major anti-pattern. The code appears to be part of a polling loop. Step 3: Indentation within the snippet is consistent. Step 4: There are no comments, which is a significant issue, especially to explain the empty catch block or the `Thread.sleep`. Step 5: The snippet is short, but its reliance on `Thread.sleep(1000)` for waiting and the overly broad, silent exception handling introduce unnecessary complexity and fragility, making the code's behavior difficult to predict and debug. These factors severely reduce readability.",
+  "groundtruth_score": 3.8650794029,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

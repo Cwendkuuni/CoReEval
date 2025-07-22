@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code structure is logical initially but becomes tangled with very deep nesting (5 levels: if->for->if->for->if). The goal (update UI selection) is clear and code length is concise. However, multiple inline actions (e.g., `rowItem = ((DefaultMutableTreeNode)getPathForRow(j).getLastPathComponent()).getUserObject();`), the deep nesting, and state flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) create a disorganized reading flow, reducing overall readability significantly.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

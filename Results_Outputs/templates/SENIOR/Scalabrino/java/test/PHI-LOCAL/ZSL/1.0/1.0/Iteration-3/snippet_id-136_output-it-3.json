@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code contains a series of well-named methods, classes, constants, and descriptive comments that convey the purpose of the code blocks effectively. The use of descriptive names like 'TrimmedEnumCharTest', 'EntityEnum', and specific method names like 'assertEquals' improves comprehension. The code shows a clear structure by clearly distinguishing SQL operations from JPA query operations. Indentation is consistent. However, the use of '@SkipForDialect' annotation could confuse new developers who are unfamiliar with these kinds of configurations and their implications on the project. Comments like 'HHH-4699 was specifically for using a CHAR, but Oracle/HANA do not handle the 2nd query correctly without VARCHAR.' are informative but could indicate a technical debt by relying on dialect restrictions. Overall, the code presents a good balance between clarity and technical consideration which would be easily followed by knowledgeable developers.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "This is C++ host code, not CUDA kernel code. Evaluating its general readability: Naming is mostly adequate, indentation consistent. However, C-style practices (raw pointers initialised with 0, `free`, `printf`) in C++ reduce clarity and safety. Comments are insufficient, particularly for member variables and the complex manual memory deallocation in the destructor. While `pFreeHost` suggests CUDA interop, the core snippet's readability is hampered by these C-based patterns.",
+  "groundtruth_score": 2.125,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

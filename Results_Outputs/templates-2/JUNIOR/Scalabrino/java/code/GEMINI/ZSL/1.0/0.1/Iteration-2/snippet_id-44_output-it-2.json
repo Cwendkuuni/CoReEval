@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: attempts a fast lookup, then a more detailed search with caching. Nesting is moderate, reaching 3 levels, which is acceptable. The goal is very understandable, thanks to comprehensive Javadoc explaining the class/interface lookup complexity and caching strategy. Code length is concise for the implemented logic. Inline actions are generally one per line. Reading flow is mostly natural; the logic progresses clearly, aided by comments. A minor point is `lists.contains(cls)` which, if `lists` is a Map, typically checks for values; `containsKey(cls)` would be more idiomatic, but context from `lists.get(cls)` clarifies intent.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

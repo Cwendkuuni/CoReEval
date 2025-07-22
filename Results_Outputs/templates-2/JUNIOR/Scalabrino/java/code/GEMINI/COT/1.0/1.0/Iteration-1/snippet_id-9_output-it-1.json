@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical (get listeners, iterate, fire); handles `EventListenerList`'s paired array. Lazy init clear.\n2. Nesting: Good, max depth 2 (for>if>if), flat.\n3. Goal: Very clear (Javadoc, name, params).\n4. Length: Concise, single notification task.\n5. Inline Actions: Mostly 1/line. Cast+call on one line is common, slightly dense.\n6. Flow: Natural; reverse `i-=2` loop for `EventListenerList` (commented), lazy init standard.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

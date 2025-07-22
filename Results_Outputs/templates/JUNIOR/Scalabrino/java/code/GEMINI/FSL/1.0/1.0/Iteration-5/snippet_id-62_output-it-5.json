@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Method has clear Javadoc, good variable names, proper indentation, and sound structure with `try-finally` for locking. Comments explain locking. However, the `for` loops for `AtomicLong` CAS updates (min/max time) are a very compact but obscure idiom. This significantly hinders readability of that core logic, despite a comment (\"Less chances for a context switch\") hinting at an optimization.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

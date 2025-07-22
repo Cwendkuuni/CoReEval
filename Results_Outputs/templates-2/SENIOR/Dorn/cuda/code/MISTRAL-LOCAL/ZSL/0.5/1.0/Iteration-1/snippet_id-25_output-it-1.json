@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code demonstrates a clear purpose for the GPU kernel (calculating voxel-based NMI gradient), and the use of symbols for data binding enhances readability. However, the code could be more concise by reducing the number of CUDA_SAFE_CALLs and using shorter variable names. The binding of textures and memory allocation could be grouped together for better organization. The use of constants for grid and block dimensions could be moved outside the kernel for improved readability. The code has a flat structure, but the nested CUDA_SAFE_CALLs and the single line with multiple actions slightly impact the readability.",
+  "groundtruth_score": 1.2625482082,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

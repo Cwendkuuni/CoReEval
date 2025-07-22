@@ -1,0 +1,7 @@
+{
+  "score": "20",
+  "reasoning": "1. Code Structure: Logical. The outer `if` correctly filters events by source and property name. Inner `if` statements then handle specific event types (add/remove stereotype) cleanly. Not tangled.\n2. Nesting: Flat. Maximum nesting depth is two `if` statements, which is easily manageable and does not hinder readability.\n3. Understandable Goal: Clear. The method `updateListener` aims to modify listener registrations based on stereotype property changes, specifically additions or removals.\n4. Code Length: Concise. The method is short and to the point, achieving its purpose without unnecessary lines.\n5. Inline Actions: Good. Each line generally performs a single logical action or check. Compound conditions within `if` statements are standard and clear.\n6. Reading Flow: Natural. Logic proceeds top-down: general event check, then specific event type checks. Comments `// new stereotype` and `// removed stereotype` further aid understanding.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 5.0,
+  "likert_category": "readable"
+}

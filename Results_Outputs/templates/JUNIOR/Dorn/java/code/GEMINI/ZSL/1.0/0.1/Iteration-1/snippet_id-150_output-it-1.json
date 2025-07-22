@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code is largely readable: clear naming (e.g., `_dataType`), consistent K&R structure, perfect indentation. Getters are simple. `equals`/`hashCode` use standard patterns with Javadoc. Clarity is impacted by: 1) `equals` uses `getSimpleName()` while `hashCode` uses `_autoIncrement`, risking contract violation and confusing identity. 2) `equals` may throw NPE if `getSimpleName()` is null. These issues detract from otherwise good clarity.",
+  "groundtruth_score": 3.1012146473,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

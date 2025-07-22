@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure: Tangled by repeated `old.getPersons().remove(p)` and `p.setAddress(null)` logic across different conditional branches. Nesting: Deep (4 levels, e.g., `else -> try -> if -> if`), reducing flatness. Goal: Mostly clear (`readAndSetAddress`), but empty string input resulting in no action is ambiguous. Length: Unnecessarily long due to 3-fold repetition of address update/cleanup logic. Inline Actions: Good, mostly one distinct action per line. Flow: Disorganized; repetition and multiple nested `if (old != null)` checks disrupt a natural, sequential reading.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical `if/else` for `ANY_EVENT`, but `else` uses sequential `if`s & listener checks are repeated across branches, causing tangling. Nesting: Good (max 3 levels). Goal: Clear (event dispatch). Length: Long due to repeated `instanceof`, casts, verbose range conditions. Inline Actions: Good (1/line, casts OK). Reading Flow: Repetitive checks & sequential `if`s for event types disrupt flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; outer `if` filters for relevant source and property, inner `if`s handle specific event types (add/remove stereotype).\n2. Nesting: Flat (2 levels of `if` statements), which is easy to follow.\n3. Goal: Clear; method `updateListener` aptly describes its function of reacting to stereotype property changes.\n4. Length: Concise; the method is short and focused on its specific task.\n5. Inline Actions: Mostly one action per line. Boolean conditions in inner `if`s (e.g., `pce instanceof Type && Model.getFacade()...`) are slightly dense but acceptable.\n6. Flow: Natural and top-down, with comments clarifying the purpose of the conditional blocks. Overall good readability; complex conditions are the only minor point.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Test Structure: Follows the Arrange-Act-Assert pattern but with a non-standard printing step within the Act. It's not a common practice to modify the printer within the test, thus making it less readable. Recommend to separate printing logic from the test. (2/5).\n2. Test Names: 'testFailure' is not particularly descriptive as it doesn't clearly indicate the type of test or a specific case being tested. There's no standard naming convention followed. Improving test names to 'testTestResultPrinterFailure' or 'testAssertionFailedError' would better express the intent. (3/5)\n3. Assertions: The assertion, 'assertEquals', is clear and well-positioned at the end of the test. (5/5)\n4. Test Code Size: Compact and non-verbose, it's well-structured and simple to understand. (5/5)\n5. Test Purpose Clarity: The test expresses that the test case is intended to test the behavior of the TestResultPrinter and AssertionFailedError, but the purpose could be more clearly stated in the comments or test names to make it even more readable. (4/5)\n6. Fixture Simplicity: Lightweight and understandable setup code. The test setup is quite straightforward as it only involves setting up the printer and creating a test suite containing a single test case. (5/5)",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

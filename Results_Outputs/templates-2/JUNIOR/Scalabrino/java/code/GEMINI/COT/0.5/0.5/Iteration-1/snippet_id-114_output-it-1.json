@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; follows the standard `equals` contract: identity check (`obj == this`), then type check (`instanceof OHLC`), then field-by-field comparison. This is a well-established and untangled pattern. 2. Nesting: Flat; conditional blocks are either at the top level or nested only one deep (e.g., `if { return; }`). This avoids complex, deeply nested logic. 3. Understandable Goal: Clear; the method name `equals`, `@Override` annotation, Javadoc, and the standard equality logic make its purpose immediately obvious. 4. Code Length: Concise; the code is appropriately sized for comparing four fields. Each check is necessary, and there's no verbosity. 5. Inline Actions: One action per line; each line performs a distinct check (e.g., `if (this.open != that.open)`) or a single operation (e.g., `OHLC that = (OHLC) obj;`). 6. Reading Flow: Natural; the use of guard clauses (early `return` statements) makes the logic flow sequentially and easy to follow from top to bottom. If any condition for inequality is met, it exits.",
+  "groundtruth_score": 4.6666666667,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

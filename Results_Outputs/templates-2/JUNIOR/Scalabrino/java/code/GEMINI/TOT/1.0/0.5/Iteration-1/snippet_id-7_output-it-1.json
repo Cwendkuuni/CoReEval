@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code's goal (3) is clear and inline actions (5) are generally good. Code length (4) is acceptable for the task. However, readability is moderately impacted. Code structure (1) is logical in its high-level intent (cache, default, fallback) but becomes tangled by the error handling strategy: iterating through classloaders with a nested try-catch *inside* an outer catch block. This directly leads to deep nesting (2) (up to 3 levels in the fallback path) and a less natural, somewhat disorganized reading flow (6) when tracing the resource loading logic, especially through multiple failure scenarios. These nesting and structural complexities in the fallback mechanism are the main detractors from higher readability.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

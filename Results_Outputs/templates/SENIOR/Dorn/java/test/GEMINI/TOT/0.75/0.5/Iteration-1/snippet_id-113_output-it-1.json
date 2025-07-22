@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Readability is extremely low. The code uses long, brittle XPath locators tied to auto-generated IDs, making it unmaintainable. It contains severe anti-patterns, including an empty catch block that hides failures and `Thread.sleep` instead of explicit waits. The polling logic is duplicated with a confusing, incomplete second loop. The use of magic strings obscures the overall business intent of the test, making it difficult to comprehend and debug.",
+  "groundtruth_score": 3.7459676266,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

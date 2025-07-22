@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Structure: No Arrange-Act-Assert. Actions, waits, and assertions are mixed inside procedural loops. 2. Names: No test name provided. 3. Assertions: Implicit and unclear. Success is a loop break; failure is a generic timeout. 4. Size: Verbose. Uses long polling loops with Thread.sleep and empty try-catch blocks instead of concise explicit waits. 5. Purpose: Obscure. The goal is buried under complex, brittle implementation details. 6. Fixture: Complex state setup (waiting for elements) is mixed with test logic.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

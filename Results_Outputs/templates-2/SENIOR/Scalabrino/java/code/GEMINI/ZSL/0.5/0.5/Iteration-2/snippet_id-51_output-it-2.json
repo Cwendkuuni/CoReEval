@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical loop/conditional, but `oldAction.getKey()` is confusing vs `newActions[i].getKey()` and risks NPE if key not in `shortcutHash`; conditions are complex. Nesting: Good, relatively flat (1 loop, 1 if-else-if). Goal: Overall goal (save shortcuts) clear from name/docs, but specific logic for *when* to save/void/remove is ambiguous due to complex conditions. Length: Concise in lines, but conditions are verbose with repeated `newActions[i]...` calls. Inline Actions: Good, one main config action per branch. Flow: Impeded by complex boolean conditions and unclear `oldAction` role.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

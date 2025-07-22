@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code has a logical structure (cache-then-compute) and is concise with flat nesting. However, readability is reduced by ambiguous logic; the purpose of the `rgb[0] > -1` check is unclear. The reading flow is also disrupted by poor exception handling. Catching a generic Exception and returning null without logging obscures the code's behavior on failure, making its goal less understandable in those cases.",
+  "groundtruth_score": 2.7513227463,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

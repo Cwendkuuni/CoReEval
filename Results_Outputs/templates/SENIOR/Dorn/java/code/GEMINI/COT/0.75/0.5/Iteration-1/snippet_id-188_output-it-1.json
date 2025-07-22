@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `archiveFiles`, `getOptions`). However, the use of fully qualified type names (e.g., `com.sap.engine.services.dc.wsgate.ArchiveFile`) throughout makes signatures verbose and harder to read quickly; imports would improve this. The parameter `_value` is slightly unconventional but understandable. Step 2: The structure is logical for a Data Transfer Object (DTO), with fields, constructors, and corresponding accessors/mutators. Step 3: Indentation and formatting appear consistent, with good use of newlines for long constructor parameters. Step 4: Javadoc comments are present for some getters/setters but are basic/boilerplate. They are missing for the class itself, constructors, the `options` field, and indexed accessors, reducing overall context and guidance. Step 5: All methods are very short and simple, contributing positively to readability. Overall complexity is low. The main detractors are the verbose type names and incomplete commenting.",
+  "groundtruth_score": 2.9162011147,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

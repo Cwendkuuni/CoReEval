@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good: descriptive kernel names (e.g., `KernelComputeStatus...RBM`), CUDA-specific kernel launch logic (size-dependent, dynamic shared memory), consistent formatting. Bad: complete lack of comments, making `rnd` pointer arithmetic and variables like `dimIJ` hard to understand quickly. Nested `if`s and pointer logic increase cognitive load. Memory access pattern implications and synchronization (if any) are unclear without comments or kernel code.",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

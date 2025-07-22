@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "The code is readable but could be improved. The method name `expectedException` is clear, but the use of raw types `Class<? extends Throwable>` is not recommended as it reduces type safety. The indentation is consistent, but the single-line `if` statement could be split for better readability. The use of `None.class` instead of `null` in the `if` condition is a good practice, but it could be more explicitly stated as `if (annotation.expected() == null)`. Lastly, adding comments to explain the purpose of the method and the role of the `annotation` variable would improve the overall readability.",
+  "groundtruth_score": 2.7768595041,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

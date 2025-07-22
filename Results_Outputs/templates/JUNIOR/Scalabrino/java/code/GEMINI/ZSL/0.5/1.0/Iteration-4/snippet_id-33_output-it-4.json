@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code is generally well-structured with clear Javadoc, good indentation, and logical flow. Parameter names are mostly descriptive. However, readability is notably impacted by the long chained call `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`, which violates the Law of Demeter, obscures data flow, and increases cognitive load. Minor points: `st`/`rs` abbreviations, `autodiscovertypes` parameter casing.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Structure is logical with a standard `if` check. However, readability is poor due to deep Nesting of method calls (`setClassPK` > `getLong` > `get`). The Goal is obscured by this complexity. Multiple Inline Actions (get, cast, convert, set) are crammed into one statement, creating a disorganized Reading Flow that must be parsed from the inside out. Code Length is impacted by awkward formatting forced by the nesting, harming conciseness.",
+  "groundtruth_score": 3.7056603432,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

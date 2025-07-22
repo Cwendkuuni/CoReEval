@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical flow: retrieve listeners, iterate, lazily create event, notify. \n2. Nesting: Shallow; a loop contains two levels of conditional statements (max 2 nested blocks within loop).\n3. Goal: Clear from method name `fireTreeStructureChanged` and comprehensive Javadoc.\n4. Length: Concise; performs its task efficiently without verbosity.\n5. Inline Actions: Mostly one action per line. Event instantiation is well-formatted across lines for parameter clarity. Listener notification combines cast and call, which is acceptable and common in this context.\n6. Flow: Natural reading order, with helpful comments clarifying the reverse loop logic (common for listener lists) and lazy event initialization.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

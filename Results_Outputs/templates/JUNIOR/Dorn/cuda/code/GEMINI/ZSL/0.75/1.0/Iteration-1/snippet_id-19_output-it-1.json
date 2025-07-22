@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Good formatting and useful comments (endianness, goto rationale). `DEVICE_Hashes_32` hints at device memory. However, byte-swapping logic is dense (could be helper/intrinsic for clarity). The `goto` statement, despite performance justification, harms readability. Variable `a` is uninformative. Key CUDA elements like thread/block indexing and explicit synchronization are absent in this snippet, preventing assessment of their readable implementation.",
+  "groundtruth_score": 3.0655736923,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

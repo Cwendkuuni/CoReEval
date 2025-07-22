@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "This is C network code, not CUDA. Readability is low. Key issues: critical incompleteness (initial orphaned block, unfinished `net_recv` loop), complete absence of comments, and problematic error handling in `net_accept` (e.g., `exit()`). While naming is mostly adequate and indentation consistent, these flaws significantly hinder understanding and reusability. The code is difficult to trust or integrate as presented.",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

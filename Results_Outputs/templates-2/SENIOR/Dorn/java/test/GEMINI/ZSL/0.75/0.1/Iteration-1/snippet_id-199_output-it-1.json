@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "This JUnit 3 suite is not a test itself, so criteria like AAA and Assertions are not applicable. Its primary readability failure is promoting a complex, implicit fixture. The ordered tests (`Add...`, `View...`, `TearDown...`) create a brittle, stateful sequence where the setup for one test is hidden in another class. This severely obscures the test purpose and makes the overall test suite fragile and difficult to understand or maintain.",
+  "groundtruth_score": 2.4468085766,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

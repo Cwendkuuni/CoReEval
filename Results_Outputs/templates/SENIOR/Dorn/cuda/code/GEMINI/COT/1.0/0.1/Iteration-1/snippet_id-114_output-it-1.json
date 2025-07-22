@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Function names are descriptive, but individual `b0-b15` style variables lead to excessively long argument lists (e.g., `checkHashMultiSHA1` has ~34 args), severely harming readability and maintainability; structs should be used. Code structure is logical for CUDA (macro-based kernel generation). Indentation is consistent, but long argument lines are dense. Comments are sparse, missing key explanations for crypto logic or macro mechanics. Overall complexity is very high due to the parameter passing style.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

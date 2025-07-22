@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Structure: Logical try-catch, but the `if`'s recursive `getSqlTypeCode()` call creates a tangled, likely buggy, logic. Nesting: Good, flat (max 2 levels). Goal: Highly ambiguous due to the recursion; the check's intent is unclear and seems flawed, likely causing StackOverflowError. Length: Concise. Inline Actions: Mostly 1/line, but `type.sqlTypes()[getTypeIndex()]` is dense & the `if` has problematic recursive calls. Flow: Disrupted by the confusing recursive call, hindering comprehension.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Partial kernel. Variable names (e.g., `targetImageValue`) and `tex1Dfetch` usage are positives. Readability suffers from: very long initial `if` condition with implicit NaN checks (`val==val`), dense texture index math, and inconsistent formatting. Most importantly, crucial CUDA context like thread/block indexing is absent, limiting a full assessment of GPU-specific readability. Comments are present but could be more specific to GPU choices.",
+  "groundtruth_score": 3.0114941597,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

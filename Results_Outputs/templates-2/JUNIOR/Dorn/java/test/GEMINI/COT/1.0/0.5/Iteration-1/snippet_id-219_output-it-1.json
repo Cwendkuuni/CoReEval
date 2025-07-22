@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "1. Test Structure: No clear Arrange-Act-Assert. The code mixes setup and action in a complex wait loop. 2. Test Names: `testAssertNodeTwo` is generic and non-descriptive; it fails to explain the test's goal. 3. Assertions: The test lacks a clear assertion. It uses a `fail(\"timeout\")` call within a loop, making the success condition implicit and hard to grasp. 4. Test Code Size: While short, the custom wait loop is verbose. 5. Test Purpose Clarity: Extremely low. The name implies a cluster test, but the code just waits for a login field, providing no context. 6. Fixture Simplicity: The visible setup is simple.",
+  "groundtruth_score": 3.3535354137,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

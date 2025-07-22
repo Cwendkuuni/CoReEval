@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Structure: Logical; gets name, condition (with fallbacks), aliases, then applies filter. No tangled logic. 2. Nesting: Flat; max 2 levels (e.g., condition checks, alias loop), easily manageable. 3. Goal: Clear; method name `parseFilter` and parameters `filterElement`, `filterable` make its purpose of parsing and applying a filter evident. 4. Length: Concise; appropriate for the number of distinct parsing and setup operations performed. 5. Inline Actions: Mostly one action per line. The ternary for `autoAliasInjection` is compact and a common idiom. 6. Flow: Natural code logic (top-down, variables defined near use, logical grouping). However, the very large TODO comment significantly disrupts the visual scan. Use of raw `Iterator` is slightly dated.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

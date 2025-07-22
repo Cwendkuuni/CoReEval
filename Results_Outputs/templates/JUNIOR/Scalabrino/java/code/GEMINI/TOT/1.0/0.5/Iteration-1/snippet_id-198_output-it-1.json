@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good naming (e.g., `optionalEntityName`, `entityPersister`) and correct indentation. However, readability is significantly reduced by a very complex conditional statement: `entityPersister.isInstance(...) && !entityPersister.getEntityMetamodel().getIdentifierProperty().isVirtual() && ...`. This long condition with multiple chained calls and logical operators is hard to parse quickly. Lack of comments for this specific complex logic further hinders understanding. While the overall structure is adequate, this section is a major readability bottleneck.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

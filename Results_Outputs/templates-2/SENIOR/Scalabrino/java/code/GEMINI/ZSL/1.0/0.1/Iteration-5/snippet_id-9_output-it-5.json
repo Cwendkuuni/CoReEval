@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure is logical: gets listeners, iterates, lazily creates event, then notifies. Goal is very clear from Javadoc and method name. Code length is concise for its functionality. Inline actions are mostly one per line, with one common cast-and-call. Reading flow is natural for event firing, though `EventListenerList` iteration (reverse, step -2) is specific but commented. Nesting is moderate (3 levels: for->if->if), which slightly impacts perfect flatness.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

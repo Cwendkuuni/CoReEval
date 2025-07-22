@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code Structure: Tangled; `while(!isEndDocument)` loop logic contradicts `getElementText`'s implied goal of stopping at `END_ELEMENT`. Nesting: Moderate (3 levels), not flat but acceptable. Understandable Goal: Ambiguous; method name suggests current element's text, but implementation reads until document end. Code Length: Concise for the task. Inline Actions: Good, mostly one action per line. Reading Flow: Disorganized; internal event handling is natural, but overall flow conflicts with method name's expectation.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

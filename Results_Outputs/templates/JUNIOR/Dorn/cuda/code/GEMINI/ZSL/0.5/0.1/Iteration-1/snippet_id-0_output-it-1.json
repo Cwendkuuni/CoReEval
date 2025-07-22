@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good kernel names & organization. `sa_selection` uses shared memory & `__syncthreads` correctly. However, readability is significantly hampered by undefined macros/functions (`IMUL`, `cropPosition`, `BETTER_THAN`), obscuring indexing, boundary logic, and selection criteria. Complete lack of GPU-specific comments further reduces clarity. An unused variable (`solutionNumber`) is present. Memory access appears generally coalesced.",
+  "groundtruth_score": 3.6666667461,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

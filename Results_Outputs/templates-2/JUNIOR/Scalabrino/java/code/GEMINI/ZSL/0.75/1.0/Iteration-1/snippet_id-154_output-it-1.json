@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Structure is somewhat logical for an event handler, but `invokeLater` adds indirection. Nesting reaches 4 levels, moderately deep. Goal clarity is severely hampered by `TODOs` (e.g., \"Is this comparison correct?\") and the `eName == \"string\"` bug, creating ambiguity. Length is acceptable with minor repetition. Some lines have multiple inline actions (e.g., collection access), reducing clarity. Reading flow is disrupted by `invokeLater`, and critically by the `TODOs` and the string comparison error.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

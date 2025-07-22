@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Structure: No clear Arrange-Act-Assert. Logic is a sequence of actions and complex polling loops. 2. Names: No test name provided. 3. Assertions: Unclear. The actual assertion is a `fail(\"timeout\")` hidden inside a 90-second loop, making the success condition difficult to understand. 4. Size: Verbose. The polling loops with `Thread.sleep` are an anti-pattern and not concise. 5. Purpose: Obscure. The test's goal is buried under complex implementation. 6. Fixture: Complex. State setup uses brittle loops.",
+  "groundtruth_score": 3.2297873497,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

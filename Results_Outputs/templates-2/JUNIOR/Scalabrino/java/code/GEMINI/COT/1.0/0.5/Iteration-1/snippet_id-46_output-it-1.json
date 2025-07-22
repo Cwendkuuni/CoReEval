@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical (event->iterate->update). The `path[0]` assignment using `Designer.theDesigner().getToDoList()` might be redundant if `list` (from the same call) could be used. (Logical)\n2. Nesting: Moderate (while loop > for loop > if statement). Not flat, but acceptable depth for the logic. (Moderately Nested)\n3. Understandable Goal: Clear from method/variable names (`toDoItemsRemoved`, `fireTreeStructureChanged` imply UI tree update). The `//source?` comment introduces a minor query. (Clear)\n4. Code Length: Concise. The ~20 lines are appropriate for iterating collections and firing an event. (Concise)\n5. Inline Actions: Mostly one main action per line. Chained calls (e.g., `Designer.theDesigner().getToDoList()`) are for access, not complex multi-operations on one line. (One Action Per Line)\n6. Reading Flow: Sequential and natural. Logic proceeds via setup, outer loop (posters), inner loop (items check), then conditional event firing using standard `anyInPoster` flag and `continue`. (Natural)",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

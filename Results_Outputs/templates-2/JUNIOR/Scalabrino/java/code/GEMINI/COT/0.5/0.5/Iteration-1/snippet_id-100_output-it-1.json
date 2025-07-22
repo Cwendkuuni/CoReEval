@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "1. Code Structure: Logical (session management, SQL execution). The overall flow of opening a session, performing work, and closing it is sound. 2. Nesting: Moderate (3 levels with anonymous class and try block). Not overly deep. 3. Understandable Goal: Clear (initialize 'Point' table after SessionFactory build, evident from name and SQL). 4. Code Length: Lines are excessively long and dense due to deep method chaining, despite a reasonable method line count. This verbosity within lines is unnecessary. 5. Inline Actions: Multiple actions per line are prevalent due to deep, excessive method chaining (e.g., `session.getX().getY().getZ().doSomething()`), significantly harming clarity. 6. Reading Flow: Disorganized at the line level. The core SQL operations (drop/create table) are buried under verbose, repeated chains for accessing JDBC components, making the logic hard to follow quickly.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

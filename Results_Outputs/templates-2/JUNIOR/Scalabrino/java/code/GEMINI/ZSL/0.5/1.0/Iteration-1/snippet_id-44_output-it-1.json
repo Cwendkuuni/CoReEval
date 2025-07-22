@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "1. Structure: Logical intent (fast path, then search/cache). Fast path (`lists.contains(cls)`) tangled if `cls` is key (checks value, not key presence).\n2. Nesting: Good (max 3 levels), promoting readability.\n3. Goal: Javadoc clarifies overall purpose, but `lists.contains(cls)` makes the initial lookup's specific goal ambiguous.\n4. Length: Concise for the implemented logic.\n5. Inline Actions: Mostly one clear action per line.\n6. Flow: Disorganized by the confusing `lists.contains(cls)` for a key-based lookup; the subsequent search logic flows naturally.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code is moderately readable. Kernel names are descriptive, but the naming of the global functions could be improved for better clarity (e.g., KernelComputeStatusVisibleUnitsRBM could be renamed to KernelComputeHiddenVisibleUnitsRBM). The code is organized into kernels and global functions, but the global functions could be encapsulated within the RBM class for better modularity. Formatting is consistent, but the use of preprocessor directives (#ifdef) for different configurations makes the code less readable. Memory access patterns are not explicitly clear, as the code does not show how data is transferred between host and device. Thread/block indexing is used, but the code could benefit from more comments explaining the purpose of the indexing. Complexity is moderate, but the presence of preprocessor directives and the lack of comments make it harder to understand the flow of the code. Synchronization is handled appropriately, but the lack of comments makes it less clear when and where synchronization occurs.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

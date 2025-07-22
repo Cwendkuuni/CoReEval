@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Method name `isUnequivocallyNonDirty` is descriptive. Structure with early returns is clear. Indentation is standard. A comment aids one check. However, readability is reduced by long chained framework calls (e.g., `persistenceContext.getSession()...`) and reliance on Hibernate-specifics like `$$_hibernate_hasDirtyAttributes()`, whose exact semantics aren't universally clear from name alone, potentially affecting logic interpretation. Code is moderately complex due to multiple distinct checks.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

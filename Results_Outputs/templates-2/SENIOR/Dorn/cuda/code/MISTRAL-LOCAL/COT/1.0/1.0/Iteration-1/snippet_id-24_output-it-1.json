@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Kernel Structure: The kernel is organized logically, with distinct sections for initialization, computation, and counter increment. However, the purpose of several variables (e.g., a, b, c, d, etc.) is ambiguous without knowing the context of the MD4 algorithm, which lowers readability. 2. Nesting: The kernel uses nested loops and if-statements, but the number of levels is not overly deep, which is reasonable for GPUs. 3. Understandable Goal: The kernel's overall purpose is clear (searching for hashes in a password space defined by start positions), but the specific role of certain variables within this context remains unclear. 4. Code Length: The code is relatively concise, given the complexity of the task. However, the presence of several shared variables and nested constructs complicates the reading experience. 5. Inline Actions: Each line typically contains a single action or operation, which is a good practice for readability. 6. Reading Flow: The thread and block indexing is handled in a consistent way, making the logical flow relatively natural.",
+  "groundtruth_score": 2.4959015846,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

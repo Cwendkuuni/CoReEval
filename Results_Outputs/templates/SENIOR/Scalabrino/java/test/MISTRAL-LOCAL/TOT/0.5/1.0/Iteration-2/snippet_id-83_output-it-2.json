@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code is generally readable, with proper use of comments and variable naming. However, there are several issues that reduce its readability. Unused assignments and declarations are present, which can confuse readers. The use of concatenation and function chaining for string manipulation could be replaced with more readable methods like StringBuilder or String.join(). The use of raw SQL-like queries in JPQL may be less clear to some developers. The use of hardcoded values in queries and the use of abs(x*-1) instead of -x can also make the code less readable. Lastly, the use of multiple ways to achieve the same result (e.g., concat(), concat(..., h.name.first,...), h.name.first||' '||h.name.initial||' '||h.name.last) can make the code more difficult to understand.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

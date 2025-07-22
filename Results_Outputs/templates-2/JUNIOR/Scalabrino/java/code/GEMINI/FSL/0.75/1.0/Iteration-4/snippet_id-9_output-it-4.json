@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Logical structure: gets listeners, iterates backwards (commented), checks type, lazily creates event (commented), notifies. Nesting: shallow (for > if > if, max 2 levels of conditional nesting within loop). Understandable Goal: very clear from Javadoc & method name. Code Length: concise. Inline Actions: mostly one; `if (e==null) e=...` is a compact conditional assignment, a common idiom. Reading Flow: natural, comments clarify specific patterns (reverse loop, lazy init).",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

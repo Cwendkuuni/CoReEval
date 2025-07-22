@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Structure: `_bytes` logic tangled; fields form a very long `&&` chain.\n2. Nesting: `_bytes` deeply nested (4 levels); field checks use `(A || B)`.\n3. Goal: Clear (equals method).\n4. Length: Extremely verbose; `_bytes` and field null/equality checks could use `Arrays/Objects.equals`.\n5. Inline Actions: One field-check/line (good); `_bytes` guards are dense.\n6. Flow: Poor due to `_bytes` nesting and the main return's extreme length/repetition.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

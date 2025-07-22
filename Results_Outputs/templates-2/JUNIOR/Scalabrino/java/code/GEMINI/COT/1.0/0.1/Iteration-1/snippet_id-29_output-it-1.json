@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical grouping of checks (non-entity types returning false, invalid types throwing exceptions, valid types returning true). 2. Nesting: Flat; only one shallow nested `if` for a specific logging side-effect, which does not obscure the main logic. 3. Understandable Goal: Clear; the method name `isEntityClassType` and associated comments effectively convey its purpose of validating if a class is a processable entity. 4. Code Length: Concise; the method handles multiple conditions and outcomes efficiently without unnecessary lines or verbosity. 5. Inline Actions: Good; primarily one distinct action per line. The compound boolean condition in the first `if` is standard and well-formatted for readability. 6. Reading Flow: Natural; logic progresses top-down. The initial multi-part `if` condition, while covering several cases, is common for enum checks and overall flow remains clear.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

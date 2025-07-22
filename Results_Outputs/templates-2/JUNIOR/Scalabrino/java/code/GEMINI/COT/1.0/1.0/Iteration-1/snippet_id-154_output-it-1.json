@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Struct: Logical event handling (\"incoming\"/\"outgoing\") via `invokeLater`, a common Swing pattern. 2. Nesting: Moderate (3 levels: method->runnable->if->if), generally manageable. 3. Goal: Clear due to an excellent comment explaining transition redirection; variable names assist. 4. Length: Fairly concise; minor repetition in `trCollection` access could be refactored. 5. Inline: Mostly 1 action/condition per line; some acceptable chained calls. 6. Flow: Severely hampered by `eName == \"string\"` bug (should be `.equals()`), making logic unreliable despite a TODO; this overshadows other flow aspects.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Good naming, structure, indentation, and comments (Javadoc + inline explanation of locking/atomics). However, the core logic uses complex, non-standard `for` loops with `compareAndSet` for lock-free updates. This pattern significantly reduces readability for developers unfamiliar with it, despite the attempt at explanation in comments. The locking strategy itself (read lock during atomic writes) adds another layer of complexity.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good naming (e.g., 'optional' prefixes) and correct indentation. A helpful comment explains 'non-encapsulated composite identifier'. However, readability is still hampered by a deeply nested 'if' containing an extremely long, complex conditional expression with multiple chained method calls (e.g., `entityPersister.getEntityMetamodel()...`). This 'train wreck' pattern makes the condition itself hard to parse quickly, despite the contextual comment. Extracting the condition would significantly improve clarity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

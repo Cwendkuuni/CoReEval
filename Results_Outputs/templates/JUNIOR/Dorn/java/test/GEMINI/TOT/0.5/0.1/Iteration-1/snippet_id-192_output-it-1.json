@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code's structure is highly confusing and potentially flawed. It begins with `fail(\"timeout\"); }`, implying immediate test termination and an abrupt block end, which could render the subsequent `try-catch` polling logic unreachable (dead code). This structural issue, combined with a critical flaw\u2014an empty catch block that silently ignores exceptions\u2014severely impacts readability. Deep indentation and a complete lack of comments further obscure intent and hinder maintainability.",
+  "groundtruth_score": 3.7096774578,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

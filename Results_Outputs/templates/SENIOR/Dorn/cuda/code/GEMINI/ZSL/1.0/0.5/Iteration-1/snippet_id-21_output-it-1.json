@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code implements a common but dated warp-level reduction. Readability is severely hampered by poor formatting (cramped one-liners), a complete lack of comments explaining the synchronization logic (e.g., the use of `volatile`), and the use of a non-standard, cryptic macro `EMUSYNC`. While the reduction pattern is recognizable to experts, it is obscure to others and less clear than a modern `for`-loop-based approach with `__syncwarp()`.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

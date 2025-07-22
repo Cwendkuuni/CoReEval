@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code has significant readability issues, primarily due to a very dense expression for `rowItem` retrieval involving chained calls and casting. This makes the inner loop hard to parse. Nested loops and stateful boolean flags (`updatingSelection`, `updatingSelectionViaTreeSelection`) add complexity, and their purpose is not clarified by comments. While naming is mostly clear and indentation is good, these are overshadowed by the complex expression and lack of explanations. Commented-out code adds minor clutter.",
+  "groundtruth_score": 3.1111111111,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

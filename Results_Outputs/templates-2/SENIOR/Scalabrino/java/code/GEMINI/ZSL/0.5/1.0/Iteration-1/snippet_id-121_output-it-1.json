@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Understandable goal (clear Javadoc/name), flat nesting, and mostly single inline actions are good. However, code structure is tangled: two near-identical loops (for 'getOwner()' then 'this') are coupled by a shared 'iconX' variable. This makes the code unnecessarily long and the reading flow disorganized, requiring careful comparison of the repeated blocks. Refactoring is needed.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. Test execution is clearly encapsulated in a new thread with a `finally` block for cleanup. Not tangled.\n2. Nesting: Moderate. Four levels of nesting (method -> anonymous class -> run -> try). Not flat, but acceptable and common for this threading pattern.\n3. Understandable Goal: Clear. Method and parameter names (`runTest`, `Test`, `TestResult`) combined with threading explicitly state the purpose of asynchronous test execution.\n4. Code Length: Concise. The code is short and directly implements its functionality without unnecessary verbosity.\n5. Inline Actions: Mostly one action per line. The anonymous class definition, while multi-line, represents a single instantiation action.\n6. Reading Flow: Natural. The logic follows a standard, understandable sequence for launching a task in a new thread and ensuring cleanup.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

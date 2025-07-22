@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The provided code demonstrates a moderate level of readability.  1. Kernel Structure: The code organizes GPU kernels logically into separate functions (ComputeStatusUnits, KernelComputeStatusHiddenUnitsRBM, KernelComputeStatusVisibleUnitsRBM) which helps maintain a clear separation of concerns. 2. Nesting: The code uses a single level of if-else statements for determining which kernel to call, which keeps the nesting level low. 3. Understandable Goal: The purpose of each kernel is generally clear, although the specifics of the RBM model may require some familiarity with the subject matter. 4. Code Length: The code is concise and avoids unnecessary verbosity. 5. Inline Actions: There is a reasonable balance of single GPU actions per line, with some lines containing multiple actions for brevity. 6. Reading Flow: The thread/block indexing is straightforward and helps maintain a natural flow of logic.  However, the code could be improved by: - Using more descriptive variable names to improve readability and reduce cognitive load. - Considering adding comments to explain the purpose of each kernel and the role of each variable, particularly those with complex names or multiple uses. - Reducing the number of nested if-else statements to further improve readability.",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

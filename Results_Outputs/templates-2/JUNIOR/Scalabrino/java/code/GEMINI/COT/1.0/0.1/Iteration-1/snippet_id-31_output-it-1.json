@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; gets data (name, condition, aliases), processes it with fallbacks/defaults, then applies the filter. Not tangled.\n2. Nesting: Flat; maximum nesting depth is 1 (inside `if` blocks and the `while` loop). Sequential `if` statements avoid deep nesting.\n3. Understandable Goal: Clear; the method name `parseFilter` and its operations (getting attributes, handling conditions, processing aliases, adding filter) clearly indicate its purpose.\n4. Code Length: Concise; at ~20 lines of active code, it handles several related steps appropriately for its scope without being unnecessarily long.\n5. Inline Actions: Mostly one action per line. The ternary operator for `autoAliasInjection` is a bit dense but a common and acceptable idiom.\n6. Reading Flow: Natural; logic proceeds top-down from data retrieval and validation to the final filter application, making it easy to follow.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical flow. `tableTypes` initialization (constructor set, then cleared, then conditional re-adds) is tangled. \n2. Nesting: Flat; sequential `if` statements, not deeply nested. Good.\n3. Goal: Clear (configures schema loading). However, the `tableTypes` specific setup logic is convoluted, reducing clarity.\n4. Length: Okay. Repetitive conditions (`..._DONT_LOAD != _schemaDetails[i].get...`) and verbose `if/else` for boolean assignment could be more concise.\n5. Inline Actions: Good; mostly one main action per line. Standard object instantiation with method calls.\n6. Flow: Natural overall sequence. The convoluted `tableTypes` logic and repeated conditions slightly hinder smooth reading. The initial `{ continue; }` implies a preceding guard clause.",
+  "groundtruth_score": 2.7909605503,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

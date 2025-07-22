@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Naming like `smem`, `tid` is clear CUDA convention; `EMUSYNC` is slightly opaque. The structure implements a standard reduction, but incomplete (unmatched braces) and poorly organized with multiple complex operations on single lines. Formatting suffers from inconsistent initial indentation and severely from these dense single-liners, though constants are aligned. No comments are present, detrimental for optimized code or custom macros like `EMUSYNC`. The logic is a common pattern, but its dense presentation increases cognitive load.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

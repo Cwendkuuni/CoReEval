@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical `if-else` branching based on `optionalEntityName` and subsequent conditions; not tangled.\n2. Nesting: Flat, with a maximum of 3 nested blocks, which is good and easy to follow.\n3. Understandable Goal: The method name `interpretEntityKey` clearly states the high-level purpose. However, specific conditions (e.g., `isVirtual()`, `isEmbedded()`) are domain-heavy (Hibernate internals), reducing immediate clarity of detailed logic without that context.\n4. Code Length: Concise. The method effectively handles multiple conditional paths within a reasonable number of lines.\n5. Inline Actions: Mostly one action per line. The long boolean condition in the `if` statement and the `identifierState` assignment are dense, involving multiple chained calls on single lines.\n6. Reading Flow: Generally natural, following the `if-else` decision tree. The long, complex conditional statement slightly hinders smooth reading, but the overall logical progression is clear.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

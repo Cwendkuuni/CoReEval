@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Goal is clear (equalsFoo). Structure: `_bytes` part is logical; main `return` is a single, tangled, massive block. Nesting: `_bytes` check is deeply nested (4 levels). Length: Unnecessarily long due to repetitive field checks in the `return` statement. Inline Actions: `if(...) return;` used; `return` lines are dense. Reading Flow: Disorganized by the massive `return` statement, mixed comparison strategies, and commented code, making it hard to verify.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

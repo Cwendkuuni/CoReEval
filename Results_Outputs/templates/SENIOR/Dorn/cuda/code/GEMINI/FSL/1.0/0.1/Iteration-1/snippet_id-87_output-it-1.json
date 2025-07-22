@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Critically low readability. Undefined macros (NEURON, etc.) obscure essential thread indexing and data mapping. This, with no comments for non-trivial shared memory logic, makes it very hard to understand. The kernel also doesn't write to its output parameter 'localGradient' in this snippet, and many other parameters are unused. Kernel name is good. 'KERNEL' macro is non-standard.",
+  "groundtruth_score": 2.8010752201,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

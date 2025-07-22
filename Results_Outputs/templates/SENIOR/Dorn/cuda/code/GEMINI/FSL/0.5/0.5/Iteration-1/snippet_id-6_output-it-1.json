@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Kernel name `RobustLearning` is clear and formatting is consistent. However, the snippet is critically incomplete, missing thread/block indexing, core logic, and comments. The shared memory initialization (e.g., `rms = *rmsF;`) is highly problematic if done by all threads, indicating a potential race condition or misunderstanding of efficient shared memory usage, and lacks necessary synchronization. Long parameter list.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

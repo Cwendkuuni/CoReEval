@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "The method has poor readability due to: 1) Extremely long return statement with 20+ conditions chained together, violating the one-action-per-line principle; 2) Inconsistent structure with special case for _bytes but inline checks for others; 3) Unclear purpose without documentation; 4) Repetitive patterns that could be extracted; 5) Commented code left in production code. The initial bytes comparison has reasonable nesting, but the massive boolean expression is difficult to parse visually.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

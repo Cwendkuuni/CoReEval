@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Code Structure: Logical; main `try-finally` for loop and cache invalidation, inner `try-finally` for individual item execution and process registration. (Good)\n2. Nesting: Moderate; reaches 3 levels (e.g., `try > for > try` or `try > finally > if`), which slightly increases cognitive load for tracing. (Okay)\n3. Understandable Goal: Clear; method name `executeActions` and Javadoc are explicit, and the core loop `for (E e : list) { e.execute(); }` directly reflects this purpose. (Excellent)\n4. Code Length: Concise; appropriately handles iteration, execution, error handling via `finally`, process registration, and cache invalidation without unnecessary verbosity. (Good)\n5. Inline Actions: Good; generally one main action per line (e.g., `e.execute()`, `processes.register(...)`). Method calls as arguments are standard and clear. (Good)\n6. Reading Flow: Mostly top-down; however, the nested `finally` clauses and the conditional logic within the outer `finally` (for cache invalidation, with its explanatory comment) require careful attention to fully grasp all execution paths and guarantees. (Okay)",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Awful. Code is inside a `case` block, not a test method. Arrange-Act-Assert is non-existent, with actions and assertions mixed. The custom wait loop with `Thread.sleep` and a hidden exception is a major anti-pattern.\n2. Test Names: Not provided, but the `case 3:` implies a generic, non-descriptive name for a larger, procedural test.\n3. Assertions: Unclear. They are mixed with actions. `assertEquals` uses a variable, obscuring the expected value.\n4. Test Code Size: Needlessly verbose due to the custom wait loop.\n5. Test Purpose Clarity: Very low. As part of a `switch` statement, the specific goal of this test case is lost.\n6. Fixture Simplicity: Implied complexity. The code relies on `RuntimeVariables` and a stateful, procedural flow between cases.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

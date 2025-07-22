@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is severely hampered by an unconventional `while/switch` state machine using a 'label' variable, mimicking GOTO-like statements, which is highly confusing for test code. Magic strings (e.g., \"_15_rowIds\", \"link=Control Panel\") and numbers (e.g., \"30000\") are abundant, reducing clarity. The custom polling loop with `Thread.sleep` and an empty `catch (Exception e)` block are poor practices. Absence of comments for this complex logic further reduces overall understanding.",
+  "groundtruth_score": 2.8064515591,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

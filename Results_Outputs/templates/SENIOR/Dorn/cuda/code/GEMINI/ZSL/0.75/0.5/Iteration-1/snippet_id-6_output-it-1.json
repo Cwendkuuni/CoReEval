@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Incomplete snippet. Issues: non-standard `KERNEL` macro; critical race condition in shared memory init (all threads write to `rms`/`bRMS` concurrently); no comments; no thread/block indexing visible. Some var names (`r`, `rmsF` suffix) unclear. Long param list. These severely impact understanding correct CUDA execution & intent.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

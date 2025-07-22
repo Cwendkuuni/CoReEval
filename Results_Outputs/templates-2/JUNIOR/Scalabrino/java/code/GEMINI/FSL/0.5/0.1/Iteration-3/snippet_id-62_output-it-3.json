@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Logical structure (try-finally) and flat nesting. Goal is very clear (Javadoc, naming). Code is concise. The `for` loops updating min/max time, however, pack complex CAS logic into single, dense lines (multiple inline actions). This significantly hinders immediate reading flow for those unfamiliar with this atomic update pattern, despite other updates being clear.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

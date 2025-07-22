@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code demonstrates good CUDA practices like shared memory usage (`iw`) with coalesced access and a grid-stride loop for global memory. `__syncthreads()` is appropriately used. However, readability is severely impacted by a complete lack of comments, making complex indexing (e.g., for `weights`, `nSelAct`) and the overall purpose hard to grasp. Some variable names (`iw`, `i_w`, `M`) are terse. The logic in the `threadIdx.x == 0` block is dense.",
+  "groundtruth_score": 3.4126985073,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

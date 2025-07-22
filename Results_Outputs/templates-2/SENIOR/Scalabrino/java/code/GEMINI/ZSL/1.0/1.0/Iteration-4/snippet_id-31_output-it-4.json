@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical: obtains name, then condition (tries element text, then attribute, then model default), parses aliases, and adds filter. Nesting is flat with sequential `if`s and a single-level `while` loop, aiding clarity. The goal of parsing filter data is clearly understandable from the method name and operations. Code length is slightly verbose due to multiple explicit `if` checks for `condition`. Inline actions are mostly one per line; the ternary for `autoAliasInjection` is a concise single assignment. Reading flow is natural and top-down. The prominent TODO comment, while large, flags an external design issue rather than an internal logic complexity of this method itself.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

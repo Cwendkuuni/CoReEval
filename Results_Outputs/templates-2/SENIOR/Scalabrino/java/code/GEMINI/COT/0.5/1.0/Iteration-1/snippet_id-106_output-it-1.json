@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical: initializes optimistic locking state, then determines appropriate SQL delete strings, finally executes deletion in a loop. 2. Nesting: Flat; maximum nesting depth is 2 (an if within an if), which is easily manageable. 3. Goal: Clear; method name 'delete' and Javadoc explicitly state the purpose. Parameters like 'session' and 'id' indicate ORM entity deletion. 4. Length: Concise; appropriate for the complexity of deleting an entity with considerations for implied optimistic locking. 5. Inline Actions: Good; mostly one distinct action or assignment per line. Complex boolean logic is assigned to a well-named variable. 6. Flow: Natural; reads top-to-bottom with clear conditional branches. Descriptive variable names and comments aid understanding of specific logic (e.g., implied optimistic locking).",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

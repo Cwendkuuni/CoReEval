@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Kernel definition via macro (`CREATE_SHA1_GEN_KERNEL`) obscures its signature, significantly hindering readability. Complete absence of GPU-specific comments makes understanding memory access patterns (e.g., in `LoadMD5Registers...`, `OutputArray32`, or `charset` usage) and threading logic difficult. Numerous individual `b0-b15` variables reduce clarity; an array would be better. Opaque helper functions hide critical SHA1 logic. Standard thread indexing is a positive.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

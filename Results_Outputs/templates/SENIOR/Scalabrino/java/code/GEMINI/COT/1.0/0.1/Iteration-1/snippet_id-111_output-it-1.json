@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming (e.g., `isUnequivocallyNonDirty`) is largely clear. However, the first `if`'s return `((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes()` seems to indicate 'has dirty attributes'. If so, returning its direct result contradicts the method's 'NonDirty' intent, impacting clarity unless the Hibernate method has unusual semantics. Step 2: Structure uses sequential `if`s with early returns, offering a clear logical flow. Step 3: Indentation is consistent; formatting is good, though long chained calls reduce scannability. Step 4: One useful comment is present; more could clarify each check's purpose. Step 5: Method length is fine. Complexity is moderate due to deep Hibernate calls requiring specific knowledge. The `@SuppressWarnings` is noted.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

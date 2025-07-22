@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code exhibits very low readability due to excessive method chaining (Law of Demeter violations) exposing Hibernate internals, e.g., `getTransactionCoordinator().getJdbcCoordinator()`. Repeated casts to `SessionImplementor` and lack of comments obscure intent. An empty `catch (Exception ignored)` block is a critical flaw, hiding potential errors. Hardcoded DDL statements reduce maintainability. Indentation is good, but overall clarity is severely hampered.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is mostly good (descriptive kernel name `et_line_integral_attenuated_gpu_kernel`, `_d` suffix for device variables like `d_activity`), but `G1`/`B1` for kernel dimensions and `img->dim` indices (in commented code) are opaque without context. Step 2: Structure is minimal due to brevity; the sequence of kernel launch and synchronization is logical for CUDA. The closing brace suggests it's the end of a block. Step 3: Indentation is consistent for the provided lines and follows common C++/CUDA style. Step 4: A useful comment explains the purpose of the (commented-out) `attenuationIntegralPlaneArray_d`. Commented-out code can be clutter but here provides minor context. Step 5: The snippet itself has low complexity, consisting of standard CUDA calls. The true complexity is hidden within the kernel. Overall readability is fair for the visible lines but significantly hampered by the lack of surrounding code and context for some identifiers.",
+  "groundtruth_score": 2.7572255135,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

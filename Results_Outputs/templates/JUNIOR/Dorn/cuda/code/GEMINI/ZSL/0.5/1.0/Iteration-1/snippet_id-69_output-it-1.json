@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code relies heavily on macros (MD4HH, MAKE_MFN_NTLM_KERNEL1_8LENGTH) and token pasting (##pass_len), obscuring logic flow. Naming is mixed: cryptic (b0-b14, MD4HH) and verbose (deviceGlobal...). Absence of comments for complex crypto operations and numerous parameters severely hinders understanding. Formatting is consistent. Memory space hints (shared, global) exist, but access patterns are unclear. Threading/sync details are missing.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

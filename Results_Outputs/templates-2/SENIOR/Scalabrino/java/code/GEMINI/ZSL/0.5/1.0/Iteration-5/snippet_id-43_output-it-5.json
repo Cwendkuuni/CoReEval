@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure: Outer `if-else` is logical, but internal repetition of `instanceof` checks and handler calls for module/notation listeners makes it tangled. Nesting: Reaches 3 levels (e.g., else -> if type range -> if instanceof), moderately deep, impacting flatness. Understandable Goal: Event dispatching goal is clear, but specific conditions for `ANY_EVENT` vs. ranged events require careful parsing. Code Length: Unnecessarily long due to the aforementioned repetition. Inline Actions: Good, one action per line. Reading Flow: Disorganized by the repeated checks for module/notation listeners, making it harder to follow the precise dispatch logic.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

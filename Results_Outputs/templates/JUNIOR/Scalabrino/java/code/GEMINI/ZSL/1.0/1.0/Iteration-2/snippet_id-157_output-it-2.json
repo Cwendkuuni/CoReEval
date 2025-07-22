@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Naming is fair: `target`/`kind` generic; method chains verbose (`Model.getFacade`); constants (`...COMMAND`) long but descriptive. Structure is poor: deep if-else nesting (3+ levels) harms readability; if-else if or switch preferred. Indentation is inconsistent and incorrect in nested blocks (e.g., extra tab before `.getComposite()`, final `setSelected` formatting), hindering comprehension. No comments. Complexity is moderate (CC=5) with repetitive `Model.getAggregationKind()` calls adding clutter. Overall clarity is low due to structural/formatting flaws.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

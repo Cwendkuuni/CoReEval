@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code benefits from good indentation and generally descriptive variable names like `currThreadException`. However, readability is significantly impacted by a complete lack of comments, making it harder to grasp the purpose of flags (e.g., `fLookForStuckThread`, `fTimeout`) and the rationale behind creating a `MultipleFailureException`. The structure, while functional, includes a subtle side effect (`thread.interrupt()`) within a conditional block, and the overall logic has moderate complexity due to multiple conditions and exception wrapping. Clarity suffers notably due to these missing explanations.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

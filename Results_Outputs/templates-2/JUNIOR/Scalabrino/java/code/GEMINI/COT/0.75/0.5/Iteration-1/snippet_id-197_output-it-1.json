@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical. Processes bidirectional references first, then iterates through other fetches (EntityFetch, CompositeFetch) with distinct handling. Not tangled.\n2. Nesting: Max 3 levels (loop -> if -> if). This is acceptable and well-structured for the conditional logic, not deeply nested.\n3. Understandable Goal: Method name `resolveEntityKey` and parameters (ResultSet, context, FetchSource, initializers) clearly indicate its purpose: resolving entity identifiers, likely in an ORM context, with recursive calls for hierarchical data.\n4. Code Length: Approximately 25 lines. Concise for a method handling multiple cases and recursion. Not unnecessarily long.\n5. Inline Actions: Mostly one main action per line. Method calls with multiple arguments are clearly formatted, enhancing readability.\n6. Reading Flow: Natural. The logic flows from general to specific cases (bidirectional, then typed fetches), with recursive calls for sub-components and hydration steps. Easy to follow the processing sequence.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

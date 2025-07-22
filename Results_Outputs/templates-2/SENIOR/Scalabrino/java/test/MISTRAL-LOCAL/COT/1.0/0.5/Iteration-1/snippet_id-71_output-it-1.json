@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Test structure follows the Arrange-Act-Assert pattern (Arrange: setup session, data, and queries; Act: execute queries and save/delete entities; Assert: assert the size and content of the result list). Test names are descriptive and standardized ('testEscapedJDBC'). Assertions are clear and readable, but could be more concise (e.g., 'assert list.size() == 1' instead of 'assertEquals(1, list.size())'). Test code size is compact, but verbose due to the conditional query creation. Test purpose clarity is clear, as the test checks if the correct A entity is retrieved after deleting all A entities and saving a new one. Fixture simplicity is average, as the setup code is necessary due to the database dialect-specific SQL queries.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

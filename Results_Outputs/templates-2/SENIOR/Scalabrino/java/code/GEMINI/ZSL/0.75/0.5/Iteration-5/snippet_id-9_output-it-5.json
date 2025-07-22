@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical, iterating listeners to fire an event. Goal is very clear from Javadoc and method name. Code is concise. Inline actions are well-managed (mostly one per line). Nesting is moderate (3 levels: for->if->if), slightly impacting ideal flatness. Reading flow is mostly natural; the `EventListenerList` iteration (i-=2, type/listener pairs) is standard for its context but less universally intuitive, and the unusual line break in the `e = new TreeModelEvent(...)` assignment are minor points.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

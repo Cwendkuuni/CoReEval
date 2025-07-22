@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Extremely low readability. Primary issue is a massive, unmaintainable return statement creating high cognitive load and difficulty in verification. Code exhibits high risk of NullPointerExceptions due to unsafe access (e.g., `key.equals`, `_foo.getKey`). Naming is inconsistent (`_var` vs. `var`) and includes confusing names (`_null`, `_zero`). Verbose null-safe patterns used over `Objects.equals`. Minor indentation flaws and unhelpful commented-out code.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

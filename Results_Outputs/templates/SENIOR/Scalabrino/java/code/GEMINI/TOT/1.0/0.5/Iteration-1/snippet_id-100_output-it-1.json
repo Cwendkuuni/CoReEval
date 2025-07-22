@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Readability is extremely low. Key detractors: 1) Excessive method chaining (e.g., `...getTransactionCoordinator()...`) severely violates Law of Demeter, obscuring logic. 2) Reliance on internal ORM APIs (`SessionImplementor`) makes code brittle and hard to understand. 3) `catch (Exception ignored)` is a critical error handling flaw. Minor: 'st' naming. Positives: adequate indentation, clear DDL statements. Overall, very difficult to maintain.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

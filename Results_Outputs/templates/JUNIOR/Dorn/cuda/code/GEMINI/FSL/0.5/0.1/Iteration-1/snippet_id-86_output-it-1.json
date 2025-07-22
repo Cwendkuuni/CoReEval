@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Host/kernel names (`KernelActivationMatrix`/`ActivationMatrix`) and vars like `d_A` are clear. Good comments explain `__syncthreads` and global write. Standard thread/block indexing. Consistent formatting. Explicit 16-iteration loop unrolling is verbose, hurting conciseness. Global memory write `C[c+hC*tx+ty]` implies column-major access; moderately complex to parse for layout/coalescing. `pow(x,2)` less direct than `x*x`. Overall readable but verbosity/indexing lower it.",
+  "groundtruth_score": 3.0051813126,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure: logical (try-catch); Nesting: flat; Length: concise. Understandable Goal: Moderate. The `if` check's purpose (consistency) is clouded by the ambiguous `getSqlTypeCode()` call \u2013 is it a poorly named getter for a stored value, or unintended recursion? This ambiguity is a key readability flaw. Inline Actions: Dense lines like `type.sqlTypes(mapping)[getTypeIndex()]` and the `if` condition's double `getSqlTypeCode()` call reduce clarity. Reading Flow: Disrupted by the ambiguous `getSqlTypeCode()` call, forcing the reader to pause and resolve its meaning.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Kernel generation via macro (`CREATE_SHA1_GEN_KERNEL`) significantly hinders direct readability and debugging. The use of 16 individual `uint32_t` variables (b0-b15) instead of an array makes parameter lists excessively long and the code harder to follow. Crucially, there are no GPU-specific comments explaining memory access strategies (e.g., shared memory usage, strided global writes), thread indexing choices, or the purpose of magic numbers/device constants.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

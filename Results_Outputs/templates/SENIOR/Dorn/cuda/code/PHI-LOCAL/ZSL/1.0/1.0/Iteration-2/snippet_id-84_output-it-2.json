@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code has some clarity in naming `SHA1_Candidate_Device_Chain_Length`, `SHA1_Candidate_Device_Charset_Length`, and `SHA1_Candidate_Device_Table_Index` as they relate to the hashing algorithm's specifics. However, thread/block indexing varies between 0-255, which is not typical and may lead to confusion. Formatting is fairly consistent but lacks consistency with respect to formatting large blocks of repeated statements. GPU-specific comments are somewhat present; however, more could be done to clarify the purpose behind each step, indicating a reason for each kernel to be created or the effect on the GPU state. Memory access patterns are relatively well handled with global and block indices, but a more detailed commentary could enhance readability. The synchronization clarity is acceptable, though explicit comments on when and how data synchronization occurs would improve understanding.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

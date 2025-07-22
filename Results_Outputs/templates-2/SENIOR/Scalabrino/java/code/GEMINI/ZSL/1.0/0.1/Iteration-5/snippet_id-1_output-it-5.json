@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical; creates a thread for test execution, then calls `runFinished` in a `finally` block. 2. Nesting: Moderate (4 levels: method, anonymous class, run(), try). Not flat, slightly hinders quick scanning. 3. Goal: Clear; `runTest` asynchronously runs a `test` and ensures `runFinished` is called. 4. Length: Concise for threading with a `finally` block. 5. Inline Actions: Good; mostly one distinct action per line. 6. Flow: Natural for an async task with cleanup, though the anonymous class adds a slight indirection.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

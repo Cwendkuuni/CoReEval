@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical dispatch, tangled by repeated listener checks in `ANY_EVENT` vs specific type branches.\n2. Nesting: Max depth 3; `else` block's sequential `if { if {} }` pattern is dense.\n3. Understandable Goal: Clear: dispatches events by event/listener types.\n4. Code Length: Moderate; repetition increases length.\n5. Inline Actions: Good; one action/line, standard casts.\n6. Reading Flow: Disorganized; `ANY_EVENT` vs specific type logic repeats checks, hindering flow.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

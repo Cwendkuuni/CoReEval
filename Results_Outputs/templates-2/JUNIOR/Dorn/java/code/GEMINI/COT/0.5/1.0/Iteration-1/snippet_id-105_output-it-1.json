@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical for a polling mechanism (try-check-break, catch, sleep).\n2. Nesting: Flat; the `if` is nested one level inside the `try`, resulting in a maximum of 2 levels.\n3. Understandable Goal: The primary goal to wait for element visibility and then break is clear. However, the empty `catch (Exception e)` block obscures the specific error handling strategy, slightly reducing full clarity of behavior under all error conditions.\n4. Code Length: Concise; the code is short and directly addresses the polling task.\n5. Inline Actions: Adheres to one distinct action or statement per line.\n6. Reading Flow: Natural and sequential for a typical wait/polling loop.\nOverall, the code is quite readable due to its simplicity. The empty catch block is the main factor preventing a higher score, as it hides information about how different errors are handled, requiring the reader to infer or assume.",
+  "groundtruth_score": 3.632478714,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical (initializations, then registry retrieval, then registrations) not tangled. 2. Nesting: Flat (constructor body, no further blocks) not deeply nested. 3. Understandable Goal: Clear (setting up collection event listeners, evident from names like `CollectionListeners`, `EventListenerRegistry`) not ambiguous. 4. Code Length: Concise (explicit listener setup, not unnecessarily long for the number of items). 5. Inline Actions: Mostly one action per line; registry retrieval `((SessionFactoryImplementor)sf).getServiceRegistry().getService(...)` is dense with a cast and chained calls, but a common idiom, not multiple unrelated actions. 6. Reading Flow: Natural (sequential, grouped registrations) not disorganized. Overall highly readable.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Clear goal (equals method). Structure is tangled by a monolithic, excessively long `return` statement comparing many fields, making it hard to parse. `_bytes` check is deeply nested (5 levels). Code length is extreme. Some inline actions (`if...return;`). Reading flow is poor due to length, complex boolean logic, and repetitive, potentially error-prone `(a==b || a.equals(b))` comparisons. Commented code adds clutter.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

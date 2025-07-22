@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code structure is mostly logical, but 'doWork' introduces additional complexity. Deep nesting ( \u591a levels in 'Work' interface implementation) and large nesting diameter make it difficult to understand. Understandable goal might not be clear at first glance due to excessive nested calls and methods. Code length is unnecessarily long due to excessive nesting. One action per line, 'doWork', starts multiple methods in a row. Reading flow is disrupted due to constant casting and accessing class properties 'getTransactionCoordinator().getJdbcCoordinator()'. This disrupts readability, significantly detracting from its clarity.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

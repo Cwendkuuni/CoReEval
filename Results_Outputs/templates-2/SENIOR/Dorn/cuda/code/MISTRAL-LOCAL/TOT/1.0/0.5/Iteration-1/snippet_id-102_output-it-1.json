@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "The code follows a clear structure for network operations, with separate functions for accepting connections and receiving data. However, it violates CUDA-specific criteria such as kernel structure (network functions are not GPU kernels), nesting (deeply nested in accept() function), and inline actions (multiple actions per line in accept() function). The reading flow is disorganized due to the mixed use of C and CUDA functions.",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Structure is logical: gets listeners, iterates (reversed), checks type, lazily creates event, then notifies. Nesting is flat with one loop and two inner 'if' statements (max depth 2). Goal is very clear from the method name 'fireTreeStructureChanged' and comprehensive Javadoc. Code length is concise, achieving its purpose without verbosity. Inline actions are mostly one per line; the listener notification line '((TreeModelListener) listeners[i + 1]).treeStructureChanged(e)' is slightly dense with casting and a method call, but is a common idiom. Reading flow is natural, aided by comments explaining the reverse loop (standard for listener lists) and lazy event instantiation.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code structure is partially logical with a try-catch, but the core `if` logic is tangled by a recursive call to `getSqlTypeCode()`. Nesting is flat and code length is concise, which are positives. However, this recursion makes the method's goal highly ambiguous and severely disrupts the reading flow, as it appears to compare the method's result with itself. Inline actions are mostly fine, but the `if` condition's content is the main issue.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

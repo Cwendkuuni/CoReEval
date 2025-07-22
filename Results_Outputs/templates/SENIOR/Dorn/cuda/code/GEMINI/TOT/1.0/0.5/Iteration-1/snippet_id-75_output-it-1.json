@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code demonstrates a clear structure for NMF iterations, with logical separation of H and W updates. Naming like `DoIteration` and kernel names (e.g., `UpdateH_MD`) are descriptive. Standard NMF variables (`V,W,H`) are used. However, readability is impacted by terse names for dimensions (`n,m,r`) and the accumulator (`sum`), and by opaque CUDA launch parameters (`gh,bh`) not defined in this snippet. Assumes NMF/CUDA familiarity.",
+  "groundtruth_score": 3.3085713387,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

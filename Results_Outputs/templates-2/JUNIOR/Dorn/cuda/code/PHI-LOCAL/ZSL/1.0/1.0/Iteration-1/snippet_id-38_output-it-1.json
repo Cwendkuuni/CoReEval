@@ -1,0 +1,7 @@
+{
+  "score": 7,
+  "reasoning": "Kernel structure reflects logical GPU organization with clear separation of initialization and hashing loops. Nesting is flat, which is readable. The goal of creating a SHA1 chained hash sequence is clear. The kernel is not verbose, adhering to conciseness. Actions are mostly on one line, but SHA_TRANSFORM() could be a single line. Flow is natural except for the inclusion of 'clearB0toB15'. It is predominantly readable with minor issues in line splitting.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

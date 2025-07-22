@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Structure: Logical with a clear try-catch block. Nesting: Flat (max 2 levels), which is good. Goal: Understandable (retrieve and validate SQL type code). Length: Concise and appropriate for its function. Inline Actions: The line `type.sqlTypes(mapping)[getTypeIndex()]` combines multiple operations, and `getSqlTypeCode()` is called twice within the `if` statement, deviating from 'one action per line' and reducing clarity. Reading Flow: Mostly natural, but the aforementioned dense line and repeated getter call slightly hinder smooth parsing. The string concatenations for exception messages are also a bit verbose.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

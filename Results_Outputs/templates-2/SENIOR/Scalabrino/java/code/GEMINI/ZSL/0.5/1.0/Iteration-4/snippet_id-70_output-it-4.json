@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Structure: Logical, standard `equals` pattern (identity, type, fields). (Good)\nNesting: Flat, sequential `if`s. (Good)\nGoal: Clear, `equals` method. (Good)\nLength: Concise. (Good)\nInline Actions: Ternary lines like `(a!=null?!a.equals(b.a):b.a!=null)` combine multiple logical checks (nulls, equality) into one dense condition, not strictly one conceptual action per line. (Fair)\nReading Flow: Ternaries create dense conditions requiring careful parsing for their null-safe logic, less natural than `Objects.equals`. (Fair)",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

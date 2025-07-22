@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming clarity is poor; variables like `pce`, `eo`, `me` are too short and obscure their purpose. Step 2: Code structure is confusing. The logic `oldOwned.contains(eo)` (where `eo` is `pce.getNewValue()`) leading to a \"model removed\" log is counter-intuitive. The long chain of `if` statements for type checking is repetitive and poorly organized. Step 3: Indentation and formatting are consistent and good. Step 4: No comments are present to explain the complex logic or variable meanings. Step 5: Method length is moderate, but cyclomatic complexity is high due to numerous conditional branches, exacerbated by the repetitive type checks.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

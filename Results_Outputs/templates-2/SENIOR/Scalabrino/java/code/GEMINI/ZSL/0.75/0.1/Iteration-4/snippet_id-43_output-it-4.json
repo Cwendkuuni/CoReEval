@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code Structure: Tangled. Repetitive checks. Crucially, the `ANY_EVENT` block casts `event` based on `listener` type, not `event` type, which is structurally flawed and likely unsafe. Nesting: Moderate (3 levels); could be improved but not the primary issue. Understandable Goal: Highly ambiguous. The unsafe casting in the `ANY_EVENT` block makes the intended behavior very unclear and questionable. Code Length: Unnecessarily long due to significant code duplication for different listener types. Inline Actions: Good; one action per line, method calls well-formatted. Reading Flow: Disorganized. The flawed `ANY_EVENT` logic and repetition severely disrupt natural reading.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

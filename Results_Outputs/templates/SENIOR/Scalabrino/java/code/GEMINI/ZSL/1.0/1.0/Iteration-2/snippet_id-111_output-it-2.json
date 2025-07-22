@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code exhibits good structure with guard clauses and correct indentation. The method name `isUnequivocallyNonDirty` is descriptive. However, a significant clarity issue arises from the first conditional: `return ((SelfDirtinessTracker) entity).$$_hibernate_hasDirtyAttributes();`. If `$$_hibernate_hasDirtyAttributes()` means 'entity IS dirty', its direct return contradicts the method's purpose ('IS non-dirty'), suggesting a bug or highly misleading naming. This ambiguity severely impacts readability. Chained calls are somewhat long. The `@SuppressWarnings` annotation is unexplained in this context.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

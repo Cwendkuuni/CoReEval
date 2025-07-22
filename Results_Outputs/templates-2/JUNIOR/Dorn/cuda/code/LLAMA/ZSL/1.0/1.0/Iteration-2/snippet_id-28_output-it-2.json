@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code has logical organization with each kernel/device purpose clear, but some areas need improvement. Nesting is generally flat, except in calculations involving tmin and tmax. Kernels are mostly concise, but calculations like the one for maxSteps/interpolation are complex and could be broken down. Logic mostly flows naturally, except where calculations combine multiple actions in one line (e.g., largest_tmin). The GPU logic is somewhat disorganized, with calculations like the diagonal of a bounding box omitted but referenced by a MAX_STEPS macro.",
+  "groundtruth_score": 3.2824428082,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code suffers from extremely long method chains violating Law of Demeter (e.g., ...getJdbcCoordinator().getStatementPreparer().createStatement()), reliance on internal Hibernate APIs (SessionImplementor casting), and an ignored exception, severely impacting readability and maintainability. Indentation is good, but lack of comments for critical parts (e.g., why exception is ignored) and high cognitive complexity due to deep navigation make it hard to follow. Overall clarity is low despite a clear top-level method name.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

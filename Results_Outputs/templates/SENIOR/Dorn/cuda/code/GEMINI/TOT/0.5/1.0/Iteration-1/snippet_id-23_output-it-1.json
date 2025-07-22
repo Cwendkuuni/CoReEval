@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code exhibits good structure (setup, kernel, cleanup) & mostly clear naming (e.g., `_d`/`_h` suffix). `CUDA_SAFE_CALL` aids error handling visibility. Indentation is consistent. However, readability is impacted by the verbose, inlined matrix setup (`sourceRealToVoxel`) and single-line variable declarations combined with `cudaMalloc` calls. Terse names like `B1`/`G1` are minor. Refactoring matrix logic would improve clarity.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

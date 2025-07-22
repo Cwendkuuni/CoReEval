@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "Snippet is host-side CUDA support. `iDivUp` is clear & standard. `set_inViewMatrix` is logically understandable with step-comments, but readability is reduced by crammed multi-assignments on single lines (e.g., `invViewMatrix[0]=...; invViewMatrix[1]=...;`). It uses C-style `calloc`/`free` for temporary matrices. Crucially, GPU-specific comments explaining `invViewMatrix`'s device use or memory layout are missing. Many core CUDA factors (kernel org, sync) are N/A due to no kernel code.",
+  "groundtruth_score": 3.2063491344,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

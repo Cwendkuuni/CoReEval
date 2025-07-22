@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Code Structure: Logical, `if-else` constructs create clear decision paths based on input parameters. Not tangled. 2. Nesting: Moderate (3 levels maximum), which is acceptable for the contained logic and doesn't become overly deep. 3. Understandable Goal: Clear; the method name `interpretEntityKey` and use of ORM terms indicate it aims to resolve an entity's unique key. 4. Code Length: Concise overall line count. However, one `if` condition is very dense due to multiple long chained calls, impacting its local readability. 5. Inline Actions: Mostly one distinct action or declaration per line. The complex `if` condition is a single boolean expression, though internally dense. 6. Reading Flow: Generally top-down. The very long chained calls (e.g., `getEntityMetamodel().getIdentifierProperty().isVirtual()`) within the complex `if` condition significantly disrupt smooth parsing and natural flow.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `sqlTypeCode`, `mapping`). However, `getSqlTypeCode()` called within the `if` condition is potentially confusing as it shares the name with the method itself; it likely refers to a getter for a pre-existing value, but this isn't immediately obvious. Step 2: Structure is logical with a clear try-catch block for error handling. The flow is straightforward. Step 3: Indentation and formatting are consistent and follow standard Java conventions. Step 4: There are no comments. Comments would be crucial to explain the purpose of the `if` condition, what `getSqlTypeCode()` (in the `if`) retrieves, and the role of `getTypeIndex()`. Step 5: Method length is good (short). Complexity is low, though the `if` condition requires careful reading due to points in Step 1 and 4. Overall, lack of comments for key logic and naming ambiguity in the conditional check are the main detractors.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; creates a thread for test execution and ensures cleanup (`runFinished`). Not tangled.\n2. Nesting: Moderate (4 block levels: method > anonymous class > run method > try/finally); not ideally flat, but standard for anonymous inner classes.\n3. Goal: Clear; method/parameter names (`runTest`, `Test`) and actions (`test.run`, `runFinished`) clearly indicate asynchronous test execution and cleanup.\n4. Length: Concise; the method is short and directly implements its functionality without unnecessary code.\n5. Inline Actions: Good; mostly one action per line. Anonymous class instantiation is a standard multi-line single action.\n6. Flow: Natural; logic progresses: create thread, define its run logic (try test, finally cleanup), start thread. Easy to follow.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `getClusterLink`, `_clusterLink`), using a common underscore prefix for static fields. `_ADDRESS` is slightly vague without full context. Step 2: Code structure features short, static methods, typical for a utility class. However, it's significantly marred by the repetition of the `_clusterLink == null || !_clusterLink.isEnabled()` check in multiple methods, which harms conciseness and maintainability. The `sendMulticastMessage` method is incomplete. Step 3: Indentation and formatting are consistent. Minor redundant parentheses exist in conditions. Step 4: Javadoc comments are crucially absent for these public static methods, hindering API understanding and reusability. Informative log messages are a small positive. Step 5: Methods are commendably short and have low individual complexity. Overall, the repetition and lack of Javadoc are major drawbacks.",
+  "groundtruth_score": 3.4110169411,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

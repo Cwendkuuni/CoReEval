@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming is mostly clear (d_Src, s_Data) with CUDA conventions. `COLUMNS_` macros are descriptive but their interaction creates complex indexing. Standard CUDA structure (host/kernel, load-sync-compute). Consistent indentation; missing braces for single-line loops is minor. Comments mark sections but are too sparse for the intricate shared memory indexing (e.g., `s_Data[][tIdy + i*BDY]`), halo logic, and the overall data mapping defined by many macros. Kernel complexity is high, making data access patterns difficult to quickly understand.",
+  "groundtruth_score": 3.3333332539,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

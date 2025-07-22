@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "The kernel structure is somewhat logical but tangled in some parts. The usage of magic numbers like '1' in 'connection = OUTPUT_NEURON * NUM_INPUTS_OUTPUT_NEURON + NEURON + 1;' decreases readability. Nesting is minimal which is good. The goal of the kernel, although a bit vague, is somewhat understandable. Code length is a bit excessive due to the long loop and variable declarations. Inline actions are generally acceptable, but some lines like 'cudafloat * lgNextLayer = (lg + (NUM_OUTPUTS * NUM_NEURONS));' have a bit of calculation. Reading flow is partially disorganized due to Syntax and lack of spacing. Sync threads also increases code verbosity.",
+  "groundtruth_score": 3.2459015846,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

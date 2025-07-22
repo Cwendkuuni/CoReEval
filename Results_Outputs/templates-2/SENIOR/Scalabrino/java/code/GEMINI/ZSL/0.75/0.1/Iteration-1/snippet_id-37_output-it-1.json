@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Structure and flow are hindered by the ambiguous `getSqlTypeCode()` call (likely an overloaded method or field getter) in the `if` condition and error message, creating confusion due to identical naming. This also makes the goal less immediately clear. Nesting is good (flat) and length concise. However, the `sqlTypeCode` calculation line is dense, and `getSqlTypeCode()` (no-arg) is called multiple times, which is poor for 'Inline Actions' clarity and efficiency.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

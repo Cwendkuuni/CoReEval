@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `paintClarifiers`, `iconX`, `ToDoItem`). `elementsForOffender` is domain-specific but acceptable. Step 2: Major issue with structure due to a large duplicated code block for processing and painting items, differing only by the 'offender' (`getOwner()` vs `this`). This severely impacts readability and maintainability. Step 3: Indentation and formatting are consistent and good. Step 4: Javadoc is present, relevant, and informative, but doesn't address the duplication. Step 5: Method length is acceptable, but the duplication significantly increases effective complexity and cognitive load. Use of raw `Vector` is a minor dated practice.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure is fairly logical (try-finally) and nesting is flat (max 2 active levels). Inline actions are good (mostly one per line). However, readability is significantly hampered by: the large commented-out block which obscures the current logic, and the `runs` variable being 0 when passed to `opsPerMS`. This makes the goal ambiguous and disrupts the reading flow, as the purpose/outcome of the performance measurement becomes unclear. Code length is moderate due to these comments.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

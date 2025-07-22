@@ -1,0 +1,7 @@
+{
+  "score": "10",
+  "reasoning": "The code implements a recognizable shared memory reduction pattern using conventional CUDA terms (`tid`, `blockSize`). Memory access is typical for this. However, readability is significantly hampered by the critical `EMUSYNC` macro being non-standard and undefined. The complete absence of comments for this parallel primitive is a major drawback. Formatting is dense, and `volatile` usage, while plausible, is unexplained.",
+  "groundtruth_score": 2.2896826267,
+  "normalized_score": 3.0,
+  "likert_category": "neutral"
+}

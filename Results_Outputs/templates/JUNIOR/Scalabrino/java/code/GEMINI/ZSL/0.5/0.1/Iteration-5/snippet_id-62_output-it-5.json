@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code has clear naming, good structure with `try-finally` for locks, and proper indentation. Javadoc is informative. However, readability is impacted by the dense `for` loops implementing atomic `compareAndSet` operations. These loops, while efficient for concurrency, are not immediately self-explanatory, and their accompanying comment focuses on a performance aspect rather than clarifying the underlying retry logic, thus increasing perceived complexity.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

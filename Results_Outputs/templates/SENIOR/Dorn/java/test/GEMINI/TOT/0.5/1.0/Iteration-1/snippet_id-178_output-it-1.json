@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Test names are clear and the happy path test is simple and effective. However, the exception test uses an outdated try-catch-fail pattern instead of the more modern and readable `assertThrows`. Allowing two different exception types (`IndexOutOfBoundsException`, `IllegalArgumentException`) with empty catch blocks makes the test's intent ambiguous and less precise. The initial code fragment also has inconsistent indentation.",
+  "groundtruth_score": 3.3154761791,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

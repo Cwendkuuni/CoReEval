@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low. Variable names like 'eo', 'me' are poor. The use of PropertyChangeEvent fields (getOldValue, getNewValue) appears non-standard and confusing given the logic for 'add' vs 'remove' based on 'oldOwned.contains(eo)'. The long chain of 'if (Model.getFacade().isA...())' for type checking is highly repetitive, complex, and needs refactoring (e.g., polymorphism, visitor, or map-based dispatch). No comments explain this logic. Indentation is good.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

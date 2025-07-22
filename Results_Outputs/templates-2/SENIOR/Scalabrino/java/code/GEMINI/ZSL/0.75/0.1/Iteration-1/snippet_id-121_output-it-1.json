@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Goal is clear (painting ToDoItem indicators) and nesting is flat (single loop with shallow 'if's). However, code structure is flawed by significant duplication: two near-identical 'for' loops processing items for 'getOwner()' and 'this' respectively. This duplication makes the code unnecessarily long and disrupts reading flow, as similar logic is processed twice. Inline actions are mostly one per line, though cast-and-call lines like `((Clarifier) icon).setFig(this)` are dense.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

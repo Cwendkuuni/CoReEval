@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability due to fragile XPath locators, excessive magic strings/numbers (e.g., '90', '30000', paths, UI text), and lack of comments. Custom polling loops using `Thread.sleep` and empty catch blocks obscure wait logic and hide errors, replacing standard Selenium waits. Naming via `RuntimeVariables.replace` adds obscurity. Overall structure is repetitive and hard to maintain.",
+  "groundtruth_score": 3.492307663,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "Code is heavily obfuscated by macros hiding kernel definitions (`CUDA_SSHA_KERNEL_CREATE`) and C-style preprocessor templating. Horrific variable naming (`b0-b15`, `p0-p15`) and huge argument lists make functions unreadable. Core CUDA concepts like thread indexing are absent from the visible logic. Lack of comments for complex operations (e.g., bit shifts) makes the algorithm impossible to follow without significant external knowledge.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

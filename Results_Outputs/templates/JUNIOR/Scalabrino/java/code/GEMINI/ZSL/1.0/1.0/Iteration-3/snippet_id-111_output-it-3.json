@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Naming is descriptive (e.g., `isUnequivocallyNonDirty`). Indentation is correct. Structure uses sequential checks, but readability is severely impacted by a total lack of comments explaining the non-trivial, Hibernate-specific logic in each conditional. Deeply chained method calls (e.g., `persistenceContext...getCustomEntityDirtinessStrategy()`) significantly increase cognitive complexity and make conditions dense, obscuring the logic for those not deeply familiar with the framework internals. The `$$_` prefix is also atypical.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

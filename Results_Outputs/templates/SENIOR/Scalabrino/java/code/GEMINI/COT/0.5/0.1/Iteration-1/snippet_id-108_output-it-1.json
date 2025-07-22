@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is clear (e.g., `toColumns`, `propertyName`, `CollectionPropertyNames`, `memberPersister`). Step 2: Structure relies on a long if-else if chain (7 conditions), which is less readable and maintainable for this many cases than alternatives (e.g., switch, map dispatch). Step 3: Indentation and formatting are generally consistent and follow common Java styles, with minor points like `cols.length!=1` (could be `!= 1`). Step 4: Comments are poor; a line of dead code is commented out, and there are no explanatory comments. Step 5: Method is moderately long (~35 lines) with moderate cyclomatic complexity (8 paths) due to extensive branching, though individual branches are simple. The long conditional chain and lack of comments are primary detractors.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

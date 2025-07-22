@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code uses clear and descriptive naming conventions, such as 'sock_fd' for socket file descriptor and 'client_fd' for client file descriptor. The functions 'net_accept' and 'net_recv' are named well, reflecting their purpose. The structure is logical, with a clear separation of concerns: 'net_accept' handles the acceptance of a new connection, and 'net_recv' receives data from the client. Indentation is consistent, and formatting style is standard. Comments are present and relevant, explaining the purpose of the functions and the key steps within them. The functions are concise and focused on a single task, avoiding unnecessary complexity. However, the use of 'inet_ntop' and 'ntohs' without prior checks on 'caddr.sin6_addr' might be risky if 'caddr' is not properly initialized. Overall, the code is readable, but there's room for minor improvements in error handling.",
+  "groundtruth_score": 2.9943501949,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code Structure: Logical; methods are grouped by entity/action (e.g., 'Entries', 'Folders'). Nesting: Flat; this is an interface definition, so no code block nesting. Understandable Goal: Clear; method names like `deleteEntry` and `getEntriesCount` along with parameters clearly state their purpose. Code Length: Unnecessarily long due to pervasive use of Fully Qualified Names (FQNs) for types and exceptions (e.g., `java.util.List<com.liferay.portlet.bookmarks.model.BookmarksEntry>`), which imports would shorten. Inline Actions: Good; generally one declaration element (return type, method name, parameter) per line or logically grouped. Reading Flow: Disrupted; FQNs make method signatures excessively wide and harder to scan quickly, despite a natural top-down declaration order.",
+  "groundtruth_score": 2.7782609463,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

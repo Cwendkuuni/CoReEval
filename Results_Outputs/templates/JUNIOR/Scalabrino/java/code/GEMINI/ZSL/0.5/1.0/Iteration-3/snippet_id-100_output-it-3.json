@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code suffers from extremely long method chains (Law of Demeter violation) using internal Hibernate APIs like `SessionImplementor` and `TransactionCoordinator`. This drastically reduces readability and maintainability. Repetitive complex chains, lack of comments, and a silently ignored exception (`catch (Exception ignored)`) further obscure the logic. While indentation is correct, the core Java logic for database interaction is very hard to follow.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

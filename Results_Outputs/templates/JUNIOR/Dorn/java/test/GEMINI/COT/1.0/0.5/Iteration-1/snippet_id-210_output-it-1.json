@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Code quality is very low. It violates the DRY principle with duplicated wait loops and uses severe anti-patterns like empty catch blocks and `Thread.sleep()`, which hide errors and cause flakiness. Readability is poor due to hardcoded 'magic string' locators and cryptic IDs (e.g., `_126_keywords`). The complete absence of comments makes the test flow obscure. A Page Object Model would be a significant improvement.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

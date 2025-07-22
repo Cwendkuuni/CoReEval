@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Code Structure: Starts logically (checks target, then kind) but becomes tangled due to deep nesting of conditional logic. 2. Nesting: Poor; 4 levels of `if` statements significantly reduce readability and make it hard to follow branches. 3. Understandable Goal: Moderately clear (sets a selected state based on aggregation kind), but the method name `buildModel` is too generic. 4. Code Length: The method isn't excessively long in lines, but appears verbose due to repeated, lengthy calls like `Model.getAggregationKind().get...()`. 5. Inline Actions: Good; generally one action per line. 6. Reading Flow: Disorganized; the deep nesting and repetitive static calls disrupt natural reading and make the logic difficult to trace without significant effort.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

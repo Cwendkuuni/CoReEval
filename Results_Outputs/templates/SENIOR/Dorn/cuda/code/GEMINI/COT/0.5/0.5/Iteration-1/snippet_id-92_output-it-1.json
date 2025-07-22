@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Step 1: Naming is mixed; some clear (e.g., `pass_length`), many generic (`b0-b15`, `p0-p15`) for the quantity used. Step 2: Macro structure is sequential and uses braces, but the snippet is a fragment. The primary issue is the extreme number of parameters in function/macro calls (`CUDA_MD4` has 20, `checkHashMulti` has 32), making them very hard to follow. Step 3: Indentation is mostly consistent; multi-line parameter formatting for `checkHashMulti` is good. Step 4: Complete absence of comments is a major drawback for such complex, low-level code with many parameters and preprocessor usage. Step 5: The macro itself is short, but the calls it makes are extremely complex due to the sheer number of arguments. Preprocessor token pasting (`##length##`) adds another layer of complexity. Overall, massive parameter lists and lack of comments severely impair readability despite some reasonable formatting.",
+  "groundtruth_score": 3.4973261356,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

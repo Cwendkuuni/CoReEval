@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure is logical (early exit, main loop), nesting is flat. Goal is clear, aided by Javadoc. Length is concise. Readability is reduced by multiple complex inline actions: ternary operators for `next`, `entitySuffix`, `collectionSuffix` initialization are dense. Arguments to `selectFragment` also contain inline logic. This makes these lines harder to parse, disrupting a natural reading flow.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

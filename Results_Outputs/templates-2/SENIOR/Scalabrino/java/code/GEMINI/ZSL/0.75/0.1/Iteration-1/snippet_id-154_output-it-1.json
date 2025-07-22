@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code structure is tangled; logic is buried in a Runnable and uses incorrect string comparison (`==` instead of `.equals()`). Nesting is deep (4+ levels), obscuring the control flow. The goal is ambiguous due to a TODO comment questioning the logic. Code length is unnecessarily long because of significant code duplication between the 'incoming' and 'outgoing' branches. The reading flow is disorganized by the nesting and the `invokeLater` call.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

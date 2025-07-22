@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `setPortletMode`, `EventImpl`). Underscore prefixes for fields (`_events`, `_redirectLocation`) are a stylistic choice, slightly reducing universal clarity. Step 2: Structure is reasonable with guard clauses for early exits and method overloading pattern. The first code block is an incomplete method body. Step 3: Indentation is consistent. Formatting uses a compact style for single-line ifs; one method call (`PortalUtil.updatePortletMode`) results in a long line, though parameters are indented. Step 4: No comments are present, which is a significant drawback for understanding context and intent (e.g., why `_redirectLocation != null` implies `IllegalStateException`). Step 5: Methods are generally short. `setPortletMode` has moderate complexity due to multiple checks but remains manageable. The lack of comments is the primary detractor from a higher score.",
+  "groundtruth_score": 4.171875,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

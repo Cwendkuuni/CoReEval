@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code structure is tangled due to repeated `instanceof` checks and handler calls for `ArgoModuleEventListener` and `ArgoNotationEventListener` under different event type conditions. Nesting is moderate, reaching 3 levels (e.g., `else -> if -> if`). The overall goal (event dispatch) is clear. However, code length is unnecessarily long because of the repetitive conditional blocks. Inline actions are good, mostly one action per line. Reading flow is disorganized; the logic for `ANY_EVENT` versus specific event type ranges, combined with repeated listener type checks and handler calls, makes it harder to follow naturally.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Logical structure using `invokeLater` and `if-else if`. However, nesting is deep (5 levels within `run`). Goal is partially clear due to a good comment, but obscured by a `TODO` and a critical `eName == \"incoming\"` comparison (likely bug, should be `.equals()`). Code length is moderate; some repetition in `trCollection` handling. Inline actions are good. Reading flow is impacted by deferred execution, the string comparison error, and repetition.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

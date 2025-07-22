@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Non-standard 'KERNEL' keyword. Shared memory declaration via macros (e.g., `__shared__ cudafloat SH(32,32);`) is highly unconventional and confusing, obscuring array names and dimensions. Commented-out alternative macros for `SH`/`SVW` suggest unclear memory layout choices or history. Code is severely incomplete, lacking kernel body, thread indexing, and synchronization, preventing full assessment of crucial CUDA aspects. Overall, significant clarity and correctness concerns.",
+  "groundtruth_score": 2.3779528141,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

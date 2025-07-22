@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Step 1: Naming is generally clear (e.g., `channelDesc`, `sourceTexture`, `_d` suffix for device memory). Step 2: Code structure is logical for CUDA operations: resource binding, matrix preparation, kernel launch, and cleanup. Step 3: Indentation is mostly consistent, but some lines combine declarations with CUDA calls (e.g., `float4 *sourceRealToVoxel_h;CUDA_SAFE_CALL(...)`), slightly reducing clarity. Step 4: Comments are present but contain inaccuracies due to apparent copy-paste errors (e.g., 'Bind positionField to texture' for `maskTexture`). Step 5: The snippet exhibits moderate complexity due to multiple CUDA API calls, resource management (textures, memory), and data preparation logic.",
+  "groundtruth_score": 3.3016529083,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

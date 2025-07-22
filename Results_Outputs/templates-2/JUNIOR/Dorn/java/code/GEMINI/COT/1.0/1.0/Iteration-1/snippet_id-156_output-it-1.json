@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; synchronized block for cache access, followed by a clear if-else decision path. \n2. Nesting: Flat; the if-else block is nested one level within the synchronized block (overall depth 2), which is very readable.\n3. Understandable Goal: Mostly Clear; if an object is not in cache, a default is unregistered. If found, it's removed from cache. The 'else' branch not unregistering the *found* MBean (only removing from cache) introduces slight ambiguity regarding its complete role in an unregistration process.\n4. Code Length: Concise; the snippet uses minimal lines to perform its defined actions.\n5. Inline Actions: Good; each line generally performs one distinct action or declaration, aiding clarity.\n6. Reading Flow: Natural; the logic flows sequentially with a standard conditional branch, making it easy to follow.",
+  "groundtruth_score": 3.531496048,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

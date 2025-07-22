@@ -1,0 +1,7 @@
+{
+  "score": "2",
+  "reasoning": "1. Test Structure: Fails completely. There is no Arrange-Act-Assert. The use of `case` labels and `continue` indicates a procedural script, not a structured test. 2. Test Names: Missing. No method signature is provided. 3. Assertions: Unclear. They are mixed with actions. The `for` loop with `Thread.sleep` is a terrible, unreadable anti-pattern for waiting. 4. Test Code Size: Poor. The custom wait loop is verbose. 5. Test Purpose Clarity: Very low. The `switch-case` flow makes the overall goal impossible to discern from the snippet. 6. Fixture Simplicity: Poor. The logic implies a complex, stateful test where state is carried between `case` blocks.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.4,
+  "likert_category": "unreadable"
+}

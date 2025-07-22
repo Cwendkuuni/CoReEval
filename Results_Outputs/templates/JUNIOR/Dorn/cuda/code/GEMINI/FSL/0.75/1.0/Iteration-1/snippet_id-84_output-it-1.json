@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code is part of a macro-generated kernel for SHA1. Naming is mixed: some descriptive (OutputArray32), others cryptic (a,b,e) unless familiar with SHA1. Formatting is mostly consistent; one line is too dense. Crucially lacks comments for understanding SHA1-specific logic and GPU data layout. Memory access patterns appear structured for coalescing. Complexity is high due to the cryptographic algorithm and numerous variables/operations. Thread indexing via 'chain_index' is indirect.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

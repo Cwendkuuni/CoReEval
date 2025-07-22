@@ -1,0 +1,7 @@
+{
+  "score": "11/20",
+  "reasoning": "Snippet is host-side code for GPU data prep. Device var naming (`cudaInterQueryPrf`) is ok, formatting good. `int4` & `(p)Memcpy2DToArray` are CUDA-relevant. Lacks GPU-specific comments. `p` prefix on API calls (if not clear wrappers) reduces clarity. Crucially, no kernel means core CUDA aspects (kernel org, thread indexing, in-kernel memory access) are unassessable, limiting overall CUDA readability score.",
+  "groundtruth_score": 1.9523808956,
+  "normalized_score": "N/A",
+  "likert_category": "invalid"
+}

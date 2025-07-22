@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Structure: Logical (gets listeners, iterates, lazy-creates event, notifies). Goal: Clear from name/Javadoc. Length: Concise. Nesting: 3 levels (for > if > if) is moderate, not flat. Inline Actions: Mostly one/line; one line combines cast & call (common). Flow: Generally natural for events, but `i-=2` and `listeners[i+1]` depend on `EventListenerList`'s specific contract, reducing universal intuitiveness. Good readability.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

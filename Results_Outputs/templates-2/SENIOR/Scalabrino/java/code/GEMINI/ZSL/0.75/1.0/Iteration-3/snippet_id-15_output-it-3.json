@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code structure is tangled: the main loop's `try-catch` and `if-else if-else` for option types mix general parsing with specific `--filter` logic. Nesting is deep, reaching 5 levels within the `--filter` handling, severely impacting readability. The goal `parseOptions` is clear, but the execution path for specific options is ambiguous due to complexity. Code feels unnecessarily long due to the dense, nested conditional blocks. Inline actions are mostly good. Reading flow is disorganized by deep nesting, multiple `return`s, and a `break`.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

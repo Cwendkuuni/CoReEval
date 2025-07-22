@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; uses early returns for non-target types (EMBEDDABLE_SUPERCLASS, NONE, EMBEDDABLE), then an error check for invalid types, then success for ENTITY. \n2. Nesting: Flat; maximum nesting depth is 2 (inner if for logging). The multi-line OR conditions in the first `if` are clearly formatted. \n3. Goal: Clear; method name `isEntityClassType` and its logic (determining if a class is a processable JPA entity) are understandable. Comments further clarify the purpose of specific checks. \n4. Length: Concise; the code is appropriately sized for the decision logic it implements without unnecessary verbosity. \n5. Inline Actions: Good; generally one distinct action per line. Long boolean conditions and the exception message are well-formatted across multiple lines for readability. \n6. Reading Flow: Natural; the code progresses from specific exclusion cases to a general error case, and finally to the positive case, making it easy to follow.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

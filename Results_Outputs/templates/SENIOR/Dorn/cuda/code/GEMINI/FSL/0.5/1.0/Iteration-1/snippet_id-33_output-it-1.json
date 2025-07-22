@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good kernel naming (e.g., ComputeStatusHiddenUnitsRBM) and structural organization with conditional kernel launches based on MAX_THREADS_PER_BLOCK. Formatting is consistent. Dynamic shared memory in launches is a plus. However, the complete absence of comments critically impairs readability, making it hard to understand parameters (dimJsamples, I, J), complex pointer arithmetic for 'rnd', and the overall data flow. Some kernel launch parameters (dimIJ) are opaque.",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: array init then sequential population. Nesting is flat. Goal is clear from Javadoc/name: long to byte array. Length is concise for 8 fixed operations. Inline actions are one per line (byte extraction is a single logical unit). Reading flow is natural due to repetition; the consistent bit-shift pattern `(val << N) >> 56` is quickly understood, though a slightly more direct shift pattern exists.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

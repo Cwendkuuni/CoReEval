@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "Code structure is logical with clear top-level `if/else`. However, nesting reaches 3 levels (e.g., `if(applyNamingStrategy) -> if(isEmpty) -> if(propertyName != null)`), hindering readability. The goal is somewhat clear from the method name, but the conditional logic to achieve it is complex. Code length is moderate, but lines with multiple chained calls (e.g., `mappings.getObjectNameNormalizer().normalizeIdentifierQuoting(...)`) are dense, effectively performing multiple inline actions. This, combined with nesting, makes the reading flow somewhat disorganized and requires careful tracing.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

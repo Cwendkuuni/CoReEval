@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Structure: Tangled `_bytes` logic; main return a massive, hard-to-parse boolean chain.\n2. Nesting: Moderate (3 levels for `_bytes`), mostly flat; ok.\n3. Goal: Clear (equality), but implementation is obscure.\n4. Length: Extremely verbose & repetitive. Use `Objects.equals`/`Arrays.equals`.\n5. Inline Actions: Many `if/return` on one line; main return one huge action.\n6. Flow: Awkward `_bytes` check. Main return dense, error-prone (NPEs), hard to verify.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

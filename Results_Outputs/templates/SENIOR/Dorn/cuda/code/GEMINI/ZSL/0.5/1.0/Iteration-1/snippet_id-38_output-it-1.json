@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Readability is low. The entire kernel is a macro, obscuring direct code view. No GPU-specific comments explain complex SHA1 logic, shared memory use, or `PasswordSpaceOffset`. Many opaque constants (`SHA1_Generate_Device_*`) and helper functions (e.g. `LoadMD5Registers*` for SHA1?) hinder comprehension. While thread indexing is standard and shared memory is used, overall complexity and lack of annotation make it hard to assess memory patterns or synchronization fully.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

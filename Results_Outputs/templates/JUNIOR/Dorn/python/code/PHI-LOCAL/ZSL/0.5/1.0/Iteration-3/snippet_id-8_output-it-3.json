@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "The code uses a mix of modern and outdated libraries (e.g., 'cPickle' and 'cStringIO'). While the structure and naming are mostly clear, the use of deprecated modules reduces readability and maintainability. The code also contains several imports that are not utilized within the provided snippet, which can confuse readers. Additionally, the use of 'from ... import *' statements can lead to namespace pollution, making it harder to track where specific functions and classes are coming from. The helper objects are well-named and provide a clear purpose, but the presence of 'collect_env_warnings' and 'relpath_to' classes without further explanation may require additional context for understanding. Overall, the code demonstrates a reasonable level of readability but would benefit from updating to modern Python standards and minimizing the use of wildcard imports.",
+  "groundtruth_score": 2.9736843109,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Code Structure: Logical source handling. Tangled: `setTarget(d)` then `setTarget(sel)` makes first call's effect superseded. 2. Nesting: Flat (max 2 levels), good. 3. Understandable Goal: Goal (double-click sets target) clear. Ambiguous: `d`'s target role due to `setTarget(sel)` always following. 4. Code Length: Concise. Minor row fetching duplication. 5. Inline Actions: Good: one main action/line. Chained calls ok. 6. Reading Flow: Natural until `setTarget(d)` then `setTarget(sel)`; this is disorganized, confusing, makes `setTarget(d)` seem ineffective.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

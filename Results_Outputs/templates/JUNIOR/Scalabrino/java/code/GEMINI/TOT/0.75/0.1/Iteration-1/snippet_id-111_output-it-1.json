@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "The method `isUnequivocallyNonDirty` suffers from low readability. Key issues include the `$$_hibernate_hasDirtyAttributes()` call (suggesting unstable internal API use), excessively long chained method calls (e.g., for `customEntityDirtinessStrategy`), and repetition of `getPersister()` and `getSession()` in arguments. These create dense, hard-to-follow logic, despite a descriptive method name and one useful comment.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

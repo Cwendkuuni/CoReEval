@@ -1,0 +1,7 @@
+{
+  "score": "9",
+  "reasoning": "1. Code Structure: Logical separation into two loops for field/property access, but internal logic is tangled. Specifically, explicit FIELD annotation leading to `propertyAccessMap` update (and vice-versa) is counter-intuitive. Duplication exists between loops. 2. Nesting: Good, relatively flat (2-3 levels). 3. Understandable Goal: Method name/comments state a clear JPA goal, but the implementation's actions seem to contradict this, making the code's actual effect ambiguous. 4. Code Length: Repetitive due to two very similar loops; could be more concise. 5. Inline Actions: Good, mostly one action per line. 6. Reading Flow: Severely disorganized. The counter-intuitive map updates and misleading static log messages significantly hinder comprehension of what the code actually achieves.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.8,
+  "likert_category": "neutral"
+}

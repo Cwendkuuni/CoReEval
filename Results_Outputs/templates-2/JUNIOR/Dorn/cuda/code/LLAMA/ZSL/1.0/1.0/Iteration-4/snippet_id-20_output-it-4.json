@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Kernel structure is tangled, but primary logic is in kernels (modulateAndNormalize, padDataClampToBorder, padKernel). Nesting is mostly flat. The code's goal is clear: convolution via FFT. Code length is moderate, but some lines have multiple actions. Inline actions generally follow single action per line. Reading flow is mostly natural, but indexing in transformations (e.g., modulateAndNormalize) is somewhat disorganized, and cuFFT plan handling can be confusing. Overall, readability is above average but could be improved through separation of main logic into distinct functions.",
+  "groundtruth_score": 3.6844263077,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

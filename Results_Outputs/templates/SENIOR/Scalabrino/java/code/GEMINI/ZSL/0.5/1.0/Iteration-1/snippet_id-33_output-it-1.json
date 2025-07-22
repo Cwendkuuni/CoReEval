@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Good structure, indentation, Javadoc, and mostly clear names (e.g., `getResultSet`). Parameter `st` is brief. The primary readability issue is the very long method chain (`session.getTransactionCoordinator()...extract(st)`), which violates the Law of Demeter, increases coupling, and obscures the underlying logic, making the code harder to understand and maintain despite its low cyclomatic complexity.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "Structure: Logical (pre-check for file existence/overwrite, core save action, `try-finally` for cleanup). Nesting: Shallow (max 2 levels, e.g., outer `if` then `JOptionPane` call leading to inner `if`), promoting easy comprehension. Goal: Clear from the descriptive method name `saveGraphicsToFile` and parameters. Length: Concise for its functionality; `JOptionPane`'s inherent verbosity is handled well with multi-line formatting. Inline Actions: Mostly one primary action per line; complex calls like `JOptionPane` are single logical actions with well-formatted arguments. Flow: Natural and predictable, featuring an early exit for `NO_OPTION` and standard resource handling via `try-finally`.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

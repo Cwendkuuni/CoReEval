@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code's readability is significantly hampered by the first block's extremely long argument lists for functions (e.g., `LoadPasswordAtPosition`, `checkHashMultiSHA1`) and the use of numerous generically named variables (e.g., `b0-b15`, `p0-p15`). This makes data flow and variable purpose very obscure. While indentation is adequate and the `copySSHADataToConstant` function is clearer, the critical lack of comments in the complex hashing logic and the opaque nature of the macro-expanded code are major drawbacks. Some top-level names are descriptive, but the core processing is difficult to follow.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

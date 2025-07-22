@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Structure: High-level logic is okay, but repetitive type-checking `if`s are a structural flaw. 2. Nesting: 4 levels deep; final level is a flat list of `if`s, moderately nested. 3. Goal: Handles model updates from events; `oldOwned.contains(eo)` logic for add/remove is ambiguous. 4. Length: Repetitive `if` block (10+ checks) makes it unnecessarily long. 5. Inline Actions: Good, mostly one distinct action per line. 6. Flow: Disrupted by confusing `oldOwned.contains(eo)` condition and tedious repetitive `if` sequence.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

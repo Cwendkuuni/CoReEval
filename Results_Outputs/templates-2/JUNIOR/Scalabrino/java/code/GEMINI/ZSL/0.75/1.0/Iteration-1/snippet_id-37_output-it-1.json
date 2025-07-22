@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code structure is logical with a try-catch, and nesting is shallow (2 levels). It's concise and generally uses one action per line. However, readability suffers significantly because the goal of an internal check is ambiguous: the `getSqlTypeCode()` call within the `if` condition, having the same name as the method, makes its purpose unclear (is it recursion, or a getter for a pre-existing value?). This ambiguity severely disrupts the reading flow, requiring the reader to pause and resolve its meaning.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

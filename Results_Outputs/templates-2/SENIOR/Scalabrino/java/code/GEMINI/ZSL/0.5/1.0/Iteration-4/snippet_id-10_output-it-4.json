@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Structure is mostly logical, but `d`'s conditional handling, duplicated row-fetching, and the `numJumpToRelated++` side-effect introduce minor tangles. Nesting is flat (max 2 levels). Goal (double-click sets targets) is fairly clear; `d` vs `sel` for `TargetManager` is slightly ambiguous. Length is concise. Inline actions are good (one per line). Flow is mostly natural; early returns help, but `d`'s path and the side-effect require tracking.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

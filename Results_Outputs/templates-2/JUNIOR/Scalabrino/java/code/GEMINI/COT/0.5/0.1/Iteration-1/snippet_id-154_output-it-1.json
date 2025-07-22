@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "1. Code Structure: Logical `if-else if`. `invokeLater` adds layer. Repetitive `tr` extraction. (2/3)\n2. Nesting: Max 3 levels (method->Runnable->if->if), acceptable. (2/3)\n3. Understandable Goal: Comment helps, but `eName == \"string\"` (error, should be .equals()) & `TODOs` obscure intent. (1/3)\n4. Code Length: Moderate. `trCollection` repetition adds lines. (2/3)\n5. Inline Actions: Mostly one action per line. (3/3)\n6. Reading Flow: Disrupted by `eName == \"string\"` (bug) & repetition. (1/3)\nString comparison error significantly lowers goal clarity and flow.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

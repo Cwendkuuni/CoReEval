@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Major readability flaw: Kernel launch `<<< G1, B1 >>>` (grid, block) uses `G1` initialized with `Block_reg_...` (value for threads/block) and `B1` initialized with `Grid_reg_...` (value for num_blocks). This swaps grid/block dimension values, causing extreme confusion and likely incorrect execution. Variable names are overly verbose (e.g., `Block_reg_convertNMIGradientFromVoxelToRealSpace`). Comments are minimal.",
+  "groundtruth_score": 4.1565656662,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

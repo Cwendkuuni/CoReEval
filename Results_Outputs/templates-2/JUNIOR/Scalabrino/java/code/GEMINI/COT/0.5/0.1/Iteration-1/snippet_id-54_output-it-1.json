@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical; uses an `if-else if` chain to dispatch behavior based on the `Test` object's runtime type. This is a clear and untangled approach for handling different subtypes.\n2. Nesting: Flat; the `if-else if` structure itself avoids deep nesting. The `TestSuite` branch contains a single `for` loop, resulting in only one level of effective nesting, which is minimal.\n3. Understandable Goal: Clear; the method name `makeDescription` and return type `Description`, combined with `instanceof` checks, clearly indicate the purpose is to generate a specific `Description` based on the type of `Test`.\n4. Code Length: Concise; the method handles five distinct cases (four `instanceof` types and a default `else`) efficiently without unnecessary verbosity. The length is appropriate for its functionality.\n5. Inline Actions: Mostly good, but some lines combine multiple actions. For example, `Description.createTestDescription(...)` involves multiple method calls as arguments in one line, and the ternary operator for `name` assignment also condenses conditional logic. While common Java idioms, not strictly one action per line.\n6. Reading Flow: Natural; the logic flows top-down through the `if-else if` conditions. Recursive calls for `TestSuite` children and `TestDecorator` are logical for hierarchical structures.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

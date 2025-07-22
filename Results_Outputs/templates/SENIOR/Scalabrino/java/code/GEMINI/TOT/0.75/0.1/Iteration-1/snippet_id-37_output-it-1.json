@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability due to an ambiguous `getSqlTypeCode()` call within the `if` block, risking confusion (unintended recursion vs. poorly named getter) and bugs. An undeclared `name` variable (likely a class field) in the `catch` block obscures context. Absence of comments for this non-obvious logic further degrades clarity. While structure and indentation are standard, these critical issues make the code hard to understand and maintain.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

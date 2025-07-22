@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Structure: Intended logic (direct lookup, then interface search with caching) is logical. However, `lists.contains(cls)` is ambiguous; if `lists` is `Hashtable`, this checks for value, not key, confusing the direct lookup intent. 2. Nesting: Moderate (3 levels: while->for->if), slightly impacting ease of scanning. 3. Goal: Clear from Javadoc, explaining class/interface lookup and caching. 4. Length: Concise for the intended complex lookup and caching logic. 5. Inline Actions: Mostly one action per line; casts with gets are acceptable. 6. Flow: Disrupted by `lists.contains(cls)` ambiguity. Otherwise, progresses logically. Dated constructs (Enumeration, C-style loop) also affect flow for modern developers.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

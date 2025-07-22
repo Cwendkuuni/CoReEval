@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Step 1: Naming is mostly clear (e.g., `buildModel`, `target`, `kind`), though chained static calls are verbose. Step 2: Structure uses a guard clause but then deeply nests `if-else` statements (3-4 levels), harming readability; a flatter `else if` or switch would be better. Step 3: Indentation is highly inconsistent and erroneous, with mixed/incorrect spacing/tabbing and misaligned continuation lines (e.g., final `setSelected` block). Step 4: No comments are present to explain the logic or the meaning of different `kind` states. Step 5: Method is short, but its perceived complexity is high due to deep nesting and branching, making it hard to follow.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

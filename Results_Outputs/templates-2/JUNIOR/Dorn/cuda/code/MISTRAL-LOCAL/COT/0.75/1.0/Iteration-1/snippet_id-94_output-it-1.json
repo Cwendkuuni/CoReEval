@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Kernel Structure: The code is organized into a single function, which is appropriate for a GPU kernel. However, it includes some additional functions (like iDivUp, create_rotation_matrix44) that are not part of the kernel and could be moved outside. Nesting: The code has some nesting with the creation of temporary matrices, but it is not overly deep. Understandable Goal: The purpose of the function set_inViewMatrix is clear, although the code could benefit from more comments explaining the individual steps. Code Length: The code is relatively concise for the task. Inline Actions: Each line performs a single action, making it easy to understand. Reading Flow: The logic flow is mostly natural, but the indexing of the invViewMatrix array could be made clearer by using vector operations or more descriptive variable names.",
+  "groundtruth_score": 1.8972972631,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

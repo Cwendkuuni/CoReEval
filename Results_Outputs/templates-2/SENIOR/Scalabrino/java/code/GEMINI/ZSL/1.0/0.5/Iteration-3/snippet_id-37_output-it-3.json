@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Structure: Logical with a clear try-catch block for type retrieval and validation. 2. Nesting: Flat (maximum 2 levels of block nesting), which is good for clarity. 3. Goal: The goal to get and validate an SQL type code is reasonably clear, assuming `getSqlTypeCode()` in the `if` condition refers to a field accessor; otherwise, it's ambiguous. 4. Length: Concise and to the point. 5. Inline Actions: Multiple actions exist on several lines (e.g., `getValue().getType()`, `type.sqlTypes(...)[...]`). The `if` condition calls `getSqlTypeCode()` twice, deviating from the 'one action per line' ideal and could be improved by using a local variable. 6. Flow: Mostly natural top-to-bottom, though the repeated `getSqlTypeCode()` call in the `if` might cause a reader to pause.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

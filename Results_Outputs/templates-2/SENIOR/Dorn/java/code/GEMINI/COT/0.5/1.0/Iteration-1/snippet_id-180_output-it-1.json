@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Code Structure: The try-catch-finally is logical for resource management, but the logic within is tangled by multiple if-statements and an inner try-catch. Empty catch blocks are a major red flag, hiding potential failures. Nesting: The code is deeply nested (up to 5 levels), which significantly complicates tracking the execution path. Understandable Goal: The goal to generate a preview is somewhat clear from method names, but the silent error handling makes the overall behavior ambiguous. Reading Flow: The flow is disorganized due to the deep nesting and the clunky pattern of trying to get a file one way, then checking for null to try another.",
+  "groundtruth_score": 3.5606937408,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

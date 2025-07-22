@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is low. Key issues: 1. Extremely numerous arguments in function/macro calls (e.g., `SHA_TRANSFORM_SMALL` with 21 args on one line, `checkHashMultiSHA1` with ~35 args) make data flow obscure, even if the latter is multi-lined. 2. Generic, numbered variable names (`b0-b15`, `p0-p15`) lack semantic meaning without deep algorithm-specific context. 3. Absence of comments. While `DEVICE_` prefixes are good and some function names are descriptive, these are overshadowed by parameter complexity and lack of explanation.",
+  "groundtruth_score": 2.9259259701,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

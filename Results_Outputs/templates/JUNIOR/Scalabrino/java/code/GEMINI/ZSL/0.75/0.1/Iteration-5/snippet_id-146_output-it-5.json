@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Code has clear, albeit long, domain-specific naming and good indentation. However, readability is reduced by a lack of comments, especially for complex parts. A significant issue is two consecutive 'if' statements checking 'source.getCustomPersisterClassName()'. The differing conditions (`StringHelper.isNotEmpty` vs. `!= null`) and the fact that both blocks can execute if the first condition is true (leading to the second assignment overwriting the first) causes confusion and is likely a bug. Chained method calls are acceptable but contribute to the method's length.",
+  "groundtruth_score": 2.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

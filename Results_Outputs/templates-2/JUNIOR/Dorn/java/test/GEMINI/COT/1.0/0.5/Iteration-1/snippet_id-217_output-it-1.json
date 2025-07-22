@@ -1,0 +1,7 @@
+{
+  "score": "1",
+  "reasoning": "1. Structure: No Arrange-Act-Assert. The code is a fragment from a `switch` statement, which is a highly unconventional and unreadable structure for a test. 2. Names: No test method name is visible. 3. Assertions: A `fail()` call is buried inside a loop. The success path has no clear assertion, just a `break`. 4. Size: The code is dense with complex logic, including a manual wait loop. 5. Purpose: Obscure due to confusing control flow (`case 3:`, `continue`). 6. Fixture: The manual wait loop with `Thread.sleep` and an empty catch block is a complex, brittle anti-pattern.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.2,
+  "likert_category": "unreadable"
+}

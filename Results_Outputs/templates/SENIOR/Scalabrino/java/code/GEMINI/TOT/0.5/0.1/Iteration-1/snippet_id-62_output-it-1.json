@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming is largely clear and Javadoc is present. The `try-finally` for lock management is good. However, readability is significantly impaired by the dense `for` loops implementing custom compare-and-set logic for min/max time updates. This pattern, while efficient for concurrency, is not immediately understandable and increases cognitive load for many developers. A specific inline comment also lacks clarity.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

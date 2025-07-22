@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The method benefits from a clear top-level name (`resetRegionUsageState`), good indentation, and simple structure. However, readability suffers due to abbreviated variables (`stdName`, `acctName`) and, more critically, `getSaw...` method names which are likely misleading if they modify state as part of the 'reset' operation. The complete absence of comments, especially a Javadoc, fails to clarify this ambiguity and the listener interactions. Repetitive calls also slightly mar clarity and suggest potential for refactoring.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

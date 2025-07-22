@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Code structure is logical (try-catch) and nesting is flat (max 2 levels). Its goal is clear, aided by Javadoc/name, and length is concise. Reading flow is natural. The main readability reduction stems from 'Inline Actions': lines with long method chains (e.g., `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract()`) consolidate multiple navigational method calls. This significantly deviates from 'one action per line', making these lines dense and requiring more effort to parse.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

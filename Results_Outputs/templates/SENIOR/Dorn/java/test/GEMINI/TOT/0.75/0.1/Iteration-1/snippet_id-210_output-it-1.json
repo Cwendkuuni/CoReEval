@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code exhibits severe readability and maintenance issues. It uses brittle `Thread.sleep` in duplicated, unconventional `for(;;)` loops for waiting, a major anti-pattern. Empty catch blocks dangerously swallow exceptions. The test is a procedural script with hardcoded magic numbers and string locators, lacking clear structure (like POM) and violating the DRY principle. This makes the test's intent obscure and extremely difficult to maintain.",
+  "groundtruth_score": 3.5026738644,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

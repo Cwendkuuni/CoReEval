@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code heavily relies on macros (`CUDA_SSHA_KERNEL_CREATE`), obscuring kernel details and generated names. Cryptic variables (`b0-b15`, `p0-p15`) and excessive function parameters severely hinder data flow understanding. GPU-specific comments are sparse for complex logic. Critical CUDA aspects like thread/block indexing and synchronization are not visible in the kernel snippet. Formatting is mostly adequate.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

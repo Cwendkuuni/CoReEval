@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code exhibits severe readability and maintainability issues. The primary concern is an empty catch block, which dangerously swallows all exceptions, hindering debugging. It employs `Thread.sleep()` for polling, an unreliable and inefficient practice for UI automation; explicit waits are preferred. A magic string 'link=Control Panel' is used for element location, reducing clarity and maintainability. The `break` statement's surrounding loop context is missing, making its purpose unclear. Lack of comments, especially for the empty catch, exacerbates these issues.",
+  "groundtruth_score": 3.1020407677,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

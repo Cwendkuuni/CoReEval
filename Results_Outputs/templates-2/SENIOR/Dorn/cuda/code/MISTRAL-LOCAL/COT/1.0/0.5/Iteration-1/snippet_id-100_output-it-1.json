@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code exhibits a mostly organized structure, clear purpose, and concise length. However, there are some room for improvements in terms of nesting, inline actions, and reading flow.  1. Kernel Structure: The code is logically organized with separate functions for utility, system includes, and the main kernel. 2. Nesting: There are some nested functions for rotation, scaling, and transformation, but they are not deeply nested, making the code readable. 3. Understandable Goal: The purpose of the set_inViewMatrix function is clear, which is to set the inverse view matrix based on the provided parameters. 4. Code Length: The code is concise, avoiding unnecessary verbosity. 5. Inline Actions: There are multiple actions per line, which could be broken down for better readability. For example, the assignment of invViewMatrix could be separated into multiple lines. 6. Reading Flow: The thread/block indexing is not disorganized, but the code could benefit from better variable naming and comments to improve the flow. The use of abbreviations like 'detector_scale' and 'detector_transl' could be confusing without proper context.",
+  "groundtruth_score": 3.2063491344,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

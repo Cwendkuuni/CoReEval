@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code Structure: The code is organized logically with functions and classes defined separately. However, the `except Exception, e` block could be considered tangled due to the implicit handling of non-specific exceptions. Nesting: The `try-except` block is nested within the first line of the event function, which seems deep for a single action. Understandable Goal: The purpose of the main function is clear (processing user events), but other functions like `Invoke`, `InvokeEvent`, and `synchronized` have less obvious goals. Code Length: The code is concise, but the function and class definitions could be broken down further for improved readability. Inline Actions: One action per line is generally maintained, but the `Invoke` function uses a ternary operator which some might find complicated. Reading Flow: The logic of the main function and the `synchronized` decorator are relatively easy to follow, but the `InvokeEvent` and `Invoke` functions have disorganized logic due to the combination of several actions within the same function.",
+  "groundtruth_score": 4.1483049393,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good indentation and basic control flow. However, readability is significantly impaired by short, uninformative variable names ('sel', 'd'), and the use of raw legacy collections with casting. Crucially, the sequence 'TargetManager.getInstance().setTarget(d); TargetManager.getInstance().setTarget(sel);' is highly confusing, suggesting a potential bug or unclear API usage, and lacks explanatory comments. The purpose of 'numJumpToRelated++' is also uncommented.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

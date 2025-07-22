@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code has good structure, Javadoc, and indentation. Naming is mostly clear, with minor abbreviations (st, rs) and one lengthy, all-lowercase parameter name (autodiscovertypes). The main readability detractor is the long chained method call (`session.get...extract(st)`), a Law of Demeter violation. This chain increases coupling and cognitive load, obscuring direct responsibilities and requiring deep knowledge of internal class structures, thus impacting overall clarity.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The `get` method is reasonably structured with necessary null checks for `key` and locale fallback logic. Naming is mostly conventional (e.g., `FacesContext`, `LanguageUtil`). The methods `isEmpty` and `keySet` clearly indicate they are unsupported by throwing `UnsupportedOperationException`. Readability could be slightly enhanced in `get` by an early exit for a null key to reduce nesting, and by using parameterized logging instead of string concatenation. Lack of high-level comments for the `get` method's purpose or JSF interactions is a minor drawback. Overall, the code is understandable, especially for developers familiar with JSF.",
+  "groundtruth_score": 3.3958332539,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Good naming. However, readability is severely hampered by deeply nested, repetitive conditional logic and `instanceof` checks. The handling of `ANY_EVENT` involves casting the event based on listener type, risking `ClassCastException` if the event isn't the expected subtype. Indentation of wrapped lines is inconsistent and unusual. Absence of comments for this complex logic further obscures intent and assumptions. High cognitive load.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

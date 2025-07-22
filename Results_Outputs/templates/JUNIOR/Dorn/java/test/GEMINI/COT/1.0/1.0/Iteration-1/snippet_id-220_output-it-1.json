@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "The code suffers from poor structure due to a duplicated wait loop, a classic anti-pattern (`Thread.sleep` in a loop). Naming is unclear, with magic strings and numbers used for locators and timeouts (e.g., `_145_addApplication`, `90`). The complete absence of comments makes the intent difficult to grasp. The empty catch block dangerously hides potential errors. The logic is unnecessarily complex and hard to follow.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

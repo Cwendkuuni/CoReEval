@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code scores 16/20. \n1. Code Structure: Logical, with clear try-catch separation for happy path and error handling. \n2. Nesting: Good, max 2 levels (try -> if), easy to follow. \n3. Understandable Goal: Clear from method name and logic (get and validate SQL type code). \n4. Code Length: Concise and focused on its specific task. \n5. Inline Actions: The line `type.sqlTypes(mapping)[getTypeIndex()]` is dense, combining multiple operations. `getSqlTypeCode()` is called twice in the `if` condition, which could be clearer if stored in a variable. \n6. Reading Flow: Mostly natural. The dense line and repeated getter call are minor impediments. String concatenation for the exception message in the catch block is a bit clunky.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

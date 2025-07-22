@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Method name is clear; early returns improve flow. Indentation is standard. Hibernate-specifics (e.g., `$$_hibernate_...`, long chains like `persistenceContext.getSession().getFactory().getCustomEntityDirtinessStrategy()`) and repeated `getSession()` calls increase cognitive load and could be refactored. First `if` lacks braces. A useful comment exists. `SimplifiableIfStatement` suppression noted. Generally readable with some framework-induced complexity and minor style issues.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

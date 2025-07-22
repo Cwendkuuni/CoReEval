@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code structure is logical, creating a thread for test execution. The goal is clear: run a test asynchronously with guaranteed cleanup via `finally`. Code length is concise for its task. Actions are generally one per line, promoting a natural reading flow. However, the use of an anonymous inner class for the `Thread` introduces 4 levels of nesting (method -> class -> method -> try), which slightly impacts flatness. The commented-out code with its explanation adds historical context but is a minor visual distraction.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

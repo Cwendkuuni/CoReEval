@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Good: method name, indentation. Comments cite JPA spec for intent. Issues: Two repetitive loops. Core logic of `put`ting items into seemingly 'opposite' access maps (e.g., field with `FIELD` access into `propertyAccessMap`) is confusing. Static log messages in `else` branches are misleading as they don't reflect the actual annotation processed. These reduce clarity and make behavior hard to grasp quickly, suggesting potential for misinterpretation.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

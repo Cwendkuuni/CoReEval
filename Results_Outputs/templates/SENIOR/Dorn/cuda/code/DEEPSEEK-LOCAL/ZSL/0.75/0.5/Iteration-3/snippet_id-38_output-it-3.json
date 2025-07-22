@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code is moderately readable due to the following factors:  1. Use of appropriate kernel naming (e.g., MakeSHA1ChainLen) 2. Clear variable and function declarations (e.g., clearB0toB15, LoadMD5RegistersFromGlobalMemory) 3. Appropriate use of comments (e.g., clearB0toB15 comment) 4. Limited use of shared memory 5. Basic synchronization (e.g., threadIdx.x)  However, the code could be improved by: 1. Avoiding global variables (e.g., InitialArray32, OutputArray32) 2. Using more descriptive variable names (e.g., charset_offset instead of uint32_t) 3. Avoiding magic numbers (e.g., 0x80, 8) 4. Using more descriptive comments (e.g., for the clearB0toB15 function) 5. Avoiding unnecessary complexity (e.g., the clearB0toB15 function could be removed)  Overall, the code is moderately readable but could be improved with some adjustments.",
+  "groundtruth_score": 3.2553191185,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

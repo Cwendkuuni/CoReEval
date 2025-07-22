@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical, handling timeout and an optional stuck thread. Nesting is flat (max 1 level). Goal is mostly clear from 'createTimeoutException', but the method also performs a side-effect (thread.interrupt()), slightly muddying its stated purpose. Code length is concise for its functionality. Inline actions are generally one per line, though the final return statement creating MultipleFailureException is a bit dense. Reading flow is mostly natural, but the thread interruption side-effect might be unexpected.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

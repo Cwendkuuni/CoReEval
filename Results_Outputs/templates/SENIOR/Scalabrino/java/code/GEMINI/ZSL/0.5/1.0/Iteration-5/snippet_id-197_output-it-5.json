@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Clear naming (e.g., `resolveEntityKey`, `initializerByEntityReference`) and excellent indentation significantly aid readability. The structure, featuring two distinct loops for different reference types, is logical. However, recursive calls to `resolveEntityKey` within these loops, combined with `instanceof` checks and conditional branching, introduce moderate complexity (Cyclomatic Complexity ~6). While one comment is useful, further explanations for the recursive pattern or the handling of `initializerByEntityReference` would be beneficial. Overall, the code is quite readable for an experienced developer, particularly one versed in ORM internals, though the recursion demands focused analysis.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

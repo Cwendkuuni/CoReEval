@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "1. Kernel Structure: The code organizes kernels for hidden and visible units separately, which is logical. However, the use of two different kernels for large and small connections within each unit type could be consolidated for better organization. (Score: 12/20)    2. Nesting: The code uses nested if-else statements to determine which kernel to call based on the number of connections. While not deeply nested, this could be improved by using a single if-else statement or a function to handle the different kernel calls. (Score: 13/20)    3. Understandable Goal: The purpose of each kernel is clear, as they are responsible for computing the status of hidden and visible units in the RBM. (Score: 20/20)    4. Code Length: The code is concise, with no unnecessarily verbose sections. (Score: 20/20)    5. Inline Actions: Each line generally contains a single action, with the exception of the assignment of rnd in the first kernel, which could be broken down into multiple lines for clarity. (Score: 16/20)    6. Reading Flow: The indexing and logic flow are natural and easy to follow, with the exception of the nested if-else statements. (Score: 16/20)    Total: 107/120",
+  "groundtruth_score": 2.3828125,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

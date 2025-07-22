@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "The kernel signature is excessively long with 11 parameters, many of which are pointers, severely harming readability. Variable names are inconsistent and cryptic (e.g., `rmsF`, `bRMS`, `r`). The code lacks comments and standard thread/block indexing, making the kernel's purpose and data access patterns opaque. The visible shared memory load is inefficient, as all threads redundantly perform the same global memory read, a common anti-pattern.",
+  "groundtruth_score": 3.5288889408,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

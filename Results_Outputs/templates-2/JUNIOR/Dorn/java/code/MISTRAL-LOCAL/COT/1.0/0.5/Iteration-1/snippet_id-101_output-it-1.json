@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical with clear separation of methods. Nesting is flat with the exception of the try-catch block, which is common and manageable. The purpose of the first method is clear: it returns a logoId based on group and layoutSet. The method is concise and one action per line, except for the try-catch block. The reading flow is natural and logical. The second method, getSettings, is also clear in purpose and has a concise implementation. However, it has a minor issue of using an instance variable (_settingsProperties) that is initialized lazily, which can make the code less readable as it introduces a potential unexpected behavior if the property is not initialized before accessing it.",
+  "groundtruth_score": 3.6666667461,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

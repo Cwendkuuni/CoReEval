@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Readability is significantly hampered. Main issues: 1. An undefined variable 'name' is used in the catch block, making its origin and value unclear. 2. The conditional check `getSqlTypeCode() != null && getSqlTypeCode() != sqlTypeCode` is confusing: it calls `getSqlTypeCode()` twice (inefficient if it's a getter) and its relation to the current method `getSqlTypeCode(Mapping mapping)` is ambiguous, potentially indicating a logic error or poorly structured state checking. 3. Lack of comments for non-obvious operations (e.g., `getTypeIndex()`, the conditional check's purpose) further reduces clarity. Minor typo ('code's') in an error message.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

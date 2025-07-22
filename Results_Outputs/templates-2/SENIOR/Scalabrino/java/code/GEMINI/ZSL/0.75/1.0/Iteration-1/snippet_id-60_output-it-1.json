@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Structure is logical (guard clauses). Nesting is flat. Goal is clear. Length is concise. However, the ternary operators for `name`/`surname` null-safe comparisons condense multiple checks (null checks, equality) into single complex conditions. This significantly deviates from 'one action per line' for those conditions, making them dense and slightly impairing reading flow. Using `java.util.Objects.equals` would improve this.",
+  "groundtruth_score": 3.8888888889,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

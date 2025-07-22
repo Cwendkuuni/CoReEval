@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code suffers from poor structure due to 'goto'-like logic (`label=3; continue;`) within a switch. Uses a complex, unclear custom wait loop (`for(;;)`) with Thread.sleep instead of standard waits. Hardcoded, cryptic XPath locators (e.g., `(//input[@name='_125_allRowIds'])[2]`) and magic numbers (`30000`, `90`) hinder maintainability. An empty catch block swallows exceptions. Lack of comments and inconsistent indentation further reduce clarity.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

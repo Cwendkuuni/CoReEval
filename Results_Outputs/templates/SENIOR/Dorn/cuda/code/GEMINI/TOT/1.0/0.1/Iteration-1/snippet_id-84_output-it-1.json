@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure uses macros for kernel generation, a common C/CUDA pattern, and indentation is adequate. However, readability is severely impacted by a total lack of comments, making the complex SHA1 algorithm, bitwise operations, and memory indexing hard to follow. The core logic is encapsulated in a large, dense macro, reducing clarity. While some variable names are descriptive (e.g., `SHA1_Candidate_Device_Chain_Length`), others (a-e, b0-b15) are cryptic without deep SHA1 context.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

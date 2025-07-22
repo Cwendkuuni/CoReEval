@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Structure: Logical for a parser's loop (zero or more statements), but the initial empty block `{}` is odd and unnecessary. Nesting: 4 levels of control structures (method -> empty_block -> do_while -> if) for the core logic is moderately deep; a simple `while` loop would be flatter. Goal: Clear - `caseSList` and parser-specific constructs (`LA(1)`, `_tokenSet_6`) indicate parsing a list of statements. Length: Slightly long; the `do-while(true)/if/break` pattern is more verbose than an equivalent `while` loop. Inline Actions: Good, one distinct action (condition check, method call, break) per line. Reading Flow: The `do-while/break` idiom and label `_loop119` are less natural for human reading than a standard `while`; the initial empty block also slightly disrupts flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

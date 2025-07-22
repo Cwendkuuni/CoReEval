@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The code's structure is extremely poor, using a `switch` statement with a `goto`-like jump (`label = 3; continue;`), which severely hinders readability. It employs a fragile, custom wait loop with `Thread.sleep()` and an empty `catch` block that dangerously swallows exceptions. Brittle XPath locators are used as magic strings, and there are no comments to explain the complex logic. Inconsistent formatting further degrades code quality.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

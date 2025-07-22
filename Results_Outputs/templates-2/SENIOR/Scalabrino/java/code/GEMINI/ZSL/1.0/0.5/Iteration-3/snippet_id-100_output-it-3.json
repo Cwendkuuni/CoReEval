@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Code structure: logical high-level (open session, do work, close), but internal DB access is tangled via deep, repeated chains (e.g., `((SessionImplementor)session)...`). Nesting: moderate with an anonymous inner class and a try-catch. Goal: clear (drop/create 'Point' table from SQL). Length: poor; lines are unnecessarily long and verbose due to these chains. Inline actions: single conceptual actions per line, but made complex by lengthy navigation. Reading flow: disorganized; severely hindered by the repetitive, hard-to-parse chains.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

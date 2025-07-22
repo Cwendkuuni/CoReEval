@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Kernel readability is low. Excessive individual variables (e.g., b0-b15) instead of arrays/structs create unmanageable function signatures. Macro-style kernel definition (`\\`) and preprocessor token pasting (`##length##`) obscure code flow. GPU-specific comments are absent. Positives like shared memory use and standard thread indexing are overshadowed by high complexity and poor naming/structuring choices, severely hindering comprehension.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

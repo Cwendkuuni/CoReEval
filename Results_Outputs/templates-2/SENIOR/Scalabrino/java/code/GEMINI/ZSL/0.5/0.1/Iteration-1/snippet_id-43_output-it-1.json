@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code structure is logical with clear branching for `ANY_EVENT` versus specific event types, but the `else` block contains repetitive conditional logic for different event/listener pairs. Nesting is kept to an acceptable 2 levels. The overall goal of event dispatching is clear. However, the code is unnecessarily long due to this repetition of similar checks and handler calls. Inline actions are well-managed (mostly one per line). The reading flow is sequential and understandable but becomes tedious due to the repeated patterns, slightly hindering a natural scan.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

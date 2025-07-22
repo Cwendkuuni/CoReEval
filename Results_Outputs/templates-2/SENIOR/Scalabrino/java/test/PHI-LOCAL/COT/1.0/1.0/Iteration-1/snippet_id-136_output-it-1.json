@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Despite a good attempt at following the Arrange-Act-Assert pattern, this code lacks readability mainly from its use of JIRA issue key constants within comments, and some lack of clarity around the specific use case of the test. The naming of the test is descriptive and conforms to good standards by indicating the specific issue it tests against. Assertions could be more visible by refactoring tests to place them closer to their related setup code. Test code size is slightly bigger, which could be reduced by eliminating explicit type casting and using named parameters instead. Despite this, the test's purpose is somewhat clear about testing trimmed enum comparisons. Setup is lightweight but not very intuitive due to the nature of native SQL usage. Given these points, the score reflects that there\u2019s good structure and intent recognition with some cleanup potential.",
+  "groundtruth_score": 3.6666666667,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

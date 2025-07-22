@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Good formatting consistency and a partially descriptive macro name (`MD5_CUDA_KERNEL_CREATE_LONG`) are positives. However, the complete absence of comments makes the numerical parameters (19-48) and the macro's `LONG` qualifier obscure. Most critically, all CUDA-specific implementation details (memory patterns, thread indexing, synchronization) are hidden within the macro, preventing assessment of these key readability factors. The snippet is superficially readable but opaque regarding actual GPU logic.",
+  "groundtruth_score": 2.4043715,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

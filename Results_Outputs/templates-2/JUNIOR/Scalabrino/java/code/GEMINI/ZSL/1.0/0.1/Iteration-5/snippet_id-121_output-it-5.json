@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Understandable Goal: Clear, from method name and Javadoc. Nesting: Flat, with a max depth of 2 (for loop with inner ifs), aiding readability. Inline Actions: Good, mostly one distinct action per line. Code Structure: Suboptimal; while the logic within each loop is sequential, the two main `for` loops are nearly identical, processing different 'offenders' (`getOwner()` vs `this`). This duplication makes the structure less logical than it could be. Code Length: Unnecessarily long due to this code repetition. Reading Flow: Slightly disorganized; the reader must pause to confirm the subtle difference between the duplicated blocks, though the logic within each block is natural. Refactoring the repeated block into a helper method would significantly improve structure, conciseness, and flow.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

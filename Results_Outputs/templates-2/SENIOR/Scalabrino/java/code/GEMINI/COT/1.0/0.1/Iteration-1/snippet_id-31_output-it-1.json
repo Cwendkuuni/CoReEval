@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "1. Code Structure: Logical, sequentially parsing filter parts (name, condition from multiple sources, aliases, auto-injection flag).\n2. Nesting: Flat (max 1 level for ifs/while), promoting easy comprehension.\n3. Understandable Goal: Clear from method name (`parseFilter`) and parameters; aims to configure a filter.\n4. Code Length: Executable code is concise. However, the very long TODO comment significantly increases visual length and cognitive load by detailing external design issues.\n5. Inline Actions: Mostly one distinct action per line; ternary for boolean assignment is acceptable and common.\n6. Reading Flow: Sequential logic is generally easy to follow. However, the prominent multi-line TODO detailing a 'bad implementation' severely disrupts the flow, diverts attention, and reduces confidence in the surrounding code. Raw iterator usage is slightly dated.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

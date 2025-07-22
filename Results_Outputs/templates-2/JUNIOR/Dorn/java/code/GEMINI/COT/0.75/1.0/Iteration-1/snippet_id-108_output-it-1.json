@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Structure: Logical; methods are standard getters/setters and utility functions like `toString`, well-organized. No tangled code.\n2. Nesting: Flat; methods are simple. `toString` and `toShortString` use shallow ternary operators, which is acceptable.\n3. Goal: Mostly clear. Getters/setters are obvious. `toString` aims for object representation. `sendAZID`'s specific purpose is slightly less clear from its name, and its Javadoc `@return` is empty.\n4. Length: Concise; all methods are short and to the point.\n5. Inline Actions: Mostly one action per line. `toString` and `toShortString` combine multiple string concatenations in return statements, which is common but makes lines dense.\n6. Flow: Natural for most parts. The `toString` method's string concatenation is a bit dense and the `\"cn\"` prefix before `contentNetworkID` is slightly ambiguous without context. Using `StringBuilder` or `String.format` could improve its flow.",
+  "groundtruth_score": 3.0398230553,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

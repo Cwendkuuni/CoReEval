@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "1. Kernel Structure: The kernel is organized logically into multiple sections, including the main loop, password loading, salt loading, hashing, and hash comparison. However, the code is still slightly tangled due to the nested loops and multiple shared memory variables. 2. Nesting: The kernel uses nested loops for password checking and shared memory access, which can make the code harder to read, especially when dealing with deeply nested blocks. 3. Understandable Goal: The purpose of the kernel is clear as it performs password hash comparison against a predefined set of hashes. 4. Code Length: The kernel is moderately concise, but could be shortened by reducing the number of shared memory variables and optimizing some of the functions. 5. Inline Actions: Each line performs a single GPU action, which is generally a good practice for readability. 6. Reading Flow: The flow of the kernel is somewhat disorganized due to the nested loops and complex indexing, making it difficult to follow the logic of the code.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

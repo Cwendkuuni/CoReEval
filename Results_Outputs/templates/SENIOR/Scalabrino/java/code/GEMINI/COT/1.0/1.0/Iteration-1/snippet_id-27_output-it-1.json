@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Step 1: Naming is mixed. Variable names like 'property', 'access' are clear. Method name is descriptive but long. 'fieldAccessMap' and 'propertyAccessMap' are clear in isolation but their usage in the code (e.g., putting a 'FIELD' access type into 'propertyAccessMap') is highly counter-intuitive, severely impacting clarity. Step 2: Structure is poor. Two nearly identical loops suggest refactoring. The core logic appears to move items to maps representing the *opposite* of their explicit access type, making the organization confusing. Step 3: Indentation and formatting are consistent and good. Step 4: Comments reference the JPA spec, which is good, but they clash with the subsequent code actions, creating confusion. Log messages seem misplaced or contextually incorrect. Step 5: Method length is acceptable. Cyclomatic complexity is moderate. However, cognitive complexity is very high due to the confusing logic. The code is hard to understand and verify.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Clear naming and Javadoc are positives. Lock structure (try-finally) is good. Uses `AtomicLong`s and CAS loops, standard for concurrent code but dense. Readability is significantly impacted by a confusing/misleading inline comment about the read lock's purpose, obscuring the concurrency strategy. This comment is the main detractor from otherwise reasonable clarity for experienced developers.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

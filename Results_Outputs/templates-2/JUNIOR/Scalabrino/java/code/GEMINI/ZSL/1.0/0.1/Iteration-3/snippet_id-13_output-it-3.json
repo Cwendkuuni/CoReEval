@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "Code structure is logical: validation, then instantiation, then a loop for field population. Nesting is flat (max 2 levels), aiding clarity. The goal\u2014creating a test instance via field injection\u2014is very clear from the name and implementation. Method length is concise. Most lines perform a single action; chained calls like `getTestClass().getJavaClass().newInstance()` are standard. Reading flow is natural due to sequential logic, though verbose exception messages create long lines.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

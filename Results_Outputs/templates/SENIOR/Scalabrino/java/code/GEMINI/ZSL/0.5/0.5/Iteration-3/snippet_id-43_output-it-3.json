@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Good naming and indentation. Readability is low due to a confusing primary `if-else` branch based on `ANY_EVENT` vs. specific event type ranges, leading to nested conditions and repetition of handler logic (e.g., for module/notation events). This structure results in moderate-high cyclomatic complexity. The absence of comments for this intricate dispatching logic further obscures the precise conditions for event handling. Casts are prevalent. Refactoring to a flatter, less repetitive structure is advised.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

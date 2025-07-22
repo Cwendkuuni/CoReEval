@@ -1,0 +1,7 @@
+{
+  "score": 16,
+  "reasoning": "The kernel has a logical organization with clear purpose (2D Convolution). The code is concise (140 lines) with single actions per line. However, there's deeply nested block (convolutionRowsGPU and convolutionColumnsGPU are called within a loop), and unclear indexing logic in some lines (e.g., d_Data and d_Result assignment). Additionally, kernel structure is distributed across multiple functions (setConvolutionKernel, convolutionRowsGPU, and convolutionColumnsGPU), making it slightly harder to understand.",
+  "groundtruth_score": 2.2984292507,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

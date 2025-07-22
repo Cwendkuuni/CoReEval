@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Step 1: Naming is largely descriptive (e.g., InitBiasDeltasRBM, lastDeltaW), but some single-letter variables (J, I) and the 'A' suffix in 'lastDeltaA' reduce clarity. Step 2: Structure follows typical CUDA kernel patterns (thread indexing, boundary checks). Namespace usage is good. A nested 'if' in the first kernel is functional but adds slight complexity. Step 3: Indentation is mostly consistent, but minor inconsistencies exist within #ifdef blocks (extra tabs). Step 4: A major weakness is the almost complete absence of comments, which are vital for understanding CUDA kernels, RBM-specific logic, and long parameter lists. Step 5: Functions are short and logically simple (initializations). However, `InitBiasDeltasRBM` has many parameters, impacting immediate readability without comments.",
+  "groundtruth_score": 2.9434783459,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

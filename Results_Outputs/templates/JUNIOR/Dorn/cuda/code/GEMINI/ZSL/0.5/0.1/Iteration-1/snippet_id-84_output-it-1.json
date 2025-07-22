@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Low readability. Core logic is a large, dense, backslash-heavy macro, obscuring kernel structure. Critically, it lacks comments, making complex SHA1 operations and GPU-specific choices (like memory layout or sync needs) opaque. The `chain_index` derivation is absent. Memory access to `OutputArray32` (e.g., `X*Stride + chain_idx`) strongly suggests poor coalescing. Opaque sub-function calls further increase cognitive load.",
+  "groundtruth_score": 3.0306122303,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

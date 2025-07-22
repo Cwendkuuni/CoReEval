@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "Code focuses on basic CUDA memory ops, not kernels; kernel-specific factors (organization, indexing, memory patterns) are thus N/A. For present API usage: device pointer naming (`devPtr`) is clear. Formatting has minor inconsistencies (if-braces). GPU-specific comments are largely absent; unexplained commented-out `mlock`/`munlock` (and their includes like fcntl.h, unistd.h) reduce overall clarity. The core logic is simple and `cudaMemcpy` synchronization is clear.",
+  "groundtruth_score": 2.5422222614,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

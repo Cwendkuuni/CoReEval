@@ -1,0 +1,7 @@
+{
+  "score": "5",
+  "reasoning": "Method name is clear, indentation good. Readability severely low due to: unconventional field names (_var), very long/complex boolean expression, commented-out code. Critical: numerous object comparisons are prone to NullPointerExceptions (e.g., `(a==b)||(a.equals(b))`, `a.equals(b)` if `a` is null), a major correctness flaw. High complexity.",
+  "groundtruth_score": 1.8888888889,
+  "normalized_score": 2.0,
+  "likert_category": "unreadable"
+}

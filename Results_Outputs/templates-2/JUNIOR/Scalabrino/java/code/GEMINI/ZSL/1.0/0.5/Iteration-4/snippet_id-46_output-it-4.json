@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "The code's structure is somewhat tangled: nested loops iterate items to set a flag (`anyInPoster`), which then dictates flow using `continue`. Nesting reaches 3 levels (while->for->if), which is moderate. The goal (updating a tree view for posters affected by item removal) is discernible, but verbose global access (`Designer.theDesigner()`) and dated types (`Vector`) slightly obscure it. Length is concise. Inline actions are good (one per line). Reading flow is non-linear due to the flag/`continue` and the slightly disjointed setup of the `path` array.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical (`try-catch` for parsing SQL state, `switch` for handling different states).\n2. Nesting: Flat (2 effective levels: `try`, `switch`), promoting easy comprehension.\n3. Understandable Goal: Clear; method name `extractConstraintName` and use of SQL state codes make the purpose obvious.\n4. Code Length: Concise; efficiently handles multiple SQL error types with minimal lines.\n5. Inline Actions: Mostly one action per line; `sqlState` initialization is a common, readable multi-step assignment.\n6. Reading Flow: Natural; top-down logic with clear case distinctions and `null` fallbacks for unhandled or error conditions. Overall highly readable due to its clear structure, well-defined purpose, and conciseness.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

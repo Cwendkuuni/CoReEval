@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Verbose method name ('isUnequivocallyNonDirty'). Direct access to internal `$$_hibernate_hasDirtyAttributes` and long method chains (e.g., `persistenceContext.getSession().getFactory()...`) reduce readability and maintainability. Repeated sub-expressions (e.g., `getPersister()`, `persistenceContext.getSession()`) in conditions create dense lines; local variables would improve clarity. Inconsistent `if` bracing (first `if` lacks braces). `@SuppressWarnings` noted. The guard clause structure is a positive aspect.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

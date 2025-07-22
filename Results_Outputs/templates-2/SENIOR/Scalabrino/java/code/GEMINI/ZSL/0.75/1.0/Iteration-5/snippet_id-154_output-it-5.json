@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Structure: Tangled by `SwingUtilities.invokeLater` and a critical `eName == \"string\"` comparison (should be `.equals()`). Nesting: Moderately deep (4 levels in `run`). Goal: Ambiguous due to the string comparison error, `invokeLater`, and explicit TODOs questioning logic. Length: Increased by `Runnable` boilerplate and repeated logic for `tr` extraction. Inline Actions: `tr` assignment line is dense. Flow: Disorganized by `invokeLater`, the likely bug, and nested conditions.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

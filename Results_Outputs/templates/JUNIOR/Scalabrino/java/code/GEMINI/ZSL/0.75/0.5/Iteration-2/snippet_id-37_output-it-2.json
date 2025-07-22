@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Naming is mostly clear, but `getSqlTypeCode()` called internally is ambiguous (field accessor or unintended recursion?). Structure and indentation are good. Absence of comments is a major drawback, especially for the conditional logic and Hibernate-specific calls. The expression `type.sqlTypes(mapping)[getTypeIndex()]` is dense. The `if` condition could be clearer if `getSqlTypeCode()` refers to a field (e.g., by using `this.fieldName` or caching its result).",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

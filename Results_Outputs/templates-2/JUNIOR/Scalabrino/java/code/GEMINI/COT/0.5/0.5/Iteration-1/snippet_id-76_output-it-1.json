@@ -1,0 +1,7 @@
+{
+  "score": "18",
+  "reasoning": "1. Code Structure: Logical; operations are sequential (session setup, child creation/saving, parent creation/linking/saving, commit/close). Not tangled. 2. Nesting: Flat; all code is within the method block, no deeper nesting. 3. Understandable Goal: Clear; method name `prepareTest` and actions (creating/saving `Parent`, `Child` objects) clearly indicate test data setup. 4. Code Length: Concise for the operations; some repetition in object creation/saving but not excessively long. 5. Inline Actions: One distinct action per line (e.g., `Child c = new Child(...)`, `s.save(c)`). 6. Reading Flow: Natural; follows a standard data persistence pattern, easy to follow top-down.",
+  "groundtruth_score": 4.4444444444,
+  "normalized_score": 4.6,
+  "likert_category": "readable"
+}

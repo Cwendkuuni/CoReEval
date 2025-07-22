@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Highly descriptive method name and correct indentation are positives. Readability is primarily reduced by long chained method calls (e.g., `persistenceContext.getSession().getFactory().getCustomEntityDirtinessStrategy()`) and repeated expressions (e.g., `getPersister()`, session casts), making conditions dense and hard to parse quickly. The first `if` lacks braces, a minor style point. A useful comment clarifies one section. The `@SuppressWarnings` is noted.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

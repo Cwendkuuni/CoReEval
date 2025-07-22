@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "Code structure is tangled: the first block's logic for `encloser` is complex, and its connection to the second block (layer reordering) is unclear. Nesting is very deep (up to 4 levels in `if (getOwner())`), severely impacting readability. The method's goal (`setEnclosingFig`) is muddled by the layer reordering side-effect and a TODO about a 'fundamental problem'. Code length is moderate, but nesting makes it dense. Inline actions are good. Reading flow is poor due to deep nesting and the disjointed nature of the two main conditional blocks.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

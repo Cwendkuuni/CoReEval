@@ -1,0 +1,7 @@
+{
+  "score": "8",
+  "reasoning": "Indentation and basic structure are fine. However, readability is critically low due to severe naming ambiguity: the method `getSqlTypeCode(Mapping mapping)` calls `getSqlTypeCode()` within its `if` condition. This call is likely to a different (getter) method returning `Integer` (to allow null check), clashing with the current method's name and its local `int sqlTypeCode`. This makes the check's intent obscure. Lack of comments for this confusing logic and the repeated getter call also detract.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.6,
+  "likert_category": "neutral"
+}

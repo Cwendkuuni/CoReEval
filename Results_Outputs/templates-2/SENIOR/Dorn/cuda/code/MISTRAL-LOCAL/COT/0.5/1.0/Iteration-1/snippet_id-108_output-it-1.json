@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code exhibits a semi-readable structure.  1. Kernel Structure: The kernel is organized logically, with distinct sections for setting up shared memory, loading data, hashing, and checking hashes. However, the code could be more modular by separating these functions into individual kernels.  2. Nesting: The code has moderate nesting levels, with two nested loops and some nested function calls. This is acceptable but could be improved by reducing the number of nested loops where possible.  3. Understandable Goal: The purpose of the kernel is clear, as it performs MD5 hashing and checks for password matches. However, the code could be more self-explanatory by adding comments to explain less obvious sections.  4. Code Length: The code is concise, but some sections could be further optimized for brevity, such as the clearB0toB15 function which could be replaced with a single line of code.  5. Inline Actions: Each line generally contains a single action, which is good for readability.  6. Reading Flow: The thread/block indexing is straightforward, but the code could be more readable by using more descriptive variable names and by breaking down complex operations into smaller, more manageable steps.",
+  "groundtruth_score": 4.1581921577,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

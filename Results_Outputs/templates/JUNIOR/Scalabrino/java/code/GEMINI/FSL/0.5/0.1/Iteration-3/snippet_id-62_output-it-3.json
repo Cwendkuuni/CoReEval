@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Good naming (e.g., `executionMinTime`) and Javadoc. Solid structure with `try-finally` for lock management and correct indentation. Comments are helpful in explaining the locking strategy. The primary challenge to readability lies in the `for` loops utilizing `compareAndSet` (CAS) for atomic updates. While a performant concurrency pattern, these loops are dense and require careful parsing, reducing immediate clarity for those not deeply familiar with CAS operations.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

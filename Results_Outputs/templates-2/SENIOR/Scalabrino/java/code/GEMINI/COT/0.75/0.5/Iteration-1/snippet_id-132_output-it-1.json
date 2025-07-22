@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "1. Structure: Logical goal (factory creation) but tangled by use of nested anonymous classes. 2. Nesting: Deeply nested (4 levels), far from flat, due to anonymous class within anonymous class. 3. Goal: Clear, to create and configure an `InfinispanRegionFactory`. 4. Length: Individual logic blocks are concise, but overall method is long due to verbose inline anonymous class definitions. 5. Inline Actions: Mostly one action per line; `jta.injectServices(ServiceRegistryBuilder.buildServiceRegistry())` is a dense but common pattern. 6. Reading Flow: Disorganized and not natural; requires frequent mental context shifts when navigating the nested anonymous classes.",
+  "groundtruth_score": 2.8888888889,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

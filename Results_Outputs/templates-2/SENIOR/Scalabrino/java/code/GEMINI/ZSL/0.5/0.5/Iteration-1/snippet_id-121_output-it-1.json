@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "Code Structure: Tangled due to two near-identical 'for' loops processing different offenders ('getOwner()' then 'this'). Nesting: Flat (max 2 levels), which is good. Understandable Goal: Clear from method name 'paintClarifiers' and Javadoc. Code Length: Unnecessarily long due to the loop duplication. Inline Actions: Mostly one action per line, generally good. Reading Flow: Disorganized; the duplication forces re-reading and careful comparison to spot the subtle difference between loops. Refactoring the duplicated blocks into a helper method would significantly improve readability.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

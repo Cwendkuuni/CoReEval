@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Relies on macros (CUDA_SSHA_KERNEL_CREATE, ##length##), obscuring kernel structure. Poor variable names (b0-b15, p0-p15) and long argument lists severely reduce readability of the core loop. Thread indexing & synchronization are not visible. Function names are somewhat clear, but lack of comments for complex logic and heavy parameter passing make it hard to follow. The `copySSHADataToConstant` part is clearer.",
+  "groundtruth_score": 2.8624339104,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

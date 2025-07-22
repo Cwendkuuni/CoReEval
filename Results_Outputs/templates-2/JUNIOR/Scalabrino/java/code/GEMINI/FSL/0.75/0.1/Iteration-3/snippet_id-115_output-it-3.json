@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code structure is logical for a loop, despite a redundant outer block. Nesting is flat (2 levels). The goal of parsing statements (from `caseSList`, `statement()`) is partially clear, but the specific loop condition `_tokenSet_6.member(LA(1))` is ambiguous without parser domain knowledge. Code length is concise. Inline actions are good (one per line). Reading flow has organized logic, but the `do-while(true)/break _loop119` construct and parser-specific terms make it less natural.",
+  "groundtruth_score": 3.3333333333,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

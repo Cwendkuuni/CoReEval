@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "The code has clear variable names (resultImageGradientTexture, logJointHistogram_d, mask_d, voxelNMIGradientArray_d) that explain their purpose. The code is structured logically, with separate sections for binding textures, initializing memory, and kernel configuration. Indentation is consistent and follows the common CUDA style. However, a few comments would improve readability, especially for non-CUDA-experience devs, to explain the purpose of the variables, the role of CUDA_SAFE_CALL, and the calculation of Grid_reg_getVoxelBasedNMIGradientUsingPW. Function length is acceptable, but the last block of code could be broken down into smaller functions (e.g., for kernel configuration). Overall, the code is mostly readable but could benefit from clarifying comments.",
+  "groundtruth_score": 2.5767195225,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

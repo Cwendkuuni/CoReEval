@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Structure: Logical (iterates actions, applies conditional configuration based on action state), not tangled. 2. Nesting: Flat (max 2 levels: one for-loop, one if-else if-else block inside), not deeply nested. 3. Goal: Clear (method name `saveShortcuts` and Javadoc accurately describe saving shortcut configurations, matching code actions), not ambiguous. 4. Length: Method body is concise; however, conditional statement lines are long due to multiple chained checks, reducing conciseness of those specific lines. 5. Inline Actions: One main action per line (e.g., `Configuration.setString` calls); complex expressions are arguments, not multiple distinct actions on a single line. 6. Flow: Natural (sequential iteration via for-loop, clear branching with if-else if-else); slightly hindered by the complexity of conditional expressions and repeated `newActions[i]` access, but not disorganized.",
+  "groundtruth_score": 3.4444444444,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

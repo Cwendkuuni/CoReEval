@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "While the test's naming is descriptive, its implementation is unreadable and follows severe anti-patterns. The waiting logic uses a confusing infinite `for` loop instead of a standard wait utility. The empty `try-catch` block is a major flaw that dangerously swallows exceptions, hiding potential errors and making debugging extremely difficult. The use of `Thread.sleep` and a hardcoded timeout further reduces clarity, reliability, and maintainability.",
+  "groundtruth_score": 3.5699481964,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

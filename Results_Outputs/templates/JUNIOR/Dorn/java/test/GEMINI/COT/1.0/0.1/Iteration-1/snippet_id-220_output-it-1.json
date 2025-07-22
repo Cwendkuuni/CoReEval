@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "The code is difficult to read due to severe anti-patterns. It relies on 'magic strings' and brittle XPath locators. The waiting mechanism, a `for` loop with `Thread.sleep`, is inefficient, fragile, and duplicated. A critical `try-catch` block is empty, which dangerously swallows exceptions and hides bugs. The complete absence of comments fails to clarify the non-obvious logic, making the code hard to maintain and debug.",
+  "groundtruth_score": 3.3457446098,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

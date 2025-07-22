@@ -1,0 +1,7 @@
+{
+  "score": "7",
+  "reasoning": "1. Code Structure: `try-catch` is logical, but recursive calls in `if`/exception tangle logic, causing `StackOverflowError`.\n2. Nesting: Flat (max 2 levels), good for readability.\n3. Understandable Goal: Name clear, but recursion leading to `StackOverflowError` makes purpose/behavior ambiguous.\n4. Code Length: Concise.\n5. Inline Actions: Multiple actions/line; `if`/exception use problematic recursive calls.\n6. Reading Flow: Broken by recursive calls; logic disorganized and nonsensical.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 2.4,
+  "likert_category": "unreadable"
+}

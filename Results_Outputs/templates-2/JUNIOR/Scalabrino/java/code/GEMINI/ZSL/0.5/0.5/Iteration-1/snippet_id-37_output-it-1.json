@@ -1,0 +1,7 @@
+{
+  "score": "15",
+  "reasoning": "Code structure is logical (try-catch) and nesting is flat. Goal (get/validate SQL type code) is clear, assuming `name` is a class field & `getSqlTypeCode()` is a no-arg getter. Length is concise. However, multiple lines combine several inline actions (e.g., `type.sqlTypes(...)[...]`, `getValue().getType()`, and `getSqlTypeCode()` called twice in `if`), violating 'one action per line' and hindering reading flow.",
+  "groundtruth_score": 3.7777777778,
+  "normalized_score": 4.0,
+  "likert_category": "readable"
+}

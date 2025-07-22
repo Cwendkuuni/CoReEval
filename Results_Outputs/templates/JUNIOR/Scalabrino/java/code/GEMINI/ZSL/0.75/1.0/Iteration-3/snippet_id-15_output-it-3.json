@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Naming is mostly clear (e.g., `parseOptions`, `filterSpec`). Structure is hampered by deep `if-else` nesting for `--filter` parsing, impacting flow. Indentation seems correct. Complete lack of comments makes the moderately complex argument parsing logic (especially filter variations, error states, and the `break` behavior) difficult to follow. Side effects on external variables (`parserErrors`, `filter`) and multiple return points reduce overall clarity.",
+  "groundtruth_score": 2.6666666667,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

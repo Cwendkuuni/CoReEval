@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Understandable Goal (good Javadoc helps clarify overall intent). Code Structure: The initial `if (lists.contains(cls))` is problematic; if `lists` is a Hashtable (implied by Javadoc) and `cls` a key, `contains()` checks values, not keys (`containsKey()` should be used), making this part's logic tangled/incorrect. Nesting: moderate (3 levels). Code Length: concise. Inline Actions: good. Reading Flow: significantly disrupted by the misleading `contains()` call for the intended key-based fast lookup.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

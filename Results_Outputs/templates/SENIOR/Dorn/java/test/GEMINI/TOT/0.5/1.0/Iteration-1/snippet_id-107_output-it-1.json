@@ -1,0 +1,7 @@
+{
+  "score": "4",
+  "reasoning": "Code exhibits severe structural flaws. The custom 'for' loop wait with Thread.sleep is a major anti-pattern. The empty catch block dangerously swallows exceptions. The control flow, using 'case' and 'continue' to mimic a goto statement, is extremely confusing and hard to follow. Hardcoded locators and magic numbers ('30000') further degrade readability and make the test brittle and difficult to maintain.",
+  "groundtruth_score": 2.9366514683,
+  "normalized_score": 1.8,
+  "likert_category": "unreadable"
+}

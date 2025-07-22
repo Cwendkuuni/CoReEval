@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The provided CUDA code demonstrates a moderately readable structure.  1. Kernel Structure: The kernels are organized logically, with separate kernels for visible and hidden units computations, and smaller kernels for smaller data sizes. However, the presence of both inline and non-inline kernels might cause some confusion.  2. Nesting: The code is not excessively nested, with the deepest nesting level being 3 (ComputeStatusUnits function).  3. Understandable Goal: The purpose of each kernel is generally clear, although the presence of multiple kernels for similar operations might make it less obvious at a glance.  4. Code Length: The code is concise, with most functions performing a single task.  5. Inline Actions: There are multiple actions per line in some places, but this is not excessive and does not hinder readability.  6. Reading Flow: The thread/block indexing is mostly natural, with the exception of the ComputeStatusUnits function, where the conditions for using the large or small kernels might be unclear to someone unfamiliar with the codebase.  Overall, the code is readable, but could benefit from better separation of concerns and clearer comments to improve understanding.",
+  "groundtruth_score": 2.96062994,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

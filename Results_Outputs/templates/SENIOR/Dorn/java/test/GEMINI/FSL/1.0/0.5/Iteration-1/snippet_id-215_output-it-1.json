@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Poor readability. Heavy use of magic strings/numbers (XPath, timeouts, text) and complex/brittle XPath selectors. Inefficient `Thread.sleep` used for waiting instead of explicit waits. Exceptions are swallowed, hiding potential errors. Lacks comments and clear structure (e.g., Arrange-Act-Assert). Overall purpose is unclear due to missing context and reliance on `RuntimeVariables.replace`.",
+  "groundtruth_score": 3.1372549534,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

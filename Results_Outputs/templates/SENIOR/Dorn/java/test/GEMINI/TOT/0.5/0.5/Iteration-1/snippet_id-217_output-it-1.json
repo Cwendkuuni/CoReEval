@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The score is extremely low due to severe anti-patterns. The control flow is obfuscated by a 'goto'-like structure using a variable and a 'case' statement outside a 'switch'. An infinite loop with 'Thread.sleep' creates a brittle, inefficient wait, where an explicit wait should be used. A critical empty catch block dangerously swallows all exceptions, hiding potential failures. Poor naming ('label') and magic numbers ('90') further degrade clarity and maintainability.",
+  "groundtruth_score": 4.2437810898,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Good Javadoc, naming, and indentation. Readability is primarily reduced by long chained method calls (e.g., `session.getTransactionCoordinator().getJdbcCoordinator().getResultSetReturn().extract(st)`), which obscure data flow, violate Law of Demeter, and increase cognitive load. The compound conditional logic and number of parameters also add some complexity.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

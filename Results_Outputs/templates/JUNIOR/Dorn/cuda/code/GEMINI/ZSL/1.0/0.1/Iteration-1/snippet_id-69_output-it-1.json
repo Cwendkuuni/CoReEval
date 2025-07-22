@@ -1,0 +1,7 @@
+{
+  "score": "6",
+  "reasoning": "Code heavily relies on macros (e.g., `MD4HH`, `MAKE_MFN_NTLM_KERNEL1_8LENGTH`) and token pasting, obscuring kernel structure and logic. Naming is often cryptic (e.g., `b12`, `MD4S34`), though some global variable names hint at memory spaces (e.g., `deviceGlobalBitmapAPlainNTLM`). No GPU-specific comments are present. Thread/block indexing and synchronization primitives are not visible. High complexity makes it very difficult to understand without extensive external context. Formatting is consistent.",
+  "groundtruth_score": 3.3846154213,
+  "normalized_score": 2.2,
+  "likert_category": "unreadable"
+}

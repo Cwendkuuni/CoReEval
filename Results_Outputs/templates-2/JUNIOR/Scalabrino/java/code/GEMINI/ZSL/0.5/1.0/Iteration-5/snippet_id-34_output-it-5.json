@@ -1,0 +1,7 @@
+{
+  "score": "13",
+  "reasoning": "Goal is clear via Javadoc. Structure is logical (if-else, loop). Nesting isn't excessively deep. However, readability is impacted by multiple inline actions: several lines use ternary operators for complex initializations (e.g., `next`, `entitySuffix`, `collectionSuffix`) and within the long `selectFragment` call arguments. This makes these lines dense, harming reading flow. Some `if` statements are also single-line. Method length is okay, but line density is a concern.",
+  "groundtruth_score": 2.5555555556,
+  "normalized_score": 3.6,
+  "likert_category": "readable"
+}

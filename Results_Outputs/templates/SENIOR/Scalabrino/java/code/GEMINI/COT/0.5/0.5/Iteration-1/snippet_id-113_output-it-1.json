@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "Step 1: Naming (fromLong, longValue, bytes) is clear. Step 2: Structure is simple, single-purpose. The bitwise logic `(val << X) >> 56` is consistently applied but less direct than alternatives (e.g., `val >>> Y`). Step 3: Indentation and formatting are consistent. Step 4: Javadoc is good; `@return` description ('The binary') could be more specific (e.g., 'big-endian byte array'). Step 5: Method is very short; complexity is low, though the specific bitwise pattern slightly impacts immediate clarity.",
+  "groundtruth_score": 4.1111111111,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

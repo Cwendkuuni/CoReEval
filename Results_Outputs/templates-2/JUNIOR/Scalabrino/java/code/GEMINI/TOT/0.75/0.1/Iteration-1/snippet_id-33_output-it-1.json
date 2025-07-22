@@ -1,0 +1,7 @@
+{
+  "score": "12",
+  "reasoning": "The code's goal is very clear (Criterion 3) due to good Javadoc and method naming, and its overall structure is logical with a try-catch block (Criterion 1). Nesting is relatively flat (Criterion 2). However, readability suffers significantly from multiple inline actions per line due to extensive method chaining (e.g., `session.getTransactionCoordinator().getJdbcCoordinator()...`) (Criterion 5), which scores very low. This chaining, along with a complex conditional statement in the first 'if', also negatively impacts the reading flow, making it somewhat disorganized (Criterion 6). Code length is concise (Criterion 4), but this conciseness is achieved at the cost of clarity in inline actions and flow.",
+  "groundtruth_score": 4.0,
+  "normalized_score": 3.4,
+  "likert_category": "neutral"
+}

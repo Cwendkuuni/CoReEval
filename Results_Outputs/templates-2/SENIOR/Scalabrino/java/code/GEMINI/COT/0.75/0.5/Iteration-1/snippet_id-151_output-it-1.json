@@ -1,0 +1,7 @@
+{
+  "score": "19",
+  "reasoning": "1. Code Structure: Logical. Clear separation for `bufferReader` vs. parent source, followed by buffering logic for the latter. This makes distinct cases easy to follow.\n2. Nesting: Flat. Maximum nesting depth is two levels (e.g., `if { if {} }`), which is excellent for readability.\n3. Understandable Goal: Clear. The method name `internalNextEvent` combined with comments effectively communicates the purpose of retrieving the next XML event, with logic for a reset buffer and general event buffering.\n4. Code Length: Concise. The method is appropriately sized for its functionality, handling different event sources and buffering without unnecessary verbosity.\n5. Inline Actions: Good. Actions are generally kept to one per line. Compound conditions in `if` statements are standard and clear.\n6. Reading Flow: Natural. The code flows top-down. An early return in the `bufferReader` case simplifies understanding that path. Comments support the logical progression.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.8,
+  "likert_category": "readable"
+}

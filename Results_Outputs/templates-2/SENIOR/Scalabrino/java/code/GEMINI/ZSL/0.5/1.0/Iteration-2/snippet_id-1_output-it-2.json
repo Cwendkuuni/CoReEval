@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "The code structure is logical, using a new thread for test execution and a `finally` block for cleanup. Nesting reaches 4 levels due to the anonymous inner class and `try` block; while common for this pattern, it's not optimally flat. The goal of running a test asynchronously is clear from method/variable names and the `test.run(result)` call. Code length is concise. Inline actions are well-managed (one per line). Reading flow is natural for Java developers, though the historical comment about 'VA/Java' is a minor distraction.",
+  "groundtruth_score": 4.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

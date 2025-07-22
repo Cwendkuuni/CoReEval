@@ -1,0 +1,7 @@
+{
+  "score": "3",
+  "reasoning": "The extensive use of wildcard imports (`from ... import *`) from multiple modules is a major anti-pattern. It pollutes the namespace, making it impossible to trace the origin of names without inspecting each module. This severely harms readability and maintainability by making the code's dependencies and available symbols completely opaque, violating the 'explicit is better than implicit' principle.",
+  "groundtruth_score": 3.5606694221,
+  "normalized_score": 1.6,
+  "likert_category": "unreadable"
+}

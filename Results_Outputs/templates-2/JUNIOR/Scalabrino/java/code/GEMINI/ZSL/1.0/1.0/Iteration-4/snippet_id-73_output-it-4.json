@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical; a test is run in a new thread with `finally` for cleanup. Nesting: Reaches 4-5 levels due to an anonymous Thread, slightly deep but common for this Java idiom. Understandable Goal: Clear\u2014asynchronously run a test and ensure `runFinished` is called. Code Length: Concise for its functionality. Inline Actions: Mostly one action per line; anonymous class instantiation is a single conceptual unit. Reading Flow: Natural; defines the task, creates a thread, and starts it.",
+  "groundtruth_score": 4.5555555556,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}

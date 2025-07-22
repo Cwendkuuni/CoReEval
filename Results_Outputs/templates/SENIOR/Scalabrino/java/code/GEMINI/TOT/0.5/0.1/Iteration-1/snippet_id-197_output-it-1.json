@@ -1,0 +1,7 @@
+{
+  "score": "14",
+  "reasoning": "The code benefits from descriptive naming (e.g., `resolveEntityKey`, `initializerByEntityReference`) and proper indentation, which aid initial understanding. However, readability is moderately impacted by its recursive nature, particularly the `resolveEntityKey` method calling itself with different types for the `fetchSource` parameter (`EntityReferenceInitializer` or `CompositeFetch`). This, combined with type checking/casting and a long parameter list, increases cognitive load. More comments explaining the recursive strategy and the handling of different fetch types would significantly improve clarity.",
+  "groundtruth_score": 3.0,
+  "normalized_score": 3.8,
+  "likert_category": "readable"
+}

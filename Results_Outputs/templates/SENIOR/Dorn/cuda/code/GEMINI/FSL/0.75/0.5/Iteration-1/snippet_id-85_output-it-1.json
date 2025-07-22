@@ -1,0 +1,7 @@
+{
+  "score": "11",
+  "reasoning": "Host-side CUDA API usage, not a kernel. Readability is moderate. Formatting is good. Device memory name `cudaInterQueryPrf` is okay. The `pMemcpy2DToArray` call is clear if `prfLength` means row width in elements. However, it entirely lacks GPU-specific comments explaining the data being transferred or the rationale for the 2D copy, significantly hindering full understanding. Kernel-specific metrics don't apply.",
+  "groundtruth_score": 1.9523808956,
+  "normalized_score": 3.2,
+  "likert_category": "neutral"
+}

@@ -1,0 +1,7 @@
+{
+  "score": "17",
+  "reasoning": "1. Code Structure: Logical flow (condition check -> state preparation -> SQL string determination -> execution loop), not tangled. \n2. Nesting: Flat, with a maximum of two levels of nesting (if within an if), which is easy to follow. \n3. Understandable Goal: Clear from the method name `delete` and Javadoc \"Delete an object\"; parameters suggest an ORM context. \n4. Code Length: Concise for a method handling object deletion with specific optimistic locking considerations. \n5. Inline Actions: Mostly one distinct action per line. The boolean initialization for `isImpliedOptimisticLocking` combines checks but is assigned to a descriptively named variable, aiding clarity. \n6. Reading Flow: Natural and sequential. Variable names are descriptive (e.g., `loadedState`, `deleteStrings`), and comments explain rationale for complex parts.",
+  "groundtruth_score": 3.5555555556,
+  "normalized_score": 4.4,
+  "likert_category": "readable"
+}

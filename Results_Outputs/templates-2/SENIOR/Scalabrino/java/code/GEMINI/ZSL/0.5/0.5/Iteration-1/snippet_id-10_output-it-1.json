@@ -1,0 +1,7 @@
+{
+  "score": "16",
+  "reasoning": "Code Structure: Logical `if-else` for `src`, but `d`'s path-dependent init vs. later check, and duplicated row-fetching logic, introduce some tangling. Nesting: Flat (max 2 levels), very good. Understandable Goal: Clear (double-click sets target). Code Length: Concise. Inline Actions: Good (one per line). Reading Flow: Mostly natural, but the final sequence of `setTarget(d)` (conditional) then `setTarget(sel)` is confusing due to potential double calls and `d`'s specific origin.",
+  "groundtruth_score": 3.2222222222,
+  "normalized_score": 4.2,
+  "likert_category": "readable"
+}
