@@ -1,0 +1,3662 @@
+snippet_id,code_snippet,min_score,max_score,mean_score,language,LOC,cyclomatic_complexity,code_type,Dataset
+0,"        gsz.AddGrowableCol(1)
+        self.interior.SetSizer(gsz)
+        gsz.Layout()
+        
+    def findFieldName(self, fieldName, fieldNames):
+        def fieldNameIndex(fieldName, fieldNames):
+            return fieldNames.index(fieldName) if fieldName in fieldNames else 0
+        
+        index = fieldNameIndex(fieldName, fieldNames)
+        return index if index else fieldNameIndex(fieldName[:6], [fieldName[:6] for fieldName in fieldNames])
+        
+    def CanGoNext(self):
+        wrongFields = []
+        countNotNone = 0
+
+        for index, (fieldName, canMultiple) in enumerate(self.fields):
+            count = 0
+            for choice in self.choices:
+                if choice.GetSelection() == index:
+                    count += 1
+                if choice.GetSelection() != 0:
+                    countNotNone += 1
+            if count > 1 and not canMultiple:
+                wrongFields.append(fieldName)
+
+        if countNotNone == 0:
+            return False, _('No field mapping.')
+
+        if len(wrongFields) == 1:
+            return False, _('The ""%s"" field cannot be selected several times.') % wrongFields[0]
+",2.0,5.0,3.6666667461395264,python,24,1,Code,Dorn
+1,"        else:
+            return self.__class__(self.weekday, n)
+
+    def __eq__(self, other):
+        try:
+            if self.weekday != other.weekday or self.n != other.n:
+                return False
+        except AttributeError:
+            return False
+        return True
+",1.0,5.0,3.3487393856048584,python,9,1,Code,Dorn
+2,"    dlg.exec_()
+
+
+
+def show_current_error(title=None):
+    """"""
+    Call this function to show the current error.
+    It can be used inside an except-block.
+    """"""
+    dlg = ExceptHookDialog(sys.exc_type, sys.exc_value, sys.exc_traceback, title)
+    dlg.show()
+    dlg.exec_()
+
+
+def install():
+    ""activates the error handler""
+    sys.excepthook = on_error
+
+
+    
+def uninstall():
+    ""removes the error handler""
+    sys.excepthook = sys.__excepthook__
+
+atexit.register(uninstall)
+
+
+class ExceptHookDialog(QDialog):
+
+
+    def __init__(self, exc_type, exc_obj, exc_tb, title=None):
+        QDialog.__init__(self)
+        self.ui = Ui_ExceptHookDialog()
+        self.ui.setupUi(self)
+        if title:
+            self.setWindowTitle(self.windowTitle() + "": "" + title)
+        self.ui.detailsButton.setCheckable(True)
+        self.setExtension(self.ui.tracebackBrowser)
+        self.setOrientation(Qt.Vertical)
+        msg = ""%s: %s"" % (exc_type.__name__, exc_obj)
+        self.ui.exceptionLabel.setText(msg)
+        html = cgitb.html((exc_type, exc_obj, exc_tb))
+        self.ui.tracebackBrowser.setText(html)
+        self.resize(self.sizeHint())
+
+
+    @pyqtSignature("""")
+    def on_closeButton_clicked(self):
+        self.close()
+
+",1.0,5.0,3.508474588394165,python,34,1,Code,Dorn
+3,"        self.assertDoUndoRedo(lambda: self.assertEqual([self.category], 
+                                                       self.categories))
+
+    def testNewSubCategory(self):
+        self.newSubCategory([self.category])
+        newSubCategory = self.category.children()[0]
+        self.assertDoUndoRedo(lambda: self.assertEqual([newSubCategory], 
+                                                       self.category.children()),
+            lambda: self.assertEqual([self.category], self.categories))
+
+
+class DragAndDropCategoryCommandTest(CategoryCommandTestCase):
+    def setUp(self):
+        super(DragAndDropCategoryCommandTest, self).setUp()
+        self.parent = category.Category('parent')
+        self.child = category.Category('child')
+        self.grandchild = category.Category('grandchild')
+        self.parent.addChild(self.child)
+        self.child.addChild(self.grandchild)
+        self.categories.extend([self.parent, self.child])
+    
+    def dragAndDrop(self, dropTarget, categories=None):
+        command.DragAndDropCategoryCommand(self.categories, categories or [], 
+                                       drop=dropTarget).do()
+                                       
+    def testCannotDropOnParent(self):
+        self.dragAndDrop([self.parent], [self.child])
+        self.failIf(patterns.CommandHistory().hasHistory())
+        
+    def testCannotDropOnChild(self):
+        self.dragAndDrop([self.child], [self.parent])
+        self.failIf(patterns.CommandHistory().hasHistory())
+        
+    def testCannotDropOnGrandchild(self):
+        self.dragAndDrop([self.grandchild], [self.parent])
+        self.failIf(patterns.CommandHistory().hasHistory())
+
+    def testDropAsRootTask(self):
+        self.dragAndDrop([], [self.grandchild])
+        self.assertDoUndoRedo(lambda: self.assertEqual(None, 
+            self.grandchild.parent()), lambda:
+            self.assertEqual(self.child, self.grandchild.parent()))
+        
+        
+class CopyAndPasteCommandTest(CategoryCommandTestCase):
+    def setUp(self):
+        super(CopyAndPasteCommandTest, self).setUp()
+        self.original = category.Category('original')
+        self.categories.append(self.original)
+        self.task = task.Task()
+",1.0,5.0,3.6578948497772217,python,40,1,Code,Dorn
+4,"import constants, sys
+from constants import eStart, eError, eItsMe
+from charsetprober import CharSetProber
+
+class MultiByteCharSetProber(CharSetProber):
+    def __init__(self):
+        CharSetProber.__init__(self)
+        self._mDistributionAnalyzer = None
+        self._mCodingSM = None
+        self._mLastChar = ['\x00', '\x00']
+
+    def reset(self):
+        CharSetProber.reset(self)
+        if self._mCodingSM:
+            self._mCodingSM.reset()
+        if self._mDistributionAnalyzer:
+            self._mDistributionAnalyzer.reset()
+        self._mLastChar = ['\x00', '\x00']
+
+    def get_charset_name(self):
+        pass
+
+    def feed(self, aBuf):
+        aLen = len(aBuf)
+        for i in range(0, aLen):
+            codingState = self._mCodingSM.next_state(aBuf[i])
+            if codingState == eError:
+                if constants._debug:
+                    sys.stderr.write(self.get_charset_name() + ' prober hit error at byte ' + str(i) + '\n')
+                self._mState = constants.eNotMe
+                break
+            elif codingState == eItsMe:
+                self._mState = constants.eFoundIt
+                break
+            elif codingState == eStart:
+                charLen = self._mCodingSM.get_current_charlen()
+                if i == 0:
+                    self._mLastChar[1] = aBuf[0]
+                    self._mDistributionAnalyzer.feed(self._mLastChar, charLen)
+                else:
+                    self._mDistributionAnalyzer.feed(aBuf[i-1:i+1], charLen)
+                    
+        self._mLastChar[0] = aBuf[aLen - 1]
+        
+        if self.get_state() == constants.eDetecting:
+            if self._mDistributionAnalyzer.got_enough_data() and \
+               (self.get_confidence() > constants.SHORTCUT_THRESHOLD):
+                self._mState = constants.eFoundIt
+
+        return self.get_state()
+",1.0,5.0,3.481818199157715,python,43,1,Code,Dorn
+5,"
+import sys
+
+try:
+    from scribus import *
+except ImportError:
+    print ""This script only runs from within Scribus.""
+    sys.exit(1)
+
+import re
+
+TITLE = ""Word count""
+
+def wordsplit(text):
+    word_pattern = ""([A-Za-zäöüÄÖÜß]+)""
+    words = []
+    for x in re.split(word_pattern, text):
+        if re.match(word_pattern, x):
+            words.append(x)
+    return words
+
+
+def main():
+    words = 0
+    sel_count = selectionCount()
+    if sel_count:
+        source = ""selected textframe""
+        if sel_count > 1: source += ""s"" #plural
+        for i in range(sel_count):
+            try:
+                text = getText(getSelectedObject(i))
+                words += len(wordsplit(text))
+            except WrongFrameTypeError:
+                if sel_count == 1:
+                    # If there's only one object selected, display a message
+                    messageBox(TITLE, ""Can't count words in a non-text frame"", ICON_INFORMATION);
+                    sys.exit(1)
+                else:
+                    # otherwise ignore
+                    pass
+    else:
+        source = ""whole document""
+        for page in range(1,pageCount() + 1):
+            gotoPage(page)
+            for obj in getAllObjects():
+                try:
+                    text = getText(obj)
+                    words += len(wordsplit(text))
+                except WrongFrameTypeError:
+                    pass # ignore the error, it just wasn't a frame we can count
+",1.0,5.0,3.351351261138916,python,41,1,Code,Dorn
+6,"    featuresChanged=[
+        Feature('''New ""Anonymize"" item in the Help menu. This saves an anonymized copy of 
+all data from a task file in order to safely attach it to a bug report.'''),
+        Feature('''Recurring tasks can recur based on the original start and due
+date (as was the only option until now) or based on the last completion date.''', 
+        'http://uservoice.com/a/d3n3g')
+        ]
+    ),
+            
+Release('1.2.23', 'July 7, 2011',
+    summary='''This is a bugfix release.''',
+    bugsFixed=[
+        Bug('''Task Coach would fail on parsing old templates, causing it not to start
+properly.''')
+        ]
+    ),
+
+Release('1.2.22', 'July 2, 2011',
+    summary='''This is a mixed bugfix and feature release.''',
+    bugsFixed=[
+        Bug('''Properly open task files with email attachments that
+have a non-ascii subject.''', '3333730')
+        ],
+    featuresChanged=[
+        Feature('''You can set a default snooze time in the preferences
+that is used in the reminder dialog as the default suggestion for the snooze
+time. If you use Growl or Snarl, the default snooze time is added to the reminder
+after the reminder fires.''')
+        ]
+    ),
+",1.0,5.0,3.9188034534454346,python,28,1,Code,Dorn
+7,"from taskcoachlib.syncml.basesource import BaseSource
+from taskcoachlib.persistence.icalendar import ical
+
+from taskcoachlib.i18n import _
+
+import wx, inspect
+
+class NoteSource(BaseSource):
+    def __init__(self, callback, noteList, categoryList, *args, **kwargs):
+        super(NoteSource, self).__init__(callback, noteList, *args, **kwargs)
+",1.0,5.0,2.8611111640930176,python,7,1,Code,Dorn
+8,"import codecs
+import shutil
+import cPickle as pickle
+import cStringIO as StringIO
+from os import path
+
+from docutils.io import StringOutput, DocTreeInput
+from docutils.core import publish_parts
+from docutils.utils import new_document
+from docutils.readers import doctree
+from docutils.frontend import OptionParser
+
+from .util import (get_matching_files, attrdict, status_iterator,
+                   ensuredir, get_category, relative_uri)
+from .writer import HTMLWriter
+from .console import bold, purple, green
+from .htmlhelp import build_hhx
+from .environment import BuildEnvironment
+from .highlighting import pygments, get_stylesheet
+
+# side effect: registers roles and directives
+from . import roles
+from . import directives
+
+ENV_PICKLE_FILENAME = 'environment.pickle'
+LAST_BUILD_FILENAME = 'last_build'
+
+# Helper objects
+
+class relpath_to(object):
+    def __init__(self, builder, filename):
+        self.baseuri = builder.get_target_uri(filename)
+        self.builder = builder
+    def __call__(self, otheruri, resource=False):
+        if not resource:
+            otheruri = self.builder.get_target_uri(otheruri)
+        return relative_uri(self.baseuri, otheruri)
+
+
+class collect_env_warnings(object):
+    def __init__(self, builder):
+        self.builder = builder
+    def __enter__(self):
+        self.stream = StringIO.StringIO()
+        self.builder.env.set_warning_stream(self.stream)
+    def __exit__(self, *args):
+        self.builder.env.set_warning_stream(self.builder.warning_stream)
+        warnings = self.stream.getvalue()
+        if warnings:
+            print >>self.builder.warning_stream, warnings
+",1.0,5.0,2.973684310913086,python,40,1,Code,Dorn
+9,"    def filter(self, items):
+        return items
+    
+    def test(self):
+        self.testcalled = 1 # pylint: disable-msg=W0201
+
+
+class DummyItem(str):
+    def ancestors(self):
+        return []
+
+
+class StackedFilterTest(test.TestCase):
+    def setUp(self):
+        self.list = patterns.ObservableList([DummyItem('a'), DummyItem('b'), 
+                                             DummyItem('c'), DummyItem('d')])
+        self.filter1 = DummyFilter(self.list)
+        self.filter2 = TestFilter(self.filter1)
+
+    def testDelegation(self):
+        self.filter2.test()
+        self.assertEqual(1, self.filter1.testcalled)
+        
+    def testSetTreeMode_True(self):
+        self.filter2.setTreeMode(True)
+        self.failUnless(self.filter1.treeMode())
+        
+    def testSetTreeMode_False(self):
+        self.filter2.setTreeMode(False)
+        self.failIf(self.filter1.treeMode())
+        
+
+class SearchFilterTest(test.TestCase):
+    def setUp(self):
+        task.Task.settings = config.Settings(load=False)
+        self.parent = task.Task(subject='*ABC', description='Parent description')
+        self.child = task.Task(subject='DEF', description='Child description')
+        self.parent.addChild(self.child)
+        self.list = task.TaskList([self.parent, self.child])
+        self.filter = base.SearchFilter(self.list)
+
+    def setSearchString(self, searchString, matchCase=False,
+                        includeSubItems=False, searchDescription=False):
+        self.filter.setSearchFilter(searchString, matchCase=matchCase, 
+                                    includeSubItems=includeSubItems,
+                                    searchDescription=searchDescription)
+        
+    def testNoMatch(self):
+        self.setSearchString('XYZ')
+        self.assertEqual(0, len(self.filter))
+",1.0,5.0,3.3805668354034424,python,38,1,Code,Dorn
+10,"    # Convenience methods:
+
+    def assert_has_content(self):
+        """"""
+        Throw an ERROR-level DirectiveError if the directive doesn't
+        have contents.
+        """"""
+        if not self.content:
+            raise self.error('Content block expected for the ""%s"" directive; '
+                             'none found.' % self.name)
+
+    def add_name(self, node):
+        """"""Append self.options['name'] to node['names'] if it exists.
+
+        Also normalize the name string and register it as explicit target.
+        """"""
+        if 'name' in self.options:
+            name = nodes.fully_normalize_name(self.options.pop('name'))
+            if 'name' in node:
+                del(node['name'])
+            node['names'].append(name)
+            self.state.document.note_explicit_target(node, node)
+
+
+def convert_directive_function(directive_fn):
+    """"""
+    Define & return a directive class generated from `directive_fn`.
+
+    `directive_fn` uses the old-style, functional interface.
+    """"""
+",1.0,5.0,3.6776859760284415,python,23,1,Code,Dorn
+11,"
+""""""
+:Author: Engelbert Gruber
+:Contact: grubert@users.sourceforge.net
+:Revision: $Revision: 1300 $
+:Date: $Date: 2003-05-02 09:57:02 -0400 (Fri, 02 May 2003) $
+:Copyright: This module has been placed in the public domain.
+
+A minimal front-end to the Docutils Publisher, producing PDF via ReportLabs.
+""""""
+",1.0,5.0,3.970085382461548,python,8,1,Code,Dorn
+12,"            event.result = event.func(*event.args, **event.kwargs)
+        except Exception, e:
+            event.exception = e
+        event.event.set()
+
+    def Invoke(self, sync, func, *args, **kwargs):
+        """"""When called from any thread other than the main GUI thread,
+        Invoke(function, *args, **kwargs) will call 'function' from
+        the GUI thread, block until it returns, and return its return
+        value, or returns immediately if 'sync' is False.""""""
+
+        event = InvokeEvent(sync, func, args, kwargs)
+        wx.PostEvent(self, event)
+
+        if sync:
+            event.event.wait()
+
+        if event.exception:
+            raise event.exception
+        return event.result
+
+
+def synchronized(func):
+    """"""Use this decorator on a class using te DeferredCallMixin to
+    make a method automatically called through Invoke.""""""
+
+    def inner(self, *args, **kwargs):
+        return self.Invoke(True, func, self, *args, **kwargs)
+
+    return inner
+",1.0,5.0,4.14830493927002,python,22,1,Code,Dorn
+13,"        """""" Drag event
+        """"""
+
+        if ((event.buttons() & QtCore.Qt.LeftButton ) == None
+            or self.currentItem() == None):
+            return
+
+        item = self.currentItem()
+        if not item.type():
+            return
+",1.0,5.0,3.937219619750977,python,8,1,Code,Dorn
+14,"    # - - - - - - PDF drawing helpers - - - - - - -
+    def _line(self, x1, y1, x2, y2, thick):
+        """"""Draw a line, coordinates given as four decimal numbers""""""
+        self.drawing.add(Line(
+            self._num(x1),  self._num(self.height-y1),
+            self._num(x2),  self._num(self.height-y2),
+            strokeColor=self._color(self.foreground),
+            strokeWidth=self.line_width*(1+0.5*bool(thick))
+        ))
+
+    def _rectangle(self, x1, y1, x2, y2, style=''):
+        """"""Draw a rectangle, coordinates given as four decimal numbers.""""""
+        if x1 > x2: x1, x2 = x2, x1
+        if y1 > y2: y1, y2 = y2, y1
+        self.drawing.add(Rect(
+            self._num(x1),  self._num(self.height-y2),
+            self._num(x2-x1),  self._num(y2-y1),
+            fillColor=self._color(self.fillcolor),
+            strokeWidth=self.line_width
+        ))
+
+    # - - - - - - visitor function for the different shape types - - - - - - -
+
+    def visit_point(self, point):
+        self.drawing.add(Circle(
+            self._num(point.x),  self._num(self.height-point.y),
+            self._num(0.2),
+            fillColor=self._color(self.foreground),
+            strokeWidth=self.line_width
+        ))
+",1.0,5.0,3.3913042545318604,python,25,1,Code,Dorn
+15,"
+""""""
+German language mappings for language-dependent features of Docutils.
+""""""
+
+__docformat__ = 'reStructuredText'
+
+labels = {
+    'author': 'Autor',
+    'authors': 'Autoren',
+    'organization': 'Organisation',
+    'address': 'Adresse',
+    'contact': 'Kontakt',
+    'version': 'Version',
+    'revision': 'Revision',
+    'status': 'Status',
+    'date': 'Datum',
+    'dedication': 'Widmung',
+    'copyright': 'Copyright',
+    'abstract': 'Zusammenfassung',
+    'attention': 'Achtung!',
+    'caution': 'Vorsicht!',
+    'danger': '!GEFAHR!',
+    'error': 'Fehler',
+    'hint': 'Hinweis',
+    'important': 'Wichtig',
+    'note': 'Bemerkung',
+    'tip': 'Tipp',
+    'warning': 'Warnung',
+    'contents': 'Inhalt'}
+""""""Mapping of node class name to label text.""""""
+",1.0,5.0,3.3777778148651123,python,28,1,Code,Dorn
+16,"        else:
+            atts['class'] = 'field-name'
+        if ( self.settings.field_name_limit
+             and len(node.astext()) > self.settings.field_name_limit):
+            atts['colspan'] = 2
+            self.context.append('</tr>\n<tr><td>&nbsp;</td>')
+        else:
+            self.context.append('')
+        self.body.append(self.starttag(node, 'th', '', align='left', **atts))
+    
+    def visit_footnote(self, node, CLASS='docutils footnote'):
+        self.body.append(self.starttag(node, 'table', CLASS=CLASS,
+                                       frame=""void"", rules=""none""))
+        self.body.append('<colgroup><col class=""label"" /><col /></colgroup>\n'
+                         '<tbody>\n'
+                         '<tr valign=""top"">')
+        self.footnote_backrefs(node)
+        
+    def visit_line_block(self, node):
+        """"""
+        TODO:
+        Einrueckungen selbst formatieren, entweder durch geschachtelte Tabellen
+        oder indem Sie Zeilenumbrueche durch <nobr> ... </nobr> (""No Break"")
+        verhindern und die Einrueckungen durch Aneinandersetzen mehrerer
+        geschuetzter Leerzeichen "";nbsp"" realisieren.
+        """"""
+        self.body.append(self.starttag(node, 'div', CLASS='line-block'))
+
+    # def depart_line_block(self, node):
+    #     self.body.append('</div>\n')
+",1.0,5.0,4.161435127258301,python,25,1,Code,Dorn
+17,"	for k,fix in fixes.items():
+		if fix.Location in exceptions or fix.Link in exceptions:
+			del fixes[k]
+		else:
+			stripFW = fix.Location in strippedFrameworks
+			executables.extend(fix.moveLibrary(bundle, stripFW, log))
+
+	# step 3.5: copy aspell dictionaries, hacked for aspell via macports for now, #7371
+	aspellsrcpath = ""/opt/local/share/aspell""
+	if os.path.exists(aspellsrcpath):
+		aspelldestpath = os.path.join(bundle, ""Contents/share/aspell"")
+		if not os.path.exists(aspelldestpath):
+			log.append("">> mkdir "" + aspelldestpath)
+			os.makedirs(aspelldestpath, 0755)      
+		if os.path.exists(aspelldestpath):
+			log.append("">> copying aspell dictionaries"")
+			print ""copying aspell dictionaries""
+			copy_tree(aspellsrcpath, aspelldestpath)
+
+	# step 4: fix all executables
+	for exe in executables:
+		exe.applyFixes(fixes, log)
+	# step 5: write log
+	logfile = file(os.path.join(bundle, ""Contents/osxtools.log""), ""a"")
+	logfile.write(""ingest at "" + datetime.now().isoformat("" "") + ""\n"")
+	for e in log:
+		logfile.write(e + ""\n"")
+	logfile.close()
+		
+
+def createSymlinks(bundle, links):
+	currDir = os.getcwd()
+	for lnk,tar in links:
+		print ""chdir to "" + os.path.join(bundle, os.path.dirname(lnk))
+		os.chdir(os.path.join(bundle, os.path.dirname(lnk)))
+		print ""symlink "" + os.path.basename(lnk) + "" -> "" + tar
+		os.symlink(tar, os.path.basename(lnk))
+	os.chdir(currDir)
+	
+	
+def relinkOld(FILE, LIBDIR, INSTALLDIR):
+	#LIBS=`otool -L $FILE | sed 's/\([^(]*\)(.*)/\1/g'`
+	#for LIB in $LIBS ; do
+	#	LNAM=`basename $LIB`
+	#	if [ $FILE -ef $LIBDIR/$LNAM ] ; then
+	#		install_name_tool -id $INSTALLDIR$LNAM $FILE
+	#	elif [ -e $LIBDIR/$LNAM ] ; then
+	#		install_name_tool -change $LIB $INSTALLDIR$LNAM $FILE
+	pass
+",1.0,5.0,3.1036036014556885,python,33,1,Code,Dorn
+18,"
+'''
+Task Coach - Your friendly task manager
+Copyright (C) 2004-2012 Task Coach developers <developers@taskcoach.org>
+
+Task Coach is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Task Coach is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
+import os, re
+
+
+def cleanup(path, rx):
+    files = []
+    for name in os.listdir(path):
+        mt = rx.search(name)
+        if mt:
+            files.append((int(mt.group(1)), name))
+    files.sort()
+
+    if files:
+        for rev, name in files[:-1]:
+            os.remove(os.path.join(path, name))
+
+
+if __name__ == '__main__':
+    for path in ['.', 'branches/Release1_3_Branch']:
+        for rx in [r'taskcoach_\d+\.\d+\.\d+\.(\d+)-1_py26.deb',
+                   r'taskcoach_\d+\.\d+\.\d+\.(\d+)-1_py25.deb',
+                   r'taskcoach_\d+\.\d+\.\d+\.(\d+)-1.deb',
+                   r'taskcoach-\d+\.\d+\.\d+\.(\d+)-1.fc14.noarch.rpm',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+).zip',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+).tar.gz',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+).dmg',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+)-win32.exe',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+)-1.src.rpm',
+                   r'TaskCoach-\d+\.\d+\.\d+\.(\d+)-1.noarch.rpm',
+                   r'TaskCoachPortable_\d+\.\d+\.\d+\.(\d+).paf.exe',
+                   r'X-TaskCoach_\d+\.\d+\.\d+\.(\d+)_rev1.zip']:
+",1.0,5.0,3.4035873413085938,python,39,1,Code,Dorn
+19,"# -*- coding: utf-8 -*-
+
+# Form implementation generated from reading ui file 'Form_IDLEPCDialog.ui'
+#
+# Created: Tue Mar 13 20:07:46 2012
+#      by: PyQt4 UI code generator 4.8.6
+#
+# WARNING! All changes made in this file will be lost!
+
+from PyQt4 import QtCore, QtGui
+
+try:
+    _fromUtf8 = QtCore.QString.fromUtf8
+except AttributeError:
+    _fromUtf8 = lambda s: s
+
+class Ui_IDLEPCDialog(object):
+    def setupUi(self, IDLEPCDialog):
+        IDLEPCDialog.setObjectName(_fromUtf8(""IDLEPCDialog""))
+        IDLEPCDialog.resize(316, 108)
+        IDLEPCDialog.setMinimumSize(QtCore.QSize(316, 108))
+        IDLEPCDialog.setWindowTitle(QtGui.QApplication.translate(""IDLEPCDialog"", ""IDLE PC values"", None, QtGui.QApplication.UnicodeUTF8))
+        icon = QtGui.QIcon()
+        icon.addPixmap(QtGui.QPixmap(_fromUtf8("":/images/logo_icon.png"")), QtGui.QIcon.Normal, QtGui.QIcon.Off)
+        IDLEPCDialog.setWindowIcon(icon)
+        self.gridLayout = QtGui.QGridLayout(IDLEPCDialog)
+        self.gridLayout.setObjectName(_fromUtf8(""gridLayout""))
+        self.label = QtGui.QLabel(IDLEPCDialog)
+        self.label.setText(QtGui.QApplication.translate(""IDLEPCDialog"", ""Potentially better idlepc values marked with \'*\'"", None, QtGui.QApplication.UnicodeUTF8))
+        self.label.setObjectName(_fromUtf8(""label""))
+        self.gridLayout.addWidget(self.label, 0, 0, 1, 1)
+        self.comboBox = QtGui.QComboBox(IDLEPCDialog)
+        self.comboBox.setObjectName(_fromUtf8(""comboBox""))
+        self.gridLayout.addWidget(self.comboBox, 1, 0, 1, 1)
+        self.buttonBox = QtGui.QDialogButtonBox(IDLEPCDialog)
+        self.buttonBox.setOrientation(QtCore.Qt.Horizontal)
+        self.buttonBox.setStandardButtons(QtGui.QDialogButtonBox.Apply|QtGui.QDialogButtonBox.Cancel|QtGui.QDialogButtonBox.Ok)
+        self.buttonBox.setObjectName(_fromUtf8(""buttonBox""))
+        self.gridLayout.addWidget(self.buttonBox, 2, 0, 1, 1)
+
+        self.retranslateUi(IDLEPCDialog)
+        QtCore.QObject.connect(self.buttonBox, QtCore.SIGNAL(_fromUtf8(""accepted()"")), IDLEPCDialog.accept)
+        QtCore.QObject.connect(self.buttonBox, QtCore.SIGNAL(_fromUtf8(""rejected()"")), IDLEPCDialog.reject)
+        QtCore.QMetaObject.connectSlotsByName(IDLEPCDialog)
+
+    def retranslateUi(self, IDLEPCDialog):
+        pass
+
+",1.0,5.0,3.742222309112549,python,34,1,Code,Dorn
+20,"    return subject, content
+
+charset_re = re.compile('charset=""?([-0-9a-zA-Z]+)""?')
+
+def getSubject(message):
+    subject = message['subject']
+    try:
+        return u' '.join((part[0].decode(part[1]) if part[1] else part[0]) for part in email.header.decode_header(subject))
+    except UnicodeDecodeError:
+        return subject
+",1.0,5.0,2.75095796585083,python,8,1,Code,Dorn
+21,"""""""
+Copyright (c) 2003-2010  Gustavo Niemeyer <gustavo@niemeyer.net>
+
+This module offers extensions to the standard python 2.3+
+datetime module.
+""""""
+__author__ = ""Gustavo Niemeyer <gustavo@niemeyer.net>""
+__license__ = ""PSF License""
+",1.0,5.0,3.004016160964966,python,7,1,Code,Dorn
+22,"
+def edit_string_for_tags(tags):
+    """"""
+    Given list of ``Tag`` instances, creates a string representation of
+    the list suitable for editing by the user, such that submitting the
+    given string representation back without changing it will give the
+    same list of tags.
+
+    Tag names which contain commas will be double quoted.
+
+    If any tag name which isn't being quoted contains whitespace, the
+    resulting string of tag names will be comma-delimited, otherwise
+    it will be space-delimited.
+    """"""
+    names = []
+    use_commas = False
+    for tag in tags:
+        name = tag.name
+        if u',' in name:
+            names.append('""%s""' % name)
+            continue
+        elif u' ' in name:
+            if not use_commas:
+                use_commas = True
+        names.append(name)
+    if use_commas:
+        glue = u', '
+    else:
+        glue = u' '
+    return glue.join(names)
+",1.0,5.0,4.403921604156494,python,27,1,Code,Dorn
+23,"        self.note.addChild(self.child)
+        self.note.removeChild(self.child)
+        self.assertEqual([], self.note.children())
+        
+    def testAddChildNotification(self):
+        patterns.Publisher().registerObserver(self.onEvent, 
+            note.Note.addChildEventType())
+        self.note.addChild(self.child)
+        self.assertEqual(patterns.Event(note.Note.addChildEventType(), 
+            self.note, self.child), self.events[0])
+",1.0,5.0,4.204081535339356,python,9,1,Code,Dorn
+24,"        '''
+        if self._size_changes.has_key(SUBMIT):
+            return self._er(data, SUBMIT, dtpref_cols, dtpref_rows, REQUEST)
+        if data != self.source:
+            self.source = data
+            self.render()
+
+        if REQUEST:
+            message=""Saved changes.""
+            return self.manage_main(self, REQUEST, manage_tabs_message=message)
+",1.0,5.0,2.925925970077514,python,9,1,Code,Dorn
+25,"""""""
+MySQL Constants
+---------------
+
+Various constants used by the MySQL client/server protocol.
+""""""
+__all__ = ['CR', 'FIELD_TYPE','CLIENT','REFRESH','ER','FLAG']
+__revision__ = ""$Revision: 489 $""[11:-2]
+",1.0,5.0,3.608333349227905,python,6,1,Code,Dorn
+26,"	for exe in executables:
+		exe.applyFixes(fixes, log)
+	# step 5: write log
+	logfile = file(os.path.join(bundle, ""Contents/osxtools.log""), ""a"")
+	logfile.write(""ingest at "" + datetime.now().isoformat("" "") + ""\n"")
+	for e in log:
+		logfile.write(e + ""\n"")
+	logfile.close()
+		
+
+def createSymlinks(bundle, links):
+	currDir = os.getcwd()
+	for lnk,tar in links:
+		print ""chdir to "" + os.path.join(bundle, os.path.dirname(lnk))
+		os.chdir(os.path.join(bundle, os.path.dirname(lnk)))
+		print ""symlink "" + os.path.basename(lnk) + "" -> "" + tar
+		os.symlink(tar, os.path.basename(lnk))
+	os.chdir(currDir)
+	
+	
+def relinkOld(FILE, LIBDIR, INSTALLDIR):
+	#LIBS=`otool -L $FILE | sed 's/\([^(]*\)(.*)/\1/g'`
+	#for LIB in $LIBS ; do
+	#	LNAM=`basename $LIB`
+	#	if [ $FILE -ef $LIBDIR/$LNAM ] ; then
+	#		install_name_tool -id $INSTALLDIR$LNAM $FILE
+	#	elif [ -e $LIBDIR/$LNAM ] ; then
+	#		install_name_tool -change $LIB $INSTALLDIR$LNAM $FILE
+	pass
+",1.0,5.0,3.450000047683716,python,17,1,Code,Dorn
+27,"
+# Author: Lalo Martins
+# Contact: lalo@laranja.org
+# Revision: $Revision: 7311 $
+# Date: $Date: 2012-01-09 21:33:33 -0500 (Mon, 09 Jan 2012) $
+# Copyright: This module has been placed in the public domain.
+
+""""""
+A minimal front end to the Docutils Publisher, producing ConTeXt.
+""""""
+",1.0,5.0,3.4370079040527344,python,3,1,Code,Dorn
+28,"
+    def testDurationForSingleEffort(self):
+        self.task.addEffort(self.effort1)
+        self.assertEqual(self.effort1.duration(), self.composite.duration())
+
+    def testAddEffortOutsidePeriodToTask(self):
+        effortOutsidePeriod = effort.Effort(self.task, 
+            date.DateTime(2004,1,11,13,0,0), date.DateTime(2004,1,11,14,0,0))
+        self.task.addEffort(effortOutsidePeriod)
+        self.assertEqual(date.TimeDelta(), self.composite.duration())
+",1.0,5.0,4.15830135345459,python,8,1,Code,Dorn
+29,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+import wx
+
+wxSCHEDULER_VERSION = '1.3'
+	
+wxSCHEDULER_DAILY	 = 1
+wxSCHEDULER_WEEKLY	 = 2
+wxSCHEDULER_MONTHLY	 = 3
+wxSCHEDULER_TODAY	 = 4
+wxSCHEDULER_TO_DAY	 = 5
+wxSCHEDULER_PREV	 = 6
+wxSCHEDULER_NEXT	 = 7
+wxSCHEDULER_PREVIEW	 = 8
+
+wxSCHEDULER_WEEKSTART_MONDAY = 1
+wxSCHEDULER_WEEKSTART_SUNDAY = 0
+
+# Not actually a constant :)
+def SCHEDULER_BACKGROUND_BRUSH():
+    _bg = wx.SystemSettings.GetColour( wx.SYS_COLOUR_WINDOW )
+    _r, _g, _b = _bg.Red(), _bg.Green(), _bg.Blue()
+    return wx.Color( max(0, _r - 15), max(0, _g - 15), max(0, _b - 15) )  
+def DAY_BACKGROUND_BRUSH():
+    _bg = wx.SystemSettings.GetColour( wx.SYS_COLOUR_WINDOW )
+    _r, _g, _b = _bg.Red(), _bg.Green(), _bg.Blue()
+    return wx.Color( _r, _g, _b )
+FOREGROUND_PEN				= wx.LIGHT_GREY_PEN
+",1.0,5.0,3.554216861724853,python,21,1,Code,Dorn
+30,"#!/usr/bin/python
+# vim: expandtab ts=4 sw=4 sts=4:
+# -*- coding: utf-8 -*-
+
+# This test-case shows a reproducible lockup of VirtualBox VBoxSVC component on Windows XP hosts.
+
+import time, os
+from vboxapi import VirtualBoxManager
+
+import vboxcontroller_4_1
+
+class VBoxTestCase():
+
+    def __init__(self):
+        #debugmsg(2, ""class xVBOXInstance::__init__(%s)"" % str(name))
+        self.nic = {}
+        self.nics = '6'
+        self.udp = {}
+        self.capture = {}
+        self.netcard = 'automatic'
+        self.guestcontrol_user = ''
+        self.guestcontrol_password = ''
+        self.process = None
+        self.mgr = VirtualBoxManager(None, None)
+        self.vbox = self.mgr.vbox
+        self.vmname = """"
+        self.vbc = vboxcontroller_4_1.VBoxController_4_1(self.mgr)
+
+    def startvm(self):
+        return self.vbc.start(self.vmname, self.nics, self.udp, self.capture, self.netcard)
+
+    def reset(self):
+        return self.vbc.reset()
+
+    def stop(self):
+        return self.vbc.stop()
+
+    def suspend(self):
+        return self.vbc.suspend()
+
+    def resume(self):
+        return self.vbc.resume()
+
+vmobj1 = VBoxTestCase()
+vmobj1.vmname = ""Windows XP immu 14""
+for x in range(100):
+    print os.linesep + ""TEST iteration = %d"" % (x+1) + os.linesep
+    vmobj1.startvm()
+    time.sleep(5)
+",1.0,5.0,3.0038461685180664,python,33,1,Code,Dorn
+31,"        # If we get a comment line after a msgstr, this is a new entry
+        if l[0] == '#' and section == STR:
+            add(msgid, msgstr, fuzzy) # pylint: disable-msg=E0601
+            section = None
+            fuzzy = 0
+        # Record a fuzzy mark
+        if l[:2] == '#,' and l.find('fuzzy'):
+            fuzzy = 1
+        # Skip comments
+        if l[0] == '#':
+            continue
+        # Now we are in a msgid section, output previous section
+        if l.startswith('msgid'):
+            if section == STR:
+                add(msgid, msgstr, fuzzy)
+            section = ID
+            l = l[5:]
+            msgid = msgstr = ''
+        # Now we are in a msgstr section
+        elif l.startswith('msgstr'):
+            section = STR
+            l = l[6:]
+        # Skip empty lines
+        l = l.strip()
+        if not l:
+            continue
+        # XXX: Does this always follow Python escape semantics? # pylint: disable-msg=W0511
+        l = eval(l)
+        if section == ID:
+            msgid += l
+        elif section == STR:
+            msgstr += l
+        else:
+            print >> sys.stderr, 'Syntax error on %s:%d' % (infile, lno), \
+                  'before:'
+            print >> sys.stderr, l
+            sys.exit(1)
+    # Add last entry
+    if section == STR:
+        add(msgid, msgstr, fuzzy)
+
+    # Compute output
+    output = generateDict()
+
+    try:
+        open(outfile,""wb"").write(output)
+    except IOError,msg:
+        print >> sys.stderr, msg
+
+",1.0,5.0,4.096774101257324,python,37,1,Code,Dorn
+32,"# Craig Bradney, Scribus Team
+# 10/3/08: Added to Scribus 1.3.3.12svn distribution ""as was"" from Scribus wiki for bug #6826, script is GPLd
+
+import sys
+
+
+try:
+    from scribus import *
+    
+except ImportError:
+    print ""This script only runs from within Scribus.""
+    sys.exit(1)
+try:
+    from PIL import Image
+except ImportError:
+    print ""Unable to import the Python Imaging Library module.""
+    sys.exit(1)
+    
+def main():
+
+    pageX,pageY = getPageSize()
+    ImageFileName = fileDialog(""Image Import"", ""*"","""" ,True, False)
+    im = Image.open(ImageFileName)
+    xsize, ysize = im.size
+
+    if (pageX < pageY):
+        Breite = pageX * 0.8
+    else:
+        Breite = pageY * 0.8
+    Hoehe = Breite * ysize/xsize
+",1.0,5.0,3.239837408065796,python,21,1,Code,Dorn
+33,"    tag = 'Feature enhancements' if version.endswith('.0') else 'Bug fixes'
+    release = dict(version=version, changelog=changelog, tag_list=tag)
+    body = codecs.encode(simplejson.dumps(dict(auth_code=auth_code, 
+                                               release=release)))
+    path = '/projects/taskcoach/releases.json'
+    host = 'freecode.com'
+    if options.dry_run:
+        print 'Skipping announcing ""%s"" on %s.'%(release, host)
+    else:
+        httpPostRequest(host, path, body, 'application/json', ok=201)
+",1.0,5.0,3.723849296569824,python,10,1,Code,Dorn
+34,"# characters.
+
+def escape(s):
+    """"""Return a string with Texinfo command characters escaped.""""""
+    s = s.replace('@', '@@')
+    s = s.replace('{', '@{')
+    s = s.replace('}', '@}')
+    # Prevent ""--"" from being converted to an ""em dash""
+    # s = s.replace('-', '@w{-}')
+    return s
+
+def escape_arg(s):
+    """"""Return an escaped string suitable for use as an argument
+    to a Texinfo command.""""""
+    s = escape(s)
+    # Commas are the argument delimeters
+    s = s.replace(',', '@comma{}')
+    # Normalize white space
+    s = ' '.join(s.split()).strip()
+    return s
+
+def escape_id(s):
+    """"""Return an escaped string suitable for node names, menu entries,
+    and xrefs anchors.""""""
+    bad_chars = ',:.()@{}'
+    for bc in bad_chars:
+        s = s.replace(bc, ' ')
+    s = ' '.join(s.split()).strip()
+    return s
+
+",1.0,5.0,3.3386454582214355,python,21,1,Code,Dorn
+35,"    def GetActiveChild(self):
+
+        return self._pActiveChild
+
+
+    def SetActiveChild(self, pChildFrame):
+
+        self._pActiveChild = pChildFrame
+
+
+    def GetClientWindow(self):
+
+        return self._pClientWindow
+
+
+    def OnCreateClient(self):
+
+        return AuiMDIClientWindow(self)
+
+
+    def ActivateNext(self):
+
+        if self._pClientWindow and self._pClientWindow.GetSelection() != wx.NOT_FOUND:
+        
+            active = self._pClientWindow.GetSelection() + 1
+            if active >= self._pClientWindow.GetPageCount():
+                active = 0
+
+            self._pClientWindow.SetSelection(active)
+        
+
+    def ActivatePrevious(self):
+
+        if self._pClientWindow and self._pClientWindow.GetSelection() != wx.NOT_FOUND:
+        
+            active = self._pClientWindow.GetSelection() - 1
+            if active < 0:
+                active = self._pClientWindow.GetPageCount() - 1
+
+            self._pClientWindow.SetSelection(active)
+    
+
+    def Init(self):
+
+        self._pLastEvt = None
+
+        self._pClientWindow = None
+        self._pActiveChild = None
+        self._pWindowMenu = None
+        self._pMyMenuBar = None
+",1.0,5.0,4.053497791290283,python,26,1,Code,Dorn
+36,"            dx, dy, dw, dh = self.GetDisplayRect()
+
+        w, h = frm.GetSizeTuple()
+        w = w if w > self.notificationWidth else self.notificationWidth
+
+        bottom = dy + dh - self.notificationMargin
+
+        for otherFrame, height, tmo in self.displayedFrames:
+            bottom -= height + self.notificationMargin
+            if bottom - h < 0:
+                self.waitingFrames.append((frm, timeout))
+                return
+
+        if frm.GetParent():
+            x = min(self.GetDisplayRect()[2] - self.notificationMargin - w,
+                    dx + dw + self.notificationMargin)
+        else:
+            x = dx + dw - w - self.notificationMargin
+
+        frm.SetDimensions(x,
+                          bottom - h - self.notificationMargin,
+                          w, h)
+        self.displayedFrames.append((frm, h, timeout))
+
+        frm.Layout()
+
+        AnimatedShow(frm)
+
+    def CheckWaiting(self):
+        waiting = self.waitingFrames
+        self.waitingFrames = []
+        for frm, tmo in waiting:
+            self.NotifyFrame(frm, timeout=tmo)
+
+    def Notify(self, title, msg, icon=None, timeout=None):
+        """"""
+        Present a new simple notification frame.
+
+        @param title: Notification title
+        @param msg: Notification message
+        @param timeout: See L{NotifyFrame}.
+        """"""
+
+        frm = NotificationFrame(msg, title, icon=icon)
+        self.NotifyFrame(frm, timeout=timeout)
+
+    def HideFrame(self, frm):
+        """"""
+        Hide a notification frame.
+        """"""
+",1.0,5.0,3.01694917678833,python,38,1,Code,Dorn
+37,"
+class AttachmentViewerTest(test.wxTestCase):
+    def setUp(self):
+        settings = config.Settings(load=False)
+        self.taskFile = persistence.TaskFile()
+        attachments = attachment.AttachmentList()
+        self.viewer = gui.viewer.AttachmentViewer(self.frame, self.taskFile, 
+            settings, attachmentsToShow=attachments, 
+            settingsSection='attachmentviewer')
+
+    def tearDown(self):
+        super(AttachmentViewerTest, self).tearDown()
+        self.taskFile.close()
+        self.taskFile.stop()
+
+    def assertIcon(self, expectedIcon, anAttachment, **kwargs):
+        self.assertEqual(self.viewer.imageIndex[expectedIcon], 
+                         self.viewer.typeImageIndices(anAttachment, **kwargs)[wx.TreeItemIcon_Normal])
+        
+    def testTypeImageIndex_WhenFileDoesNotExist(self):
+        fileAttachment = attachment.FileAttachment('whatever')
+        self.assertIcon('fileopen_red', fileAttachment)
+        
+    def testTypeImageIndex_WhenFileDoesExist(self):
+        fileAttachment = attachment.FileAttachment('whatever')
+        self.assertIcon('fileopen', fileAttachment, exists=lambda filename: True)
+
+    def testTypeImageIndex_UriAttachment(self):
+        uriAttachment = attachment.URIAttachment('http://whatever.we')
+        self.assertIcon('earth_blue_icon', uriAttachment)
+",1.0,5.0,3.0129311084747314,python,24,1,Code,Dorn
+38,"# $Id: test_title.py 5174 2007-05-31 00:01:52Z wiemann $
+# Author: Lea Wiemann <LeWiemann@gmail.com>
+# Copyright: This module has been placed in the public domain.
+
+""""""
+Tests for the 'title' directive.
+""""""
+
+from __init__ import DocutilsTestSupport
+
+def suite():
+    s = DocutilsTestSupport.ParserTestSuite()
+    s.generateTests(totest)
+    return s
+
+totest = {}
+
+totest['title'] = [
+[""""""\
+.. title:: This is the document title.
+"""""",
+""""""\
+<document source=""test data"" title=""This is the document title."">
+""""""],
+]
+
+
+if __name__ == '__main__':
+    import unittest
+",1.0,5.0,3.3127753734588623,python,19,1,Code,Dorn
+39,"import mikro
+
+
+class MenuHooks(object):
+    """"""
+    This class lets extension-scripts hook into the main menu of Scribus.    
+    """"""
+
+
+    def __init__(self, window=None):
+        self.window = window or ScripterNG.dialogs.mainWindow.qt
+        self.menubar = self.window.menuBar()
+        self.menus = []
+
+
+    def createMenu(self, title):
+        m = QMenu(title)
+        self.menus.append(m)
+        self.menubar.addAction(m)
+        return m
+
+        
+    def iter_menus(self):
+        for action in self.menubar.actions():
+            menu = action.menu()
+            if menu:
+                yield menu
+
+
+    def findMenu(self, title):
+        """"""
+        find a menu with a given title
+
+        @type  title: string
+        @param title: English title of the menu
+        @rtype:       QMenu
+        @return:      None if no menu was found, else the menu with title
+        """"""
+        # See also http://www.riverbankcomputing.co.uk/static/Docs/PyQt4/pyqt4ref.html#differences-between-pyqt-and-qt
+        title = QApplication.translate(mikro.classname(self.window), title) 
+        for menu in self.iter_menus():
+            if menu.title() == title:
+                return menu
+
+
+    def actionForMenu(self, menu):
+        for action in self.menubar.actions():
+            if action.menu() == menu:
+                return action
+
+",1.0,5.0,3.254310369491577,python,35,1,Code,Dorn
+40,"                               close_button_width, tab_height)
+
+            # Indent the button if it is pressed down:
+            rect = IndentPressedBitmap(rect, close_button_state)
+            dc.DrawBitmap(bmp, rect.x, rect.y, True)
+
+            out_button_rect = rect        
+
+        out_tab_rect = wx.Rect(tab_x, tab_y, tab_width, tab_height)
+        dc.DestroyClippingRegion()
+
+        return out_tab_rect, out_button_rect, x_extent
+
+
+class FF2TabArt(AuiDefaultTabArt):
+    """""" A class to draw tabs using the Firefox 2 (FF2) style. """"""
+
+    def __init__(self):
+        """""" Default class constructor. """"""
+
+        AuiDefaultTabArt.__init__(self)
+
+
+    def Clone(self):
+        """""" Clones the art object. """"""
+
+        art = type(self)()
+        art.SetNormalFont(self.GetNormalFont())
+        art.SetSelectedFont(self.GetSelectedFont())
+        art.SetMeasuringFont(self.GetMeasuringFont())
+",1.0,5.0,4.175438404083252,python,18,1,Code,Dorn
+41,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+from wxReportScheduler import *
+from wxSchedule import *
+from wxScheduleUtils import *
+from wxScheduler import *
+from wxSchedulerConstants import *
+",1.0,5.0,3.560669422149658,python,5,1,Code,Dorn
+42,"        self.env.topickle(path.join(self.outdir, ENV_PICKLE_FILENAME))
+        self.msg('done', nobold=True)
+
+        # global actions
+        self.msg('checking consistency...')
+        self.env.check_consistency()
+        self.msg('creating index...')
+        self.env.create_index(self)
+
+        self.prepare_writing()
+
+        if filenames:
+            # add all TOC files that may have changed
+            filenames_set = set(filenames)
+            for filename in filenames:
+                for tocfilename in self.env.files_to_rebuild.get(filename, []):
+                    filenames_set.add(tocfilename)
+            filenames_set.add('contents.rst')
+        else:
+            # build all
+            filenames_set = set(self.env.all_files)
+
+        # write target files
+        with collect_env_warnings(self):
+            self.msg('writing output...')
+            for filename in status_iterator(sorted(filenames_set), green,
+                                            stream=self.status_stream):
+                doctree = self.env.get_and_resolve_doctree(filename, self)
+                self.write_file(filename, doctree)
+
+        # finish (write style files etc.)
+        self.msg('finishing...')
+        self.finish()
+        self.msg('done!')
+
+    def prepare_writing(self):
+        raise NotImplementedError
+
+    def write_file(self, filename, doctree):
+        raise NotImplementedError
+
+    def finish(self):
+        raise NotImplementedError
+
+
+class StandaloneHTMLBuilder(Builder):
+    """"""
+    Builds standalone HTML docs.
+    """"""
+    name = 'html'
+",1.0,5.0,3.796610116958618,python,35,1,Code,Dorn
+43,"
+    def testAddCompositeWithParentTriggersNotificationByParent(self):
+        self.registerObserver(self.composite.addChildEventType())
+        self.collection.append(self.composite)
+        self.composite2.setParent(self.composite)
+        self.collection.append(self.composite2)
+        expectedEvent = patterns.Event(self.composite.addChildEventType(),
+                                       self.composite, self.composite2)
+        self.assertEqual([expectedEvent], self.events)
+    
+    def testRemoveChildFromCollectionRemovesChildFromParent(self):
+        self.collection.extend([self.composite, self.composite2])
+        self.composite.addChild(self.composite2)
+        self.collection.remove(self.composite2)
+        self.failIf(self.composite.children())
+        
+    def testRemoveChildFromCollectionTriggersNotificationByParent(self):
+        self.registerObserver(self.composite.removeChildEventType())
+        self.collection.extend([self.composite, self.composite2])
+        self.composite.addChild(self.composite2)
+        self.collection.remove(self.composite2)
+        expectedEvent = patterns.Event(self.composite.removeChildEventType(),
+                                       self.composite, self.composite2)
+        self.assertEqual([expectedEvent], self.events)
+
+    def testRemoveCompositeWithChildRemovesChildToo(self):
+        self.composite.addChild(self.composite2)
+        grandChild = patterns.ObservableComposite()
+        self.composite2.addChild(grandChild)
+        self.collection.append(self.composite)
+        self.collection.remove(self.composite2)
+        self.assertEqual([self.composite], self.collection)
+
+    def testRemoveCompositeAndChildRemovesBoth(self):
+        self.composite.addChild(self.composite2)
+        grandChild = patterns.ObservableComposite()
+        self.composite2.addChild(grandChild)
+        self.collection.append(self.composite)
+        self.collection.removeItems([self.composite2, grandChild])
+        self.assertEqual([self.composite], self.collection)
+        
+    def testRemoveChildWithChildren_CollectionNotificationContainsParentAndChild(self):
+        self.registerObserver(self.collection.removeItemEventType())
+        self.composite.addChild(self.composite2)
+        grandChild = patterns.ObservableComposite()
+        self.composite2.addChild(grandChild)
+        self.collection.append(self.composite)
+        self.collection.remove(self.composite2)
+        self.assertEqualLists([self.composite2, grandChild],
+                              self.events[0].values(type=self.collection.removeItemEventType()))
+",1.0,5.0,3.8333332538604736,python,44,1,Code,Dorn
+44,"# Copyright: This module has been placed in the public domain.
+
+""""""
+Docutils component-related transforms.
+""""""
+
+__docformat__ = 'reStructuredText'
+
+import sys
+import os
+import re
+import time
+from docutils import nodes, utils
+from docutils import ApplicationError, DataError
+from docutils.transforms import Transform, TransformError
+
+
+class Filter(Transform):
+
+    """"""
+    Include or exclude elements which depend on a specific Docutils component.
+
+    For use with `nodes.pending` elements.  A ""pending"" element's dictionary
+    attribute ``details`` must contain the keys ""component"" and ""format"".  The
+    value of ``details['component']`` must match the type name of the
+    component the elements depend on (e.g. ""writer"").  The value of
+    ``details['format']`` is the name of a specific format or context of that
+    component (e.g. ""html"").  If the matching Docutils component supports that
+    format or context, the ""pending"" element is replaced by the contents of
+    ``details['nodes']`` (a list of nodes); otherwise, the ""pending"" element
+    is removed.
+
+    For example, the reStructuredText ""meta"" directive creates a ""pending""
+    element containing a ""meta"" element (in ``pending.details['nodes']``).
+    Only writers (``pending.details['component'] == 'writer'``) supporting the
+    ""html"" format (``pending.details['format'] == 'html'``) will include the
+    ""meta"" element; it will be deleted from the output of all other writers.
+    """"""
+
+    default_priority = 780
+
+    def apply(self):
+        pending = self.startnode
+        component_type = pending.details['component'] # 'reader' or 'writer'
+        format = pending.details['format']
+        component = self.document.transformer.components[component_type]
+        if component.supports(format):
+            pending.replace_self(pending.details['nodes'])
+        else:
+",1.0,5.0,2.4188034534454346,python,38,1,Code,Dorn
+45,"    size = models.IntegerField()
+    smelly = models.BooleanField(default=True)
+
+class Parrot(models.Model):
+    state = models.CharField(max_length=50)
+    perch = models.ForeignKey(Perch, null=True)
+
+    def __unicode__(self):
+        return self.state
+
+    class Meta:
+        ordering = ['state']
+
+class Link(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __unicode__(self):
+        return self.name
+
+    class Meta:
+        ordering = ['name']
+
+class Article(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __unicode__(self):
+        return self.name
+
+    class Meta:
+        ordering = ['name']
+",1.0,5.0,3.940928220748901,python,21,1,Code,Dorn
+46,"            inputs.append((si.INPUT_KEYBOARD, (char, 0)))
+            inputs.append((si.INPUT_KEYBOARD, (char, si.KEYEVENTF_KEYUP)))
+        si.SendInput(*tuple(inputs))
+
+    def close(self):
+        """""" Closes the window. """"""
+        win32gui.SendMessage(self.hwnd, win32con.WM_CLOSE, 0, 0)
+
+    def findChildren(self, klass, title):
+        """""" Find all children, recursively, matching a class and a title. """"""
+",1.0,5.0,3.820083618164064,python,8,1,Code,Dorn
+47,"
+    class Admin:
+        list_display = [""name"", ""author""]
+
+
+    def save(self):
+        models.Model.save(self)
+        self.tags = self.tag_list
+
+        
+    def _get_tags(self):
+        return Tag.objects.get_for_object(self)
+    
+    
+    def _set_tags(self, tag_list):
+        Tag.objects.update_tags(self, tag_list)
+        
+        
+    tags = property(_get_tags, _set_tags)
+
+        
+    def __str__(self):
+        return ""%s from %s"" % (self.name, self.author)
+
+    
+
+
+    
+
+class Release(models.Model):
+",1.0,5.0,3.6106557846069336,python,13,1,Code,Dorn
+48,"
+#VERSION: 1.2
+#AUTHORS: BTDigg team (research@btdigg.org)
+#
+#                    GNU GENERAL PUBLIC LICENSE
+#                       Version 3, 29 June 2007
+#
+#                   <http://www.gnu.org/licenses/>
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation, either version 3 of the License, or
+#    (at your option) any later version.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+
+import urllib.request, urllib.parse, urllib.error
+import urllib.request, urllib.error, urllib.parse
+import sys
+
+from novaprinter import prettyPrinter
+
+class btdigg(object):
+    url = 'http://btdigg.org'
+    name = 'BTDigg' 
+
+    supported_categories = {'all': ''}
+",1.0,5.0,3.875518560409546,python,8,1,Code,Dorn
+49,"                copydir_run_2to3(source, dest, template=self.manifest_in)
+            log.set_threshold(loglevel)
+
+
+class smart_install_data(install_data):
+    # From <http://wiki.python.org/moin/DistutilsInstallDataScattered>,
+    # by Pete Shinners.
+
+    def run(self):
+        #need to change self.install_dir to the library dir
+        install_cmd = self.get_finalized_command('install')
+        self.install_dir = getattr(install_cmd, 'install_lib')
+        return install_data.run(self)
+
+class build_data(Command):
+
+    def initialize_options(self):
+        pass
+
+    def finalize_options(self):
+        pass
+
+    def run(self):
+        build_py = self.get_finalized_command('build_py')
+        data_files = self.distribution.data_files
+        for f in data_files:
+            dir = convert_path(f[0])
+            dir = os.path.join(build_py.build_lib, dir)
+            self.mkpath(dir)
+            for data in f[1]:
+                data = convert_path(data)
+                self.copy_file(data, dir)
+
+# let our build_data run
+build.sub_commands.append(('build_data', lambda *a: True))
+
+
+def do_setup():
+    kwargs = package_data.copy()
+    kwargs['classifiers'] = classifiers
+    # Install data files properly.
+    kwargs['cmdclass'] = {'build_data': build_data,
+                          'install_data': smart_install_data}
+    # Auto-convert source code for Python 3
+    if sys.version_info >= (3,):
+        kwargs['cmdclass']['build_py'] = copy_build_py_2to3
+    else:
+        kwargs['cmdclass']['build_py'] = build_py
+    dist = setup(**kwargs)
+    return dist
+",1.0,5.0,3.9795081615448,python,34,1,Code,Dorn
+50,"        try:
+            children = [child for child in item.children(recursive=recursive) \
+                        if child in self.presentation()]
+            children.sort(key=lambda task: task.plannedStartDateTime())
+            return children
+        except AttributeError:
+            return []
+
+    def foreground_color(self, item, depth=0): # pylint: disable-msg=W0613
+        return item.foregroundColor(recursive=True)
+",1.0,5.0,3.6926229000091553,python,9,1,Code,Dorn
+51,"        if hasattr(self, handler):
+            getattr(self, handler)(name)
+
+    def CharacterDataHandler(self, data):
+        handler = self.elements[-1] + '_data'
+        if hasattr(self, handler):
+            getattr(self, handler)(data)
+
+    def character_start(self, name, attributes):
+        self.charid = attributes['id']
+",1.0,5.0,3.2282156944274902,python,8,1,Code,Dorn
+52,"import unittest
+import MySQLdb
+
+class test_MySQLdb(dbapi20.DatabaseAPI20Test):
+    driver = MySQLdb
+    connect_args = ()
+    connect_kw_args = dict(db='test',
+                           read_default_file='~/.my.cnf',
+                           charset='utf8',
+                           sql_mode=""ANSI,STRICT_TRANS_TABLES,TRADITIONAL"")
+",1.0,5.0,3.6455695629119873,python,9,1,Code,Dorn
+53,"            while colordict.has_key(name):# check if color already exists - then add PREFIX to name
+                name = PREFIX+name
+            
+            scribus.defineColor(name, c, m, y, k)
+            i=i+1
+            scribus.progressSet(i)
+
+def main(argv):
+    """"""Main method for importing colors.""""""
+    if not scribus.haveDoc(): #do we have a doc?
+        scribus.messageBox(""csv2color"", ""No document to import colors \n Please open one, first."")
+        sys.exit()
+    else:
+        filename=scribus.fileDialog(""csv2color"",  ""CSV files(*.csv *.CSV *.txt *.TXT)"")
+        while os.path.isdir(filename):
+            filename=scribus.fileDialog(""csv2color"",  ""CSV files(*.csv *.CSV *.txt *.TXT)"") #proper filename?
+        else:
+            try:
+                colorlist=getColorsFromCsv(filename)
+                messagestring = ""You are going to import %i colors \n This may take a while"" % len(colorlist)
+                answer = scribus.messageBox(""csv2color"", messagestring, button1=scribus.BUTTON_OK,  button2=scribus.BUTTON_CANCEL)
+                if answer != scribus.BUTTON_OK:
+                    sys.exit()
+                else:
+                    importColors(colorlist)
+                    scribus.docChanged(True)
+                    scribus.messageBox(""csv2color"", ""Colors imported! \n Thank you for using csv2color and Scribus!"")
+            except:
+                scribus.messageBox(""csv2color"", ""Could not import file!"", icon=scribus.ICON_WARNING)
+                sys.exit()
+            
+
+
+def main_wrapper(argv):
+    """"""The main_wrapper() function disables redrawing, sets a sensible generic
+    status bar message, and optionally sets up the progress bar. It then runs
+    the main() function. Once everything finishes it cleans up after the main()
+    function, making sure everything is sane before the script terminates.""""""
+    try:
+        #scribus.statusMessage(""Running script..."")
+        scribus.progressReset()
+        main(argv)
+    finally:
+        # Exit neatly even if the script terminated with an exception,
+        # so we leave the progress bar and status bar blank and make sure
+        # drawing is enabled.
+        if scribus.haveDoc():
+            scribus.setRedraw(True)
+        scribus.statusMessage("""")
+        scribus.progressReset()
+",1.0,5.0,3.942857027053833,python,41,1,Code,Dorn
+54,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+import wx
+
+wxSCHEDULER_VERSION = '1.3'
+	
+wxSCHEDULER_DAILY	 = 1
+wxSCHEDULER_WEEKLY	 = 2
+wxSCHEDULER_MONTHLY	 = 3
+wxSCHEDULER_TODAY	 = 4
+wxSCHEDULER_TO_DAY	 = 5
+wxSCHEDULER_PREV	 = 6
+wxSCHEDULER_NEXT	 = 7
+wxSCHEDULER_PREVIEW	 = 8
+
+wxSCHEDULER_WEEKSTART_MONDAY = 1
+wxSCHEDULER_WEEKSTART_SUNDAY = 0
+
+# Not actually a constant :)
+def SCHEDULER_BACKGROUND_BRUSH():
+    _bg = wx.SystemSettings.GetColour( wx.SYS_COLOUR_WINDOW )
+    _r, _g, _b = _bg.Red(), _bg.Green(), _bg.Blue()
+    return wx.Color( max(0, _r - 15), max(0, _g - 15), max(0, _b - 15) )  
+def DAY_BACKGROUND_BRUSH():
+    _bg = wx.SystemSettings.GetColour( wx.SYS_COLOUR_WINDOW )
+    _r, _g, _b = _bg.Red(), _bg.Green(), _bg.Blue()
+    return wx.Color( _r, _g, _b )
+FOREGROUND_PEN				= wx.LIGHT_GREY_PEN
+",1.0,5.0,3.719827651977539,python,21,1,Code,Dorn
+55,"'''
+Task Coach - Your friendly task manager
+Copyright (C) 2004-2012 Task Coach developers <developers@taskcoach.org>
+
+Task Coach is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Task Coach is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
+import os, stat, atexit, tempfile
+from taskcoachlib import patterns
+
+
+class TempFiles(object):
+    __metaclass__ = patterns.Singleton
+    
+    def __init__(self):
+        self.__tempFiles = []
+        atexit.register(self.cleanup)
+        
+    def register(self, filename):
+        self.__tempFiles.append(filename)
+
+    def cleanup(self):
+        for name in self.__tempFiles:
+            try:
+                if os.name == 'nt':
+                    os.chmod(name, stat.S_IREAD|stat.S_IWRITE)
+                os.remove(name)
+            except:
+                pass # pylint: disable-msg=W0702
+
+
+def get_temp_file(**kwargs):
+    ''' Return the name of a temporary file. This file will be registered
+        for deletion at process termination. '''
+
+    fd, filename = tempfile.mkstemp(**kwargs)
+    os.close(fd)
+    TempFiles().register(filename)
+    return filename
+",1.0,5.0,2.634453773498535,python,38,1,Code,Dorn
+56,"        self.list.append(self.task)
+        self.filter.hideTaskStatus(task.status.late)
+        self.assertFilterIsEmpty()
+
+    def testFilterDueSoonTask(self):
+        self.task.setDueDateTime(date.Now() + date.oneHour)
+        self.list.append(self.task)
+        self.filter.hideTaskStatus(task.status.duesoon)
+        self.assertFilterIsEmpty()
+ 
+    def testFilterOverDueTask(self):
+        self.task.setDueDateTime(date.Now() - date.oneHour)
+        self.list.append(self.task)
+        self.filter.hideTaskStatus(task.status.overdue)
+        self.assertFilterIsEmpty()
+        
+    def testFilterOverDueTaskWithActiveChild(self):
+        self.child.setActualStartDateTime(date.Now())
+        self.task.setDueDateTime(date.Now() - date.oneHour)
+        self.task.addChild(self.child)
+        self.list.append(self.task)
+        self.filter.hideTaskStatus(task.status.overdue)
+        if self.treeMode:
+            self.assertFilterShows(self.task, self.child)
+        else:
+            self.assertFilterShows(self.child)
+
+
+class ViewFilterInListModeTest(ViewFilterTestsMixin, ViewFilterTestCase):
+    treeMode = False
+",1.0,5.0,3.785407781600952,python,25,1,Code,Dorn
+57,"""""""
+
+from __init__ import DocutilsTestSupport
+
+def suite():
+    s = DocutilsTestSupport.ParserTestSuite(suite_settings={'language_code':'fr'})
+    s.generateTests(totest)
+    return s
+
+totest = {}
+",1.0,5.0,3.3456790447235107,python,7,1,Code,Dorn
+58,"    locale.setlocale(locale.LC_ALL, '')
+except:
+    pass
+
+from docutils.core import publish_cmdline_to_binary, default_description
+from docutils.writers.odf_odt import Writer, Reader
+
+
+description = ('Generates OpenDocument/OpenOffice/ODF documents from '
+               'standalone reStructuredText sources.  ' + default_description)
+",1.0,5.0,3.725099563598633,python,7,1,Code,Dorn
+59,"        self.assertEqual(None, adate.weeknumber())
+        self.assertEqual('', str(adate))
+
+    def testCreateInfiniteDateWithMaxValues(self):
+        maxDate = datetime.date.max
+        infinite = date.Date(maxDate.year, maxDate.month, maxDate.day)
+        self.failUnless(infinite is date.Date())
+
+    def testInfiniteDateIsSingleton(self):
+        self.failUnless(date.Date() is date.Date())
+",1.0,5.0,3.621951103210449,python,8,1,Code,Dorn
+60,"from docutils.transforms import universal
+
+
+class Writer(Component):
+
+    """"""
+    Abstract base class for docutils Writers.
+
+    Each writer module or package must export a subclass also called 'Writer'.
+    Each writer must support all standard node types listed in
+    `docutils.nodes.node_class_names`.
+
+    The `write()` method is the main entry point.
+    """"""
+
+    component_type = 'writer'
+    config_section = 'writers'
+
+    def get_transforms(self):
+        return Component.get_transforms(self) + [
+            universal.Messages,
+            universal.FilterMessages,
+            universal.StripClassesAndElements,]
+
+    document = None
+    """"""The document to write (Docutils doctree); set by `write`.""""""
+
+    output = None
+    """"""Final translated form of `document` (Unicode string for text, binary
+    string for other forms); set by `translate`.""""""
+",1.0,5.0,3.694214820861816,python,21,1,Code,Dorn
+61,"        result['dest'] = result['dest'].replace(""-"", ""_"")
+    else:
+        errorExit(1, ( ""Internal error: Missing `dest' in documentation string:"",
+                       pod, ))
+    return result
+
+###############################################################################
+
+def pod2Argument(pod):
+    """"""
+    Return a list of two strings for `OptionGroup.__init__' describing the
+    argument found in POD snippet.
+
+    @param pod: Snippet in POD format to be analyzed.
+    @type pod: str
+
+    @return: Name of the argument and its description.
+    @rtype: [ argument, description, ]
+    """"""
+    argument = """"
+    description = """"
+    for line in pod.split(""\n""):
+        if line.startswith(""=cut""):
+            break
+        found = re.search(""^=item\s*I<([^>]+)>"", line)
+        if found:
+            description = """"
+            argument = found.group(1)
+        else:
+            description += line + ""\n""
+    description = description.strip()
+    return [ argument, description, ]
+
+###############################################################################
+
+def parseOptions():
+    """"""
+    Sets options and returns arguments.
+
+    @return: Name of input file and optionally of output file.
+    @rtype: ( str, [str,] )
+    """"""
+    global options
+    pod = """"""
+
+=head1 OPTIONS
+
+=cut
+    """"""
+    optionParser = OptionParser(""usage: %prog [option]... <xml> [<rst>]"")
+",1.0,5.0,3.866310119628906,python,39,1,Code,Dorn
+62,"            expectedStatus = task.status.late if planned < self.now else task.status.inactive
+            self.assertTaskStatus(expectedStatus, plannedStartDateTime=planned,
+                                  prerequisites=[prerequisite])
+            
+    def testMutualPrerequisites(self):
+        taskA = task.Task()
+        taskB = task.Task(prerequisites=[taskA])
+        taskA.addPrerequisites([taskB])
+        for eachTask in (taskA, taskB):
+",1.0,5.0,3.737430095672608,python,8,1,Code,Dorn
+63,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+""""""
+A simple demo script showing the use of PyQt timers.
+
+Note that if you run this script again before the timer
+fires, the first timer is cancelled (because the timer object
+is deleted when you replace the only reference to it, the
+`timer' name in the global scope. Watch out for this sort
+of thing when writing your scripts.
+""""""
+
+import sys
+
+try:
+    import scribus
+except ImportError,err:
+    print ""This script only runs from within Scribus""
+    sys.exit(1)
+
+try:
+    import qt
+except ImportError,err:
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""It seems you don't have PyQt installed. ""
+                       ""This script can't do anything without it. ""
+                       ""You can probably install PyQt from your ""
+                       ""distro's packages. Failing that, you can get ""
+                       ""PyQt from http://www.riverbankcomputing.co.uk ."",
+                       scribus.BUTTON_OK)
+    sys.exit(1)
+
+def msg():
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""The timer has run out"",
+                       scribus.BUTTON_OK)
+
+def main():
+    global timer
+    timer = qt.QTimer()
+    timer.connect(timer, qt.SIGNAL(""timeout()""), msg)
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""About to start a 5 second timer"",
+                       scribus.BUTTON_OK)
+    timer.start(5*1000, True)
+
+if __name__ == '__main__':
+",1.0,5.0,3.4840426445007324,python,38,1,Code,Dorn
+64,"        strpage = str(page)
+        T.append('Page '+ strpage + '\n\n')
+        for item in d:
+            if (item[1] == 4):
+                contents = scribus.getAllText(item[0])
+                if (contents in content):
+                    contents = 'Duplication, perhaps linked-to frame'
+                T.append(item[0]+': '+ contents + '\n\n')
+                content.append(contents)
+            elif (item[1] == 2):
+                imgname = scribus.getImageFile(item[0])
+                T.append(item[0]+': ' + imgname + '\n')
+        page += 1
+        T.append('\n')
+    output_file = open(textfile,'w')
+    output_file.writelines(T)
+    output_file.close()
+    endmessage = textfile + ' was created'
+    scribus.messageBox(""Finished"", endmessage,icon=0,button1=1)
+
+
+if scribus.haveDoc():
+    textfile = scribus.fileDialog('Enter name of file to save to', \
+                                  filter='Text Files (*.txt);;All Files (*)')
+    try:
+        if textfile == '':
+            raise Exception
+        exportText(textfile)
+    except Exception, e:
+        print e
+",1.0,5.0,4.075675487518311,python,28,1,Code,Dorn
+65,"	
+	
+def ingest(bundle, exceptions=[], strippedFrameworks=[]):
+	""Moves all needed non-System libraries inside the bundle and fixes links""
+	# step 1: find all executables
+	executables = MachO.findExecutables(bundle)
+	# find the bundle executable
+	pat = re.compile(""executable"")
+	exePath = """"
+	for exe in executables:
+		if pat.match(exe.Kind):
+			exePath = os.path.dirname(exe.Location)
+			print ""using @executable_path="" + exePath
+			break
+	# step 2: find all dependencies
+	fixes = findDependencies(executables, exePath)
+	# step 3: move all libraries which are not excepted
+	log = []
+	frameworks = os.path.join(bundle, ""Contents/Frameworks"")
+	if not os.path.exists(frameworks):
+		log.append("">> mkdir "" + frameworks)
+		os.makedirs(frameworks, 0755)
+	for k,fix in fixes.items():
+		if fix.Location in exceptions or fix.Link in exceptions:
+			del fixes[k]
+		else:
+			stripFW = fix.Location in strippedFrameworks
+			executables.extend(fix.moveLibrary(bundle, stripFW, log))
+
+	# step 3.5: copy aspell dictionaries, hacked for aspell via macports for now, #7371
+	aspellsrcpath = ""/opt/local/share/aspell""
+	if os.path.exists(aspellsrcpath):
+		aspelldestpath = os.path.join(bundle, ""Contents/share/aspell"")
+		if not os.path.exists(aspelldestpath):
+			log.append("">> mkdir "" + aspelldestpath)
+			os.makedirs(aspelldestpath, 0755)      
+		if os.path.exists(aspelldestpath):
+			log.append("">> copying aspell dictionaries"")
+			print ""copying aspell dictionaries""
+			copy_tree(aspellsrcpath, aspelldestpath)
+
+	# step 4: fix all executables
+	for exe in executables:
+		exe.applyFixes(fixes, log)
+	# step 5: write log
+	logfile = file(os.path.join(bundle, ""Contents/osxtools.log""), ""a"")
+	logfile.write(""ingest at "" + datetime.now().isoformat("" "") + ""\n"")
+	for e in log:
+		logfile.write(e + ""\n"")
+	logfile.close()
+",1.0,5.0,3.38043475151062,python,39,1,Code,Dorn
+66,"        '''Override this to take special action whenever a
+        new level of the topic hierarchy is started (e.g., indent
+        some output). '''
+        pass
+
+    def _endChildren(self):
+        '''Override this to take special action whenever a
+        level of the topic hierarchy is completed (e.g., dedent
+        some output). '''
+        pass
+",1.0,5.0,3.491978645324707,python,9,1,Code,Dorn
+67,"
+"""""" Make selected group larger by 10% """"""
+
+import sys
+
+try:
+    from scribus import *
+except ImportError:
+    print ""This script only runs from within Scribus.""
+    sys.exit(1)
+",1.0,5.0,3.7936508655548096,python,7,1,Code,Dorn
+68,"class ArgsInfo:
+    '''
+    Encode the Listener Function Parameter Specification (LPS) for a given
+    topic. In the DataMsg API of pubsub, this is the same for all
+    topics, so this is quite a simple class, required only because
+    the part of pubsub that uses ArgsInfos supports several API
+    versions using one common API. So the only difference between
+    an ArgsInfo and an ArgSpecGiven is that ArgsInfo refers to
+    parent topic's ArgsInfo; other data members are the same.
+
+    Note that the LPS is always complete because it is known:
+    it consists of one required argument named 'data' and no
+    optional arguments.
+    '''
+
+    SPEC_MISSING        = 10 # no args given
+    SPEC_COMPLETE       = 12 # all args, but not confirmed via user spec
+
+    def __init__(self, topicNameTuple, specGiven, parentArgsInfo):
+        self.__argsDocs = specGiven.argsDocs or {'data':'message data'}
+        
+        self.argsSpecType = self.SPEC_COMPLETE
+        self.allOptional = ()        # list of topic message optional argument names
+        self.allRequired = ('data',) # list of topic message required argument names
+
+        self.parentAI = WeakNone()
+        if parentArgsInfo is not None:
+            self.parentAI = weakref.ref(parentArgsInfo)
+
+    def isComplete(self):
+        return True
+",1.0,5.0,4.172774791717529,python,25,1,Code,Dorn
+69,"codes[""darkred""]   = codes[""0xAA0000""]
+
+codes[""green""]     = codes[""0x55FF55""]
+codes[""darkgreen""] = codes[""0x00AA00""]
+
+codes[""yellow""]    = codes[""0xFFFF55""]
+codes[""brown""]     = codes[""0xAA5500""]
+
+codes[""blue""]      = codes[""0x5555FF""]
+codes[""darkblue""]  = codes[""0x0000AA""]
+
+codes[""fuchsia""]   = codes[""0xFF55FF""]
+codes[""purple""]    = codes[""0xAA00AA""]
+
+codes[""teal""]      = codes[""0x00AAAA""]
+codes[""turquoise""] = codes[""0x55FFFF""]
+
+codes[""white""]     = codes[""0xFFFFFF""]
+codes[""lightgray""] = codes[""0xAAAAAA""]
+
+codes[""darkteal""]   = codes[""turquoise""]
+codes[""darkyellow""] = codes[""brown""]
+codes[""fuscia""]     = codes[""fuchsia""]
+codes[""white""]      = codes[""bold""]
+
+def nocolor():
+    ""turn off colorization""
+    for code in codes:
+        codes[code] = """"
+
+def reset_color():
+    return codes[""reset""]
+
+def colorize(color_key, text):
+    return codes[color_key] + text + codes[""reset""]
+
+functions_colors = [
+    ""bold"", ""white"", ""teal"", ""turquoise"", ""darkteal"",
+    ""fuscia"", ""fuchsia"", ""purple"", ""blue"", ""darkblue"",
+    ""green"", ""darkgreen"", ""yellow"", ""brown"",
+    ""darkyellow"", ""red"", ""darkred""
+]
+
+def create_color_func(color_key):
+    """"""
+    Return a function that formats its argument in the given color.
+    """"""
+    def derived_func(text):
+        return colorize(color_key, text)
+    return derived_func
+",1.0,5.0,3.626373529434204,python,38,1,Code,Dorn
+70,"
+class AlreadyLocked(LockError):
+    """"""Some other thread/process is locking the file.
+
+    >>> try:
+    ...   raise AlreadyLocked
+    ... except LockError:
+    ...   pass
+    """"""
+    pass
+",1.0,5.0,3.893854856491089,python,8,1,Code,Dorn
+71,"	""""""Remove all bad characters and convert to all lowercase.""""""
+	badchars = ""\\/!\""$%&{}=?[]* ""
+	for char in badchars:
+		name = name.replace(char, '')
+	for char in string.ascii_uppercase:
+		name = name.replace(char, char.lower()+'_')
+	return name
+	
+	
+def run_command(command):
+	global retcode, cmd_output
+	process = subprocess.Popen(command.split(' '), stderr=subprocess.PIPE, stdout=subprocess.PIPE)
+	cmd_output = process.communicate()
+	retcode = process.returncode
+	return retcode
+
+if len(sys.argv) < 3:
+	print ""usage: icons.py iconlist template""
+	sys.exit(1)
+	
+symbols = open(sys.argv[1]).readlines()
+template = open(sys.argv[2]).read()
+xmlsample = open(""xmlsample"", 'w')
+
+i = 0
+for symbol in symbols:
+	i += 1
+	symbol = symbol.strip()
+	if symbol.startswith('#') or symbol == """":
+		continue
+	print ""%5.1f%%   %-30s ."" % (float(i)/len(symbols)*100, symbol),
+	source = template % symbol
+	#print source
+	f = open(""tmp"", 'w')
+	f.write(source)
+	f.close()
+	
+	if run_command(""latex --interaction batchmode tmp"") != 0:
+		print ""Error"", cmd_output
+		continue
+	else:
+		print ""."",
+		
+	filename = conv_filename(symbol)
+	if run_command(""dvipng -D 200 -T tight -pp 1 -bg Transparent -o out/%s.png tmp.dvi"" % filename) != 0:
+		print ""Error"", cmd_output
+		continue
+	else:
+		print "".""
+	xmlsample.write(r'<item value=""%s""  image=""%s.png"" />' %(symbol, filename)+""\n"")
+",1.0,5.0,3.3333332538604736,python,42,1,Code,Dorn
+72,"        return self.fd.getvalue().decode('utf-8')
+
+    def selectItems(self, items):
+        self.viewer.select(items)
+        
+    def numberOfSelectedItems(self):
+        return len(self.viewer.curselection())
+    
+    def numberOfVisibleItems(self):
+        return self.viewer.size()
+    
+    
+class VCalendarCommonTestsMixin(object):        
+    def testStart(self):
+        self.assertEqual('BEGIN:VCALENDAR', self.vcalFile.split('\r\n')[0])
+        
+    def testVersion(self):
+        self.assertEqual('VERSION:2.0', self.vcalFile.split('\r\n')[1])
+
+    def testProdId(self):
+        domain = meta.url[len('http://'):-1]
+        self.assertEqual('PRODID:-//%s//NONSGML %s V%s//EN'%(domain,
+            meta.name, meta.version), self.vcalFile.split('\r\n')[2])
+
+    def testEnd(self):
+        self.assertEqual('END:VCALENDAR', self.vcalFile.split('\r\n')[-2])
+
+
+class VCalEffortWriterTestCase(VCalTestCase):
+    def setUp(self):
+        super(VCalEffortWriterTestCase, self).setUp()        
+        self.task1 = task.Task(u'Task 1')
+        self.effort1 = effort.Effort(self.task1, description=u'Description',
+                                     start=date.DateTime(2000,1,1,1,1,1),
+                                     stop=date.DateTime(2000,2,2,2,2,2))
+        self.effort2 = effort.Effort(self.task1)
+        self.task1.addEffort(self.effort1)
+        self.task1.addEffort(self.effort2)
+        self.taskFile.tasks().extend([self.task1])
+        self.viewer = gui.viewer.EffortViewer(self.frame, self.taskFile,
+                                              self.settings)
+        self.viewer.widget.select([self.effort1])
+        self.viewer.updateSelection()
+        self.vcalFile = self.writeAndRead()
+
+
+class VCalEffortCommonTestsMixin(VCalendarCommonTestsMixin):
+    def testBeginVEvent(self):
+        self.assertEqual(self.expectedNumberOfItems(), 
+                         self.vcalFile.count('BEGIN:VEVENT'))
+",1.0,5.0,2.941176414489746,python,38,1,Code,Dorn
+73,"class DB:
+
+    """"""This is the ZMySQLDA Database Connection Object.""""""
+
+    def __init__(self,connection):
+        """"""
+            connection
+               blah blah
+        """"""
+",1.0,5.0,3.1607143878936768,python,7,1,Code,Dorn
+74,"        topicObj = topicMgr.getOrCreateTopic(topicName)
+
+        # don't care if topic not final: topicObj.getListeners()
+        # will return nothing if not final but notification will still work
+
+        topicObj.publish(data)
+
+    def getMsgProtocol(self):
+        return 'arg1'
+",1.0,5.0,3.3511905670166016,python,4,1,Code,Dorn
+75,"	'P' : '001010010',
+	'Q' : '000000111',
+	'R' : '100000110',
+	'S' : '001000110',
+	'T' : '000010110',
+	'U' : '110000001',
+	'V' : '011000001',
+	'W' : '111000000',
+	'X' : '010010001',
+	'Y' : '110010000',
+	'Z' : '011010000',
+	'-' : '010000101',
+	'*' : '010010100',
+	'+' : '010001010',
+	'$' : '010101000',
+	'%' : '000101010',
+	'/' : '010100010',
+	'.' : '110000100',
+	' ' : '011000100',
+}
+
+class Object(Barcode):
+	# Convert a text into string binary of black and white markers
+	def encode(self, text):
+		text       = text.upper()
+		self.label = text
+		text       = '*' + text + '*'
+		result     = ''
+		# It isposible for us to encode code39
+		# into full ascii, but this feature is
+		# not enabled here
+		for char in text:
+			if not encoding.has_key(char):
+				char = '-';
+
+			result = result + encoding[char] + '0';
+
+		# Now we need to encode the code39, best read
+		# the code to understand what it's up to:
+		encoded = '';
+		colour   = '1'; # 1 = Black, 0 = White
+		for data in result:
+			if data == '1':
+				encoded = encoded + colour + colour
+			else:
+				encoded = encoded + colour
+			if colour == '1':
+				colour = '0'
+			else:
+				colour = '1'
+",1.0,5.0,3.362068891525269,python,41,1,Code,Dorn
+76,"
+        retval.append([outputCommand,params])
+    return retval
+
+def formatPath(a):
+    """"""Format SVG path data from an array""""""
+    return """".join([cmd + "" "".join([str(p) for p in params]) for cmd, params in a])
+
+def translatePath(p, x, y):
+    for cmd,params in p:
+        defs = pathdefs[cmd]
+        for i in range(defs[1]):
+            if defs[3][i] == 'x':
+                params[i] += x
+            elif defs[3][i] == 'y':
+                params[i] += y
+
+def scalePath(p, x, y):
+    for cmd,params in p:
+        defs = pathdefs[cmd]
+        for i in range(defs[1]):
+            if defs[3][i] == 'x':
+                params[i] *= x
+            elif defs[3][i] == 'y':
+                params[i] *= y
+            elif defs[3][i] == 'r':         # radius parameter
+                params[i] *= x
+            elif defs[3][i] == 's':         # sweep-flag parameter
+                if x*y < 0:
+                    params[i] = 1 - params[i]
+            elif defs[3][i] == 'a':         # x-axis-rotation angle
+                if y < 0:
+                    params[i] = - params[i]
+
+def rotatePath(p, a, cx = 0, cy = 0):
+    if a == 0:
+        return p
+    for cmd,params in p:
+        defs = pathdefs[cmd]
+        for i in range(defs[1]):
+            if defs[3][i] == 'x':
+                x = params[i] - cx
+                y = params[i + 1] - cy
+                r = math.sqrt((x**2) + (y**2))
+                if r != 0:
+                    theta = math.atan2(y, x) + a
+                    params[i] = (r * math.cos(theta)) + cx
+                    params[i + 1] = (r * math.sin(theta)) + cy
+
+",1.0,5.0,3.799999952316284,python,43,1,Code,Dorn
+77,"        raise ValueError(""'package' not set to a string"")
+    dot = len(package)
+    for x in xrange(level, 1, -1):
+        try:
+            dot = package.rindex('.', 0, dot)
+        except ValueError:
+            raise ValueError(""attempted relative import beyond top-level ""
+                              ""package"")
+    return ""%s.%s"" % (package[:dot], name)
+
+
+def _import_module(name, package=None):
+    """"""Import a module.
+
+    The 'package' argument is required when performing a relative import. It
+    specifies the package to use as the anchor point from which to resolve the
+    relative import to an absolute import.
+
+    """"""
+    if name.startswith('.'):
+        if not package:
+            raise TypeError(""relative imports require the 'package' argument"")
+        level = 0
+        for character in name:
+            if character != '.':
+                break
+            level += 1
+        name = _resolve_name(name[level:], package, level)
+    __import__(name)
+    return sys.modules[name]
+",1.0,5.0,3.074534177780152,python,26,1,Code,Dorn
+78,"# -*- coding: utf-8 -*-
+# vim: expandtab ts=4 sw=4 sts=4:
+#
+# Copyright (C) 2007-2010 GNS3 Development Team (http://www.gns3.net/team).
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License version 2 as
+# published by the Free Software Foundation;
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+#
+# http://www.gns3.net/contact
+#
+
+from GNS3.Node.IOSRouter import IOSRouter
+from GNS3.Defaults.IOSRouter3700Defaults import IOSRouter3700Defaults
+
+class IOSRouter3700(IOSRouter, IOSRouter3700Defaults):
+    """""" IOSRouter class implementing a IOS router c3700 platform
+    """"""
+
+    def __init__(self, renderer_normal, renderer_select):
+
+        IOSRouter.__init__(self, renderer_normal, renderer_select)
+        IOSRouter3700Defaults.__init__(self)
+        self.platform = 'c3700'
+
+    def get_chassis(self):
+        """""" Returns router model
+        """"""
+
+        assert(self.router)
+        return ('')
+
+    def create_router(self):
+
+        IOSRouter.create_router(self)
+        # Automatically assign NM-16ESW in slot 1
+        if not self.default_symbol:
+            config = self.create_config()
+            config['slots'][1] = 'NM-16ESW'
+",1.0,5.0,3.337423324584961,python,19,1,Code,Dorn
+79,"                v[0]=x+vx*dx-vy*dy
+                v[1]=y+vx*dy+vy*dx
+
+    def effect(self):
+        if len(self.options.ids)<2:
+            inkex.errormsg(_(""This extension requires two selected paths.""))
+            return
+        self.prepareSelectionList()
+        self.options.wave = (self.options.kind==""Ribbon"")
+        if self.options.copymode==""Single"":
+            self.options.repeat =False
+            self.options.stretch=False
+        elif self.options.copymode==""Repeated"":
+            self.options.repeat =True
+            self.options.stretch=False
+        elif self.options.copymode==""Single, stretched"":
+            self.options.repeat =False
+            self.options.stretch=True
+        elif self.options.copymode==""Repeated, stretched"":
+            self.options.repeat =True
+            self.options.stretch=True
+
+        bbox=simpletransform.computeBBox(self.patterns.values())
+                    
+        if self.options.vertical:
+            #flipxy(bbox)...
+            bbox=(-bbox[3],-bbox[2],-bbox[1],-bbox[0])
+            
+        width=bbox[1]-bbox[0]
+        dx=width+self.options.space
+",1.0,5.0,3.398844003677368,python,25,1,Code,Dorn
+80,"    # citations
+    # ---------
+    # Use definition list instead of table for bibliographic references.
+    # Join adjacent citation entries.
+
+    def visit_citation(self, node):
+        if self.body[-1] == '<-- next citation -->':
+            del(self.body[-1])
+        else:
+            self.body.append('<dl class=""citation"">')
+        self.context.append(self.starttag(node, 'dd'))
+        self.footnote_backrefs(node)
+
+    def depart_citation(self, node):
+        self.body.append('</dd>\n')
+        if isinstance(node.next_node(), nodes.citation):
+            self.body.append('<-- next citation -->')
+        else:
+            self.body.append('</dl>\n')
+
+    # docinfo
+    # -------
+    # use definition list instead of table
+
+    def visit_docinfo(self, node):
+        classes = 'docinfo'
+        if (self.is_compactable(node)):
+            classes += ' simple'
+        self.body.append(self.starttag(node, 'dl', CLASS=classes))
+
+    def depart_docinfo(self, node):
+        self.body.append('</dl>\n')
+
+    def visit_docinfo_item(self, node, name, meta=1):
+        if meta:
+            meta_tag = '<meta name=""%s"" content=""%s"" />\n' \
+                       % (name, self.attval(node.astext()))
+            self.add_meta(meta_tag)
+        self.body.append('<dt class=""%s"">%s</dt>\n'
+                         % (name, self.language.labels[name]))
+        self.body.append(self.starttag(node, 'dd', '', CLASS=name))
+
+    def depart_docinfo_item(self):
+        self.body.append('</dd>\n')
+
+
+    # enumerated lists
+    # ----------------
+    # The 'start' attribute does not conform to HTML4/XHTML1 Strict
+    # (it will resurface in HTML5)
+",1.0,5.0,3.0722222328186035,python,30,1,Code,Dorn
+81,"        self.assertEqualLists(expected, self.effortList)
+        
+        
+class NoteContainerAssertsMixin(object):
+    def assertNoteContainer(self, expected):
+        for note in expected:
+            self.failUnless(note in self.noteContainer)
+        for note in self.noteContainer:
+            self.failUnless(note in expected)
+
+                
+class EffortAssertsMixin(object):
+    def assertEqualEfforts(self, effort1, effort2):
+        self.assertEqual(effort1.task(), effort2.task())
+        self.assertEqual(effort1.getStart(), effort2.getStart())
+        self.assertEqual(effort1.getStop(), effort2.getStop())
+        self.assertEqual(effort1.description(), effort2.description())
+        
+                
+class TaskAssertsMixin(object):
+    def failUnlessParentAndChild(self, parent, child):
+        self.failUnless(child in parent.children())
+        self.failUnless(child.parent() == parent)
+
+    def assertTaskCopy(self, orig, copy):
+        self.failIf(orig == copy)
+        self.assertEqual(orig.subject(), copy.subject())
+        self.assertEqual(orig.description(), copy.description())
+        self.assertEqual(orig.plannedStartDateTime(), copy.plannedStartDateTime())
+        self.assertEqual(orig.dueDateTime(), copy.dueDateTime())
+        self.assertEqual(orig.actualStartDateTime(), copy.actualStartDateTime())
+        self.assertEqual(orig.completionDateTime(), copy.completionDateTime())
+        self.assertEqual(orig.recurrence(), copy.recurrence())
+        self.assertEqual(orig.budget(), copy.budget())
+        if orig.parent():
+            self.failIf(copy in orig.parent().children()) 
+        self.failIf(orig.id() == copy.id())
+        self.assertEqual(orig.categories(), copy.categories())
+        self.assertEqual(orig.priority(), copy.priority())
+        self.assertEqual(orig.fixedFee(), copy.fixedFee())
+        self.assertEqual(orig.hourlyFee(), copy.hourlyFee())
+        self.assertEqual(orig.attachments(), copy.attachments())
+        self.assertEqual(orig.reminder(), copy.reminder())
+        self.assertEqual(orig.shouldMarkCompletedWhenAllChildrenCompleted(),
+                         copy.shouldMarkCompletedWhenAllChildrenCompleted())
+        self.assertEqual(len(orig.children()), len(copy.children()))
+        for origChild, copyChild in zip(orig.children(), copy.children()):
+            self.assertTaskCopy(origChild, copyChild)
+        for origEffort, copyEffort in zip(orig.efforts(), copy.efforts()):
+            self.assertEffortCopy(origEffort, copyEffort)
+",1.0,5.0,3.461538553237915,python,43,1,Code,Dorn
+82,"# New language mappings are welcome.  Before doing a new translation, please
+# read <http://docutils.sf.net/docs/howto/i18n.html>.  Two files must be
+# translated for each language: one in docutils/languages, the other in
+# docutils/parsers/rst/languages.
+
+""""""
+Russian-language mappings for language-dependent features of Docutils.
+""""""
+
+__docformat__ = 'reStructuredText'
+
+labels = {
+      u'abstract': u'Аннотация',
+      u'address': u'Адрес',
+      u'attention': u'Внимание!',
+      u'author': u'Автор',
+      u'authors': u'Авторы',
+      u'caution': u'Осторожно!',
+      u'contact': u'Контакт',
+      u'contents': u'Содержание',
+      u'copyright': u'Права копирования',
+      u'danger': u'ОПАСНО!',
+      u'date': u'Дата',
+      u'dedication': u'Посвящение',
+      u'error': u'Ошибка',
+      u'hint': u'Совет',
+      u'important': u'Важно',
+      u'note': u'Примечание',
+      u'organization': u'Организация',
+      u'revision': u'Редакция',
+      u'status': u'Статус',
+      u'tip': u'Подсказка',
+      u'version': u'Версия',
+      u'warning': u'Предупреждение'}
+""""""Mapping of node class name to label text.""""""
+
+bibliographic_fields = {
+      u'аннотация': u'abstract',
+      u'адрес': u'address',
+      u'автор': u'author',
+      u'авторы': u'authors',
+      u'контакт': u'contact',
+      u'права копирования': u'copyright',
+      u'дата': u'date',
+      u'посвящение': u'dedication',
+      u'организация': u'organization',
+      u'редакция': u'revision',
+      u'статус': u'status',
+      u'версия': u'version'}
+""""""Russian (lowcased) to canonical name mapping for bibliographic fields.""""""
+",1.0,5.0,3.1271677017211914,python,42,1,Code,Dorn
+83,"registry['include-code'] = ('EffDirectives', 'include_code')
+registry['include-output'] = ('EffDirectives', 'include_output')
+registry['comment'] = ('EffDirectives', 'comment')
+
+en.directives['chapter-list'] = 'chapter-list'
+en.directives['item-list'] = 'item-list'
+en.directives['index'] = 'index'
+en.directives['include-code'] = 'include-code'
+en.directives['include-output'] = 'include-output'
+en.directives['comment'] = 'comment'
+",1.0,5.0,3.931216955184937,python,9,1,Code,Dorn
+84,"class PyDateTimeTest(test.TestCase):
+    def testReplaceCannotBeEasilyUsedToFindTheLastDayofTheMonth(self):
+        testDate = datetime.date(2004, 4, 1) # April 1st, 2004
+        try:
+            lastDayOfApril = testDate.replace(day=31)
+            self.fail('Surprise! datetime.date.replace works as we want!') # pragma: no cover
+            self.assertEqual(datetime.date(2004, 4, 30), lastDayOfApril) # pragma: no cover
+        except ValueError:
+            pass
+
+
+class DateTimeTest(test.TestCase):
+    def testWeekNumber(self):
+        self.assertEqual(53, date.DateTime(2005,1,1).weeknumber())
+        self.assertEqual(1, date.DateTime(2005,1,3).weeknumber())   
+        
+    def testStartOfDay(self):
+        startOfDay = date.DateTime(2005,1,1,0,0,0,0)
+        noonish = date.DateTime(2005,1,1,12,30,15,400)
+        self.assertEqual(startOfDay, noonish.startOfDay())
+        
+    def testEndOfDay(self):
+        endOfDay = date.DateTime(2005,1,1,23,59,59,999999)
+        noonish = date.DateTime(2005,1,1,12,30,15,400)
+        self.assertEqual(endOfDay, noonish.endOfDay())
+        
+    def testStartOfWeek(self):
+        startOfWeek = date.DateTime(2005,3,28,0,0,0,0)
+        midweek = date.DateTime(2005,3,31,12,30,15,400)
+        self.assertEqual(startOfWeek, midweek.startOfWeek())
+
+    def testEndOfWeek(self):
+        endOfWeek = date.DateTime(2005,4,3,23,59,59,999999)
+        midweek = date.DateTime(2005,3,31,12,30,15,400)
+        self.assertEqual(endOfWeek, midweek.endOfWeek())
+        
+    def testStartOfWorkWeekOnWednesday(self):
+        startOfWorkWeek = date.DateTime(2011,7,25,0,0,0,0)
+        wednesday = date.DateTime(2011,7,27,8,39,10)
+        self.assertEqual(startOfWorkWeek, wednesday.startOfWorkWeek())
+        
+    def testStartOfWorkWeekOnMonday(self):
+        startOfWorkWeek = date.DateTime(2011,7,25,0,0,0,0)
+        monday = date.DateTime(2011,7,25,8,39,10)
+        self.assertEqual(startOfWorkWeek, monday.startOfWorkWeek())
+
+    def testStartOfWorkWeekOnSunday(self):
+        startOfWorkWeek = date.DateTime(2011,7,18,0,0,0,0)
+        sunday = date.DateTime(2011,7,24,8,39,10)
+        self.assertEqual(startOfWorkWeek, sunday.startOfWorkWeek())
+",1.0,5.0,3.819149017333984,python,41,1,Code,Dorn
+85,"    def testMarkLastGrandChildCompletedMakesParentRecur(self):
+        self.parent.setRecurrence(date.Recurrence('weekly'))
+        self.child.addChild(self.grandchild)
+        self.grandchild.setParent(self.child)
+        self.grandchild.setCompletionDateTime(self.now)
+        expectedPlannedStartDateTime = self.now
+        if self.shouldMarkCompletedWhenAllChildrenCompleted(self.parent):
+            expectedPlannedStartDateTime += date.TimeDelta(days=7)
+        self.assertAlmostEqual(expectedPlannedStartDateTime.toordinal(), 
+                               self.parent.plannedStartDateTime().toordinal())
+",1.0,5.0,3.6263158321380615,python,10,1,Code,Dorn
+86,"tex_processor(rubber_argv)
+
+# Rename output to _destination or print to stdout::
+
+if destination is None:
+    pdffile = file(pdfpath)
+    print  pdffile.read()
+    pdffile.close()
+else:
+    os.rename(pdfpath, destination)
+",1.0,5.0,2.759562730789185,python,7,1,Code,Dorn
+87,"                if e.args[0] == 995:
+                    return None
+                raise
+            if size == 0:
+                return None
+            else:
+                return FILE_NOTIFY_INFORMATION(self.buffer, size)
+
+    def stop(self):
+        CloseHandle(self.dirHandle)
+
+
+class FilesystemNotifier(base.NotifierBase):
+    def __init__(self):
+        super(FilesystemNotifier, self).__init__()
+
+        self.watcher = None
+        self.thread = None
+        self.lock = threading.Lock()
+
+    def setFilename(self, filename):
+        self.lock.acquire()
+        try:
+            if self.watcher is not None:
+                self.watcher.stop()
+                self.thread.join()
+                self.watcher = None
+                self.thread = None
+            super(FilesystemNotifier, self).setFilename(filename)
+            if self._filename:
+                self.watcher = DirectoryWatcher(self._path)
+                self.thread = threading.Thread(target=self._run)
+                self.thread.setDaemon(True)
+                self.thread.start()
+        finally:
+            self.lock.release()
+
+    def stop(self):
+        self.lock.acquire()
+        try:
+            if self.watcher is not None:
+                self.watcher.stop()
+                self.thread.join()
+                self.watcher = None
+                self.thread = None
+        finally:
+            self.lock.release()
+
+    def onFileChanged(self):
+        raise NotImplementedError
+",1.0,5.0,4.278947353363037,python,43,1,Code,Dorn
+89,"#!/usr/bin/env python
+
+'''
+Task Coach - Your friendly task manager
+Copyright (C) 2004-2012 Task Coach developers <developers@taskcoach.org>
+
+Task Coach is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Task Coach is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
+# Script to update copyright notices.
+
+import os, datetime
+
+copyright_notice = 'Copyright (C) 2004-%s Task Coach developers <developers@taskcoach.org>'
+year = datetime.date.today().year
+copyright_notice_last_year = copyright_notice%(year-1)
+copyright_notice_this_year = copyright_notice%(year)
+
+
+def change_copyright_notice(filepath):
+    with file(filepath, 'r') as fp:
+        contents = fp.read()
+    if copyright_notice_last_year in contents:
+        print 'updating', filepath
+        contents = contents.replace(copyright_notice_last_year, copyright_notice_this_year, 1)
+        with file(filepath, 'w') as fp:
+            fp.write(contents)
+    else:
+        print 'skipping', filepath
+
+
+for dirpath, dirnames, filenames in os.walk('..'):
+    for dirname in dirnames[:]:
+        if dirname.startswith('.') and not dirname.startswith('..'):
+            dirnames.remove(dirname)
+    for filename in filenames:
+        change_copyright_notice(os.path.join(dirpath, filename))
+",1.0,5.0,4.11229944229126,python,35,1,Code,Dorn
+90,"        mimedata = QtCore.QMimeData()
+
+        # Deduce item name from its CustomType
+        mimedata.setText(SYMBOLS[item.type()-1000]['name'])
+        iconeSize = self.iconSize()
+        icone = item.icon(0)
+        drag.setMimeData(mimedata)
+        drag.setHotSpot(QtCore.QPoint(iconeSize.width(), iconeSize.height()))
+        drag.setPixmap(icone.pixmap(iconeSize))
+        drag.start(QtCore.Qt.MoveAction)
+
+    def retranslateItem(self, item):
+
+        # Translate current item
+        data = str(item.data(0, QtCore.Qt.UserRole).toString())
+        if data:
+            item.setText(0, translate('nodesDock', data))
+
+            # Recurse for child-items translation
+            childNum = 0
+            childCount = item.childCount()
+            while childNum < childCount:
+                child_item = item.child(childNum)
+                self.retranslateItem(child_item)
+                childNum += 1
+
+    def retranslateUi(self, MainWindow):
+
+        self.populateNodeDock()
+",2.0,5.0,3.9885058403015137,python,20,1,Code,Dorn
+91,"TABLE_MODE_NONE = 0
+TABLE_MODE_HEAD = 1
+TABLE_MODE_BODY = 2
+
+class TableSpec:
+    def __init__(self):
+        self.columnCount = 0
+        self.mode = TABLE_MODE_NONE
+    def getColumnCount(self): return self.columnCount
+    def setColumnCount(self, columnCount): self.columnCount = columnCount
+    def getMode(self): return self.mode
+    def setMode(self, mode): self.mode = mode
+
+
+class Writer(writers.Writer):
+
+    supported = ('latex','latex2e')
+    """"""Formats this writer supports.""""""
+
+    settings_spec = (
+        'Documenting Python LaTeX Specific Options',
+        'The LaTeX ""--output-encoding"" default is ""latin-1:strict"".',
+        (('Specify documentclass (one of howto, manual, module).  Default is ""howto"".',
+#        (('Specify documentclass (one of howto, manual).  Default is ""howto"".',
+          ['--documentclass'],
+          {'default': 'howto', }),
+    ))
+
+    #settings_defaults = {}
+    settings_defaults = {'output_encoding': 'latin-1'}
+",1.0,5.0,3.4131736755371094,python,22,1,Code,Dorn
+92,"
+"""""" Draws a ""crop marks"" around selected object """"""
+
+import sys
+
+try:
+    from scribus import *
+except ImportError:
+    print ""This script only runs from within Scribus.""
+    sys.exit(1)
+",1.0,5.0,3.5147929191589355,python,7,1,Code,Dorn
+93,"        b = createText(280, 50, 230, 512)
+        setTextAlignment(1,b)
+        setText(""Column B"", b)
+        setFontSize(12, b)
+        c = createText(510, 50, 230, 512)
+        setTextAlignment(1,b)
+        setText(""Column C"", c)
+        setFontSize(12, c)
+        #saveDocAs(""3columnUS.sla"")
+        
+",1.0,5.0,4.163934230804443,python,8,1,Code,Dorn
+94,"class class_attribute_section(PythonStructural, Element): pass
+class class_attribute(PythonStructural, Element): pass
+class expression_value(PythonStructural, Element): pass
+class attribute(PythonStructural, Element): pass
+
+# Structural Support Elements
+# ---------------------------
+
+class parameter_list(PythonStructural, Element): pass
+class parameter_tuple(PythonStructural, Element): pass
+class parameter_default(PythonStructural, TextElement): pass
+class import_group(PythonStructural, TextElement): pass
+class import_from(PythonStructural, TextElement): pass
+class import_name(PythonStructural, TextElement): pass
+class import_alias(PythonStructural, TextElement): pass
+class docstring(PythonStructural, Element): pass
+
+# =================
+#  Inline Elements
+# =================
+
+# These elements cannot become references until the second
+# pass.  Initially, we'll use ""reference"" or ""name"".
+
+class object_name(PythonStructural, TextElement): pass
+class parameter_list(PythonStructural, TextElement): pass
+class parameter(PythonStructural, TextElement): pass
+class parameter_default(PythonStructural, TextElement): pass
+class class_attribute(PythonStructural, TextElement): pass
+class attribute_tuple(PythonStructural, TextElement): pass
+",1.0,5.0,3.5469613075256348,python,18,1,Code,Dorn
+95,"
+        super(CategoryFilter, self).__init__(*args, **kwargs)
+    
+    def filter(self, categorizables):
+        filteredCategories = self.__categories.filteredCategories()
+        if not filteredCategories:
+            return categorizables
+        
+        if self.__filterOnlyWhenAllCategoriesMatch:
+            filteredCategorizables = set(categorizables)
+            for category in filteredCategories:
+                filteredCategorizables &= self.__categorizablesBelongingToCategory(category)
+        else:
+            filteredCategorizables = set()
+            for category in filteredCategories: 
+                filteredCategorizables |= self.__categorizablesBelongingToCategory(category)
+
+        filteredCategorizables &= self.observable()
+        return filteredCategorizables
+
+    @staticmethod
+    def __categorizablesBelongingToCategory(category):
+        categorizables = category.categorizables(recursive=True)
+        for categorizable in categorizables.copy():
+            categorizables |= set(categorizable.children(recursive=True))           
+        return categorizables
+        
+    def onFilterMatchingChanged(self, event):
+        self.__filterOnlyWhenAllCategoriesMatch = eval(event.value())
+        self.reset()
+",1.0,5.0,3.441624402999878,python,24,1,Code,Dorn
+96,"        self.__timer = wx.Timer(self)
+        self.Bind(wx.EVT_TIMER, self.onUpdateStatus, self.__timer)
+        pub.subscribe(self.onViewerStatusChanged, 'viewer.status')
+        self.scheduledStatusDisplay = None
+        self.onViewerStatusChanged()
+        self.wxEventTypes = (wx.EVT_MENU_HIGHLIGHT_ALL, wx.EVT_TOOL_ENTER)
+        for eventType in self.wxEventTypes:
+            parent.Bind(eventType, self.resetStatusBar)
+
+    def resetStatusBar(self, event):
+        ''' Unfortunately, the menu's and toolbar don't restore the
+            previous statusbar text after they have displayed their help
+            text, so we have to do it by hand. '''
+        try:
+            toolOrMenuId = event.GetSelection() # for CommandEvent from the Toolbar
+        except AttributeError:
+            toolOrMenuId = event.GetMenuId() # for MenuEvent
+        if toolOrMenuId == -1:
+            self._displayStatus()
+        event.Skip()
+
+    def onViewerStatusChanged(self):
+        # Give viewer a chance to update first and only update when the viewer
+        # hasn't changed status for 0.5 seconds.
+        self.__timer.Start(500, oneShot=True)
+              
+    def onUpdateStatus(self, event): # pylint: disable-msg=W0613
+        if self.__timer:
+            self.__timer.Stop()
+        self._displayStatus()
+",1.0,5.0,3.11229944229126,python,25,1,Code,Dorn
+97,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+""""""
+A simple demo script showing the use of PyQt timers.
+
+Note that if you run this script again before the timer
+fires, the first timer is cancelled (because the timer object
+is deleted when you replace the only reference to it, the
+`timer' name in the global scope. Watch out for this sort
+of thing when writing your scripts.
+""""""
+
+import sys
+
+try:
+    import scribus
+except ImportError,err:
+    print ""This script only runs from within Scribus""
+    sys.exit(1)
+
+try:
+    import qt
+except ImportError,err:
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""It seems you don't have PyQt installed. ""
+                       ""This script can't do anything without it. ""
+                       ""You can probably install PyQt from your ""
+                       ""distro's packages. Failing that, you can get ""
+                       ""PyQt from http://www.riverbankcomputing.co.uk ."",
+                       scribus.BUTTON_OK)
+    sys.exit(1)
+
+def msg():
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""The timer has run out"",
+                       scribus.BUTTON_OK)
+
+def main():
+    global timer
+    timer = qt.QTimer()
+    timer.connect(timer, qt.SIGNAL(""timeout()""), msg)
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""About to start a 5 second timer"",
+                       scribus.BUTTON_OK)
+    timer.start(5*1000, True)
+
+if __name__ == '__main__':
+",1.0,5.0,3.519125699996948,python,38,1,Code,Dorn
+98,"QUOTE_START = u""""
+QUOTE_END = u""""
+
+def quote(textobj):
+    quoted_re = re.compile('""[^""]*""')
+    try:
+        text = getText(textobj)
+    except WrongFrameTypeError:
+        messageBox(""quote.py"", ""Cannot quote text in a non-text frame"", ICON_INFORMATION);
+        sys.exit(1)
+    if len(text) == 0:
+        return 0    # We can't very well change anything in an empty frame
+    count = 0
+    i = 0
+    selectText(0, 0, textobj)
+    while i < len(text):
+        match = quoted_re.match(text[i:])
+        if match:
+            end = match.end()
+            selectText(i, 1, textobj)
+            deleteText(textobj)
+            insertText(QUOTE_START, i, textobj)
+            selectText(i + end - 1, 1, textobj)
+            deleteText(textobj)
+            insertText(QUOTE_END, i + end - 1, textobj)
+            count += 1
+            i = i + end
+        else:
+            i = i + 1
+    return count
+",1.0,5.0,4.112820625305176,python,29,1,Code,Dorn
+99,"
+try:
+    from scribus import *
+except ImportError:
+    print ""This script only runs from within Scribus.""
+    sys.exit(1)
+
+def main():
+    userUnit = getUnit()
+    setUnit(1)
+    x,y = getPosition()
+    l,h = getSize()
+    t1 = createLine(x, y-2, x, y-7)
+    setLineWidth(0.1, t1)
+    t2 = createLine(x+l, y-2, x+l, y-7)
+    setLineWidth(0.1, t2)
+    t3 = createLine(x, y+7+h, x, y+2+h)
+    setLineWidth(0.1, t3)
+    t4 = createLine(x+l, y+7+h, x+l, y+2+h)
+    setLineWidth(0.1, t4)
+    t5 = createLine(x-2, y, x-7, y)
+    setLineWidth(0.1, t5)
+    t6 = createLine(x-2, y+h, x-7, y+h)
+    setLineWidth(0.1, t6)
+    t7 = createLine(x+l+2, y+h, x+l+7, y+h)
+    setLineWidth(0.1, t7)
+    t7 = createLine(x+l+2, y, x+l+7, y)
+    setLineWidth(0.1, t7)
+    deselectAll()
+    setUnit(userUnit)
+",1.0,5.0,3.615384578704834,python,28,1,Code,Dorn
+100,"                
+        
+class CtrlWithSortableColumnsUnderTest( \
+        widgets.itemctrl._CtrlWithSortableColumnsMixin, # pylint: disable-msg=W0212 
+        wx.ListCtrl):
+    pass
+
+
+class CtrlWithSortableColumnsTestsMixin(object):
+    def assertCurrentSortColumn(self, expectedSortColumn):
+        currentSortColumn = self.control._currentSortColumn() # pylint: disable-msg=W0212
+        self.assertEqual(expectedSortColumn, currentSortColumn)
+        
+    def testDefaultSortColumn(self):
+        self.assertCurrentSortColumn(self.column1)
+        
+    def testShowSortColumn(self):
+        self.control.showSortColumn(self.column2)
+        self.assertCurrentSortColumn(self.column2)
+
+
+class CtrlWithSortableColumnsTest(CtrlWithColumnsTestCase, CtrlWithSortableColumnsTestsMixin):
+    def createControl(self):
+        return CtrlWithSortableColumnsUnderTest(self.frame, style=wx.LC_REPORT,
+            columns=[self.column1, self.column2])            
+        
+        
+class CtrlWithColumnsUnderTest(widgets.itemctrl.CtrlWithColumnsMixin, 
+                               wx.ListCtrl):
+    pass
+",1.0,5.0,2.975247621536255,python,20,1,Code,Dorn
+101,"locale.setlocale(locale.LC_ALL, '')
+
+from docutils.core import publish_cmdline
+
+
+usage = '%prog [options] [source [destination]]'
+description = ('Generate LaTeX documents from standalone reStructuredText '
+               'sources.')
+
+",1.0,5.0,2.8724489212036133,python,5,1,Code,Dorn
+102,"    return result
+
+def handleBlockQuote(node):
+    result = BlockQuoteDitem(node.nodeName)
+    result.children = processChildren(node)
+    return result
+
+def handleList(node):
+    result = ListDitem(node.nodeName)
+    result.children = processChildren(node)
+    return result
+
+def handleListItem(node):
+    result = ListItemDitem(node.nodeName)
+    result.children = processChildren(node)
+    return result
+
+def handleTable(node):
+    result = TableDitem(node.nodeName)
+    # Ignore table contents that are not tr
+    result.children = [x
+        for x in processChildren(node) if x.type=='tr']
+    return result
+
+def handleTr(node):
+    result = TrDitem(node.nodeName)
+    # Ignore tr contents that are not th or td
+    result.children = [x
+        for x in processChildren(node) if x.type in ('th', 'td')]
+    return result
+",1.0,5.0,3.894472360610962,python,23,1,Code,Dorn
+103,"
+    def deleteInstance(class_):
+        ''' Delete the (only) instance. This method is mainly for unittests so
+            they can start with a clean slate. '''
+        if class_.hasInstance():
+            del class_.instance
+
+    def hasInstance(class_):
+        ''' Has the (only) instance been created already? '''
+",1.0,5.0,3.795918464660645,python,7,1,Code,Dorn
+104,"        self.spinBoxNics.setObjectName(_fromUtf8(""spinBoxNics""))
+        self.gridLayout.addWidget(self.spinBoxNics, 1, 1, 1, 1)
+        self.label_26 = QtGui.QLabel(VirtualBoxPage)
+        self.label_26.setEnabled(True)
+        self.label_26.setText(QtGui.QApplication.translate(""VirtualBoxPage"", ""NIC model:"", None, QtGui.QApplication.UnicodeUTF8))
+        self.label_26.setObjectName(_fromUtf8(""label_26""))
+        self.gridLayout.addWidget(self.label_26, 2, 0, 1, 1)
+        self.comboBoxNIC = QtGui.QComboBox(VirtualBoxPage)
+        self.comboBoxNIC.setEnabled(True)
+        self.comboBoxNIC.setObjectName(_fromUtf8(""comboBoxNIC""))
+        self.comboBoxNIC.addItem(_fromUtf8(""""))
+        self.comboBoxNIC.setItemText(0, QtGui.QApplication.translate(""VirtualBoxPage"", ""automatic"", None, QtGui.QApplication.UnicodeUTF8))
+        self.comboBoxNIC.addItem(_fromUtf8(""""))
+        self.comboBoxNIC.setItemText(1, QtGui.QApplication.translate(""VirtualBoxPage"", ""e1000"", None, QtGui.QApplication.UnicodeUTF8))
+        self.comboBoxNIC.addItem(_fromUtf8(""""))
+        self.comboBoxNIC.setItemText(2, QtGui.QApplication.translate(""VirtualBoxPage"", ""pcnet2"", None, QtGui.QApplication.UnicodeUTF8))
+        self.comboBoxNIC.addItem(_fromUtf8(""""))
+        self.comboBoxNIC.setItemText(3, QtGui.QApplication.translate(""VirtualBoxPage"", ""pcnet3"", None, QtGui.QApplication.UnicodeUTF8))
+        self.comboBoxNIC.addItem(_fromUtf8(""""))
+        self.comboBoxNIC.setItemText(4, QtGui.QApplication.translate(""VirtualBoxPage"", ""virtio"", None, QtGui.QApplication.UnicodeUTF8))
+        self.gridLayout.addWidget(self.comboBoxNIC, 2, 1, 1, 1)
+        spacerItem = QtGui.QSpacerItem(20, 281, QtGui.QSizePolicy.Minimum, QtGui.QSizePolicy.Expanding)
+        self.gridLayout.addItem(spacerItem, 3, 1, 1, 1)
+
+        self.retranslateUi(VirtualBoxPage)
+        self.comboBoxNIC.setCurrentIndex(0)
+        QtCore.QMetaObject.connectSlotsByName(VirtualBoxPage)
+
+    def retranslateUi(self, VirtualBoxPage):
+        pass
+",1.0,5.0,4.299465179443359,python,28,1,Code,Dorn
+105,"    global cloud_id
+    cloud_id = id
+
+class Cloud(AbstractNode):
+    """""" Cloud class implementing NIOs (to external communications)
+    """"""
+
+    def __init__(self, renderer_normal, renderer_select):
+
+        AbstractNode.__init__(self, renderer_normal, renderer_select)
+",1.0,5.0,2.2918918132781982,python,7,1,Code,Dorn
+106,"                    if not self._mReversed:
+                        self._mSeqCounters[self._mModel['precedenceMatrix'][(self._mLastOrder * SAMPLE_SIZE) + order]] += 1
+                    else: # reverse the order of the letters in the lookup
+                        self._mSeqCounters[self._mModel['precedenceMatrix'][(order * SAMPLE_SIZE) + self._mLastOrder]] += 1
+            self._mLastOrder = order
+
+        if self.get_state() == constants.eDetecting:
+            if self._mTotalSeqs > SB_ENOUGH_REL_THRESHOLD:
+                cf = self.get_confidence()
+                if cf > POSITIVE_SHORTCUT_THRESHOLD:
+                    if constants._debug:
+                        sys.stderr.write('%s confidence = %s, we have a winner\n' % (self._mModel['charsetName'], cf))
+                    self._mState = constants.eFoundIt
+                elif cf < NEGATIVE_SHORTCUT_THRESHOLD:
+                    if constants._debug:
+                        sys.stderr.write('%s confidence = %s, below negative shortcut threshhold %s\n' % (self._mModel['charsetName'], cf, NEGATIVE_SHORTCUT_THRESHOLD))
+                    self._mState = constants.eNotMe
+
+        return self.get_state()
+
+    def get_confidence(self):
+        r = 0.01
+        if self._mTotalSeqs > 0:
+#            print self._mSeqCounters[POSITIVE_CAT], self._mTotalSeqs, self._mModel['mTypicalPositiveRatio']
+            r = (1.0 * self._mSeqCounters[POSITIVE_CAT]) / self._mTotalSeqs / self._mModel['mTypicalPositiveRatio']
+#            print r, self._mFreqChar, self._mTotalChar
+            r = r * self._mFreqChar / self._mTotalChar
+            if r >= 1.0:
+                r = 0.99
+",1.0,5.0,3.417112350463867,python,24,1,Code,Dorn
+107,"'''
+Task Coach - Your friendly task manager
+Copyright (C) 2004-2012 Task Coach developers <developers@taskcoach.org>
+
+Task Coach is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Task Coach is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
+from taskcoachlib.domain import base
+import effort
+
+
+class EffortSorter(base.Sorter):
+    DomainObjectClass = effort.Effort
+
+    def __init__(self, *args, **kwargs):
+        kwargs['sortAscending'] = kwargs.get('sortAscending', False)
+        kwargs['sortBy'] = 'period'
+",1.0,5.0,2.568047285079956,python,21,1,Code,Dorn
+108,"#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+""""""
+A simple demo script showing the use of PyQt timers.
+
+Note that if you run this script again before the timer
+fires, the first timer is cancelled (because the timer object
+is deleted when you replace the only reference to it, the
+`timer' name in the global scope. Watch out for this sort
+of thing when writing your scripts.
+""""""
+
+import sys
+
+try:
+    import scribus
+except ImportError,err:
+    print ""This script only runs from within Scribus""
+    sys.exit(1)
+
+try:
+    import qt
+except ImportError,err:
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""It seems you don't have PyQt installed. ""
+                       ""This script can't do anything without it. ""
+                       ""You can probably install PyQt from your ""
+                       ""distro's packages. Failing that, you can get ""
+                       ""PyQt from http://www.riverbankcomputing.co.uk ."",
+                       scribus.BUTTON_OK)
+    sys.exit(1)
+
+def msg():
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""The timer has run out"",
+                       scribus.BUTTON_OK)
+
+def main():
+    global timer
+    timer = qt.QTimer()
+    timer.connect(timer, qt.SIGNAL(""timeout()""), msg)
+    scribus.messageBox(""Scribus - Python Timer"",
+                       ""About to start a 5 second timer"",
+                       scribus.BUTTON_OK)
+    timer.start(5*1000, True)
+
+if __name__ == '__main__':
+",1.0,5.0,3.635838031768799,python,38,1,Code,Dorn
+109,"'''
+Task Coach - Your friendly task manager
+Copyright (C) 2004-2012 Task Coach developers <developers@taskcoach.org>
+
+Task Coach is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Task Coach is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+'''
+
+from taskcoachlib.i18n import _
+
+ 
+snoozeChoices = [(0, _(""Don't snooze"")), (5, _('5 minutes')),
+             (10, _('10 minutes')), (15, _('15 minutes')),
+             (20, _('20 minutes')), (30, _('30 minutes')), 
+             (45, _('45 minutes')), (60, _('1 hour')), (90, _('1.5 hour')), 
+             (120, _('2 hours')), (3*60, _('3 hours')), (4*60, _('4 hours')), 
+             (6*60, _('6 hours')), (8*60, _('8 hours')), (12*60, _('12 hours')), 
+             (18*60, _('18 hours')), (24*60, _('24 hours')),
+             (48*60, _('48 hours')), (72*60, _('72 hours')),
+",1.0,5.0,4.204545497894287,python,23,1,Code,Dorn
+110,"[""""""\
+Test directive containing english role superscript.
+
+.. |Na+| remplace:: Na\ :sup:`+`
+
+Le |Na+| est l'ion sodium.
+"""""",
+""""""\
+<document source=""test data"">
+    <paragraph>
+        Test directive containing english role superscript.
+    <system_message level=""1"" line=""3"" source=""test data"" type=""INFO"">
+        <paragraph>
+            No role entry for ""sup"" in module ""docutils.parsers.rst.languages.fr"".
+            Using English fallback for role ""sup"".
+    <substitution_definition names=""Na+"">
+        Na
+        <superscript>
+            +
+    <paragraph>
+        Le \n\
+        <substitution_reference refname=""Na+"">
+            Na+
+         est l\'ion sodium.""""""],
+]
+
+
+if __name__ == '__main__':
+    import unittest
+",1.0,5.0,3.651428461074829,python,25,1,Code,Dorn
+111,"                for j in range (1, self.options.r_subdivs):
+                    draw_SVG_circle(i*dr-j*dr/self.options.r_subdivs, #minor div circles
+                                    0, 0, self.options.r_subdivs_th, 'none',
+                                    'MinorDivCircle'+str(i)+':R'+str(i*dr), grid)
+        
+        if self.options.a_divs == self.options.a_divs_cent: #the lines can go from the centre to the edge
+            for i in range(0, self.options.a_divs):
+                draw_SVG_line(0, 0, rmax*sin(i*dtheta), rmax*cos(i*dtheta), 
+                              self.options.a_divs_th, 'RadialGridline'+str(i), grid)
+        
+        else: #we need separate lines
+            for i in range(0, self.options.a_divs_cent): #lines that go to the first circle
+                draw_SVG_line(0, 0, dr*sin(i*dtheta), dr*cos(i*dtheta), 
+                              self.options.a_divs_th, 'RadialGridline'+str(i), grid)
+        
+            dtheta = 2 * pi / self.options.a_divs #work out the angle change for outer lines
+            
+            for i in range(0, self.options.a_divs): #lines that go from there to the edge
+                draw_SVG_line(  dr*sin(i*dtheta+pi/2.0),   dr*cos(i*dtheta+pi/2.0), 
+                              rmax*sin(i*dtheta+pi/2.0), rmax*cos(i*dtheta+pi/2.0), 
+                              self.options.a_divs_th, 'RadialGridline'+str(i), grid)
+        
+        if self.options.a_subdivs > 1: #draw angular subdivs
+            for i in range(0, self.options.a_divs): #for each major divison
+                for j in range(1, self.options.a_subdivs): #draw the subdivisions
+                    angle = i*dtheta-j*dtheta/self.options.a_subdivs+pi/2.0 # the angle of the subdivion line
+                    draw_SVG_line(dr*self.options.a_subdivs_cent*sin(angle),
+                                  dr*self.options.a_subdivs_cent*cos(angle), 
+                                  rmax*sin(angle), rmax*cos(angle), 
+                                  self.options.a_subdivs_th, 'RadialMinorGridline'+str(i), grid)
+        
+        if self.options.c_dot_dia <> 0: #if a non-zero diameter, draw the centre dot
+            draw_SVG_circle(self.options.c_dot_dia /2.0,
+                            0, 0, 0, '#000000', 'CentreDot', grid)
+        
+        if self.options.a_labels == 'deg':
+            label_radius = rmax+self.options.a_label_outset  #radius of label centres
+            label_size = self.options.a_label_size
+            numeral_size = 0.73*label_size #numerals appear to be 0.73 the height of the nominal pixel size of the font in ""Sans""
+            
+            for i in range(0, self.options.a_divs):#self.options.a_divs): #radial line labels
+                draw_SVG_label_centred(sin(i*dtheta+pi/2.0)*label_radius,        #0 at the RHS, mathematical style
+                                       cos(i*dtheta+pi/2.0)*label_radius+ numeral_size/2.0, #centre the text vertically 
+                                       str(i*360/self.options.a_divs), 
+                                       label_size, 'Label'+str(i), grid)
+
+if __name__ == '__main__':
+    e = Grid_Polar()
+    e.affect()
+
+",1.0,5.0,2.8399999141693115,python,40,1,Code,Dorn
+112,"                                continue
+                            except:
+                                continue
+
+                # set the new working directory
+                try:
+                    for hypervisor in globals.GApp.dynagen.dynamips.values():
+                        hypervisor.workingdir = self.projectWorkdir
+                except lib.DynamipsError, msg:
+                    QtGui.QMessageBox.critical(self, translate(""Workspace"", ""Dynamips error %s: %s"") % (self.projectWorkdir, unicode(msg)))
+",1.0,5.0,2.882352828979492,python,8,1,Code,Dorn
+113,"            extraWidth = self.__oldResizeColumnWidth - \
+                             self.GetColumnWidth(self.ResizeColumn)
+            self.DistributeWidthAcrossColumns(extraWidth)
+        self.Bind(wx.EVT_SIZE, self.OnResize)
+        wx.CallAfter(self.DoResize)
+        event.Skip()
+        
+    def OnResize(self, event):
+        event.Skip()
+        if operating_system.isWindows():
+            wx.CallAfter(self.DoResize)
+        else:
+            self.DoResize()
+
+    def DoResize(self):
+        if not self:
+            return # Avoid a potential PyDeadObject error
+        if not self.IsAutoResizing():
+            return
+        if self.GetSize().height < 32:
+            return # Avoid an endless update bug when the height is small.
+        if self.GetColumnCount() <= self.ResizeColumn:
+            return # Nothing to resize.
+
+        unusedWidth = max(self.AvailableWidth - self.NecessaryWidth, 0)
+        resizeColumnWidth = self.ResizeColumnMinWidth + unusedWidth
+        self.SetColumnWidth(self.ResizeColumn, resizeColumnWidth)
+        
+    def DistributeWidthAcrossColumns(self, extraWidth):
+        # When the user resizes the ResizeColumn distribute the extra available
+        # space across the other columns, or get the extra needed space from
+        # the other columns. The other columns are resized proportionally to 
+        # their previous width.
+        otherColumns = [index for index in range(self.GetColumnCount())
+                        if index != self.ResizeColumn]
+        totalWidth = float(sum(self.GetColumnWidth(index) for index in 
+                               otherColumns))
+        for columnIndex in otherColumns:
+            thisColumnWidth = self.GetColumnWidth(columnIndex)
+            thisColumnWidth += thisColumnWidth / totalWidth * extraWidth
+            self.SetColumnWidth(columnIndex, thisColumnWidth)
+        
+    def GetResizeColumn(self):
+        if self._resizeColumn == -1:
+            return self.GetColumnCount() - 1
+        else:
+            return self._resizeColumn
+        
+    def SetResizeColumn(self, columnIndex):
+        self._resizeColumn = columnIndex # pylint: disable-msg=W0201
+",1.0,5.0,3.381720542907715,python,40,1,Code,Dorn
+114,"            value = value.lower()
+        self._set_instance_tag_cache(instance, value)
+
+    def _save(self, signal, sender, instance):
+        """"""
+        Save tags back to the database
+        """"""
+        tags = self._get_instance_tag_cache(instance)
+        if tags is not None:
+            Tag.objects.update_tags(instance, tags)
+",1.0,5.0,3.75789475440979,python,9,1,Code,Dorn
+115,"    def getFirstNewItem(self):
+        self.callback.pulse()
+
+        self.newObjectsListCopy = self.newObjectsList[:]
+        return self._getItem(self.newObjectsListCopy)
+
+    def getNextNewItem(self):
+        self.callback.pulse()
+
+        return self._getItem(self.newObjectsListCopy)
+
+    def getFirstUpdatedItem(self):
+        self.callback.pulse()
+
+        self.changedObjectsListCopy = self.changedObjectsList[:]
+        return self._getItem(self.changedObjectsListCopy)
+
+    def getNextUpdatedItem(self):
+        self.callback.pulse()
+
+        return self._getItem(self.changedObjectsListCopy)
+
+    def getFirstDeletedItem(self):
+        self.callback.pulse()
+
+        self.deletedObjectsListCopy = self.deletedObjectsList[:]
+        return self._getItem(self.deletedObjectsListCopy)
+
+    def getNextDeletedItem(self):
+        self.callback.pulse()
+
+        return self._getItem(self.deletedObjectsListCopy)
+
+    def addItem(self, item):
+        self.callback.onAddItem()
+
+        obj = self._parseObject(item)
+        self.objectList.append(obj)
+        item.key = obj.id().encode('UTF-8')
+
+        return self.doAddItem(obj)
+
+    def doAddItem(self, obj):
+        """"""Called after a domain object has been added; use this to
+        set up the object if it needs to.""""""
+
+        return 201
+
+    def updateItem(self, item):
+        self.callback.onUpdateItem()
+",1.0,5.0,3.8195877075195312,python,33,1,Code,Dorn
+116,"        return newKwargs
+
+    def hasSameArgs(self, *argNames):
+        '''Returns true if self has all the message arguments given, no
+        more and no less. Order does not matter. So if getArgs()
+        returns ('arg1', 'arg2') then self.hasSameArgs('arg2', 'arg1')
+        will return true. '''
+        return set(argNames) == set( self.getArgs() )
+
+    def hasParent(self, argsInfo):
+        '''return True if self has argsInfo object as parent'''
+        return self.parentAI() is argsInfo
+
+    def getCompleteAI(self):
+        '''Get the closest arg spec, starting from self and moving to parent,
+        that is complete. So if self.isComplete() is True, then returns self,
+        otherwise returns parent (if parent.isComplete()), etc. '''
+        AI = self
+        while AI is not None:
+            if AI.isComplete():
+                return AI
+            AI = AI.parentAI() # dereference weakref
+        return None
+
+    def updateAllArgsFinal(self, topicDefn):
+        '''This can only be called once, if the construction was done
+        with ArgSpecGiven.SPEC_GIVEN_NONE'''
+        assert not self.isComplete()
+        assert topicDefn.isComplete()
+        self.__setAllArgs(topicDefn)
+",1.0,5.0,3.3399014472961426,python,26,1,Code,Dorn
+117,"
+    if path != '.':
+        for name in os.listdir(path):
+            if name.startswith('Release'):
+                fname = os.path.join(path, name)
+                if os.path.isdir(fname):
+                    print '<h1>Bug fixes (from %s)</h1>' % name
+                    listPath(fname)
+
+    print '<a href=""http://www.taskcoach.org/download.html>Back to Task Coach downloads</a>'
+",1.0,5.0,3.9747474193573,python,8,1,Code,Dorn
+118,"__all__ = (
+    # kinterbasdb-native fixed point converters (old, precison_mode style):
+    'fixed_conv_in_imprecise', 'fixed_conv_in_precise',
+    'fixed_conv_out_imprecise', 'fixed_conv_out_precise',
+  )
+
+import sys
+
+# The fixedpoint module resides at:  http://fixedpoint.sourceforge.net/
+from fixedpoint import FixedPoint
+",1.0,5.0,3.5125627517700195,python,6,1,Code,Dorn
