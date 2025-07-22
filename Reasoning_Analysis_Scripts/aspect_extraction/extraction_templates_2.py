@@ -1,9 +1,8 @@
-# reasoning_analysis/extraction.py
+# reasoning_analysis/aspect_extraction/extraction_templates_2.py
 
 import os
 import json
 import csv
-import re
 import argparse
 from pathlib import Path
 from tqdm import tqdm
@@ -11,41 +10,65 @@ from tqdm import tqdm
 from utils import collect_result_files, extract_metadata
 from llm_interface import get_llm_client
 
-ASPECTS = ["naming", "comments", "indentation", "structure", "complexity", "clarity"]
+ASPECTS = [
+    "structure", "nesting", "goal", "length", "inline", "flow",
+    "naming", "assertions", "code_size", "purpose", "fixture"
+]
 
 def build_extraction_prompt(reasoning: str) -> str:
     return f"""
 You are a software engineering researcher.
 
-Analyze the following test readability reasoning and identify whether the author explicitly **mentions** each of the following aspects:
+Analyze the following readability reasoning and identify whether the author explicitly **mentions** each of the following aspects:
 
-- naming
-- comments
-- indentation
 - structure
-- complexity
-- clarity
+- nesting
+- goal
+- length
+- inline
+- flow
+- naming
+- assertions
+- code_size
+- purpose
+- fixture
 
 Return a JSON object like this, where 1 means "explicitly mentioned", 0 means "not mentioned":
+
 ```json
-{{ "naming": 0 or 1, "comments": 0 or 1, "indentation": 0 or 1, "structure": 0 or 1, "complexity": 0 or 1, "clarity": 0 or 1 }}
+{{
+  "structure": 1,
+  "nesting": 0,
+  "goal": 1,
+  "length": 1,
+  "inline": 0,
+  "flow": 1,
+  "naming": 1,
+  "assertions": 0,
+  "code_size": 1,
+  "purpose": 1,
+  "fixture": 0
+}}
 Reasoning:
 {reasoning}
 """.strip()
 
+def extract_iteration_from_path(path: Path) -> str:
+    for part in path.parts:
+        if part.startswith("Iteration-"):
+            return part
+    return "unknown"
+
 def load_already_processed(csv_path: Path) -> set:
-    processed = set()
-    if csv_path.exists():
-        with open(csv_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                processed.add(row["file_path"])
-    return processed
+    if not csv_path.exists():
+        return set()
+    with open(csv_path, "r", encoding="utf-8") as f:
+        return {row["file_path"] for row in csv.DictReader(f)}
 
 def run_extraction(input_dir, output_dir, llm_name, resume=False):
     llm = get_llm_client(llm_name)
     result_files = collect_result_files(input_dir)
-    print(f"📁 Found {len(result_files)} JSON files in {input_dir}")
+    print(f"Found {len(result_files)} JSON files in {input_dir}")
 
     Path(output_dir).mkdir(parents=True, exist_ok=True)
     out_csv = Path(output_dir) / f"aspect_mentions_{llm_name}.csv"
@@ -77,11 +100,13 @@ def run_extraction(input_dir, output_dir, llm_name, resume=False):
 
                 row = {
                     "file_path": str_path,
+                    "iteration": extract_iteration_from_path(path),
                     "score": score,
                     **extract_metadata(path)
                 }
+
                 for aspect in ASPECTS:
-                    row[aspect] = response.get(aspect, 0)
+                    row[aspect] = int(response.get(aspect, 0))
 
                 if writer is None:
                     writer = csv.DictWriter(f_out, fieldnames=row.keys())
@@ -91,12 +116,11 @@ def run_extraction(input_dir, output_dir, llm_name, resume=False):
                 written += 1
 
             except Exception as e:
-                print(f"❌ Error: {path} — {e}")
+                print(f"Error: {path} — {e}")
 
-    print(f"\n✅ Done. {written} results written to {out_csv}")
-    print(f"📊 Skipped files (no valid reasoning or score < 0): {skipped}/{len(result_files)}")
+    print(f"\nDone. {written} results written to {out_csv}")
+    print(f"Skipped: {skipped}/{len(result_files)} files")
 
-# === CLI ===
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True, help="Folder with reasoning JSONs")
@@ -106,3 +130,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run_extraction(args.input, args.output, args.llm, resume=args.resume)
+

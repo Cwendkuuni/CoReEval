@@ -5,7 +5,8 @@ import re
 import json
 from pathlib import Path
 
-def collect_result_files(input_dir):
+def collect_result_files(input_dir: str) -> list:
+    """Recursively collects all .json files containing 'output' in their name."""
     result_files = []
     for root, _, files in os.walk(input_dir):
         for file in files:
@@ -14,6 +15,7 @@ def collect_result_files(input_dir):
     return result_files
 
 def extract_metadata(path: Path) -> dict:
+    """Extracts metadata from path based on expected structure."""
     parts = path.parts
     metadata = {
         "profile": None, "dataset": None, "language": None,
@@ -28,7 +30,7 @@ def extract_metadata(path: Path) -> dict:
             metadata["dataset"] = part
         elif part in ["java", "python", "cuda"]:
             metadata["language"] = part
-        elif part in ["code", "Code", "test", "Test"]:
+        elif part.lower() in ["code", "test"]:
             metadata["code_type"] = part.lower()
         elif part in ["ZSL", "FSL", "COT", "TOT"]:
             metadata["prompt"] = part
@@ -43,6 +45,7 @@ def extract_metadata(path: Path) -> dict:
     return metadata
 
 def build_sentiment_prompt(reasoning: str) -> str:
+    """Constructs a prompt for LLM-based sentiment analysis."""
     return f"""
 Is the following feedback overall positive, neutral, or negative?
 
@@ -56,8 +59,4 @@ Return only the JSON object inside triple backticks.
 ```json
 {{ "label": "...", "justification": "..." }}
 """.strip()
-
-
-
-
 

@@ -1,47 +1,44 @@
 #!/bin/bash
-
 set -e
 
-ROOT_DIR="/home/e113/Documents/READABILITY-PROJECT/CLEAN/FOR-GITHUB/READABILITY-LLM-API-SCRIPTS-FOR-SERVER-V3/Results_Outputs/templates"
+ROOT_DIR="Results_Outputs/templates"
 SCRIPT_PATH="sentiment_local.py"
 OUTPUT_BASE="sentiment_results"
-ITER_DIR="Iteration-1"
 
 EXCLUDED_MODELS=("GEMINI" "LLAMA" "LLAMA3-LOCAL")
+ITERATIONS=("Iteration-1" "Iteration-2" "Iteration-3")
 
-echo "🧠 Running Local Sentiment Analysis on group: templates (JUNIOR + SENIOR)"
+echo "Running Local Sentiment Analysis on group: templates"
 
 for profile in JUNIOR SENIOR; do
   for dataset in Buse Dorn Scalabrino; do
     dataset_path="$ROOT_DIR/$profile/$dataset"
-    if [ ! -d "$dataset_path" ]; then
-      continue
-    fi
+    [ -d "$dataset_path" ] || continue
 
     for language in $(ls "$dataset_path"); do
       for code_type in $(ls "$dataset_path/$language"); do
         for model in $(ls "$dataset_path/$language/$code_type"); do
 
-          # Skip excluded models
           if [[ " ${EXCLUDED_MODELS[@]} " =~ " ${model} " ]]; then
-            echo "⏭️ Skipping excluded model: $model"
+            echo "Skipping excluded model: $model"
             continue
           fi
 
           for prompt in $(ls "$dataset_path/$language/$code_type/$model"); do
             for top_p in $(ls "$dataset_path/$language/$code_type/$model/$prompt"); do
               for temperature in $(ls "$dataset_path/$language/$code_type/$model/$prompt/$top_p"); do
-                INPUT_PATH="$dataset_path/$language/$code_type/$model/$prompt/$top_p/$temperature/$ITER_DIR"
+                for iteration in "${ITERATIONS[@]}"; do
+                  INPUT_PATH="$dataset_path/$language/$code_type/$model/$prompt/$top_p/$temperature/$iteration"
 
-                if [ -d "$INPUT_PATH" ] && compgen -G "$INPUT_PATH/*.json" > /dev/null; then
-                  echo "💬 Processing (LOCAL): $INPUT_PATH"
-                  python3 "$SCRIPT_PATH" \
-                    --input "$INPUT_PATH" \
-                    --output "$OUTPUT_BASE"
-                else
-                  echo "⚠️ No valid JSON files in: $INPUT_PATH"
-                fi
-
+                  if [ -d "$INPUT_PATH" ] && compgen -G "$INPUT_PATH/*.json" > /dev/null; then
+                    echo "Processing Sentiment (LOCAL): $INPUT_PATH"
+                    python3 "$SCRIPT_PATH" \
+                      --input "$INPUT_PATH" \
+                      --output "$OUTPUT_BASE"
+                  else
+                    echo "No valid JSON files in: $INPUT_PATH"
+                  fi
+                done
               done
             done
           done
@@ -51,5 +48,5 @@ for profile in JUNIOR SENIOR; do
   done
 done
 
-echo "✅ Local Sentiment Analysis completed."
+echo "Local Sentiment Analysis completed."
 
