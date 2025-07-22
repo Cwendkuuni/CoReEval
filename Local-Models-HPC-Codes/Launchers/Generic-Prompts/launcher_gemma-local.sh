@@ -1,7 +1,7 @@
 #!/bin/bash -l
-#SBATCH --job-name=gemma-local_run
-#SBATCH --output=Logs-Local/Agemma-local_run_%j.out
-#SBATCH --error=Logs-Local/Agemma-local_run_%j.err
+#SBATCH --job-name=gemma-local_t1
+#SBATCH --output=Logs-Local/templates/gemma-local_run_%j.out
+#SBATCH --error=Logs-Local/templates/gemma-local_run_%j.err
 #SBATCH --partition=gpu
 #SBATCH --qos=normal
 #SBATCH --nodes=1
@@ -15,43 +15,40 @@
 print_error_and_exit() { echo "***ERROR*** $*"; exit 1; }
 
 # === Modules ===
-module purge || print_error_and_exit "module purge failed"
-module load lang/Python || print_error_and_exit "Python module not loaded"
+module purge || print_error_and_exit "Failed to purge modules"
+module load lang/Python || print_error_and_exit "Failed to load Python module"
 
-# === Env virtuel ===
+# === Virtual environment ===
 ENV_DIR="${HOME}/environments/llm_hpc_env"
 if [ ! -d "$ENV_DIR" ]; then
-    python3 -m venv "$ENV_DIR" || print_error_and_exit "venv creation failed"
+    python3 -m venv "$ENV_DIR" || print_error_and_exit "Failed to create virtual environment"
     source "$ENV_DIR/bin/activate"
     pip install --upgrade pip
-    echo "[📦] Installing dependencies from requirements.txt one by one"
+    echo "[INFO] Installing dependencies from requirements.txt"
     while IFS= read -r line || [[ -n "$line" ]]; do
-        pip install "$line" || { echo "❌ Failed to install $line" >&2; exit 1; }
+        pip install "$line" || print_error_and_exit "Failed to install: $line"
     done < requirements.txt
 else
     source "$ENV_DIR/bin/activate"
 fi
 
-# === Paramètres ===
+# === Parameters ===
 DATASETS_DIR="datasets"
-OUTPUT_DIR="Results_Outputs"
+OUTPUT_DIR="Results_Outputs/templates"
 LLM="gemma-local"
 PROMPTS=("zsl" "fsl" "cot" "tot")
 EXPERIENCES=("junior" "senior")
 TOP_P_VALUES=(0.5 0.75 1.0)
 TEMPERATURE_VALUES=(0.1 0.5 1.0)
-#ITERATIONS=5
-
 ITERATIONS=5
 
-mkdir -p Logs-Local
+mkdir -p Logs-Local/templates
 
-# === Script principal ===
+# === Main loop ===
 for dataset_path in ${DATASETS_DIR}/*.json; do
     filename=$(basename "$dataset_path")
     IFS='_' read -r dataset language code_type_ext <<< "$filename"
     code_type="${code_type_ext%.*}"
-    dataset="${dataset}"
     language="${language,,}"
     code_type="${code_type,,}"
 
@@ -61,18 +58,20 @@ for dataset_path in ${DATASETS_DIR}/*.json; do
                 for topp in "${TOP_P_VALUES[@]}"; do
                     for it in $(seq 1 $ITERATIONS); do
 
-                        output_dir_iter="${OUTPUT_DIR}/${exp^^}/${dataset}/${language}/${code_type}/${LLM^^}/${prompt^^}/${topp}/${temp}/Iteration-${it}"
-                        file_count=$(find "$output_dir_iter" -type f -name "snippet_id-*"_output-it-"${it}.json" 2>/dev/null | wc -l)
+                        export CURRENT_ITERATION=$it
+                        iter_path="${OUTPUT_DIR}/${exp^^}/${dataset}/${language}/${code_type}/${LLM^^}/${prompt^^}/${topp}/${temp}/Iteration-${it}"
                         total_snippets=$(jq length "${dataset_path}")
+                        file_count=$(find "$iter_path" -type f -name "snippet_id-*"_output-it-"${it}.json" 2>/dev/null | wc -l)
+
                         if [ "$file_count" -ge "$total_snippets" ]; then
-                            echo "[✔️] Iteration $it already has $file_count outputs → skipping."
+                            echo "[SKIP] Iteration $it already completed ($file_count/$total_snippets) → skipping."
                             continue
                         fi
 
-                        echo "[🚀] Running: $dataset | $language | $code_type | $prompt | $exp | top_p=$topp | temp=$temp | it=$it"
-                        LOGFILE="Logs-Local/${LLM}_${dataset}_${language}_${code_type}_${prompt}_${exp}_p${topp}_t${temp}_it${it}.log"
+                        echo "[RUN] $dataset | $language | $code_type | $prompt | $exp | top_p=$topp | temp=$temp | it=$it"
+                        LOGFILE="Logs-Local/templates/${LLM}_${dataset}_${language}_${code_type}_${prompt}_${exp}_p${topp}_t${temp}_it${it}.log"
 
-                        CURRENT_ITERATION=$it python3 main.py \
+                        python3 main.py \
                             --dataset "$dataset" \
                             --language "$language" \
                             --code_type "$code_type" \
@@ -84,7 +83,7 @@ for dataset_path in ${DATASETS_DIR}/*.json; do
                             --iterations "$ITERATIONS" \
                             --input_dir "$DATASETS_DIR" \
                             --output_dir "$OUTPUT_DIR" \
-#                            >> "$LOGFILE" 2>&1
+                            >> "$LOGFILE" 2>&1
                     done
                 done
             done
@@ -92,7 +91,5 @@ for dataset_path in ${DATASETS_DIR}/*.json; do
     done
 done
 
-echo "✅ gemma-local run completed."
-
-
+echo "[DONE] gemma-local run (templates) completed."
 

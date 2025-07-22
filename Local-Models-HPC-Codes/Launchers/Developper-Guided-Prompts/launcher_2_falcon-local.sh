@@ -1,7 +1,7 @@
 #!/bin/bash -l
-#SBATCH --job-name=2falcon-local_run
-#SBATCH --output=Logs-Local/templates-2/Afalcon-local_run_%j.out
-#SBATCH --error=Logs-Local/templates-2/Afalcon-local_run_%j.err
+#SBATCH --job-name=falcon-local_t2
+#SBATCH --output=Logs-Local/templates-2/falcon-local_run_%j.out
+#SBATCH --error=Logs-Local/templates-2/falcon-local_run_%j.err
 #SBATCH --partition=gpu
 #SBATCH --qos=normal
 #SBATCH --nodes=1
@@ -12,27 +12,28 @@
 #SBATCH --mail-type=START,END,FAIL
 #SBATCH --mail-user=
 
+# Exit on error
 print_error_and_exit() { echo "***ERROR*** $*"; exit 1; }
 
 # === Modules ===
-module purge || print_error_and_exit "module purge failed"
-module load lang/Python || print_error_and_exit "Python module not loaded"
+module purge || print_error_and_exit "Failed to purge modules"
+module load lang/Python || print_error_and_exit "Failed to load Python module"
 
-# === Env virtuel ===
+# === Virtual environment ===
 ENV_DIR="${HOME}/environments/llm_hpc_env"
 if [ ! -d "$ENV_DIR" ]; then
-    python3 -m venv "$ENV_DIR" || print_error_and_exit "venv creation failed"
+    python3 -m venv "$ENV_DIR" || print_error_and_exit "Failed to create virtual environment"
     source "$ENV_DIR/bin/activate"
     pip install --upgrade pip
-    echo "[📦] Installing dependencies from requirements.txt one by one"
+    echo "[INFO] Installing dependencies from requirements.txt"
     while IFS= read -r line || [[ -n "$line" ]]; do
-        pip install "$line" || { echo "❌ Failed to install $line" >&2; exit 1; }
+        pip install "$line" || print_error_and_exit "Failed to install: $line"
     done < requirements.txt
 else
     source "$ENV_DIR/bin/activate"
 fi
 
-# === Paramètres ===
+# === Parameters ===
 DATASETS_DIR="datasets"
 OUTPUT_BASE="Results_Outputs/templates-2"
 LLM="falcon-local"
@@ -44,7 +45,7 @@ ITERATIONS=5
 
 mkdir -p Logs-Local/templates-2
 
-# === Script principal ===
+# === Main loop ===
 for dataset_path in ${DATASETS_DIR}/*.json; do
     filename=$(basename "$dataset_path")
     IFS='_' read -r dataset language code_type_ext <<< "$filename"
@@ -64,11 +65,11 @@ for dataset_path in ${DATASETS_DIR}/*.json; do
                         actual_count=$(find "$iter_path" -type f -name "snippet_id-*"_output-it-"${it}.json" 2>/dev/null | wc -l)
 
                         if [ "$actual_count" -ge "$expected_count" ]; then
-                            echo "[✔️] Iteration $it already has $actual_count/$expected_count files → skipping."
+                            echo "[SKIP] Iteration $it already completed ($actual_count/$expected_count) → skipping."
                             continue
                         fi
 
-                        echo "[🚀] Running: $dataset $language $code_type $prompt $exp temp=$temp top_p=$topp it=$it"
+                        echo "[RUN] $dataset | $language | $code_type | $prompt | $exp | temp=$temp | top_p=$topp | it=$it"
                         LOGFILE="Logs-Local/templates-2/${LLM}_${dataset}_${language}_${code_type}_${prompt}_${exp}_p${topp}_t${temp}_it${it}.log"
 
                         python3 main.py \
@@ -92,4 +93,5 @@ for dataset_path in ${DATASETS_DIR}/*.json; do
     done
 done
 
-echo "✅ falcon-local run (templates-2) completed."
+echo "[DONE] falcon-local run (templates-2) completed."
+
