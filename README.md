@@ -14,18 +14,18 @@ This repository provides all artifacts necessary to **evaluate, reproduce and ex
 We rely on **three publicly available datasets** from prior work on code readability:
 
 - **Buse and Weimer (2009)**
-Learning a Metric for Code Readability
+Learning a Metric for Code Readability, 
 ➤ Java snippets rated by human annotators.
 IEEE Transactions on Software Engineering, vol. 36(4), pp. 546–558.
 
 
 - **Dorn (2012)**
-A General Software Readability Model
+A General Software Readability Model, 
 ➤ Multi-language code snippets (Java, Python, CUDA) with human ratings.
 MCS Thesis, University of Virginia.
 
 - **Scalabrino et al. (2018)**
-A Comprehensive Model for Code Readability
+A Comprehensive Model for Code Readability, 
 ➤ Java production and test code with extended readability features.
 Journal of Software: Evolution and Process, vol. 30(6), e1958.
 
@@ -63,8 +63,8 @@ CoReEval/
 ├── API-Models-Codes/           # Inference with Claude, GPT-4o, Mistral, Deepseek (via API)
 ├── Local-Models-Codes/         # Inference with HuggingFace models locally (PC)
 ├── Local-Models-HPC-Codes/     # Same as above, adapted for HPC clusters
-├── Datasets/                   # Raw readability datasets used in all evaluations
-├── Prompts_Used/               # All prompts used (readability, sentiment, aspect, clustering)
+├── Datasets/                   # Clean readability datasets used in all evaluations (Snippet + Human evaluation)
+├── Prompts_Used/               # All prompts used (code readability evaluation, sentiment, aspect, clustering)
 ├── Reasoning_Analysis_Scripts/ # Scripts for analysis: RQ1–RQ3
 ├── Results/                    # CSV and figures used in the paper (RQ1, RQ2, RQ3)
 ├── Results_Outputs/            # Raw outputs of LLMs (organized by prompt group, model, etc.)
@@ -89,7 +89,7 @@ Each variant supports:
 - 2 developer profiles (junior, senior)
 - 4 prompting strategies (ZSL, FSL, CoT, ToT)
 - 3 languages × 2 code types
-- 3 top-p × 3 temperature × 5 iterations
+- 3 top-p × 3 temperature × 3 iterations
 
 ---
 
