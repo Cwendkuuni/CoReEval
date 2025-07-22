@@ -5,7 +5,7 @@ Welcome to **CoReEval** – _Code Readability Evaluation Framework_, a comprehen
 > **From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
 > _(Anonymous authors – under review)_
 
-This repository provides all artifacts necessary to **evaluate, reproduce and extend** our large-scale study on **code readability using LLMs**, comparing models' judgments to those of humans and existing tools.
+This repository provides all artifacts necessary to **evaluate, reproduce and extend** our large-scale study on **code readability using LLMs**, comparing models' judgments to those of humans and existing models.
 
 ---
 
@@ -13,17 +13,22 @@ This repository provides all artifacts necessary to **evaluate, reproduce and ex
 
 We rely on **three publicly available datasets** from prior work on code readability:
 
-- **Buse and Weimer (2009)**: Java snippets with human readability scores
-  _[IEEE TSE]_ 
-  `@article{buse2009learning, title={Learning a metric for code readability}, author={Buse, Raymond PL and Weimer, Westley R}, journal={IEEE Transactions on software engineering}, volume={36}, number={4}, pages={546--558}, year={2009}}`
+- **Buse and Weimer (2009)**
+Learning a Metric for Code Readability
+➤ Java snippets rated by human annotators.
+IEEE Transactions on Software Engineering, vol. 36(4), pp. 546–558.
 
-- **Dorn et al. (2012)**: Multi-language code snippets (Java, Python, CUDA)
-  _[MCS Thesis]_
-  `@article{dorn2012general, title={A general software readability model}, author={Dorn, Jonathan}, journal={MCS Thesis}, volume={5}, pages={11--14}, year={2012}}`
 
-- **Scalabrino et al. (2018)**: Java production and test code with extended readability features
-  _[JSEP]_
-  `@article{scalabrino2018comprehensive, title={A comprehensive model for code readability}, author={Scalabrino, Simone et al.}, journal={Journal of Software: Evolution and Process}, volume={30}, number={6}, pages={e1958}, year={2018}}`
+- **Dorn (2012)**
+A General Software Readability Model
+➤ Multi-language code snippets (Java, Python, CUDA) with human ratings.
+MCS Thesis, University of Virginia.
+
+- **Scalabrino et al. (2018)**
+A Comprehensive Model for Code Readability
+➤ Java production and test code with extended readability features.
+Journal of Software: Evolution and Process, vol. 30(6), e1958.
+
 
 All `.csv` and `.json` files are available under:
 
