@@ -40,6 +40,30 @@ Datasets/
 ```
 
 ---
+## Download the Full CoReEval Dataset (Zenodo)
+
+The full, structured dataset used in our study is publicly available on Zenodo:
+
+**https://doi.org/10.5281/zenodo.17194685**
+
+This dataset includes over **1.4 million readability judgments** from:
+- Large Language Models (LLMs)
+- Human annotators
+- The deep learning model by Scalabrino et al.
+
+It is available in three formats for ease of use:
+- `readability_results.csv` (≈789MB)
+- `readability_results.json` (≈1.4GB)
+- `readability_results_part[1–9].xlsx` (Excel split into 9 files)
+
+Each row contains structured metadata (model, prompt, decoding parameters, snippet ID, human score, LLM score, reasoning, etc.), enabling direct reuse, analysis, and extension.
+
+You can use this dataset to:
+- Benchmark new LLMs on readability tasks
+- Train or fine-tune models aligned with human readability judgments
+- Reproduce or extend our experimental setup
+
+---
 
 ## Project Overview
 
