@@ -1,9 +1,8 @@
 # From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators
 
-Welcome to **CoReEval** – _Code Readability Evaluation Framework_, a comprehensive and reproducible benchmark introduced in our ICSE submission:
+Welcome to **CoReEval** – _Code Readability Evaluation Framework_, a comprehensive and reproducible benchmark introduced in our submission:
 
-> **From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
-> _(Anonymous authors – under review)_
+> **From Scores to Semantics: Human-Aligned Code Readability Evaluation with Large Language Models**
 
 This repository provides all artifacts necessary to **evaluate, reproduce and extend** our large-scale study on **code readability using LLMs**, comparing models' judgments to those of humans and existing models.
 
@@ -163,8 +162,8 @@ Batch launchers are available under:
 
 ## 📄 Citation
 
-> **From Metrics to Models: Large Language Models as Human-Aligned Code Readability Evaluators**
-> _Anonymous authors (ICSE submission 2025)_
+> **From Scores to Semantics: Human-Aligned Code Readability Evaluation with Large Language Models**
+
 
 ---
 
