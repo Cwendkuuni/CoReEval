@@ -15,23 +15,25 @@ CoReEval compares readability scores from ten large language models (LLMs) with 
 Read Figure 1 from left to right. The circles show which research questions (RQs) each step addresses.
 
 1. **Start with a snippet on the left.** Each snippet in `Datasets/` has a reference score equal to the mean of its available human ratings. The benchmark includes Java, Python and CUDA functional code and Java unit tests. The lower path through the Scalabrino readability model provides a separate baseline for Java.
-2. **Build the prompt in the center.** The templates in `Prompts_Used/` combine a junior or senior persona (RQ2.1) with a prompting strategy (RQ2.2). Generic prompts provide broad readability guidance. The “Code Readability Aspects From Human” input supplies the developer-guided criteria for functional code or unit tests (Table 3).
-3. **Run an evaluator.** Select the decoding parameters (temperature and top-p, RQ2.3) and model (RQ2.4). At the “LLM Reasoning” step, the model returns a numerical `score` and a written rationale in `reasoning`. Look in `Results_Outputs/` for the individual responses.
+2. **Build the prompt in the center.** The templates in `Prompts_Used/` combine a junior or senior persona (RQ2.1) with a prompting strategy (RQ2.2). Generic prompts provide broad readability guidance. Developer-guided prompts also use the “Human-Centric Readability Criteria” input. Table 3 lists separate criteria for functional code and unit tests.
+3. **Run an evaluator.** Select the decoding parameters (temperature and top-p, RQ2.3) and model (RQ2.4). The “LLM Response” step produces a numerical `score` and a written rationale in the `reasoning` field. Look in `Results_Outputs/` for the individual responses.
 4. **Follow the score downward.** The analysis converts each raw 0–20 score to the 1–5 scale using `1 + score / 5` and averages valid repetitions within each configuration. RQ1.1 compares score distributions, error and bias against the human reference. RQ1.2 examines correlations with human ratings.
-5. **Follow the rationale to the right.** GPT-4o and RoBERTa-TweetEval classify sentiment (RQ1.3). RQ1.4 examines which aspects appear in the text and which themes recur across explanations. The aspect detector can assign several aspects to one rationale. For clustering, GPT-4o first produces short labels. The analysis then embeds the labels with `all-MiniLM-L6-v2` and groups them using agglomerative clustering.
+5. **Follow the rationale to the right.** GPT-4o and RoBERTa-TweetEval classify sentiment (RQ1.3). RQ1.4 examines aspect mentions and recurring themes. A single rationale can mention several aspects. For the theme analysis, GPT-4o assigns a short semantic label to each rationale. The analysis then embeds the distinct labels with `all-MiniLM-L6-v2` and groups them using agglomerative clustering.
 
 The purple circles mark **RQ3**. They connect developer guidance to score alignment (RQ3.1), dispersion across configurations (RQ3.2) and criterion mentions (RQ3.3). The bottom arrow marks **RQ4**, which brings the findings together to examine adaptability and personalization.
 
 ## Results by research question
 
-To inspect saved results without running a model, start in [Results/](./Results/). For example, the Pearson and Spearman heatmaps in Figures 4 and 5 belong to RQ1.2. Look under [Results/RQ1/](./Results/RQ1/) for the corresponding model and language comparisons.
+To inspect saved results without running a model, start in [Results/](./Results/). The table below maps the result directories to the corresponding sections, tables and figures in the paper.
+
+Table 7 in Section 4.1 reports the percentage of experimental conditions with at least one valid score and the distribution of valid repetitions among those conditions. This overview covers both prompt families and both personas. RQ1.1–RQ1.4 use generic prompts.
 
 | Research question | What to look for | Paper |
 | --- | --- | --- |
-| [RQ1.1–RQ1.2](./Results/RQ1/) | Score distributions, error, signed bias, and Pearson and Spearman correlations under generic prompting. The Java analyses include the Scalabrino baseline. | Section 4.1, Tables 7–11, Figures 2–5 |
-| [RQ1.3–RQ1.4](./Results/RQ1/) | Sentiment, explicit mentions of readability aspects and clusters of recurring themes. | Section 4.1, Tables 12–13, Figures 6–7 |
-| [RQ2.1–RQ2.4](./Results/RQ2/) | Persona (RQ2.1), strategy (RQ2.2), decoding and repeatability within a fixed configuration (RQ2.3), and model choice (RQ2.4). | Section 4.2, Tables 14–16 |
-| [RQ3.1–RQ3.3](./Results/RQ3/) | Compare prompt families on alignment with human scores (RQ3.1), dispersion across matched configurations (RQ3.2) and criterion mentions (RQ3.3). | Section 4.3, Tables 17–20 |
+| [RQ1.1–RQ1.2](./Results/RQ1/) | Score distributions, error, signed bias, and Pearson and Spearman correlations under generic prompting. The Java analyses include the Scalabrino baseline. | Section 4.1, Tables 8–12, Figures 2–5 |
+| [RQ1.3–RQ1.4](./Results/RQ1/) | Sentiment, explicit mentions of readability aspects and clusters of recurring themes. | Section 4.1, Tables 13–14, Figures 6–7 |
+| [RQ2.1–RQ2.4](./Results/RQ2/) | Persona (RQ2.1), strategy (RQ2.2), decoding and repeatability within a fixed configuration (RQ2.3), and model choice (RQ2.4). | Section 4.2, Tables 15–17 |
+| [RQ3.1–RQ3.3](./Results/RQ3/) | Compare prompt families on alignment with human scores (RQ3.1), dispersion across matched configurations (RQ3.2) and criterion mentions (RQ3.3). | Section 4.3, Tables 18–21 |
 | RQ4 | Synthesis of RQ1–RQ3. This step uses the preceding analyses and requires no separate inference run. | Section 4.4 |
 
 ## Repository guide
@@ -60,7 +62,7 @@ The two prompt families use different names in the prompt and output directories
 | Generic | [Generic-Prompts/](./Prompts_Used/Code-Readability/Generic-Prompts/) | `templates/` |
 | Developer-guided | [Developper-Guided-Prompts/](./Prompts_Used/Code-Readability/Developper-Guided-Prompts/) | `templates-2/` |
 
-This archived response shows how the run settings appear in the file path.
+The [archived response](./Results_Outputs/templates/JUNIOR/Buse/java/code/CLAUDE/COT/0.5/0.1/Iteration-1/snippet_id-19_output-it-1.json) shows how the run settings appear in the file path.
 
 ```text
 Results_Outputs/templates/JUNIOR/Buse/java/code/CLAUDE/COT/0.5/0.1/Iteration-1/snippet_id-19_output-it-1.json
@@ -68,9 +70,9 @@ Results_Outputs/templates/JUNIOR/Buse/java/code/CLAUDE/COT/0.5/0.1/Iteration-1/s
 
 Read `0.5/0.1` as **top-p followed by temperature**. `Iteration-1` identifies the first repetition. For RQ1.1–RQ1.2, the score extraction script reads `normalized_score` and `groundtruth_score` on the same 1–5 scale. For RQ1.3–RQ1.4, the input is the written rationale.
 
-To trace this example to the summary results, open [Results/RQ1/](./Results/RQ1/). The run belongs to the Java functional code subset. In Figures 4 and 5, find the row labeled “Claude” and the column labeled “Java”. Each cell summarizes the association across snippets after aggregation.
+This example belongs to the Java functional code subset. In Figures 4 and 5 of the paper, follow the “Claude” row to the “Java” column. The two cells report Pearson and Spearman correlations, respectively, across Java snippets after aggregation.
 
-For RQ3.2, look under `templates-2/` for the same snippet, persona, model, strategy and decoding settings. Average valid repetitions within each configuration. Then compare the dispersion of these averages across matched configurations for each prompt family.
+For RQ3.2, the [developer-guided response](./Results_Outputs/templates-2/JUNIOR/Buse/java/code/CLAUDE/COT/0.5/0.1/Iteration-1/snippet_id-19_output-it-1.json) under `templates-2/` uses the same snippet, persona, model, strategy and decoding settings. Average valid repetitions within each configuration. Then compare the dispersion of these averages across matched configurations for each prompt family.
 
 ### Check the inputs without running inference
 
@@ -107,9 +109,11 @@ Buse 19 mean 3.5537
 
 The retained inputs come from Buse and Weimer (100 snippets), Dorn (356) and Scalabrino et al. (200). The **Scalabrino dataset** supplies human-rated Java snippets. The **Scalabrino model** provides a separate automated score for the Java comparison.
 
-The [CoReEval dataset on Zenodo](https://doi.org/10.5281/zenodo.17194685) provides a versioned export in CSV, JSON and split Excel formats. See the record for its field definitions and iteration coverage. The paper describes the study protocol in Sections 3.5–3.8. When using an export, count the valid repetitions available for each configuration.
+The [CoReEval dataset on Zenodo](https://doi.org/10.5281/zenodo.17194685) provides a versioned export in CSV, JSON and split Excel formats. See the record for its field definitions and iteration coverage. The paper describes the study protocol in Sections 3.5–3.8.
 
 ### Evaluation settings
+
+Each experimental condition fixes the snippet, model, prompt family, prompting strategy, persona, temperature and top-p.
 
 | Setting | Values used in the paper |
 | --- | --- |
@@ -118,7 +122,7 @@ The [CoReEval dataset on Zenodo](https://doi.org/10.5281/zenodo.17194685) provid
 | Prompt design | Two families × two personas × four strategies × four code contexts = 64 prompt configurations |
 | Strategies | Zero-shot (ZSL), few-shot (FSL), chain-of-thought (CoT), tree-of-thought (ToT) |
 | Decoding | Temperature {0.1, 0.5, 1.0} and top-p {0.5, 0.75, 1.0}, giving nine combinations |
-| Repetitions | The study targeted five runs per configuration. Only valid responses contribute to the mean. |
+| Repetitions | The study targeted five runs per condition. Score comparisons average the available valid scores within each condition. RQ2.3 requires at least two valid scores to assess repeatability. |
 
 ### Setup and API example
 
